@@ -130,8 +130,7 @@ class ActionRegistration extends Action
                             $oUser->setPassword(isset($aField['params']['password']) ? $aField['params']['password'] : null);
                             break;
                         default:
-                            continue;
-                            break;
+                            continue 2; // was 1
                     }
                     /**
                      * Валидируем поле

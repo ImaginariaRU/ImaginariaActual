@@ -21,6 +21,7 @@
  * @package engine
  * @since 1.0
  */
+#[AllowDynamicProperties]
 abstract class LsObject
 {
 

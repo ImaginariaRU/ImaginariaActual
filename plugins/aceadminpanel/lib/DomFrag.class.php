@@ -359,7 +359,7 @@ class DomFragSet
                 foreach ($aKeys as $sKey) {
                     if (array_key_exists($sKey, $this->aNodes)) {
                         $aNodes[$sKey] = $this->aNodes[$sKey];
-                        if ($bDelete) unset($aNodes{$sKey});
+                        if ($bDelete) unset($aNodes[$sKey]);
                     }
                 }
                 if ($bSingle)
