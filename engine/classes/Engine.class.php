@@ -197,18 +197,12 @@ class Engine extends LsObject
 
     /**
      * Вызывается при создании объекта ядра.
-     * Устанавливает время старта инициализации и обрабатывает входные параметры PHP
+     * Устанавливает время старта инициализации
      *
      */
     protected function __construct()
     {
         $this->iTimeInit = microtime(true);
-        /*if (get_magic_quotes_gpc()) {
-            func_stripslashes($_REQUEST);
-            func_stripslashes($_GET);
-            func_stripslashes($_POST);
-            func_stripslashes($_COOKIE);
-        }*/
     }
 
     /**

@@ -17,6 +17,7 @@
 ---------------------------------------------------------
 */
 
+use Arris\Path;
 use PHPMailer\PHPMailer\PHPMailer;
 
 /**
@@ -222,9 +223,18 @@ class ModuleMail extends Module
     {
         $this->oMailer->Subject = $this->sSubject;
         $this->oMailer->Body = $this->sBody;
+
+        $this->oMailer->SMTPDebug = 2;
         ob_start();
+
         $bResult = $this->oMailer->Send();
-        $this->sError = ob_get_clean();
+        $log = $this->sError = ob_get_clean();
+
+        file_put_contents(
+            Path::create( Config::Get( "path.root.project" ) )->join('logs')->joinName("mail_" . date("Y-m-d_H-i-s") . ".txt")->toString(),
+            $log
+        );
+
         return $bResult;
     }
 

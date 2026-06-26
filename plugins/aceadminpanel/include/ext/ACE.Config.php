@@ -123,7 +123,7 @@ class ACE_Config
             $aResult = include($sConfigFile);
             if (!$aResult OR !is_array($aResult)) $aResult = $config;
             if ($aResult) {
-                $aPluginConfig = func_array_merge_assoc($aPluginConfig, $aResult);
+                $aPluginConfig = Config::func_array_merge_assoc($aPluginConfig, $aResult);
                 Config::Set($sKey, $aPluginConfig);
             }
         }

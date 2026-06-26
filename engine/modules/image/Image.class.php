@@ -96,7 +96,7 @@ class ModuleImage extends Module
         $aDefault = (array)Config::Get('module.image.default');
         $aNamed = (array)Config::Get('module.image.' . strtolower($sName));
 
-        return func_array_merge_assoc($aDefault, $aNamed);
+        return Config::func_array_merge_assoc($aDefault, $aNamed);
     }
 
     /**

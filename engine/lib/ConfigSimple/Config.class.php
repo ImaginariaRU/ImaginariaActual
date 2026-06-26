@@ -266,7 +266,7 @@ class Config
                 self::Set(
                     $sRk,
                     self::isExist($sRk)
-                        ? func_array_merge_assoc(Config::Get($sRk, $sInstance), $mRv)
+                        ? self::func_array_merge_assoc(Config::Get($sRk, $sInstance), $mRv)
                         : $mRv
                     ,
                     $sInstance
@@ -311,9 +311,7 @@ class Config
         if ($aKeys = self::getInstance($sInstance)->GetKeys()) {
             foreach ($aKeys as $key) {
                 // If there is key-mapping rool, replace it
-                $sName = isset(self::$aMapper[$key])
-                    ? self::$aMapper[$key]
-                    : strtoupper(str_replace(self::CONFIG_SEPARATOR, '_', $key));
+                $sName = self::$aMapper[$key] ?? strtoupper(str_replace(self::CONFIG_SEPARATOR, '_', $key));
                 if ((substr($key, 0, strlen($sKey)) == strtoupper($sKey))
                     && !defined($sName)
                     && (self::isExist($key, $sInstance))) {
@@ -336,7 +334,7 @@ class Config
      */
     protected function ArrayEmerge($aArr1, $aArr2)
     {
-        return $this->func_array_merge_assoc($aArr1, $aArr2);
+        return Config::func_array_merge_assoc($aArr1, $aArr2);
     }
 
     /**
@@ -370,21 +368,21 @@ class Config
      * @param array $aArr2 Массив
      * @return array
      */
-    protected function func_array_merge_assoc($aArr1, $aArr2)
+    public static function func_array_merge_assoc($aArr1, $aArr2)
     {
         $aRes = $aArr1;
         foreach ($aArr2 as $k2 => $v2) {
             $bIsKeyInt = false;
-            if (is_array($v2)) {
+            if (\is_array($v2)) {
                 foreach ($v2 as $k => $v) {
-                    if (is_int($k)) {
+                    if (\is_int($k)) {
                         $bIsKeyInt = true;
                         break;
                     }
                 }
             }
-            if (is_array($v2) and !$bIsKeyInt and isset($aArr1[$k2])) {
-                $aRes[$k2] = $this->func_array_merge_assoc($aArr1[$k2], $v2);
+            if (\is_array($v2) and !$bIsKeyInt and isset($aArr1[$k2])) {
+                $aRes[$k2] = self::func_array_merge_assoc($aArr1[$k2], $v2);
             } else {
                 $aRes[$k2] = $v2;
             }

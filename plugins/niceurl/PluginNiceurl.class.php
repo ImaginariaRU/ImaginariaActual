@@ -56,7 +56,7 @@ class PluginNiceurl extends Plugin
             } else {
                 Config::Set(
                     $sKey,
-                    func_array_merge_assoc(Config::Get($sKey), $aConfig)
+                    Config::func_array_merge_assoc(Config::Get($sKey), $aConfig)
                 );
             }
         }

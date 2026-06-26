@@ -21,18 +21,18 @@
  * @param string $s
  * @return string
  */
-if (!function_exists('mb_strlen')) {
+/*if (!function_exists('mb_strlen')) {
     function mb_strlen($s, $sEncode = "UTF-8")
     {
         $length = strlen(iconv($sEncode, 'Windows-1251', $s));
         return (int)$length;
     }
-}
+}*/
 
 /**
  * Если не стоит расширения mb
  */
-if (!function_exists('mb_strtolower')) {
+/*if (!function_exists('mb_strtolower')) {
     function mb_strtolower($s, $sEncode = "UTF-8")
     {
         $s = iconv($sEncode, "Windows-1251", $s);
@@ -40,10 +40,10 @@ if (!function_exists('mb_strtolower')) {
         $s = iconv("Windows-1251", $sEncode, $s);
         return $s;
     }
-}
+}*/
 
 /**
- * Проверяет запрос послан как ajax или нет
+ * Проверяет запрос послан как ajax или нет.
  * Пришлось продублировать здесь, чтобы получить к ней доступ до подключения роутера
  *
  * @return bool
@@ -67,7 +67,7 @@ function hack_dump($msg)
 
 
 /**
- * функция доступа к GET POST параметрам
+ * функция доступа к GET/POST параметрам
  *
  * @param string $sName
  * @param mixed $default
@@ -93,8 +93,8 @@ function getRequest($sName, $default = null, $sType = null)
     }
 
     if (isset($aStorage[$sName])) {
-        if (is_string($aStorage[$sName])) {
-            return trim($aStorage[$sName]);
+        if (\is_string($aStorage[$sName])) {
+            return \trim($aStorage[$sName]);
         } else {
             return $aStorage[$sName];
         }
@@ -138,7 +138,7 @@ function generateRandomString($iLength = 10)
     if ($iLength > 32) {
         $iLength = 32;
     }
-    return substr(md5(uniqid(mt_rand(), true)), 0, $iLength);
+    return \substr(\md5(\uniqid(\mt_rand(), true)), 0, $iLength);
 }
 
 /**
@@ -162,7 +162,7 @@ function func_htmlspecialchars(&$data, $walkIndex = null)
  *
  * @param mixed $data
  */
-function func_stripslashes(&$data)
+/*function func_stripslashes(&$data)
 {
     if (is_array($data)) {
         foreach ($data as $sKey => $value) {
@@ -175,7 +175,7 @@ function func_stripslashes(&$data)
     } else {
         $data = stripslashes($data);
     }
-}
+}*/
 
 /**
  * Проверяет на корректность значение согласно правилу
@@ -241,7 +241,7 @@ function func_check($sValue, $sParam, $iMin = 1, $iMax = 100)
  */
 function func_encrypt($sData)
 {
-    return md5($sData);
+    return \md5($sData);
 }
 
 
@@ -293,7 +293,9 @@ function func_mkdir($sBasePath, $sNewDir)
  */
 function func_rmdir($sPath)
 {
-    if (!is_dir($sPath)) return true;
+    if (!is_dir($sPath)) {
+        return true;
+    }
     $sPath = rtrim($sPath, '/') . '/';
 
     if ($aFiles = glob($sPath . '*', GLOB_MARK)) {
@@ -305,7 +307,9 @@ function func_rmdir($sPath)
             }
         }
     }
-    if (is_dir($sPath)) @rmdir($sPath);
+    if (\is_dir($sPath)) {
+        @rmdir($sPath);
+    }
 }
 
 /**
@@ -317,11 +321,11 @@ function func_rmdir($sPath)
  */
 function func_text_words($sText, $iCountWords)
 {
-    $aWords = preg_split('#[\s\r\n]+#um', $sText);
-    if ($iCountWords < count($aWords)) {
-        $aWords = array_slice($aWords, 0, $iCountWords);
+    $aWords = \preg_split('#[\s\r\n]+#um', $sText);
+    if ($iCountWords < \count($aWords)) {
+        $aWords = \array_slice($aWords, 0, $iCountWords);
     }
-    return join(' ', $aWords);
+    return \implode(' ', $aWords);
 }
 
 /**
@@ -398,7 +402,7 @@ function func_array_sort_by_keys($array, $aKeys)
  * @param array $aArr2
  * @return array
  */
-function func_array_merge_assoc($aArr1, $aArr2)
+/*function func_array_merge_assoc($aArr1, $aArr2)
 {
     $aRes = $aArr1;
     foreach ($aArr2 as $k2 => $v2) {
@@ -418,9 +422,9 @@ function func_array_merge_assoc($aArr1, $aArr2)
         }
     }
     return $aRes;
-}
+}*/
 
-if (!function_exists('array_fill_keys')) {
+/*if (!function_exists('array_fill_keys')) {
     function array_fill_keys($aArr, $values)
     {
         if (!is_array($aArr)) {
@@ -432,9 +436,9 @@ if (!function_exists('array_fill_keys')) {
         }
         return $aArrOut;
     }
-}
+}*/
 
-if (!function_exists('array_intersect_key')) {
+/*if (!function_exists('array_intersect_key')) {
     function array_intersect_key($isec, $keys)
     {
         $argc = func_num_args();
@@ -458,7 +462,7 @@ if (!function_exists('array_intersect_key')) {
             return $res;
         }
     }
-}
+}*/
 
 if (!function_exists('class_alias')) {
     function class_alias($original, $alias)
@@ -486,10 +490,10 @@ function func_underscore($sStr)
  */
 function func_camelize($sStr)
 {
-    $aParts = explode('_', $sStr);
+    $aParts = \explode('_', $sStr);
     $sCamelized = '';
     foreach ($aParts as $sPart) {
-        $sCamelized .= ucfirst($sPart);
+        $sCamelized .= \ucfirst($sPart);
     }
     return $sCamelized;
 }
@@ -502,10 +506,10 @@ function func_list_plugins($bAll = false)
 {
     $sPluginsDir = Config::Get('path.root.server') . '/plugins';
     $sPluginsListFile = $sPluginsDir . '/' . Config::Get('sys.plugins.activation_file');
-    $aPlugin = array();
+    $aPlugin = [];
     if ($bAll) {
-        $aPluginRaw = array();
-        $aPaths = glob("$sPluginsDir/*", GLOB_ONLYDIR);
+        $aPluginRaw = [];
+        $aPaths = \glob("{$sPluginsDir}/*", GLOB_ONLYDIR);
         if ($aPaths)
             foreach ($aPaths as $sPath) {
                 $aPluginRaw[] = basename($sPath);
@@ -518,7 +522,7 @@ function func_list_plugins($bAll = false)
     }
     if ($aPluginRaw)
         foreach ($aPluginRaw as $sPlugin) {
-            $sPluginXML = "$sPluginsDir/$sPlugin/plugin.xml";
+            $sPluginXML = "{$sPluginsDir}/{$sPlugin}/plugin.xml";
             if (is_file($sPluginXML)) {
                 $aPlugin[] = $sPlugin;
             }

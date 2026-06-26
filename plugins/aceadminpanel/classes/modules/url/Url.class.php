@@ -74,7 +74,7 @@ class PluginAceadminpanel_ModuleUrl extends PluginAceadminpanel_Inherit_ModuleUr
             );
         }
 
-        $aCurlOptions = func_array_merge_assoc($aCurlOptions, $aOptions);
+        $aCurlOptions = Config::func_array_merge_assoc($aCurlOptions, $aOptions);
 
         $ch = curl_init();
         curl_setopt_array($ch, $aCurlOptions);
@@ -128,7 +128,7 @@ class PluginAceadminpanel_ModuleUrl extends PluginAceadminpanel_Inherit_ModuleUr
         } else {
             $aSocketOptions = array();
         }
-        $aSocketOptions = func_array_merge_assoc($aSocketOptions, $aOptions);
+        $aSocketOptions = Config::func_array_merge_assoc($aSocketOptions, $aOptions);
 
         $sRequest = "POST {$aUrl['path']} HTTP/1.1\r\n";
         $sRequest .= "Host: {$aUrl['host']}\r\n";
