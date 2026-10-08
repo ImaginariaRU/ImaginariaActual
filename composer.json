@@ -11,7 +11,7 @@
         }
     },
     "require": {
-        "php": ">=7.3",
+        "php": "^8.2",
         "ext-curl": "*",
         "ext-fileinfo": "*",
         "ext-mysqli": "*",
@@ -24,14 +24,13 @@
         "ext-simplexml": "*",
         "psr/log": "^1.1",
         "karelwintersky/arris": "^2",
-        "karelwintersky/arris.cache": "^0.5.2",
+        "karelwintersky/arris.cache": "*",
         "mobiledetect/mobiledetectlib": "^2.8",
         "vlucas/phpdotenv": "^3.3",
-        "symfony/var-dumper": "^3.4.36",
         "google/recaptcha": "^1.2",
         "monolog/monolog": "^1.24",
         "mrclay/jsmin-php": "^2.3",
-        "cerdic/css-tidy": "^1.6",
+        "cerdic/css-tidy": "^2",
         "xxtea/xxtea": "^1.0",
         "spatie/regex": "^1.4",
         "nette/utils": "^3.2",
@@ -39,16 +38,23 @@
         "ajur-media/fluentpdo": "^1.0",
         "imaginaria/liveimage": "^1.0",
         "imaginaria/jevix": "^2.3",
-        "smarty/smarty": "=4.1.1",
+        "smarty/smarty": "^4.5.3",
         "imaginaria/datetimeparser": "^1.0",
         "imaginaria/dbsimple": "^1.1.0",
         "phpmailer/phpmailer": "^6.6",
         "mr-lexx/hacker-console": "^2.1",
         "livestreet/dklabcache": "^1.0",
-        "nilportugues/sphinx-search": "^1.0",
         "fluxsoft/php-turnstile": "^0.1.3",
-        "karelwintersky/arris.toolkit.sphinx": "^1.9",
-        "karelwintersky/arris.helpers": "^0.5.0"
+        "ajur-media/kcaptcha": "^1.3",
+        "karelwintersky/arris.toolkit.sphinxql-foolz-wrapper": "^1.0",
+        "karelwintersky/arris.entity": "^1.1",
+        "spatie/temporary-directory": "^2.4",
+        "karelwintersky/arris.entity.path": "^1.0",
+        "karelwintersky/arris.toolkit.sphinxql-pdo-wrapper": "^1.0"
+    },
+    "suggest": {
+        "ajur-media/kcaptcha": "^1.3.0",
+        "symfony/var-dumper": "^3.4.36"
     },
     "autoload": {
         "files": [

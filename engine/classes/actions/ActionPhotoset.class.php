@@ -614,9 +614,23 @@ class ActionPhotoset extends Action
          * Если нет временного ключа для нового топика, то генерируеи. если есть, то загружаем фото по этому ключу
          */
         if (empty($_COOKIE['ls_photoset_target_tmp'])) {
-            setcookie('ls_photoset_target_tmp', generateRandomString(), time() + 24 * 3600, Config::Get('sys.cookie.path'), Config::Get('sys.cookie.host'));
+            setcookie('ls_photoset_target_tmp', generateRandomString(), [
+                'expires'  => time() + 24 * 3600,
+                'path'     => Config::Get('sys.cookie.path') ?: '/',
+                'domain'   => Config::Get('sys.cookie.host') ?: '',
+                'secure'   => false,
+                'httponly' => false,
+                'samesite' => 'Lax',
+            ]);
         } else {
-            setcookie('ls_photoset_target_tmp', $_COOKIE['ls_photoset_target_tmp'], time() + 24 * 3600, Config::Get('sys.cookie.path'), Config::Get('sys.cookie.host'));
+            setcookie('ls_photoset_target_tmp', $_COOKIE['ls_photoset_target_tmp'], [
+                'expires'  => time() + 24 * 3600,
+                'path'     => Config::Get('sys.cookie.path') ?: '/',
+                'domain'   => Config::Get('sys.cookie.host') ?: '',
+                'secure'   => false,
+                'httponly' => false,
+                'samesite' => 'Lax',
+            ]);
             $this->Viewer_Assign('aPhotos', $this->Topic_getPhotosByTargetTmp($_COOKIE['ls_photoset_target_tmp']));
         }
         /**
@@ -773,7 +787,10 @@ class ActionPhotoset extends Action
             /**
              * Удаляем временную куку
              */
-            setcookie('ls_photoset_target_tmp', null);
+            setcookie('ls_photoset_target_tmp', '', [
+                'expires'  => 1,
+                'path'     => '/',
+            ]);
             /**
              * Добавляем событие в ленту
              */

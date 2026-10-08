@@ -351,7 +351,7 @@ class ModulePlugin extends Module
         if (is_readable($activation_file)) {
             $aPlugins = file($activation_file);
 
-            $aPlugins = array_filter($aPlugins, static function(&$row){
+            $aPlugins = array_filter($aPlugins, static function($row){
                 if (strpos($row, '#') === 0 || strpos($row, '//') === 0 || empty(trim($row))) {
                     return false;
                 }

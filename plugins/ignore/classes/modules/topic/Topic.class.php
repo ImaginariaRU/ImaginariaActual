@@ -27,9 +27,14 @@ class PluginIgnore_ModuleTopic extends PluginIgnore_Inherit_ModuleTopic {
 
 	public function GetTopicsLast($iCount) {
 		$args =  func_get_args();
-		if (!call_user_func_array(array('parent',__FUNCTION__),$args)) {
+		/*if (!call_user_func_array(array('parent',__FUNCTION__),$args)) {
 			return false;
-		}
+		}*/
+
+        if (!parent::GetCommentsOnline(...$args)) {
+            return false;
+        }
+
         $iCount = $args[0];
 		$aFilter=array(
 			'blog_type' => array(

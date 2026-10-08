@@ -156,11 +156,9 @@ PRAT_NOTHING;
      * @param string $prompt
      * @param int $limit
      * @return array
-     * @throws \Foolz\SphinxQL\Exception\ConnectionException
-     * @throws \Foolz\SphinxQL\Exception\DatabaseException
-     * @throws \Foolz\SphinxQL\Exception\SphinxQLException
      */
-    public static function searchAtTopics(string $prompt, int $limit = 100):array {
+    public static function searchAtTopics(string $prompt, int $limit = 100):array
+    {
         $query_expression = SphinxQL::expr(\implode(', ', [
             'id',
             'topic_date_add',

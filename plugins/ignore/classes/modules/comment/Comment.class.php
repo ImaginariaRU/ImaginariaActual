@@ -24,11 +24,16 @@ class PluginIgnore_ModuleComment extends PluginIgnore_Inherit_ModuleComment {
         $this->oMapper = Engine::GetMapper(__CLASS__);
     }
 
-	public function GetCommentsOnline($sTargetType,$iLimit) {
+	public function GetCommentsOnline($sTargetType,$iLimit)
+    {
 		$args =  func_get_args();
-		if (!call_user_func_array(array('parent',__FUNCTION__),$args)) {
+		/*if (!call_user_func_array(array('parent',__FUNCTION__),$args)) {
 			return false;
-		}
+		}*/
+        if (!parent::GetCommentsOnline(...$args)) {
+            return false;
+        }
+
         $sTargetType = $args[0];
         $iLimit      = (int)$args[1];
         //

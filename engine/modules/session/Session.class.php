@@ -74,11 +74,14 @@ class ModuleSession extends Module
     {
         if ($this->bUseStandartSession) {
             session_name(Config::Get('sys.session.name'));
-            session_set_cookie_params(
-                Config::Get('sys.session.timeout'),
-                Config::Get('sys.session.path'),
-                Config::Get('sys.session.host')
-            );
+            session_set_cookie_params([
+                'lifetime' => (int)Config::Get('sys.session.timeout'),
+                'path'     => Config::Get('sys.session.path') ?: '/',
+                'domain'   => Config::Get('sys.session.host') ?: '',
+                'secure'   => false,
+                'httponly' => true,
+                'samesite' => 'Lax',
+            ]);
             if (!session_id()) {
                 /**
                  * Попытка подменить идентификатор имени сессии через куку
@@ -119,7 +122,9 @@ class ModuleSession extends Module
                     }
                 }
 
-                @session_start();
+                if (!session_start()) {
+                    error_log('Session: failed to start session');
+                }
             }
         } else {
             $this->SetId();
@@ -143,12 +148,14 @@ class ModuleSession extends Module
              * Иначе создаём новый и записываем его в куку
              */
             $this->sId = $this->GenerateId();
-            setcookie(
-                Config::Get('sys.session.name'),
-                $this->sId, time() + Config::Get('sys.session.timeout'),
-                Config::Get('sys.session.path'),
-                Config::Get('sys.session.host')
-            );
+            setcookie(Config::Get('sys.session.name'), $this->sId, [
+                'expires'  => time() + (int)Config::Get('sys.session.timeout'),
+                'path'     => Config::Get('sys.session.path') ?: '/',
+                'domain'   => Config::Get('sys.session.host') ?: '',
+                'secure'   => false,
+                'httponly' => true,
+                'samesite' => 'Lax',
+            ]);
         }
     }
 
@@ -265,12 +272,14 @@ class ModuleSession extends Module
         } else {
             unset($this->sId);
             unset($this->aData);
-            setcookie(
-                Config::Get('sys.session.name'),
-                '', 1,
-                Config::Get('sys.session.path'),
-                Config::Get('sys.session.host')
-            );
+            setcookie(Config::Get('sys.session.name'), '', [
+                'expires'  => 1,
+                'path'     => Config::Get('sys.session.path') ?: '/',
+                'domain'   => Config::Get('sys.session.host') ?: '',
+                'secure'   => false,
+                'httponly' => true,
+                'samesite' => 'Lax',
+            ]);
         }
     }
 }

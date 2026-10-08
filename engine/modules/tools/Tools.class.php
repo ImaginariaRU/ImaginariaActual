@@ -81,6 +81,6 @@ class ModuleTools extends Module
     {
         $aTable = get_html_translation_table();
         unset($aTable['&']);
-        return strtr($sText, $aTable);
+        return strtr($sText ?? '', $aTable);
     }
 }

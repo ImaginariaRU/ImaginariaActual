@@ -1,7 +1,6 @@
 <?php
 
-use Arris\Path;
-use Arris\Toolkit\SphinxToolkit;
+use Arris\Entity\Path;
 use Monolog\Logger;
 use Monolog\Handler\StreamHandler;
 
@@ -51,14 +50,19 @@ try {
     $oProfiler = ProfilerSimple::getInstance(Config::Get('path.root.server') . '/logs/' . Config::Get('sys.logs.profiler_file'), Config::Get('sys.logs.profiler'));
     $iTimeId = $oProfiler->Start('full_time');
 
-    SphinxToolkit::init('127.0.0.1', 9306);
+    \Arris\Toolkit\SphinxQL\FoolzWrapper::init('127.0.0.1', 9306);
 
     $oRouter = Router::getInstance();
     $oRouter->Exec();
 
 } catch (Exception $e) {
-    dump($e->getMessage());
-    dump($e->getTrace());
+    d($e->getMessage());
+    d($e->getTrace());
 }
 
-$oProfiler->Stop($iTimeId);
+// в index.php, ближе к концу
+register_shutdown_function(function() use ($oProfiler, $iTimeId){
+    $oProfiler->Stop($iTimeId);
+    $oProfiler->SaveJSON();
+});
+

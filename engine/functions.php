@@ -79,7 +79,7 @@ function getRequest($sName, $default = null, $sType = null)
     /**
      * Выбираем в каком из суперглобальных искать указанный ключ
      */
-    switch (strtolower($sType)) {
+    switch (strtolower($sType ?? '')) {
         default:
         case null:
             $aStorage = $_REQUEST;

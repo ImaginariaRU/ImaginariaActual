@@ -297,6 +297,7 @@ class PluginAceadminpanel_ModulePlugin extends AceModulePlugin
     {
         $aPlugins = array();
 
+        // /var/www.imaginaria/imaginaria.actual/engine/modules/plugin/Plugin.class.php -> getList()
         $aPluginList = parent::GetList($aFilter);
         $aPluginsData = $this->GetPluginsData();
         //$aActivePlugins = $this->GetActivePlugins();

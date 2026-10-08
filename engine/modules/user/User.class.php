@@ -568,7 +568,14 @@ class ModuleUser extends Module
          * Ставим куку
          */
         if ($bRemember) {
-            setcookie('key', $sKey, time() + Config::Get('sys.cookie.time'), Config::Get('sys.cookie.path'), Config::Get('sys.cookie.host'), false, true);
+            setcookie('key', $sKey, [
+                'expires'  => time() + Config::Get('sys.cookie.time'),
+                'path'     => Config::Get('sys.cookie.path') ?: '/',
+                'domain'   => Config::Get('sys.cookie.host') ?: '',
+                'secure'   => false,
+                'httponly' => true,
+                'samesite' => 'Lax',
+            ]);
         }
         return true;
     }
@@ -613,7 +620,14 @@ class ModuleUser extends Module
         /**
          * Дропаем куку
          */
-        setcookie('key', '', 1, Config::Get('sys.cookie.path'), Config::Get('sys.cookie.host'));
+        setcookie('key', '', [
+            'expires'  => 1,
+            'path'     => Config::Get('sys.cookie.path') ?: '/',
+            'domain'   => Config::Get('sys.cookie.host') ?: '',
+            'secure'   => false,
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
     }
 
     /**

@@ -215,7 +215,8 @@ class ModuleViewer extends Module
          */
         // $this->oSmarty = $this->CreateSmartyObject();
         $this->oSmarty = new Smarty();
-        $this->oSmarty->error_reporting = error_reporting() & ~E_NOTICE; // подавляем NOTICE ошибки - в этом вся прелесть смарти )
+        $this->oSmarty->error_reporting = error_reporting() & ~E_NOTICE & ~E_WARNING; //@todo: подавляем Notice и Warning
+
         $this->oSmarty->setTemplateDir(array_merge((array)Config::Get('path.smarty.template'), array(Config::Get('path.root.server') . '/plugins/')));
         $this->oSmarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'is_null', 'is_null');
 
@@ -312,7 +313,8 @@ class ModuleViewer extends Module
         if ($sTemplate) {
             $sTemplate = $this->Plugin_GetDelegate('template', $sTemplate);
             if ($this->TemplateExists($sTemplate)) {
-                $this->oSmarty->display($sTemplate);
+                $this->oSmarty->display($sTemplate); // сразу выводит
+                // $this->oSmarty->fetch($sTemplate); // генерит файл
             } else {
                 throw new Exception('Can not find the template: ' . $sTemplate);
             }
@@ -902,9 +904,10 @@ class ModuleViewer extends Module
      */
     protected function BuildBlocks()
     {
-        $sAction = strtolower(Router::GetAction());
-        $sEvent = strtolower(Router::GetActionEvent());
-        $sEventName = strtolower(Router::GetActionEventName());
+        $sAction = strtolower((string)Router::GetAction());
+        $sEvent = strtolower((string)Router::GetActionEvent());
+        $sEventName = strtolower((string)Router::GetActionEventName());
+
         foreach ($this->aBlockRules as $sName => $aRule) {
             $bUse = false;
             /**
@@ -917,15 +920,19 @@ class ModuleViewer extends Module
              * то выбираем следующее правило
              */
             if (!array_key_exists('action', $aRule) && !array_key_exists('path', $aRule)) continue;
+
             if (isset($aRule['action'])) {
-                if (in_array($sAction, (array)$aRule['action'])) $bUse = true;
+                if (in_array($sAction, (array)$aRule['action'])) {
+                    $bUse = true;
+                }
+
                 if (array_key_exists($sAction, (array)$aRule['action'])) {
                     /**
                      * Если задан список event`ов и текущий в него не входит,
                      * переходи к следующему действию.
                      */
                     foreach ((array)$aRule['action'][$sAction] as $sEventPreg) {
-                        if (substr($sEventPreg, 0, 1) == '/') {
+                        if (str_starts_with($sEventPreg, '/')) {
                             /**
                              * Это регулярное выражение
                              */
@@ -933,7 +940,7 @@ class ModuleViewer extends Module
                                 $bUse = true;
                                 break;
                             }
-                        } elseif (substr($sEventPreg, 0, 1) == '{') {
+                        } elseif (str_starts_with($sEventPreg, '{')) {
                             /**
                              * Это имя event'a (именованный евент, если его нет, то совпадает с именем метода евента в экшене)
                              */
@@ -1061,16 +1068,28 @@ class ModuleViewer extends Module
                     /**
                      * Преобразование JS
                      */
-                    if (isset($aRule['js']['empty']) && $aRule['js']['empty']) $aResult['js'] = array();
-                    if (isset($aRule['js']['exclude']) && is_array($aRule['js']['exclude'])) $aResult['js'] = array_diff($aResult['js'], $aRule['js']['exclude']);
-                    if (isset($aRule['js']['include']) && is_array($aRule['js']['include'])) $aResult['js'] = array_merge($aResult['js'], $aRule['js']['include']);
+                    if (isset($aRule['js']['empty']) && $aRule['js']['empty']) {
+                        $aResult['js'] = array();
+                    }
+                    if (isset($aRule['js']['exclude']) && is_array($aRule['js']['exclude'])) {
+                        $aResult['js'] = array_diff($aResult['js'], $aRule['js']['exclude']);
+                    }
+                    if (isset($aRule['js']['include']) && is_array($aRule['js']['include'])) {
+                        $aResult['js'] = array_merge($aResult['js'], $aRule['js']['include']);
+                    }
 
                     /**
                      * Преобразование CSS
                      */
-                    if (isset($aRule['css']['empty']) && $aRule['css']['empty']) $aResult['css'] = array();
-                    if (isset($aRule['css']['exclude']) && is_array($aRule['css']['exclude'])) $aResult['css'] = array_diff($aResult['css'], $aRule['css']['exclude']);
-                    if (isset($aRule['css']['include']) && is_array($aRule['css']['include'])) $aResult['css'] = array_merge($aResult['css'], $aRule['css']['include']);
+                    if (isset($aRule['css']['empty']) && $aRule['css']['empty']) {
+                        $aResult['css'] = array();
+                    }
+                    if (isset($aRule['css']['exclude']) && is_array($aRule['css']['exclude'])) {
+                        $aResult['css'] = array_diff($aResult['css'], $aRule['css']['exclude']);
+                    }
+                    if (isset($aRule['css']['include']) && is_array($aRule['css']['include'])) {
+                        $aResult['css'] = array_merge($aResult['css'], $aRule['css']['include']);
+                    }
 
                     /**
                      * Продолжаем поиск

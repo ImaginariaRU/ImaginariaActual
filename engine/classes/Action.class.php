@@ -108,12 +108,12 @@ abstract class Action extends LsObject
     abstract protected function RegisterEvent();
 
     /**
-     * Запускает евент на выполнение
-     * Если текущий евент не определен то  запускается тот которые определен по умолчанию(default event)
+     * Запускает эвент на выполнение
+     * Если текущий эвент не определен -- запускается тот которые определен по умолчанию (default event)
      *
      * @return mixed
      */
-    public function ExecEvent()
+    public function ExecEvent(): mixed
     {
         $this->sCurrentEvent = Router::GetActionEvent();
         if ($this->sCurrentEvent == null) {
@@ -121,9 +121,11 @@ abstract class Action extends LsObject
             Router::SetActionEvent($this->sCurrentEvent);
         }
         foreach ($this->aRegisterEvent as $aEvent) {
-            if (preg_match($aEvent['preg'], $this->sCurrentEvent, $aMatch)) {
+
+            if (preg_match($aEvent['preg'], (string)$this->sCurrentEvent, $aMatch)) {
                 $this->aParamsEventMatch['event'] = $aMatch;
                 $this->aParamsEventMatch['params'] = array();
+
                 foreach ($aEvent['params_preg'] as $iKey => $sParamPreg) {
                     if (preg_match($sParamPreg, $this->GetParam($iKey, ''), $aMatch)) {
                         $this->aParamsEventMatch['params'][$iKey] = $aMatch;
@@ -131,12 +133,14 @@ abstract class Action extends LsObject
                         continue 2;
                     }
                 }
+
                 $this->sCurrentEventName = $aEvent['name'];
                 $this->Hook_Run("action_event_" . strtolower($this->sCurrentAction) . "_before", array('event' => $this->sCurrentEvent, 'params' => $this->GetParams()));
                 $result = call_user_func_array(array($this, $aEvent['method']), array());
                 $this->Hook_Run("action_event_" . strtolower($this->sCurrentAction) . "_after", array('event' => $this->sCurrentEvent, 'params' => $this->GetParams()));
                 return $result;
             }
+
         }
         return $this->EventNotFound();
     }
@@ -160,7 +164,7 @@ abstract class Action extends LsObject
     public function GetParam($iOffset, $default = null)
     {
         $iOffset = (int)$iOffset;
-        return isset($this->aParams[$iOffset]) ? $this->aParams[$iOffset] : $default;
+        return $this->aParams[$iOffset] ?? $default;
     }
 
     /**
@@ -344,7 +348,7 @@ abstract class Action extends LsObject
     }
 
     /**
-     * Возвращает элементы совпадения по регулярному выражению для евента
+     * Возвращает элементы совпадения по регулярному выражению для эвента.
      *
      * @param int|null $iItem Номер совпадения
      * @return string|null
@@ -352,11 +356,7 @@ abstract class Action extends LsObject
     protected function GetEventMatch($iItem = null)
     {
         if ($iItem) {
-            if (isset($this->aParamsEventMatch['event'][$iItem])) {
-                return $this->aParamsEventMatch['event'][$iItem];
-            } else {
-                return null;
-            }
+            return $this->aParamsEventMatch['event'][$iItem] ?? null;
         } else {
             return $this->aParamsEventMatch['event'];
         }

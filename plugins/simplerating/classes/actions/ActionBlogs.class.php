@@ -29,7 +29,14 @@ class PluginSimplerating_ActionBlogs extends PluginSimplerating_Inherit_ActionBl
         /**
          * Передан ли номер страницы
          */
-        $iPage = preg_match("/^\d+$/i", $this->GetEventMatch(2)) ? $this->GetEventMatch(2) : 1;
+        $event_match = $this->GetEventMatch(2);
+
+        if ($event_match && preg_match("/^\d+$/i", (string)$event_match)) {
+            $iPage = $event_match;
+        } else {
+            $iPage = 1;
+        }
+
         /**
          * Получаем список блогов
          */
