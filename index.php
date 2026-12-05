@@ -4,6 +4,10 @@ use Arris\Entity\Path;
 use Monolog\Logger;
 use Monolog\Handler\StreamHandler;
 
+if (false) {
+    die(file_get_contents(__DIR__ . '/templates/maintenance.html' ) );
+}
+
 define('LS_VERSION', '3.0');
 error_reporting(E_ALL);
 ini_set('display_errors', 1);

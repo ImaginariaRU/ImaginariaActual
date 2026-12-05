@@ -1,15 +1,210 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Imaginaria.ru is under maintenance.</title>
-    <style type="text/css">
-        body {
-            font-size: x-large;
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Imaginaria.ru — на техобслуживании</title>
+    <style>
+        :root {
+            --bg-1: #0f0c1d;
+            --bg-2: #1a1030;
+            --accent: #b98cff;
+            --accent-2: #6ee7ff;
+            --text: #e8e3ff;
+            --muted: #9a91b8;
+            --card: rgba(255, 255, 255, 0.04);
+            --border: rgba(185, 140, 255, 0.25);
         }
-        button {
-            background: transparent;
-            border: transparent;
+
+        * { box-sizing: border-box; }
+
+        html, body { height: 100%; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            font-family: "Segoe UI", "PT Sans", system-ui, -apple-system, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 20% 10%, rgba(110, 231, 255, 0.12), transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(185, 140, 255, 0.18), transparent 50%),
+                linear-gradient(160deg, var(--bg-1), var(--bg-2));
+            background-attachment: fixed;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Мерцающие звёзды на фоне */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(1px 1px at 10% 20%, #fff, transparent),
+                radial-gradient(1px 1px at 30% 70%, #fff, transparent),
+                radial-gradient(1px 1px at 60% 15%, #fff, transparent),
+                radial-gradient(1px 1px at 80% 60%, #fff, transparent),
+                radial-gradient(1px 1px at 45% 90%, #fff, transparent),
+                radial-gradient(1px 1px at 92% 35%, #fff, transparent);
+            opacity: 0.35;
+            animation: twinkle 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from { opacity: 0.2; }
+            to   { opacity: 0.5; }
+        }
+
+        .card {
+            position: relative;
+            width: 100%;
+            max-width: 640px;
+            padding: 40px 36px 32px;
+            text-align: center;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow:
+                0 0 0 1px rgba(255, 255, 255, 0.02) inset,
+                0 20px 60px rgba(0, 0, 0, 0.55),
+                0 0 90px rgba(185, 140, 255, 0.12);
+            animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to   { opacity: 1; transform: translateY(0)   scale(1); }
+        }
+
+        .logo {
+            font-size: 13px;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            margin: 0 0 4px;
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .subtitle {
+            margin: 0 0 28px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .d20 {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 28px;
+            border: 0;
+            border-radius: 50%;
+            cursor: pointer;
+            background: rgba(185, 140, 255, 0.08);
+            box-shadow:
+                0 0 0 1px var(--border),
+                0 0 40px rgba(185, 140, 255, 0.25);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            overflow: hidden;
+            padding: 0;
+        }
+
+        .d20 img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .d20:hover {
+            transform: scale(1.06) rotate(-3deg);
+            box-shadow:
+                0 0 0 1px var(--accent),
+                0 0 60px rgba(185, 140, 255, 0.5);
+        }
+
+        .d20:active {
+            transform: scale(0.96);
+        }
+
+        .d20:focus-visible {
+            outline: 2px solid var(--accent-2);
+            outline-offset: 4px;
+        }
+
+        fieldset {
+            margin: 0;
+            padding: 20px 22px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: rgba(0, 0, 0, 0.18);
+        }
+
+        legend {
+            padding: 0 10px;
+            color: var(--accent);
+            font-size: 0.85rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        #content {
+            min-height: 3.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+            line-height: 1.4;
+            color: var(--text);
+            animation: fade 0.4s ease;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(4px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .hint {
+            margin-top: 22px;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        .hint kbd {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.05);
+            font-family: inherit;
+            font-size: 0.8rem;
+            color: var(--text);
+        }
+
+        @media (max-width: 480px) {
+            .card { padding: 28px 20px 24px; }
+            .d20 { width: 104px; height: 104px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before { animation: none !important; transition: none !important; }
         }
     </style>
     <script type="text/javascript">
@@ -37,56 +232,61 @@
             'Вантала принес еще несколько сотен сеттингов.',
         ];
 
-        function $$(id)
-        {
-            if (typeof id == 'string') {
-                return document.getElementById(id);
-            }
+        function $$(id) {
+            if (typeof id == 'string') return document.getElementById(id);
             return id;
         }
-        function addOnclickListener(target, action)
-        {
+
+        function addOnclickListener(target, action) {
             const el = document.getElementById(target);
-            el[window.addEventListener ? 'addEventListener' : 'attachEvent']( window.addEventListener ? 'click' : 'onclick', action, false);
+            if (!el) return;
+            el.addEventListener('click', action, false);
         }
 
-        function Roll(rollsides)
-        {
+        function Roll(rollsides) {
             const sides = rollsides || 20;
-            return Math.floor( Math.random() * sides );
+            return Math.floor(Math.random() * sides);
         }
-        
+
         function change_excuse() {
-            var index = Roll( excuses_list.length );
-            $$('content').innerHTML = excuses_list[index];
+            const content = $$('content');
+            const index = Roll(excuses_list.length);
+            content.style.animation = 'none';
+            // принудительный reflow, чтобы анимация перезапустилась
+            void content.offsetWidth;
+            content.textContent = excuses_list[index];
+            content.style.animation = '';
         }
 
         function init() {
-            // Add key listener
-            document.onkeyup = function(e) {
-                e = e || window.event;
-                let keycode = (e.keyCode ? e.keyCode : e.which);
-                if (keycode == 32) {
+            document.addEventListener('keyup', function (e) {
+                const keycode = e.keyCode ? e.keyCode : e.which;
+                if (keycode === 32) {
+                    e.preventDefault();
                     change_excuse();
                 }
-            };
+            });
             change_excuse();
             addOnclickListener('roll_d20', change_excuse);
         }
     </script>
 </head>
 <body onload="init()">
-    <h3>Imaginaria.ru is under maintenance</h3>
+    <main class="card">
+        <div class="logo">Imaginaria.ru</div>
+        <h1>Сервер на техобслуживании</h1>
+        <p class="subtitle">Новый сервер уже почти готов. Заглядывайте позже.</p>
 
-    <button id="roll_d20"><img src="/templates/keep_calm.jpg"></button>
+        <button id="roll_d20" class="d20" aria-label="Бросить d20 и получить новую причину">
+            <img src="/templates/keep_calm.jpg" alt="Keep calm and roll d20">
+        </button>
 
-    <fieldset>
-        <legend>На самом деле...</legend>
-        <div id="content"></div>
-    </fieldset> 
+        <fieldset>
+            <legend>На самом деле&hellip;</legend>
+            <div id="content"></div>
+        </fieldset>
 
-
-
-
+        <p class="hint">Нажмите на кубик или <kbd>Space</kbd>, чтобы бросить d20</p>
+    </main>
 </body>
 </html>

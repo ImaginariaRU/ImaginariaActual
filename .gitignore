@@ -2,3 +2,8 @@
 vendor
 config/config.local.php
 uploads
+cache
+logs
+sitemaps
+tmp
+plugins/plugins.dat

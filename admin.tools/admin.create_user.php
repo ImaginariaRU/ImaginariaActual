@@ -12,9 +12,9 @@ if (false == ($_USER_LOGIN && $_USER_EMAIL)) {
     die;
 }
 
-$dictionary = @include __DIR__ . '/templates/language/russian.php';
-$config_global = @include __DIR__ . '/config/config.php';
-$config_local = @include __DIR__ . '/config/config.local.php';
+$dictionary = @include __DIR__ . '/../templates/language/russian.php';
+$config_global = @include __DIR__ . '/../config/config.php';
+$config_local = @include __DIR__ . '/../config/config.local.php';
 
 $table_user = str_replace('___db.table.prefix___', $config_local['db']['table']['prefix'], $config_global['db']['table']['user']);
 $table_blog = str_replace('___db.table.prefix___', $config_local['db']['table']['prefix'], $config_global['db']['table']['blog']);
