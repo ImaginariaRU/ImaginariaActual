@@ -905,14 +905,6 @@ class simple_html_dom_node
         return false;
     }
 
-    /*
-    function is_utf8($string)
-    {
-        //this is buggy
-        return (utf8_encode(utf8_decode($string)) == $string);
-    }
-    */
-
     function getElementsById($id, $idx = null)
     {
         return $this->find("#$id", $idx);

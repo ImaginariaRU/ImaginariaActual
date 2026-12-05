@@ -30,7 +30,7 @@ install: build
 	$(MAKE) install DESTDIR=$(CURDIR)/debian/$(PACKAGENAME)
 
 override_dh_auto_install:
-	$(MAKE) install DESTDIR=$(CURDIR)/debian/47news-v1-admin
+	$(MAKE) install DESTDIR=$(CURDIR)/debian/$(PACKAGENAME)
 
 override_dh_auto_build:
 

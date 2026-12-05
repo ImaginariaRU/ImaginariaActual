@@ -1,6 +1,5 @@
 <?php
 
-//@todo: composer include phpMailer
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -17,7 +16,7 @@
 ---------------------------------------------------------
 */
 
-use Arris\Path;
+use Arris\Entity\Path;
 use PHPMailer\PHPMailer\PHPMailer;
 
 /**

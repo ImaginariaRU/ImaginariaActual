@@ -32,7 +32,7 @@ $config['separate_path'] = false;
 $bHttps = ((isset($_SERVER['HTTP_SCHEME']) && strtolower($_SERVER['HTTP_SCHEME']) == 'https') ||
     (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') ||
     (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) == 'https') ||
-    $_SERVER['SERVER_PORT'] == 443);
+    ($_SERVER['SERVER_PORT'] ?? 80) == 443);
 
 $sUrl = Config::Get('path.root.web');
 

@@ -25,7 +25,6 @@ $dbpass = Config::Get('db.params.pass');
 
 $dsl = "mysql:host=localhost;port=3306;dbname={$dbname}";
 $dbh = new \PDO($dsl, $dbuser, $dbpass);
-$dbh->exec("SET NAMES UTF-8;");
 $dbh->exec("SET NAMES UTF8;");
 $dbh->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
 $dbh->setAttribute(\PDO::ATTR_DEFAULT_FETCH_MODE, \PDO::FETCH_ASSOC);

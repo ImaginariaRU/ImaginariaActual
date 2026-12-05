@@ -979,9 +979,11 @@ class Engine extends LsObject
     /**
      * Возвращает объект модуля, имя модуля и имя вызванного метода
      *
-     * @param  string $sName Имя метода модуля в полном виде
-     * Например <pre>Module_Method</pre>
+     * @param string $sName Имя метода модуля в полном виде
+     *                      Например, <pre>Module_Method</pre>
+     *
      * @return array
+     * @throws Exception
      */
     public function GetModule($sName)
     {
@@ -1070,7 +1072,7 @@ class Engine extends LsObject
      * @param array $aArgs Список аргументов
      * @return mixed
      */
-    public function _CallModule($sName, $aArgs)
+    public function _CallModule(string $sName, array $aArgs)
     {
         list($oModule, $sModuleName, $sMethod) = $this->GetModule($sName);
 

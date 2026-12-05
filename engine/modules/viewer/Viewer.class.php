@@ -218,7 +218,9 @@ class ModuleViewer extends Module
         $this->oSmarty->error_reporting = error_reporting() & ~E_NOTICE & ~E_WARNING; //@todo: подавляем Notice и Warning
 
         $this->oSmarty->setTemplateDir(array_merge((array)Config::Get('path.smarty.template'), array(Config::Get('path.root.server') . '/plugins/')));
+
         $this->oSmarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'is_null', 'is_null');
+        $this->oSmarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'strtotime', 'strtotime');
 
         $this->oSmarty->compile_check = Config::Get('smarty.compile_check');
 
@@ -232,6 +234,7 @@ class ModuleViewer extends Module
         $this->oSmarty->setCompileDir($sCompilePath);
         $this->oSmarty->setCacheDir(Config::Get('path.smarty.cache'));
         $this->oSmarty->addPluginsDir(array(Config::Get('path.smarty.plug'), 'plugins'));
+
         $this->oSmarty->force_compile = Config::get('smarty.compile_check');
         $this->oSmarty->default_template_handler_func = array($this, 'SmartyDefaultTemplateHandler');
         /**
