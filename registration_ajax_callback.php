@@ -1,151 +1,192 @@
 <?php
+
+declare(strict_types=1);
+
+use PHPMailer\PHPMailer\PHPMailer;
+
+require_once __DIR__ . '/vendor/autoload.php';
+
 $dictionary = @include __DIR__ . '/templates/language/russian.php';
 $config_global = @include __DIR__ . '/config/config.php';
 $config_local = @include __DIR__ . '/config/config.local.php';
 
+if (!is_array($dictionary)) {
+    $dictionary = [];
+}
+if (!is_array($config_global)) {
+    $config_global = [];
+}
+if (!is_array($config_local)) {
+    $config_local = [];
+}
+
 $responseCode = '0';
-// get POST data
-$RespData = json_decode(file_get_contents('php://input'), true);
+$RespData = json_decode((string)file_get_contents('php://input'), true);
 
-function CallAPI($method, $url, $data = false){
-    $curl = curl_init();
+// Отдельная сессия только для капчи регистрации, чтобы не зависеть от LS-сессии.
+session_name('REGCAPTCHA');
+$sSessionId = is_array($RespData) && isset($RespData['sid']) && is_string($RespData['sid'])
+    ? $RespData['sid']
+    : '';
+if ($sSessionId !== '' && preg_match('/^[a-zA-Z0-9,-]{1,40}$/', $sSessionId)) {
+    session_id($sSessionId);
+}
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
 
-    switch ($method)
-    {
-        case "POST":
-            curl_setopt($curl, CURLOPT_POST, 1);
-
-            if ($data)
-                curl_setopt($curl, CURLOPT_POSTFIELDS, $data);
-            break;
-        case "PUT":
-            curl_setopt($curl, CURLOPT_PUT, 1);
-            break;
-        default:
-            if ($data)
-                $url = sprintf("%s?%s", $url, http_build_query($data));
+function param_string($data, string $key): string
+{
+    if (!is_array($data) || !isset($data[$key]) || !is_scalar($data[$key])) {
+        return '';
     }
 
-    // Optional Authentication:
-    curl_setopt($curl, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
-    curl_setopt($curl, CURLOPT_USERPWD, "username:password");
-
-    curl_setopt($curl, CURLOPT_URL, $url);
-    curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
-
-    $result = curl_exec($curl);
-
-    curl_close($curl);
-
-    return $result;
+    return trim((string)$data[$key]);
 }
 
-function check_captcha($sCaptchaHash){
-    $data = array(
-	    "secret"  => "6LeQ0lAaAAAAAKpQIcDu4VvQBpmsql1GXs2UrcwX",
-	    "response" => $sCaptchaHash
-	    );
-    $cap_res = CallAPI('POST', 'https://www.google.com/recaptcha/api/siteverify',  $data);
-	$response = json_decode($cap_res);
-
-    return $response -> success; // true / false
-}
-
-function create_user($login, $email, $password){
-    global $dictionary;
-    global $config_global;
-    global $config_local;
-    
-    //echo 'Creating new user...' , PHP_EOL;
-    $_USER_LOGIN = $login;//readline('Enter login name: ');
-    $_USER_EMAIL = $email;//readline('Enter email: ');
-    $_USER_PASS = $password;//readline('Enter pass: ');
-    //echo '--------------------', PHP_EOL;
-
-    if (false == ($_USER_LOGIN && $_USER_EMAIL && $_USER_PASS)) {
-	    return 'err_empty';
-	    //die;
-    }	
-
-    $table_user = str_replace('___db.table.prefix___', $config_local['db']['table']['prefix'], $config_global['db']['table']['user']);
-    $table_blog = str_replace('___db.table.prefix___', $config_local['db']['table']['prefix'], $config_global['db']['table']['blog']);
-    $db_config = $config_local['db']['params'];
-
-    $db_host = $db_config['host'] ?? 'localhost';
-    $db_name = $db_config['dbname'] ?? 'mysql';
-    $db_user = $db_config['user'] ?? 'root';
-    $db_pass = $db_config['pass'] ?? '';
-    $db_port = $db_config['port'] ?? 3306;
-
-    $dsl = sprintf("mysql:host=%s;port=%s;dbname=%s", $db_host, $db_port, $db_name);
-    $dbh = new PDO($dsl, $db_user, $db_pass);
-    $dbh->exec("SET NAMES utf8 COLLATE utf8_general_ci");
-
-    //echo 'Checking: is exists user with given email or login? ';
-    $found_users = checkUserExist($dbh, $table_user, $_USER_LOGIN, $_USER_EMAIL);
-
-    if (empty($found_users)) {
-	    //echo 'Not exists!', PHP_EOL;
-	    
-	    $uid = addUser($dbh, $table_user, $_USER_LOGIN, $_USER_EMAIL, $_USER_PASS);
-	    
-	    addBlog($dbh, $table_blog, $uid, $_USER_LOGIN);
-	    
-	    //echo 'New user added.' , PHP_EOL;
-	    return 'ok';
-    } else {
-	    // echo 'Exists!!!' , PHP_EOL;
-	    // echo '-------------------------------------------', PHP_EOL;
-	    // foreach ($found_users as $user) {
-		    // echo "{$user['user_id']} | {$user['user_login']} | {$user['user_mail']} | {$user['user_profile_name']} | ", PHP_EOL;
-	    // }
-	    // echo '-------------------------------------------', PHP_EOL;
-	    // echo 'Создать такого пользователя нельзя!', PHP_EOL;
-	    return 'err_login_mail';
-    }	
-}
-
-// ===================
-
-/**
- * Проверяет существование пользователя
- *
- * @param PDO $pdo
- * @param $table_user
- * @param bool $login
- * @param bool $email
- * @return array
- */
-function checkUserExist(PDO $pdo, $table_user, $login = false, $email = false)
+function get_client_ip(): string
 {
-    $sql = "
-SELECT user_id, user_login, user_mail, COALESCE(user_profile_name, '----') AS user_profile_name FROM {$table_user} WHERE `user_login` = :user_login OR `user_mail` = :user_mail
-    ";
-    $data = [
-        'user_login'    =>  $login,
-        'user_mail'     =>  $email
-    ];
-    
+    $sIp = $_SERVER['REMOTE_ADDR'] ?? '';
+
+    return filter_var($sIp, FILTER_VALIDATE_IP) ? $sIp : '0.0.0.0';
+}
+
+function log_registration(string $sMessage): void
+{
+    $sLogDir = __DIR__ . '/logs';
+    if (!is_dir($sLogDir)) {
+        @mkdir($sLogDir, 0775, true);
+    }
+    @file_put_contents(
+        $sLogDir . '/registration.log',
+        '[' . date('Y-m-d H:i:s') . '] ' . $sMessage . PHP_EOL,
+        FILE_APPEND | LOCK_EX
+    );
+}
+
+function check_captcha_session(string $sCaptcha): bool
+{
+    $sCaptcha = strtolower(trim($sCaptcha));
+    $sExpected = strtolower((string)($_SESSION['captcha_keystring'] ?? ''));
+
+    unset($_SESSION['captcha_keystring']);
+
+    if ($sExpected === '' || $sCaptcha === '') {
+        return false;
+    }
+    if (strlen($sCaptcha) < 6 || strlen($sCaptcha) > 8) {
+        return false;
+    }
+
+    return hash_equals($sExpected, $sCaptcha);
+}
+
+function checkParam(string $sParam, int $iMin = 6, int $iMax = 255): bool
+{
+    $iLength = mb_strlen($sParam, 'UTF-8');
+
+    return $iLength >= $iMin && $iLength <= $iMax;
+}
+
+function create_user(string $login, string $email, string $password): string
+{
+    global $dictionary, $config_global, $config_local;
+
+    $dbConfig = $config_local['db']['params'] ?? $config_global['db']['params'] ?? [];
+    $tableUser = str_replace(
+        '___db.table.prefix___',
+        $config_local['db']['table']['prefix'] ?? $config_global['db']['table']['prefix'] ?? 'ls_',
+        $config_global['db']['table']['user'] ?? '___db.table.prefix___user'
+    );
+    $tableBlog = str_replace(
+        '___db.table.prefix___',
+        $config_local['db']['table']['prefix'] ?? $config_global['db']['table']['prefix'] ?? 'ls_',
+        $config_global['db']['table']['blog'] ?? '___db.table.prefix___blog'
+    );
+
+    $dsl = sprintf(
+        'mysql:host=%s;port=%s;dbname=%s;charset=utf8',
+        $dbConfig['host'] ?? 'localhost',
+        $dbConfig['port'] ?? 3306,
+        $dbConfig['dbname'] ?? ''
+    );
+
+    try {
+        $dbh = new PDO($dsl, $dbConfig['user'] ?? '', $dbConfig['pass'] ?? '');
+        $dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $dbh->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+        $dbh->exec('SET NAMES utf8 COLLATE utf8_general_ci');
+    } catch (Throwable $e) {
+        log_registration('DB connect error: ' . $e->getMessage());
+        return 'not_ok';
+    }
+
+    try {
+        if (!empty(checkUserExist($dbh, $tableUser, $login, $email))) {
+            return 'err_login_mail';
+        }
+
+        $sIp = get_client_ip();
+        if (!check_ip_rate($dbh, $tableUser, $sIp)) {
+            return 'err_limit';
+        }
+
+        $sActivateKey = md5(bin2hex(random_bytes(16)) . time() . $login);
+
+        $uid = addUser($dbh, $tableUser, $login, $email, $password, $sActivateKey, $sIp);
+        if (!$uid) {
+            return 'not_ok';
+        }
+
+        addBlog($dbh, $tableBlog, $uid, $login);
+
+        if (!send_activation_email($email, $login, $sActivateKey, $config_global, $config_local)) {
+            log_registration("Activation email failed for {$login} <{$email}>");
+        }
+
+        log_registration("Registered inactive user {$login} <{$email}> from {$sIp}");
+
+        return 'ok';
+    } catch (Throwable $e) {
+        log_registration('Registration error: ' . $e->getMessage());
+        return 'not_ok';
+    }
+}
+
+function checkUserExist(PDO $pdo, string $tableUser, string $login, string $email): array
+{
+    $sql = "SELECT user_id, user_login, user_mail
+            FROM {$tableUser}
+            WHERE user_login = :user_login OR user_mail = :user_mail
+            LIMIT 1";
     $sth = $pdo->prepare($sql);
-    $sth->execute($data);
+    $sth->execute([
+        'user_login' => $login,
+        'user_mail' => $email,
+    ]);
+
     return $sth->fetchAll();
 }
 
-/**
- * Создает блог для пользователя
- *
- * @param PDO $pdo
- * @param $table_blog
- * @param $user_owner_id
- * @param $login
- * @return bool
- */
-function addBlog(PDO $pdo, $table_blog, $user_owner_id, $login)
+function check_ip_rate(PDO $pdo, string $tableUser, string $ip): bool
+{
+    $sql = "SELECT COUNT(*) AS cnt
+            FROM {$tableUser}
+            WHERE user_ip_register = :ip
+              AND user_date_register > (NOW() - INTERVAL 1 HOUR)";
+    $sth = $pdo->prepare($sql);
+    $sth->execute(['ip' => $ip]);
+    $row = $sth->fetch();
+
+    return ((int)($row['cnt'] ?? 0)) < 5;
+}
+
+function addBlog(PDO $pdo, string $tableBlog, $userOwnerId, string $login): bool
 {
     global $dictionary;
-    
+
     $sql = "
-INSERT INTO {$table_blog}
+INSERT INTO {$tableBlog}
     SET user_owner_id = :user_owner_id,
         blog_title = :blog_title,
         blog_description = :blog_description,
@@ -156,85 +197,138 @@ INSERT INTO {$table_blog}
         blog_avatar = :blog_avatar
 ";
     $data = [
-        'user_owner_id'     =>  $user_owner_id,
-        'blog_title'        =>  $dictionary['blogs_personal_title'] . ' ' . $login,
-        'blog_description'  =>  $dictionary['blogs_personal_description'],
-        'blog_url'          =>  null,
-        'blog_avatar'       =>  null
+        'user_owner_id' => $userOwnerId,
+        'blog_title' => ($dictionary['blogs_personal_title'] ?? 'Блог им.') . ' ' . $login,
+        'blog_description' => $dictionary['blogs_personal_description'] ?? '',
+        'blog_url' => null,
+        'blog_avatar' => null,
     ];
-    
-    //echo "Creating blog for `{$login}` (id: {$user_owner_id})" , PHP_EOL;
-    
+
     $sth = $pdo->prepare($sql);
+
     return $sth->execute($data);
 }
 
-/**
- * Добавляет пользователя
- *
- * @param PDO $pdo
- * @param $table_user
- * @param bool $login
- * @param bool $email
- * @param bool $pass
- * @return string
- */
-function addUser(PDO $pdo, $table_user, $login = false, $email = false, $pass = false)
-{
+function addUser(
+    PDO $pdo,
+    string $tableUser,
+    string $login,
+    string $email,
+    string $password,
+    string $activateKey,
+    string $ip
+) {
     $sql = "
-INSERT INTO {$table_user}
+INSERT INTO {$tableUser}
     SET user_login = :user_login,
         user_password = :user_password,
         user_mail = :user_mail,
         user_date_register = NOW(),
-        user_ip_register = '127.0.0.1',
-        user_activate = 1,
-        user_activate_key = ''
+        user_ip_register = :user_ip_register,
+        user_activate = 0,
+        user_activate_key = :user_activate_key
 ";
-    
     $data = [
-        'user_login'    =>  $login,
-        'user_password' =>  md5($pass),
-        'user_mail'     =>  $email
+        'user_login' => $login,
+        // LS-логин пока сравнивает md5; после миграции пароля это надо будет заменить.
+        'user_password' => md5($password),
+        'user_mail' => $email,
+        'user_ip_register' => $ip,
+        'user_activate_key' => $activateKey,
     ];
-    
+
     $sth = $pdo->prepare($sql);
     $sth->execute($data);
-    
-    //echo "Creating user `{$login}`, e-mail: `{$email}`" , PHP_EOL;
-    
+
     return $pdo->lastInsertId();
 }
 
-function checkParam($Param){
-    return !(empty($Param) || $Param==false || is_null($Param) || strlen($Param)<6);
+function send_activation_email(
+    string $email,
+    string $login,
+    string $activateKey,
+    array $configGlobal,
+    array $configLocal
+): bool {
+    $mailConfig = array_replace_recursive(
+        is_array($configGlobal['sys']['mail'] ?? null) ? $configGlobal['sys']['mail'] : [],
+        is_array($configLocal['sys']['mail'] ?? null) ? $configLocal['sys']['mail'] : []
+    );
+
+    $webRoot = $configLocal['path']['root']['web']
+        ?? $configGlobal['path']['root']['web']
+        ?? '';
+    if (!$webRoot) {
+        $webRoot = 'http://' . ($_SERVER['HTTP_HOST'] ?? 'localhost');
+    }
+
+    $activateUrl = rtrim($webRoot, '/') . '/registration/activate/' . rawurlencode($activateKey) . '/';
+    $fromEmail = $mailConfig['from_email'] ?? 'noreply@localhost';
+    $fromName = $mailConfig['from_name'] ?? 'Имажинария';
+
+    try {
+        $mail = new PHPMailer(true);
+        $mail->CharSet = 'UTF-8';
+
+        $mailType = $mailConfig['type'] ?? 'mail';
+        if ($mailType === 'smtp') {
+            $mail->isSMTP();
+            $mail->Host = $mailConfig['smtp']['host'] ?? 'localhost';
+            $mail->Port = (int)($mailConfig['smtp']['port'] ?? 25);
+            $mail->SMTPAuth = (bool)($mailConfig['smtp']['auth'] ?? false);
+            $mail->Username = $mailConfig['smtp']['user'] ?? '';
+            $mail->Password = $mailConfig['smtp']['password'] ?? '';
+            $mail->SMTPSecure = $mailConfig['smtp']['secure'] ?? '';
+        } elseif ($mailType === 'sendmail') {
+            $mail->isSendmail();
+        } else {
+            $mail->isMail();
+        }
+
+        $mail->setFrom($fromEmail, $fromName);
+        $mail->addAddress($email, $login);
+        $mail->isHTML(true);
+        $mail->Subject = 'Регистрация на Имажинарии';
+        $mail->Body = 'Здравствуйте, ' . htmlspecialchars($login, ENT_QUOTES, 'UTF-8') . '!<br><br>'
+            . 'Вы зарегистрировались на сайте Имажинария.<br><br>'
+            . 'Для активации аккаунта перейдите по ссылке:<br>'
+            . '<a href="' . htmlspecialchars($activateUrl, ENT_QUOTES, 'UTF-8') . '">'
+            . htmlspecialchars($activateUrl, ENT_QUOTES, 'UTF-8') . '</a><br><br>'
+            . 'Если вы не регистрировались — просто проигнорируйте это письмо.';
+        $mail->AltBody = "Для активации аккаунта перейдите по ссылке:\n" . $activateUrl;
+
+        return $mail->send();
+    } catch (Throwable $e) {
+        log_registration('Mail error: ' . $e->getMessage());
+        return false;
+    }
 }
-if($RespData['stat']=='add') {
-    if(!check_captcha($RespData['captcha'])){
-	$responseCode = 'err_cap';
-	return;
-    }
-    if(!checkParam($RespData['login'])){
-	$responseCode = 'err_login';
-	return;
-    }
-    if(!checkParam($RespData['email'])){
-	$responseCode = 'err_email';
-	return;
-    }
-    if(!checkParam($RespData['pass'])){
-	$responseCode = 'err_pass';
-	return;
-    }
-    
-    $responseCode = create_user($RespData['login'], $RespData['email'], $RespData['pass']);
-    
-    /*if($resp == 1) {
-	echo "ok";
-    } else {
-	echo "error";
-    }*/
-} 
 
-echo $responseCode;
+if (!is_array($RespData) || ($RespData['stat'] ?? null) !== 'add') {
+    echo $responseCode;
+    exit;
+}
 
+$sCaptcha = param_string($RespData, 'captcha');
+$sLogin = param_string($RespData, 'login');
+$sEmail = param_string($RespData, 'email');
+$sPassword = param_string($RespData, 'pass');
+
+if (!check_captcha_session($sCaptcha)) {
+    echo 'err_cap';
+    exit;
+}
+if (!checkParam($sLogin, 6, 30) || !preg_match('/^[A-Za-z0-9_]+$/', $sLogin)) {
+    echo 'err_login';
+    exit;
+}
+if (!filter_var($sEmail, FILTER_VALIDATE_EMAIL) || !checkParam($sEmail, 6, 50)) {
+    echo 'err_email';
+    exit;
+}
+if (!checkParam($sPassword, 6, 65)) {
+    echo 'err_pass';
+    exit;
+}
+
+echo create_user($sLogin, $sEmail, $sPassword);

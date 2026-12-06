@@ -1,21 +1,15 @@
 document.addEventListener('DOMContentLoaded', function(){
-	let bLocal = !location.host;
-	let script_url= bLocal? "" : "https://imaginaria.ru/registration_ajax_callback.php" ;
+	let script_url = '/registration_ajax_callback.php';
 	
 	function randd(min, max) {
 		return Math.floor(arguments.length > 1 ? (max - min + 1) * Math.random() + min : (min + 1) * Math.random());
 	}
 	
 	function hide_form(){
-		let oForm = document.querySelector('.reg_form');	
+		let oForm = document.querySelector('.reg_form');
 		if(oForm) {
 			oForm.classList.add('hide');
-			setTimeout(function(){
-				oForm.remove(); 
-
-				}, 20);
 		}
-		
 	}
 	async function show_loader(){
 		let oLoader = document.querySelector('.loading');	
@@ -57,19 +51,28 @@ document.addEventListener('DOMContentLoaded', function(){
 	}
 	function show_fail(sText = 'Увы. Что-то пошло не так'){
 		setTimeout(function(){
-			let oForm = document.querySelector('.form');	
+			let oForm = document.querySelector('.form');
 			if(oForm) {
 				oForm.classList.remove('hide');
 			}
-			
+
+			let oRegForm = document.querySelector('.reg_form');
+			if(oRegForm) {
+				oRegForm.classList.remove('hide');
+			}
+
+			let oLoading = document.querySelector('.loading');
+			if(oLoading) {
+				oLoading.classList.add('hide');
+			}
+
 			let oEl = document.querySelector('.fail');
-			if(oEl) {	
+			if(oEl) {
 				let aTele = 'Если что, пишите в <a href="https://t.me/Imaginaria2021">телеграм чат Имажинарии</a>';
 				oEl.innerHTML = sText + "<br>" + aTele;
-				oEl.classList.remove('hide');			
+				oEl.classList.remove('hide');
 			}
 		}, 3000);
-		
 	}
 	
 	function sleep(nMs = 1000) {
@@ -106,113 +109,137 @@ document.addEventListener('DOMContentLoaded', function(){
 	 * Collect user's data
 	 * No tests here (like injection)
 	 */
+	function refreshCaptcha() {
+		let oImage = document.querySelector('#captcha-image');
+		if (oImage) {
+			let sBase = oImage.src.split('&n=')[0];
+			oImage.src = sBase + '&n=' + Math.random();
+		}
+	}
+
 	async function sendRegisterData(oEvent){
 		oEvent.preventDefault(); // prevent page reloading
+
 		let oLogin = document.querySelector('#login');
 		let oMail = document.querySelector('#email');
 		let oPass = document.querySelector('#pass1');
 		let oPass2 = document.querySelector('#pass2');
-		
+		let oCaptcha = document.querySelector('#captcha');
+		let oSid = document.querySelector('#reg_sid');
+
 		let sLogin = oLogin.value.trim();
 		let sMail = oMail.value.trim();
 		let sPass = oPass.value.trim();
 		let sPass2 = oPass2.value.trim();
-		
-		if(sLogin.length<3) {
-			alert('Слишком короткий логин');
-			return;			
+		let sCaptcha = oCaptcha.value.trim();
+
+		if(sLogin.length < 6 || sLogin.length > 30) {
+			alert('Логин должен быть от 6 до 30 символов');
+			return;
 		}
-		if(sMail.length<3) {
-			alert('Укажите приемлимый email');
-			return;			
+		if(!/^[A-Za-z0-9_]+$/.test(sLogin)) {
+			alert('Логин может содержать только латинские буквы, цифры и подчёркивание');
+			return;
 		}
-		if(sPass.length<3) {
-			alert('Пароль слишком короткий');
-			return;			
+		if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(sMail)) {
+			alert('Укажите корректный email');
+			return;
 		}
-		
-		if(sPass != sPass2){
+		if(sPass.length < 6) {
+			alert('Пароль должен быть не короче 6 символов');
+			return;
+		}
+		if(sPass !== sPass2){
 			alert('Введенные пароли не совпадают!');
 			return;
 		}
-		
-		var sCaptcha = grecaptcha.getResponse();
-		if(sCaptcha || bLocal){
-		
-			hide_form();
-			show_loader();
-			loading_roll();//rollTo(randomFace());
-			let oData = {
-				login: sLogin, // user data
-				email: sMail, // user data
-				pass: sPass, // user data
-				stat : 'add',
-				captcha: sCaptcha // !important
-			};
-			try {
-				let oRegResp = await _sendRequest(script_url, oData, 'POST');
-				
-				//debugger;
-				switch(oRegResp) {
-					case 'ok':
-							die_ok();
-							sleep(1500);
-							show_success();
-						break;
-					case 'err_cap':
-							die_bad();
-							sleep(1500);
-							show_fail('Каптча показала, что вы подозрителньо напоминаете робота');
-						break;	
-					case 'err_login':
-							die_bad();
-							sleep(1500);
-							show_fail('С логином что-то не так');
-						break;	
-					case 'err_email':
-							die_bad();
-							sleep(1500);
-							show_fail('С указанной почтой что-то не так');
-						break;	
-					case 'err_pass':
-							die_bad();
-							sleep(1500);
-							show_fail('С указанным паролем что-то не так');
-						break;
-					case 'err_empty':
-							die_bad();
-							sleep(1500);
-							show_fail('Внезапно выяснилось, что логин, пароль или почта не заполнены');
-						break;	
-					case 'err_login_mail':
-							die_bad();
-							sleep(1500);
-							show_fail('Логин или почта уже зарегистрированы');
-						break;	
-					case 'not_ok':
-							die_bad();
-							sleep(1500);
-							show_fail('Что-то пошло не так при добавлении пользователя');
-						break;	
-					default:
-							die_bad();
-							sleep(1500);
-							show_fail();
-				}
-				oLogin.value = '';
-				oMail.value = '';
-				sPass.value = '';
-				sPass2.value = '';
-				
-			} catch (error){
-				die_bad();
-				sleep(500);
-				show_fail('Ошибка запроса');
+		if(sCaptcha.length < 6 || sCaptcha.length > 8) {
+			alert('Введите 6–8 символов с картинки');
+			return;
+		}
+
+		hide_form();
+		show_loader();
+		loading_roll();
+
+		let oData = {
+			login: sLogin,
+			email: sMail,
+			pass: sPass,
+			stat: 'add',
+			captcha: sCaptcha,
+			sid: oSid ? oSid.value : ''
+		};
+
+		try {
+			let oRegResp = await _sendRequest(script_url, oData, 'POST');
+
+			switch(oRegResp) {
+				case 'ok':
+						die_ok();
+						sleep(1500);
+						show_success();
+					break;
+				case 'err_cap':
+						die_bad();
+						sleep(1500);
+						show_fail('Капча не совпала. Обновите картинку и попробуйте ещё раз.');
+						refreshCaptcha();
+					break;
+				case 'err_login':
+						die_bad();
+						sleep(1500);
+						show_fail('С логином что-то не так: нужен логин 6–30 символов, буквы/цифры/подчёркивание.');
+					break;
+				case 'err_email':
+						die_bad();
+						sleep(1500);
+						show_fail('С указанной почтой что-то не так.');
+					break;
+				case 'err_pass':
+						die_bad();
+						sleep(1500);
+						show_fail('Пароль должен быть не короче 6 символов.');
+					break;
+				case 'err_empty':
+						die_bad();
+						sleep(1500);
+						show_fail('Логин, пароль или почта не заполнены.');
+					break;
+				case 'err_login_mail':
+						die_bad();
+						sleep(1500);
+						show_fail('Логин или почта уже зарегистрированы.');
+					break;
+				case 'err_limit':
+						die_bad();
+						sleep(1500);
+						show_fail('Слишком много попыток регистрации с этого IP. Попробуйте позже.');
+					break;
+				case 'not_ok':
+						die_bad();
+						sleep(1500);
+						show_fail('Что-то пошло не так при добавлении пользователя.');
+					break;
+				default:
+						die_bad();
+						sleep(1500);
+						show_fail();
 			}
-			
-	 } else {
-		 alert('Каптча не пройдена');
-	 }
+
+			oLogin.value = '';
+			oMail.value = '';
+			oPass.value = '';
+			oPass2.value = '';
+			oCaptcha.value = '';
+			refreshCaptcha();
+
+		} catch (error){
+			die_bad();
+			sleep(500);
+			show_fail('Ошибка запроса');
+			refreshCaptcha();
+		}
 	}
 	 let $die = document.querySelector('.die'),
 		sides = 20,
@@ -270,8 +297,6 @@ document.addEventListener('DOMContentLoaded', function(){
 	rollTo(randomFace());
 
 	//make_form();
-	//remove_old_recaptcha_script();
-	//set_recaptcha_script();
 	set_loader();
 	let oButton = document.querySelector('#registration');
 	if(oButton) {

@@ -17,7 +17,7 @@
 		{else}
 			<ul class="footer-list">
 				<li class="footer-list-header word-wrap">{$aLang.footer_menu_user_quest_title}</li>
-				<li><a href="{router page='registration'}" class="js-registration-form-show">{$aLang.registration_submit}</a></li>
+				<li><a href="/registration.php">{$aLang.registration_submit}</a></li>
 				<li><a href="{router page='login'}" class="js-login-form-show sign-in">{$aLang.user_login_submit}</a></li>
 				{hook run='footer_menu_user_item' isGuest=true}
 			</ul>

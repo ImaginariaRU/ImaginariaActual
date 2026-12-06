@@ -36,6 +36,16 @@ class ActionRegistration extends Action
             $this->Message_AddErrorSingle($this->Lang_Get('registration_is_authorization'), $this->Lang_Get('attention'));
             return Router::Action('error');
         }
+
+        /**
+         * Встроенная страница регистрации отключена: форма живёт в /registration.php.
+         * Оставляем только activate/confirm/invite, чтобы работали ссылки активации.
+         */
+        $sEvent = Router::GetActionEvent();
+        if ($sEvent === null || $sEvent === '' || $sEvent === 'index') {
+            Router::Location('/registration.php');
+        }
+
         /**
          * Если включены инвайты то перенаправляем на страницу регистрации по инвайтам
          */
@@ -80,8 +90,10 @@ class ActionRegistration extends Action
         $this->AddEvent('activate', 'EventActivate');
         $this->AddEvent('invite', 'EventInvite');
 
-        $this->AddEvent('ajax-validate-fields', 'EventAjaxValidateFields');
-        $this->AddEvent('ajax-registration', 'EventAjaxRegistration');
+        /**
+         * AJAX-регистрация встроенной формы отключена вместе с самой формой.
+         * Регистрация идёт через /registration.php.
+         */
     }
 
     /**
@@ -275,7 +287,7 @@ class ActionRegistration extends Action
      */
     protected function EventIndex()
     {
-
+        Router::Location('/registration.php');
     }
 
     /**

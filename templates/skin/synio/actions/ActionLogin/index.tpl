@@ -34,7 +34,7 @@
 		
 	<br />
 	<br />
-	<a href="{router page='registration'}">{$aLang.user_registration}</a><br />
+	<a href="/registration.php">{$aLang.user_registration}</a><br />
 	<a href="{router page='login'}reminder/">{$aLang.user_password_reminder}</a>
 </form>
 

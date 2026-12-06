@@ -63,7 +63,7 @@
 			{hook run='userbar_item'}
 			{* <li><a href="{router page='registration'}" class="js-registration-form-show">{$aLang.registration_submit}</a></li> *}
 
-			<li><a href="/registration.html">Регистрация</a></li> {* Homebrew registration by Dr.Tentacul *}
+			<li><a href="/registration.php">Регистрация</a></li> {* Homebrew registration by Dr.Tentacul *}
 
 			<li><a href="{router page='login'}" class="js-login-form-show sign-in">{$aLang.user_login_submit}</a></li>
 		</ul>
