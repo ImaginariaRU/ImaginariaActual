@@ -65,7 +65,9 @@
 
 {hook run='body_end'}
 
+{*
 <script type="text/javascript" src="https://tentaculus.ru/_js/imaginaria_script.js?randomParam=111"></script>
+*}
 
 </body>
 </html>
