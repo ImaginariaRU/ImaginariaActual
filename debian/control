@@ -1,5 +1,5 @@
 Source: imaginaria
-Section: unknown
+Section: web
 Priority: optional
 Maintainer: Karel Wintersky <karel.wintersky@gmail.com>
 Build-Depends: debhelper (>= 10)
@@ -7,6 +7,10 @@ Standards-Version: 3.9.8
 
 Package: imaginaria
 Architecture: all
-Depends: mysql-server | default-mysql-server, nginx-full, php-common, php-cli, php-curl, php-fileinfo, php-fpm, php-gd, php-iconv, php-intl, php-json, php-mbstring, php-mysqli, php-pdo, php-intl, php-readline, php-opcache, php-xml, php-zip
-Description: Imaginaria Site
-
+Depends: mysql-server | default-mysql-server, nginx-full, make, php-common, php-cli, php-curl, php-fileinfo, php-fpm, php-gd, php-iconv, php-intl, php-json, php-mbstring, php-mysqli, php-pdo, php-readline, php-opcache, php-xml, php-zip
+Description: Imaginaria site
+ Imaginaria is a role-playing social network built on LiveStreet CMS:
+ topics, blogs, personal walls, private messages, search via Sphinx/Manticore.
+ .
+ The package installs site files into /var/www/imaginaria. Database and
+ config/config.local.php are configured separately.

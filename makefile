@@ -20,20 +20,26 @@ install: 	##@system Install package. Don't run it manually!!!
 	cp composer.json $(PROJECT_PATH)
 	cp index.php $(PROJECT_PATH)
 	cp favicon.ico $(PROJECT_PATH)
+	cp kcaptcha.php $(PROJECT_PATH)
+	cp registration.php $(PROJECT_PATH)
 	cp registration.html $(PROJECT_PATH)
 	cp registration_ajax_callback.php $(PROJECT_PATH)
+	cp search.php $(PROJECT_PATH)
 	cp vote_view.php $(PROJECT_PATH)
-	git rev-parse --short HEAD > $(PROJECT_PATH)/_version
-	git log --oneline --format=%B -n 1 HEAD | head -n 1 >> $(PROJECT_PATH)/_version
-	git log --oneline --format="%at" -n 1 HEAD | xargs -I{} date -d @{} +%Y-%m-%d >> $(PROJECT_PATH)/_version
-	cd $(PROJECT_PATH)/ && composer install && rm composer.lock
+	git rev-parse --short HEAD > $(PROJECT_PATH)/_version || echo unknown > $(PROJECT_PATH)/_version
+	git log --oneline --format=%B -n 1 HEAD | head -n 1 >> $(PROJECT_PATH)/_version || true
+	git log --oneline --format="%at" -n 1 HEAD | xargs -I{} date -d @{} +%Y-%m-%d >> $(PROJECT_PATH)/_version || true
+	if [ -f composer.lock ]; then cp composer.lock $(PROJECT_PATH)/; fi
+	cd $(PROJECT_PATH)/ && COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --prefer-dist && rm -f composer.lock
 	cp makefile.production-toolkit $(PROJECT_PATH)/makefile
 	mkdir -p $(DESTDIR)$(PATH_MANTICONF_INDEXES)
 	cp -r config/searchd/* $(DESTDIR)$(PATH_MANTICONF_INDEXES)/
 	install -d $(PROJECT_PATH)/logs
 	install -d $(PROJECT_PATH)/cache
 	install -d $(PROJECT_PATH)/tmp
-	install -d /var/tmp/imaginaria
+	install -d $(PROJECT_PATH)/uploads $(PROJECT_PATH)/uploads/images
+	install -d $(PROJECT_PATH)/sitemaps
+	install -d $(PROJECT_PATH)/templates/compiled $(PROJECT_PATH)/templates/cache
 
 update:		##@build Update project from GIT
 	@echo Updating project from GIT
@@ -69,4 +75,3 @@ HELP_ACTION = \
 	print "\n"; }
 
 # -eof-
-

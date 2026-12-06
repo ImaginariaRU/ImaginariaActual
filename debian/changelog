@@ -1,3 +1,16 @@
+imaginaria (2.0.0) stable; urgency=medium
+
+  * [*] сборка DEB
+  * [*] makefile: в пакет добавлены registration.php, kcaptcha.php, search.php
+  * [-] makefile: убран install в /var/tmp/imaginaria (писал вне DESTDIR)
+  * [*] makefile: git-команды больше не валят сборку вне git-дерева
+  * [*] makefile: composer install --no-dev --no-interaction --prefer-dist
+  * [*] makefile: создаются uploads, sitemaps, templates/compiled, templates/cache
+  * [*] postinst: создание каталогов, узкий chown, проверки config.local.php и plugins.dat
+  * [*] debian/control: Section web, убран дубль php-intl, добавлен make
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 06 Dec 2026 23:29:01 +0300
+
 imaginaria (1.3.0) stable; urgency=medium
 
   * [+] maintenance file

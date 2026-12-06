@@ -7,3 +7,12 @@ logs
 sitemaps
 tmp
 plugins/plugins.dat
+
+# build artifacts
+debian/imaginaria
+debian/.debhelper
+debian/files
+debian/debhelper-build-stamp
+*.deb
+*.buildinfo
+*.changes

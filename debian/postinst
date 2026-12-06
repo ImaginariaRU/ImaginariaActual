@@ -1,42 +1,77 @@
 #!/bin/sh
 
-FLAG_CONFIG="-"
-
 set -e
+
 ANSI_RED='\033[0;31m'
 ANSI_GREEN='\033[0;32m'
 ANSI_YELLOW='\033[1;33m'
 ANSI_RESET='\033[0m'
 
 PATH_PROJECT=/var/www/imaginaria
-PATH_CONFIG=/var/www/imaginaria/config
-PATH_CACHE=/var/www/imaginaria/cache
+PATH_CONFIG=${PATH_PROJECT}/config
+PATH_CACHE=${PATH_PROJECT}/cache
+
+# Каталоги, которые должны существовать и быть записываемыми веб-сервером.
+# PHP-код (engine, plugins, templates/skin, admin.tools) НЕ трогаем.
+PATH_WRITABLE="cache logs tmp uploads uploads/images sitemaps templates/compiled templates/cache"
+
+FLAG_CONFIG=0
 
 case "$1" in
     configure)
-        echo "\n ${ANSI_YELLOW} Running IMAGINARIA post-install... ${ANSI_RESET} \n"
+        printf '\n %b Running IMAGINARIA post-install... %b \n\n' "${ANSI_YELLOW}" "${ANSI_RESET}"
 
-        echo "Checking CONFIG.LOCAL.PHP"
+        echo "Creating writable directories..."
+        for d in ${PATH_WRITABLE}; do
+            install -d "${PATH_PROJECT}/${d}"
+            echo "  ${PATH_PROJECT}/${d}"
+        done
+        echo
+
+        printf 'Checking CONFIG.LOCAL.PHP ... '
         if [ -e "${PATH_CONFIG}/config.local.php" ]; then
-            echo "config.local.php ${ANSI_GREEN}file found ${ANSI_RESET}";
-            FLAG_CONFIG="${FLAG_CONFIG}+";
+            echo "${ANSI_GREEN}found${ANSI_RESET}"
+            FLAG_CONFIG=1
         else
-            echo "config.local.php ${ANSI_RED} file not found! ${ANSI_RESET}" ;
+            echo "${ANSI_RED}NOT FOUND!${ANSI_RESET}"
         fi
 
+        printf 'Checking PLUGINS.DAT ... '
+        if [ -e "${PATH_PROJECT}/plugins/plugins.dat" ]; then
+            echo "${ANSI_GREEN}found${ANSI_RESET}"
+        else
+            echo "${ANSI_RED}NOT FOUND!${ANSI_RESET}"
+        fi
         echo
-        echo "Running postinstall tasks..."
 
-        echo "Clearing SMARTY cache..."
-        rm -rf ${PATH_CACHE}/*
-
-        echo "Fixing access rights..."
-        chown -R www-data:www-data ${PATH_PROJECT}/*
+        echo "Fixing access rights on writable directories..."
+        for d in ${PATH_WRITABLE}; do
+            chown -R www-data:www-data "${PATH_PROJECT}/${d}" 2>/dev/null || true
+        done
         echo "${ANSI_GREEN} Ok. ${ANSI_RESET}"
+        echo
 
-        echo
-        echo "${ANSI_YELLOW} ... post-install finished. ${ANSI_RESET}"
-        echo
+        if [ "${FLAG_CONFIG}" = "1" ]; then
+            echo "Clearing SMARTY cache..."
+            find "${PATH_CACHE}" -mindepth 1 -delete 2>/dev/null || true
+            echo "${ANSI_GREEN} Ok. ${ANSI_RESET}"
+            echo
+        else
+            echo "${ANSI_RED} config/config.local.php not found. ${ANSI_RESET}"
+            echo " The site will use defaults from config/config.php:"
+            echo "   db: root@localhost, database 'social', table prefix 'prefix_'"
+            echo " Create ${ANSI_YELLOW}${PATH_CONFIG}/config.local.php${ANSI_RESET} with db.*, path.*, sys.mail.*"
+            echo " and run: ${ANSI_GREEN}make clear_smarty_cache${ANSI_RESET} from ${PATH_PROJECT}"
+            echo
+        fi
+
+        if [ ! -e "${PATH_PROJECT}/plugins/plugins.dat" ]; then
+            echo "${ANSI_YELLOW} No plugins activated: ${PATH_PROJECT}/plugins/plugins.dat is missing. ${ANSI_RESET}"
+            echo " Copy the plugin list from the development server, otherwise the site starts without plugins."
+            echo
+        fi
+
+        printf ' %b ... post-install finished. %b \n\n' "${ANSI_YELLOW}" "${ANSI_RESET}"
     ;;
 
     abort-upgrade|abort-remove|abort-deconfigure)

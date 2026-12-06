@@ -1,6 +1,6 @@
 {
     "name": "imaginaria/imaginaria",
-    "description": "Imaginaria.ru",
+    "description": "imaginaria.ru",
     "type": "project",
     "config": {
         "optimize-autoloader": true,
@@ -49,7 +49,8 @@
         "phpmailer/phpmailer": "*",
         "mr-lexx/hacker-console": "^2.1",
         "fluxsoft/php-turnstile": "^0.1.3",
-        "spatie/temporary-directory": "^2.4"
+        "spatie/temporary-directory": "^2.4",
+        "karelwintersky/arris.toolkit.cli-console": "^1.6"
     },
     "suggest": {
         "ajur-media/kcaptcha": "^1.3.0",
