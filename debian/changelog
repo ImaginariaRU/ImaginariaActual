@@ -1,3 +1,11 @@
+imaginaria (2.0.2) stable; urgency=medium
+
+  * [*] PHP 8.1+: убраны deprecation-предупреждения preg_match()/preg_replace() при null в subject
+  * [*] aceadminpanel: /admin/users/ (список, профиль, инвайты), /admin/banlist/, /admin/pages/
+  * [*] search, simplesearch, configengine: getParam(0) приводится к строке перед preg_replace
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Tue, 08 Dec 2026 01:39:23 +0300
+
 imaginaria (2.0.1) stable; urgency=medium
 
   * hotfix trim as smarty plugin 

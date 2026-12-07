@@ -104,7 +104,7 @@ class PluginAceadminpanel_ActionAdmin_EventInvites extends PluginAceadminpanel_I
         $sInviteSort = getRequest('invite_sort');
 
         // Передан ли номер страницы
-        if (preg_match("/^page(\d+)$/i", $this->getParam(0), $aMatch)) {
+        if (preg_match("/^page(\d+)$/i", (string)$this->getParam(0), $aMatch)) {
             $iPage = $aMatch[1];
         } else {
             $iPage = 1;

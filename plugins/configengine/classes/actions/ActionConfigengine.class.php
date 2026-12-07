@@ -32,7 +32,7 @@ class PluginConfigengine_ActionConfigengine extends ActionPlugin
 
     public function PreparePaging()
     {
-        if (!$this->iCurrentPage = intval(preg_replace('#^page(\d+)$#', '\1', $this->getParam(0)))) {
+        if (!$this->iCurrentPage = intval(preg_replace('#^page(\d+)$#', '\1', (string)$this->getParam(0)))) {
             $this->iCurrentPage = 1;
         }
         $this->iPerPage = Config::Get('plugin.configengine.Plugins_Count_Per_Page');

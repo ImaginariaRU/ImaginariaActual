@@ -233,7 +233,7 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
         // get current page and results per page
         //
 
-        if (!$this->iCurrentPage = intval(preg_replace('#^page(\d+)$#', '\1', $this->getParam(0)))) {
+        if (!$this->iCurrentPage = intval(preg_replace('#^page(\d+)$#', '\1', (string)$this->getParam(0)))) {
             $this->iCurrentPage = 1;
         }
         $this->iPerPage = Config::Get('plugin.simplesearch.Results_Per_Page');

@@ -144,7 +144,7 @@ class PluginAceadminpanel_ActionAdmin_EventBanlist extends PluginAceadminpanel_I
         }
 
         // Передан ли номер страницы
-        if (preg_match('/^page(\d+)$/i', $this->getParam(1), $aMatch)) {
+        if (preg_match('/^page(\d+)$/i', (string)$this->getParam(1), $aMatch)) {
             $iPage = $aMatch[1];
         } else {
             $iPage = 1;
@@ -196,7 +196,7 @@ class PluginAceadminpanel_ActionAdmin_EventBanlist extends PluginAceadminpanel_I
         if (isset($aFilter['admin'])) unset($aFilter['admin']);
 
         // Передан ли номер страницы
-        if (preg_match("/^page(\d+)$/i", $this->getParam(1), $aMatch)) {
+        if (preg_match("/^page(\d+)$/i", (string)$this->getParam(1), $aMatch)) {
             $iPage = $aMatch[1];
         } else {
             $iPage = 1;

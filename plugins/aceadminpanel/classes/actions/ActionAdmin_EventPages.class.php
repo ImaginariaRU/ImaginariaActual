@@ -144,7 +144,7 @@ class PluginAceadminpanel_ActionAdmin_EventPages extends PluginAceadminpanel_Inh
             $bOk = false;
         }
         //  * Проверяем есть ли заголовок страницы, с заменой всех пробельных символов на "_"
-        $pageUrl = preg_replace("/\s+/", '_', getRequest('page_url'));
+        $pageUrl = preg_replace("/\s+/", '_', getRequestStr('page_url'));
         $_REQUEST['page_url'] = $pageUrl;
         if (!func_check(getRequest('page_url'), 'login', 1, 50)) {
             $this->_messageError($this->Lang_Get('page_create_url_error'), $this->Lang_Get('error'));

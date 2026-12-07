@@ -360,7 +360,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
     {
         $sMode = 'topics';
 
-        if (preg_match("/^page(\d+)$/i", $this->getParam(0), $aMatch)) {
+        if (preg_match("/^page(\d+)$/i", (string)$this->getParam(0), $aMatch)) {
             $iPage = $aMatch[1];
         } else {
             $iPage = 1;
@@ -388,7 +388,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
     {
         $sMode = 'comments';
 
-        if (preg_match("/^page(\d+)$/i", $this->getParam(0), $aMatch)) {
+        if (preg_match("/^page(\d+)$/i", (string)$this->getParam(0), $aMatch)) {
             $iPage = $aMatch[1];
         } else {
             $iPage = 1;
@@ -508,7 +508,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
         }
         if ($sMode == 'list') {
             // Передан ли номер страницы
-            if (preg_match("/^page(\d+)$/i", $this->getParam(1), $aMatch)) {
+            if (preg_match("/^page(\d+)$/i", (string)$this->getParam(1), $aMatch)) {
                 $iPage = $aMatch[1];
             } else {
                 $iPage = 1;
@@ -620,23 +620,23 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
                 $aFilter['email'] = null;
             }
 
-            if (preg_match('/^\d+$/', getRequest('user_filter_ip1')) && getRequest('user_filter_ip1') < 256) {
-                $aUserFilterIp[0] = getRequest('user_filter_ip1');
+            if (preg_match('/^\d+$/', getRequestStr('user_filter_ip1')) && getRequestStr('user_filter_ip1') < 256) {
+                $aUserFilterIp[0] = getRequestStr('user_filter_ip1');
             } else {
                 $aUserFilterIp[0] = '*';
             }
-            if (preg_match('/^\d+$/', getRequest('user_filter_ip2')) && getRequest('user_filter_ip2') < 256) {
-                $aUserFilterIp[1] = getRequest('user_filter_ip2');
+            if (preg_match('/^\d+$/', getRequestStr('user_filter_ip2')) && getRequestStr('user_filter_ip2') < 256) {
+                $aUserFilterIp[1] = getRequestStr('user_filter_ip2');
             } else {
                 $aUserFilterIp[1] = '*';
             }
-            if (preg_match('/^\d+$/', getRequest('user_filter_ip3')) && getRequest('user_filter_ip3') < 256) {
-                $aUserFilterIp[2] = getRequest('user_filter_ip3');
+            if (preg_match('/^\d+$/', getRequestStr('user_filter_ip3')) && getRequestStr('user_filter_ip3') < 256) {
+                $aUserFilterIp[2] = getRequestStr('user_filter_ip3');
             } else {
                 $aUserFilterIp[2] = '*';
             }
-            if (preg_match('/^\d+$/', getRequest('user_filter_ip4')) && getRequest('user_filter_ip4') < 256) {
-                $aUserFilterIp[3] = getRequest('user_filter_ip4');
+            if (preg_match('/^\d+$/', getRequestStr('user_filter_ip4')) && getRequestStr('user_filter_ip4') < 256) {
+                $aUserFilterIp[3] = getRequestStr('user_filter_ip4');
             } else {
                 $aUserFilterIp[3] = '*';
             }
@@ -681,7 +681,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
         }
 
         // Передан ли номер страницы
-        if (preg_match("/^page(\d+)$/i", $this->getParam($nParam), $aMatch)) {
+        if (preg_match("/^page(\d+)$/i", (string)$this->getParam($nParam), $aMatch)) {
             $iPage = $aMatch[1];
         } else {
             $iPage = 1;
