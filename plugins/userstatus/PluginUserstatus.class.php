@@ -60,6 +60,23 @@ class PluginUserstatus extends Plugin
         $this->Viewer_AppendScript(Plugin::GetPath(__CLASS__) . 'templates/framework/js/userstatus.js');
         $this->Viewer_Assign('sTemplatePathStatus', rtrim(Plugin::GetTemplatePath(__CLASS__), '/'));
     }
+
+    /**
+     * Текстовки плагина (перенесены из templates/language/russian*.php)
+     *
+     * @return array
+     */
+    public static function GetLangDictionary(): array
+    {
+        return array (
+          'user_status_setup' => 'Изменить статус',
+          'user_status_update' => 'Обновлен',
+          'user_status_change_ok' => 'Статус сохранен',
+          'user_status_save' => 'Сохранить',
+          'user_status_cancel' => 'Отменить',
+        );
+    }
+
 }
 
 ?>

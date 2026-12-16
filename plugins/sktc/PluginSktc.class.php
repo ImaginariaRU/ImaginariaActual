@@ -44,5 +44,18 @@ class PluginSktc extends Plugin
     {
         $this->Viewer_AppendStyle(Plugin::GetTemplatePath(__CLASS__) . "css/style.css"); // Добавление своего CSS
     }
+
+    /**
+     * Текстовки плагина (перенесены из templates/language/russian*.php)
+     *
+     * @return array
+     */
+    public static function GetLangDictionary(): array
+    {
+        return array (
+          'name' => 'text',
+        );
+    }
+
 }
 

@@ -50,5 +50,19 @@ class PluginShowhidesidebar extends Plugin
         $this->Viewer_AppendScript(Plugin::GetTemplatePath(__CLASS__) . 'js/jquery-ui.min.v1.8.24.js'); // работает
     }
 
+
+    /**
+     * Текстовки плагина (перенесены из templates/language/russian*.php)
+     *
+     * @return array
+     */
+    public static function GetLangDictionary(): array
+    {
+        return array (
+          'show' => 'Показать сайдбар',
+          'hide' => 'Скрыть сайдбар',
+        );
+    }
+
 }
 

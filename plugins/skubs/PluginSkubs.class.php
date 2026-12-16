@@ -35,5 +35,19 @@ class PluginSkubs extends Plugin
     {
         $this->Viewer_AppendStyle(Plugin::GetTemplatePath(__CLASS__) . "css/skubs.css"); // Добавление своего CSS
     }
+
+    /**
+     * Текстовки плагина (перенесены из templates/language/russian*.php)
+     *
+     * @return array
+     */
+    public static function GetLangDictionary(): array
+    {
+        return array (
+          'activity' => 'Наиболее активен в',
+          'sup_title' => 'количество публикаций',
+        );
+    }
+
 }
 

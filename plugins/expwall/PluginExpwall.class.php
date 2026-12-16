@@ -48,5 +48,19 @@ class PluginExpwall extends Plugin
         $this->Viewer_Assign('sTPWall', rtrim(Plugin::GetTemplatePath('expwall'), '/'));
         $this->Viewer_Assign('sTWWall', rtrim(Plugin::GetTemplateWebPath('expwall'), '/'));
     }
+
+    /**
+     * Текстовки плагина (перенесены из templates/language/russian*.php)
+     *
+     * @return array
+     */
+    public static function GetLangDictionary(): array
+    {
+        return array (
+          'title_block' => 'Стена',
+          'comments' => 'Комментарии',
+        );
+    }
+
 }
 

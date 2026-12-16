@@ -52,11 +52,11 @@ final class Lang
         if (class_exists('Engine', false)) {
             $aPlugins = Engine::getInstance()->GetPlugins();
             if (is_array($aPlugins)) {
-                foreach (array_keys($aPlugins) as $sPluginName) {
-                    $aFiles = glob($sServerPath . '/plugins/' . $sPluginName . '/templates/language/' . self::LANG . '*.php');
-                    if (is_array($aFiles)) {
-                        foreach ($aFiles as $sFile) {
-                            self::addPluginFile($sFile, $sPluginName);
+                foreach ($aPlugins as $sPluginName => $oPlugin) {
+                    if (is_object($oPlugin) && method_exists($oPlugin, 'GetLangDictionary')) {
+                        $aMessages = $oPlugin::GetLangDictionary();
+                        if (is_array($aMessages)) {
+                            self::addPluginMessages($sPluginName, $aMessages);
                         }
                     }
                 }
@@ -239,18 +239,11 @@ final class Lang
     /**
      * Добавляет текстовки плагина в секцию plugin.<name>
      *
-     * @param string $sFile
      * @param string $sPluginName
+     * @param array  $aMessages
      */
-    private static function addPluginFile(string $sFile, string $sPluginName): void
+    private static function addPluginMessages(string $sPluginName, array $aMessages): void
     {
-        if (!is_file($sFile)) {
-            return;
-        }
-        $aMessages = include($sFile);
-        if (!is_array($aMessages)) {
-            return;
-        }
         if (isset(self::$messages['plugin'][$sPluginName]) && is_array(self::$messages['plugin'][$sPluginName])) {
             self::$messages['plugin'][$sPluginName] = array_merge(self::$messages['plugin'][$sPluginName], $aMessages);
         } else {

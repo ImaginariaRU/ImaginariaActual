@@ -27,4 +27,22 @@ class PluginCastuser extends Plugin {
     public function Init() {    	
 		return true;
     }
+
+    /**
+     * Текстовки плагина (перенесены из templates/language/russian*.php)
+     *
+     * @return array
+     */
+    public static function GetLangDictionary(): array
+    {
+        return array (
+          'lsgallery_title' => 'Галерея',
+          'notify_title' => 
+          array (
+            'topic' => 'Вас упомянули в топике',
+            'comment' => 'Вас упомянули в комментарии',
+          ),
+        );
+    }
+
 }

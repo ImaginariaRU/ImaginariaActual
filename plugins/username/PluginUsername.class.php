@@ -25,5 +25,18 @@ class PluginUsername extends Plugin
     {
         $this->Viewer_AppendScript(Plugin::GetTemplatePath(__CLASS__) . "/js/jquery.ba-replacetext.min.js");
     }
+
+    /**
+     * Текстовки плагина (перенесены из templates/language/russian*.php)
+     *
+     * @return array
+     */
+    public static function GetLangDictionary(): array
+    {
+        return array (
+          'name' => 'text',
+        );
+    }
+
 }
 

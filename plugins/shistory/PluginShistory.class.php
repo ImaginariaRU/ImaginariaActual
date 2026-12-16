@@ -32,4 +32,21 @@ class PluginSHistory extends Plugin
         $this->ExportSQL(dirname(__FILE__) . '/delete.sql');
         return true;
     }
+
+    /**
+     * Текстовки плагина (перенесены из templates/language/russian*.php)
+     *
+     * @return array
+     */
+    public static function GetLangDictionary(): array
+    {
+        return array (
+          'title' => 'История сессий',
+          'date' => 'Дата авторизации',
+          'ip' => 'IP адрес',
+          'os' => 'ОС',
+          'agent' => 'Браузер',
+        );
+    }
+
 }

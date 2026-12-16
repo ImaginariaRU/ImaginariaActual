@@ -29,4 +29,22 @@ class PluginDelayedpost extends Plugin
     {
     }
 
+
+    /**
+     * Текстовки плагина (перенесены из templates/language/russian*.php)
+     *
+     * @return array
+     */
+    public static function GetLangDictionary(): array
+    {
+        return array (
+          'sidebar_title' => 'Время публикации',
+          'sidebar_title_not_active' => '(время не задано)',
+          'sidebar_clear_date_select_title' => 'Очистить изменение даты',
+          'sidebar_time_on_server' => 'Время на сервере:',
+          'sidebar_time_on_server_not_auto' => '(не обновляется)',
+          'new_topic_action_timeshifted' => 'Отложенные',
+        );
+    }
+
 }

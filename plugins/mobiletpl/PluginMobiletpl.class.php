@@ -41,4 +41,18 @@ class PluginMobiletpl extends Plugin
     {
 
     }
+
+    /**
+     * Текстовки плагина (перенесены из templates/language/russian*.php)
+     *
+     * @return array
+     */
+    public static function GetLangDictionary(): array
+    {
+        return array (
+          'menu_mobile_on' => 'Мобильная версия',
+          'admin_not_allow' => 'Для доступа к админке используйте полную версию сайта',
+        );
+    }
+
 }

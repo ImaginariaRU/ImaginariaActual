@@ -27,5 +27,18 @@ class PluginAtuser extends Plugin
     public function Init()
     {
     }
+
+    /**
+     * Текстовки плагина (перенесены из templates/language/russian*.php)
+     *
+     * @return array
+     */
+    public static function GetLangDictionary(): array
+    {
+        return array (
+          'notify_title' => 'Упоминание на сайте',
+        );
+    }
+
 }
 

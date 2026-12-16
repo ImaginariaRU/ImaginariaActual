@@ -32,4 +32,17 @@ class PluginUp extends Plugin
         $this->Viewer_AppendStyle(Plugin::GetTemplateWebPath(__CLASS__) . 'css/up.css');
         return true;
     }
+
+    /**
+     * Текстовки плагина (перенесены из templates/language/russian*.php)
+     *
+     * @return array
+     */
+    public static function GetLangDictionary(): array
+    {
+        return array (
+          'button_up' => 'Наверх',
+        );
+    }
+
 }

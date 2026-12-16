@@ -1,3 +1,11 @@
+imaginaria (2.1.1) stable; urgency=medium
+
+  * [*] словари плагинов перенесены из templates/language/russian*.php в статические методы GetLangDictionary() классов PluginXxx
+  * [*] Lang::boot() берёт словари из объектов плагинов, без glob/include файлов
+  * [-] удалены каталоги plugins/*/templates/language (44 файла)
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Wed, 16 Dec 2026 18:00:14 +0300
+
 imaginaria (2.1.0) stable; urgency=medium
 
   * [-] удалён модуль Lang: магический резолв текстовок через Engine и мультиязычность

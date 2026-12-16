@@ -24,4 +24,18 @@ class PluginFontsize extends Plugin
     {
     }
 
+
+    /**
+     * Текстовки плагина (перенесены из templates/language/russian*.php)
+     *
+     * @return array
+     */
+    public static function GetLangDictionary(): array
+    {
+        return array (
+          'up' => 'Увеличить размер шрифта на пункт',
+          'down' => 'Уменьшить размер шрифта на пункт',
+        );
+    }
+
 }

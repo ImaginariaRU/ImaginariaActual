@@ -30,4 +30,47 @@ class PluginComplaint extends Plugin
         $this->Viewer_AppendScript(Plugin::GetTemplatePath(__CLASS__) . 'js/script.js');
         $this->Viewer_AppendStyle(Plugin::GetTemplateWebPath(__CLASS__) . 'css/style.css');
     }
+
+    /**
+     * Текстовки плагина (перенесены из templates/language/russian*.php)
+     *
+     * @return array
+     */
+    public static function GetLangDictionary(): array
+    {
+        return array (
+          'complaint' => 'Жалоба',
+          'complaints' => 'Жалобы',
+          'admin_list' => 'Страница со списком жалоб',
+          'list' => 
+          array (
+            'date_add' => 'Жалоба добавлена',
+            'user' => 'От пользователя',
+            'topic' => 'Дискуссия',
+            'text' => 'Текст',
+            'author' => 'Автор',
+            'empty' => 'Список пуст',
+            'user_not_found' => 'Пользователь удалён',
+            'topic_not_found' => 'Дискуссия удалёна',
+          ),
+          'button' => 
+          array (
+            'complaint' => 'Пожаловаться',
+            'submit' => 'Отправить',
+            'cancel' => 'Отмена',
+          ),
+          'notify_admin' => 'Новая жалоба',
+          'dialog_title' => 'Пожаловаться',
+          'dialog_text' => 'Текст',
+          'add_ok' => 'Жалоба принята',
+          'error' => 
+          array (
+            'topic_not_found' => 'Дискуссия не найдена',
+            'topic_user_user' => 'Нельзя подавать жалобу на свою дискуссию',
+            'complaint_text_limit' => 'текста',
+            'already_send' => 'Жалоба уже принята',
+          ),
+        );
+    }
+
 }

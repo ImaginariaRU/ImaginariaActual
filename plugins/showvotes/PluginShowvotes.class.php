@@ -32,4 +32,19 @@ class PluginShowvotes extends Plugin
         }
         return true;
     }
+
+    /**
+     * Текстовки плагина (перенесены из templates/language/russian*.php)
+     *
+     * @return array
+     */
+    public static function GetLangDictionary(): array
+    {
+        return array (
+          'shv_positive' => 'Количество проголосовавших положительно',
+          'shv_negative' => 'Количество проголосовавших отрицательно',
+          'shv_neutral' => 'Количество проголосовавших нейтрально',
+        );
+    }
+
 }

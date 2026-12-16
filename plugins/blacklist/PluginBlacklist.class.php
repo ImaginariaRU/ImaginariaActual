@@ -52,4 +52,18 @@ class PluginBlacklist extends Plugin
     public function Init()
     {
     }
+
+    /**
+     * Текстовки плагина (перенесены из templates/language/russian*.php)
+     *
+     * @return array
+     */
+    public static function GetLangDictionary(): array
+    {
+        return array (
+          'user_in_blacklist' => 'Ваш e-mail или IP-адрес занесены в черный список.',
+          'user_in_exact_blacklist' => 'Ваши e-mail и IP-адрес занесены в черный список.',
+        );
+    }
+
 }
