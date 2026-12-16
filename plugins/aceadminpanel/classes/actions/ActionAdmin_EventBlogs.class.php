@@ -25,7 +25,7 @@ class PluginAceadminpanel_ActionAdmin_EventBlogs extends PluginAceadminpanel_Inh
             $this->_blogDelete();
         } else {
             // * Передан ли номер страницы
-            if (preg_match("/^page(\d+)$/i", $this->_getLastParam(), $aMatch)) {
+            if (preg_match("/^page(\d+)$/i", (string)$this->_getLastParam(), $aMatch)) {
                 $iPage = $aMatch[1];
             } else {
                 $iPage = 1;
