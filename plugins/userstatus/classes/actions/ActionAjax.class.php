@@ -59,12 +59,12 @@ class PluginUserstatus_ActionAjax extends PluginUserstatus_Inherit_ActionAjax
         /**
          * Показываем сообщение и передаем переменные в ajax ответ
          */
-        $oViewer = $this->Viewer_GetLocalViewer();
+        $oViewer = $this->Viewer()->GetLocalViewer();
         $oViewer->Assign('oUserProfile', $this->oUserCurrent);
         $oViewer->Assign('oUserCurrent', $this->oUserCurrent);
         $oViewer->Assign('oUserStatus', $oUserStatus);
         $sText = $oViewer->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'actions/ActionProfile/status_item.tpl');
-        $this->Viewer_AssignAjax('sText', $sText);
+        $this->Viewer()->AssignAjax('sText', $sText);
         $this->Message_AddNoticeSingle(Lang::get('plugin.userstatus.user_status_change_ok'));
         return;
     }

@@ -81,7 +81,7 @@ class ActionError extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle(Lang::get('error'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('error'));
         $this->SetTemplateAction('index');
     }
 }

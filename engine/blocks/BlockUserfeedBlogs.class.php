@@ -47,8 +47,8 @@ class BlockUserfeedBlogs extends Block
             /**
              * Выводим в шаблон
              */
-            $this->Viewer_Assign('aUserfeedSubscribedBlogs', $aUserSubscribes['blogs']);
-            $this->Viewer_Assign('aUserfeedBlogs', $aBlogs);
+            $this->Viewer()->Assign('aUserfeedSubscribedBlogs', $aUserSubscribes['blogs']);
+            $this->Viewer()->Assign('aUserfeedBlogs', $aBlogs);
         }
     }
 }

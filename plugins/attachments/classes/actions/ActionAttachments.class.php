@@ -27,7 +27,7 @@ class PluginAttachments_ActionAttachments extends ActionPlugin
      */
     public function EventShutdown()
     {
-        $this->Viewer_Assign('oUserCurrent', $this->oUserCurrent);
+        $this->Viewer()->Assign('oUserCurrent', $this->oUserCurrent);
     }
 
     /**
@@ -57,7 +57,7 @@ class PluginAttachments_ActionAttachments extends ActionPlugin
      */
     protected function EventLink()
     {
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         $iFileId = $this->getParam(0);
         $iFormId = $this->getParam(1);
 
@@ -107,8 +107,8 @@ class PluginAttachments_ActionAttachments extends ActionPlugin
         }
         $this->SetDebug($sResult);
 
-        $this->Viewer_Assign('Attachments_Last_Uploaded_File_ID', $iId);
-        $this->Viewer_Assign('Attachments_Upload_Result', $sResult);
+        $this->Viewer()->Assign('Attachments_Last_Uploaded_File_ID', $iId);
+        $this->Viewer()->Assign('Attachments_Upload_Result', $sResult);
         $this->SetTemplateAction('upload');
     }
 
@@ -317,7 +317,7 @@ class PluginAttachments_ActionAttachments extends ActionPlugin
      */
     protected function EventDelete()
     {
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         if (!$this->CheckParams('delete')) die(Lang::get('plugin.attachments.upload_universal_answer'));
 
         $iFileId = $this->getParam(0);

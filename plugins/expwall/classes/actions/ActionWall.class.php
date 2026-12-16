@@ -44,7 +44,7 @@ class PluginExpwall_ActionWall extends ActionPlugin
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
 
         $iUserId = getRequest('iuser');
 
@@ -117,7 +117,7 @@ class PluginExpwall_ActionWall extends ActionPlugin
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         $iPage = getRequest('ipage');
         /**
          * Формируем фильтр для запроса к БД
@@ -134,11 +134,11 @@ class PluginExpwall_ActionWall extends ActionPlugin
          * Получаем сообщения и формируем ответ
          */
         $aWall = $this->Wall_GetWall($aFilter, array(), $iPage, Config::Get('module.wall.per_page'));
-        $this->Viewer_Assign('aWall', $aWall['collection']);
-        $this->Viewer_Assign('oUserCurrent', $this->oUserCurrent); // хак, т.к. к этому моменту текущий юзер не загружен в шаблон
-        $this->Viewer_AssignAjax('sText', $this->Viewer_Fetch(Plugin::GetTemplatePath('expwall') . '/wall_items.tpl'));
-        $this->Viewer_AssignAjax('iCountWall', $aWall['count']);
-        $this->Viewer_AssignAjax('iCountWallReturn', count($aWall['collection']));
+        $this->Viewer()->Assign('aWall', $aWall['collection']);
+        $this->Viewer()->Assign('oUserCurrent', $this->oUserCurrent); // хак, т.к. к этому моменту текущий юзер не загружен в шаблон
+        $this->Viewer()->AssignAjax('sText', $this->Viewer()->Fetch(Plugin::GetTemplatePath('expwall') . '/wall_items.tpl'));
+        $this->Viewer()->AssignAjax('iCountWall', $aWall['count']);
+        $this->Viewer()->AssignAjax('iCountWallReturn', count($aWall['collection']));
     }
 
     /**
@@ -146,7 +146,7 @@ class PluginExpwall_ActionWall extends ActionPlugin
      */
     public function EventShutdown()
     {
-        $this->Viewer_Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
+        $this->Viewer()->Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
     }
 
     /**
@@ -165,7 +165,7 @@ class PluginExpwall_ActionWall extends ActionPlugin
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         $iId = getRequest('iId');
         if (!($oWall = $this->Wall_GetWallById($iId)) or $oWall->getPid()) {
             return parent::EventNotFound();
@@ -175,16 +175,16 @@ class PluginExpwall_ActionWall extends ActionPlugin
             'pid' => $oWall->getId()
         );
         $aWall = $this->Wall_GetWall($aFilter, array('id' => 'asc'), 1, 300);
-        $this->Viewer_Assign('aReplyWall', $aWall['collection']);
+        $this->Viewer()->Assign('aReplyWall', $aWall['collection']);
 
         /**
          * Внимание, вопрос, почему здесь грузится шаблон из \templates\skin\synio\actions\ActionProfile\wall_items_reply.tpl
          * А не из <plugin>\templates\skin\default\wall_items_reply.tpl ???
          */
 
-        $this->Viewer_AssignAjax('sText', $this->Viewer_Fetch('actions/ActionProfile/wall_items_reply.tpl'));
-        $this->Viewer_AssignAjax('iCountWall', $aWall['count']);
-        $this->Viewer_AssignAjax('iCountWallReturn', count($aWall['collection']));
+        $this->Viewer()->AssignAjax('sText', $this->Viewer()->Fetch('actions/ActionProfile/wall_items_reply.tpl'));
+        $this->Viewer()->AssignAjax('iCountWall', $aWall['count']);
+        $this->Viewer()->AssignAjax('iCountWallReturn', count($aWall['collection']));
     }
 
     protected function EventIndex()
@@ -193,14 +193,14 @@ class PluginExpwall_ActionWall extends ActionPlugin
 
         $aResult = $this->Wall_GetWall(array('pid' => null), array(), $iPage, Config::Get('module.wall.per_page'));
         $aWall = $aResult['collection'];
-        $this->Viewer_Assign('iCountWall', $aResult['count']);
-        $this->Viewer_Assign('iCountWallReturn', count($aResult['collection']));
+        $this->Viewer()->Assign('iCountWall', $aResult['count']);
+        $this->Viewer()->Assign('iCountWallReturn', count($aResult['collection']));
 
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.wall.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('index'));
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.wall.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('index'));
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aWall', $aWall);
-        $this->Viewer_Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aWall', $aWall);
+        $this->Viewer()->Assign('aPaging', $aPaging);
     }
 }

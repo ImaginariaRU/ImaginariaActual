@@ -44,9 +44,9 @@ class PluginExpwall extends Plugin
     // Инициализация плагина
     public function Init()
     {
-        $this->Viewer_AppendStyle(Plugin::GetTemplatePath(__CLASS__) . "/css/style.css"); // Добавление своего CSS
-        $this->Viewer_Assign('sTPWall', rtrim(Plugin::GetTemplatePath('expwall'), '/'));
-        $this->Viewer_Assign('sTWWall', rtrim(Plugin::GetTemplateWebPath('expwall'), '/'));
+        $this->Viewer()->AppendStyle(Plugin::GetTemplatePath(__CLASS__) . "/css/style.css"); // Добавление своего CSS
+        $this->Viewer()->Assign('sTPWall', rtrim(Plugin::GetTemplatePath('expwall'), '/'));
+        $this->Viewer()->Assign('sTWWall', rtrim(Plugin::GetTemplateWebPath('expwall'), '/'));
     }
 
     /**

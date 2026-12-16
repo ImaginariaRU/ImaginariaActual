@@ -18,6 +18,6 @@ class PluginHttpsdetect_ActionAjax extends PluginHttpsdetect_Inherit_ActionAjax
     protected function EventPreviewText()
     {
         parent::EventPreviewText();
-        $this->Viewer_AssignAjax('sText', PluginHttpsdetect::CorrectImages($this->Viewer_GetAssignAjax('sText')));
+        $this->Viewer()->AssignAjax('sText', PluginHttpsdetect::CorrectImages($this->Viewer()->GetAssignAjax('sText')));
     }
 }

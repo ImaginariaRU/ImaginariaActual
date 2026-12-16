@@ -54,7 +54,7 @@ class ModuleNotify extends Module
      */
     public function Init()
     {
-        $this->oViewerLocal = $this->Viewer_GetLocalViewer();
+        $this->oViewerLocal = $this->Viewer()->GetLocalViewer();
         $this->oMapper = Engine::GetMapper(__CLASS__);
     }
 

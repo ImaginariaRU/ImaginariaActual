@@ -68,7 +68,7 @@ class ActionTopic extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle(Lang::get('topic_title'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('topic_title'));
     }
 
     /**
@@ -77,9 +77,9 @@ class ActionTopic extends Action
      */
     public function EventShutdown()
     {
-        $this->Viewer_Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
-        $this->Viewer_Assign('sMenuItemSelect', $this->sMenuItemSelect);
-        $this->Viewer_Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
+        $this->Viewer()->Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
+        $this->Viewer()->Assign('sMenuItemSelect', $this->sMenuItemSelect);
+        $this->Viewer()->Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
     }
 
 
@@ -133,8 +133,8 @@ class ActionTopic extends Action
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aBlogsAllow', $this->Blog_GetBlogsAllowByUser($this->oUserCurrent));
-        $this->Viewer_AddHtmlTitle(Lang::get('topic_topic_edit'));
+        $this->Viewer()->Assign('aBlogsAllow', $this->Blog_GetBlogsAllowByUser($this->oUserCurrent));
+        $this->Viewer()->AddHtmlTitle(Lang::get('topic_topic_edit'));
         /**
          * Устанавливаем шаблон вывода
          */
@@ -369,8 +369,8 @@ class ActionTopic extends Action
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aBlogsAllow', $this->Blog_GetBlogsAllowByUser($this->oUserCurrent));
-        $this->Viewer_AddHtmlTitle(Lang::get('topic_topic_create'));
+        $this->Viewer()->Assign('aBlogsAllow', $this->Blog_GetBlogsAllowByUser($this->oUserCurrent));
+        $this->Viewer()->AddHtmlTitle(Lang::get('topic_topic_create'));
         /**
          * Обрабатываем отправку формы
          */
@@ -539,12 +539,12 @@ class ActionTopic extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('topic') . $this->sCurrentEvent);
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('topic') . $this->sCurrentEvent);
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aPaging', $aPaging);
-        $this->Viewer_Assign('aTopics', $aTopics);
-        $this->Viewer_AddHtmlTitle(Lang::get('topic_menu_' . $this->sCurrentEvent));
+        $this->Viewer()->Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aTopics', $aTopics);
+        $this->Viewer()->AddHtmlTitle(Lang::get('topic_menu_' . $this->sCurrentEvent));
     }
 }

@@ -33,7 +33,7 @@ class PluginSkubs extends Plugin
     // Инициализация плагина
     public function Init()
     {
-        $this->Viewer_AppendStyle(Plugin::GetTemplatePath(__CLASS__) . "css/skubs.css"); // Добавление своего CSS
+        $this->Viewer()->AppendStyle(Plugin::GetTemplatePath(__CLASS__) . "css/skubs.css"); // Добавление своего CSS
     }
 
     /**

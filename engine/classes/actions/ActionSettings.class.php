@@ -63,7 +63,7 @@ class ActionSettings extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle(Lang::get('settings_menu'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('settings_menu'));
     }
 
     /**
@@ -78,20 +78,20 @@ class ActionSettings extends Action
         $iCountCommentFavourite = $this->Comment_GetCountCommentsFavouriteByUserId($this->oUserCurrent->getId());
         $iCountNoteUser = $this->User_GetCountUserNotesByUserId($this->oUserCurrent->getId());
 
-        $this->Viewer_Assign('oUserProfile', $this->oUserCurrent);
-        $this->Viewer_Assign('iCountWallUser', $this->Wall_GetCountWall(array('wall_user_id' => $this->oUserCurrent->getId(), 'pid' => null)));
+        $this->Viewer()->Assign('oUserProfile', $this->oUserCurrent);
+        $this->Viewer()->Assign('iCountWallUser', $this->Wall_GetCountWall(array('wall_user_id' => $this->oUserCurrent->getId(), 'pid' => null)));
         /**
          * Общее число публикация и избранного
          */
-        $this->Viewer_Assign('iCountCreated', $iCountNoteUser + $iCountTopicUser + $iCountCommentUser);
-        $this->Viewer_Assign('iCountFavourite', $iCountCommentFavourite + $iCountTopicFavourite);
-        $this->Viewer_Assign('iCountFriendsUser', $this->User_GetCountUsersFriend($this->oUserCurrent->getId()));
+        $this->Viewer()->Assign('iCountCreated', $iCountNoteUser + $iCountTopicUser + $iCountCommentUser);
+        $this->Viewer()->Assign('iCountFavourite', $iCountCommentFavourite + $iCountTopicFavourite);
+        $this->Viewer()->Assign('iCountFriendsUser', $this->User_GetCountUsersFriend($this->oUserCurrent->getId()));
 
         /**
          * Загружаем в шаблон необходимые переменные
          */
-        $this->Viewer_Assign('sMenuItemSelect', $this->sMenuItemSelect);
-        $this->Viewer_Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
+        $this->Viewer()->Assign('sMenuItemSelect', $this->sMenuItemSelect);
+        $this->Viewer()->Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
 
         $this->Hook_Run('action_shutdown_settings');
     }
@@ -129,7 +129,7 @@ class ActionSettings extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('jsonIframe', false);
+        $this->Viewer()->SetResponseAjax('jsonIframe', false);
 
         if (!isset($_FILES['foto']['tmp_name'])) {
             return false;
@@ -153,7 +153,7 @@ class ActionSettings extends Action
                  */
                 $this->Session_Set('sFotoFileTmp', $sFile);
                 $this->Session_Set('sFotoFilePreviewTmp', $sFilePreview);
-                $this->Viewer_AssignAjax('sTmpFile', $this->Image_GetWebPath($sFilePreview));
+                $this->Viewer()->AssignAjax('sTmpFile', $this->Image_GetWebPath($sFilePreview));
                 unlink($sFileTmp);
                 return;
             }
@@ -170,7 +170,7 @@ class ActionSettings extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Достаем из сессии временный файл
          */
@@ -217,8 +217,8 @@ class ActionSettings extends Action
              */
             $this->Session_Drop('sFotoFileTmp');
             $this->Session_Drop('sFotoFilePreviewTmp');
-            $this->Viewer_AssignAjax('sFile', $this->oUserCurrent->getProfileFoto());
-            $this->Viewer_AssignAjax('sTitleUpload', Lang::get('settings_profile_photo_change'));
+            $this->Viewer()->AssignAjax('sFile', $this->oUserCurrent->getProfileFoto());
+            $this->Viewer()->AssignAjax('sTitleUpload', Lang::get('settings_profile_photo_change'));
         } else {
             $this->Message_AddError(Lang::get('settings_profile_avatar_error'), Lang::get('error'));
         }
@@ -232,7 +232,7 @@ class ActionSettings extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Удаляем
          */
@@ -242,8 +242,8 @@ class ActionSettings extends Action
         /**
          * Возвращает дефолтную аватарку
          */
-        $this->Viewer_AssignAjax('sFile', $this->oUserCurrent->getProfileFotoDefault());
-        $this->Viewer_AssignAjax('sTitleUpload', Lang::get('settings_profile_photo_upload'));
+        $this->Viewer()->AssignAjax('sFile', $this->oUserCurrent->getProfileFotoDefault());
+        $this->Viewer()->AssignAjax('sTitleUpload', Lang::get('settings_profile_photo_upload'));
     }
 
     /**
@@ -254,7 +254,7 @@ class ActionSettings extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Достаем из сессии файл и удаляем
          */
@@ -278,7 +278,7 @@ class ActionSettings extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('jsonIframe', false);
+        $this->Viewer()->SetResponseAjax('jsonIframe', false);
 
         if (!isset($_FILES['avatar']['tmp_name'])) {
             return false;
@@ -299,7 +299,7 @@ class ActionSettings extends Action
              * Зписываем в сессию
              */
             $this->Session_Set('sAvatarFileTmp', $sFileAvatar);
-            $this->Viewer_AssignAjax('sTmpFile', $this->Image_GetWebPath($sFileAvatar));
+            $this->Viewer()->AssignAjax('sTmpFile', $this->Image_GetWebPath($sFileAvatar));
         } else {
             $this->Message_AddError($this->Image_GetLastError(), Lang::get('error'));
         }
@@ -314,7 +314,7 @@ class ActionSettings extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Получаем файл из сессии
          */
@@ -348,8 +348,8 @@ class ActionSettings extends Action
 
             $this->User_Update($this->oUserCurrent);
             $this->Session_Drop('sAvatarFileTmp');
-            $this->Viewer_AssignAjax('sFile', $this->oUserCurrent->getProfileAvatarPath(100));
-            $this->Viewer_AssignAjax('sTitleUpload', Lang::get('settings_profile_avatar_change'));
+            $this->Viewer()->AssignAjax('sFile', $this->oUserCurrent->getProfileAvatarPath(100));
+            $this->Viewer()->AssignAjax('sTitleUpload', Lang::get('settings_profile_avatar_change'));
         } else {
             $this->Message_AddError(Lang::get('settings_profile_avatar_error'), Lang::get('error'));
         }
@@ -363,7 +363,7 @@ class ActionSettings extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Удаляем
          */
@@ -373,8 +373,8 @@ class ActionSettings extends Action
         /**
          * Возвращает дефолтную аватарку
          */
-        $this->Viewer_AssignAjax('sFile', $this->oUserCurrent->getProfileAvatarPath(100));
-        $this->Viewer_AssignAjax('sTitleUpload', Lang::get('settings_profile_avatar_upload'));
+        $this->Viewer()->AssignAjax('sFile', $this->oUserCurrent->getProfileAvatarPath(100));
+        $this->Viewer()->AssignAjax('sTitleUpload', Lang::get('settings_profile_avatar_upload'));
     }
 
     /**
@@ -385,7 +385,7 @@ class ActionSettings extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Достаем из сессии файл и удаляем
          */
@@ -402,9 +402,9 @@ class ActionSettings extends Action
         $this->sMenuItemSelect = 'settings';
         $this->sMenuSubItemSelect = 'tuning';
 
-        $this->Viewer_AddHtmlTitle(Lang::get('settings_menu_tuning'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('settings_menu_tuning'));
         $aTimezoneList = array('-12', '-11', '-10', '-9.5', '-9', '-8', '-7', '-6', '-5', '-4.5', '-4', '-3.5', '-3', '-2', '-1', '0', '1', '2', '3', '3.5', '4', '4.5', '5', '5.5', '5.75', '6', '6.5', '7', '8', '8.75', '9', '9.5', '10', '10.5', '11', '11.5', '12', '12.75', '13', '14');
-        $this->Viewer_Assign('aTimezoneList', $aTimezoneList);
+        $this->Viewer()->Assign('aTimezoneList', $aTimezoneList);
         /**
          * Если отправили форму с настройками - сохраняем
          */
@@ -455,7 +455,7 @@ class ActionSettings extends Action
 
         $this->sMenuItemSelect = 'invite';
         $this->sMenuSubItemSelect = '';
-        $this->Viewer_AddHtmlTitle(Lang::get('settings_menu_invite'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('settings_menu_invite'));
         /**
          * Если отправили форму
          */
@@ -492,8 +492,8 @@ class ActionSettings extends Action
             }
         }
 
-        $this->Viewer_Assign('iCountInviteAvailable', $this->User_GetCountInviteAvailable($this->oUserCurrent));
-        $this->Viewer_Assign('iCountInviteUsed', $this->User_GetCountInviteUsed($this->oUserCurrent->getId()));
+        $this->Viewer()->Assign('iCountInviteAvailable', $this->User_GetCountInviteAvailable($this->oUserCurrent));
+        $this->Viewer()->Assign('iCountInviteUsed', $this->User_GetCountInviteUsed($this->oUserCurrent->getId()));
     }
 
     /**
@@ -504,7 +504,7 @@ class ActionSettings extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle(Lang::get('settings_menu_profile'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('settings_menu_profile'));
         $this->sMenuSubItemSelect = 'account';
         /**
          * Если нажали кнопку "Сохранить"
@@ -590,9 +590,9 @@ class ActionSettings extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle(Lang::get('settings_menu_profile'));
-        $this->Viewer_Assign('aUserFields', $this->User_getUserFields(''));
-        $this->Viewer_Assign('aUserFieldsContact', $this->User_getUserFields(array('contact', 'social')));
+        $this->Viewer()->AddHtmlTitle(Lang::get('settings_menu_profile'));
+        $this->Viewer()->Assign('aUserFields', $this->User_getUserFields(''));
+        $this->Viewer()->Assign('aUserFieldsContact', $this->User_getUserFields(array('contact', 'social')));
         /**
          * Загружаем в шаблон JS текстовки
          */
@@ -735,20 +735,20 @@ class ActionSettings extends Action
          * Загружаем гео-объект привязки
          */
         $oGeoTarget = $this->Geo_GetTargetByTarget('user', $this->oUserCurrent->getId());
-        $this->Viewer_Assign('oGeoTarget', $oGeoTarget);
+        $this->Viewer()->Assign('oGeoTarget', $oGeoTarget);
         /**
          * Загружаем в шаблон список стран, регионов, городов
          */
         $aCountries = $this->Geo_GetCountries(array(), array('sort' => 'asc'), 1, 300);
-        $this->Viewer_Assign('aGeoCountries', $aCountries['collection']);
+        $this->Viewer()->Assign('aGeoCountries', $aCountries['collection']);
         if ($oGeoTarget) {
             if ($oGeoTarget->getCountryId()) {
                 $aRegions = $this->Geo_GetRegions(array('country_id' => $oGeoTarget->getCountryId()), array('sort' => 'asc'), 1, 500);
-                $this->Viewer_Assign('aGeoRegions', $aRegions['collection']);
+                $this->Viewer()->Assign('aGeoRegions', $aRegions['collection']);
             }
             if ($oGeoTarget->getRegionId()) {
                 $aCities = $this->Geo_GetCities(array('region_id' => $oGeoTarget->getRegionId()), array('sort' => 'asc'), 1, 500);
-                $this->Viewer_Assign('aGeoCities', $aCities['collection']);
+                $this->Viewer()->Assign('aGeoCities', $aCities['collection']);
             }
         }
 

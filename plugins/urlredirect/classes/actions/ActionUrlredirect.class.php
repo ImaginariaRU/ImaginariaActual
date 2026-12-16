@@ -29,10 +29,10 @@ class PluginUrlredirect_ActionUrlredirect extends ActionPlugin
         // check for referer (so black SEO links from pingators will not work now)
         if (!$this->ReferedFromThisSite()) {
             $sURLToGo = Config::Get('path.root.web');
-            $this->Viewer_Assign('bNotCorrectReferer', true);
+            $this->Viewer()->Assign('bNotCorrectReferer', true);
         }
 
-        $this->Viewer_Assign('URL', $sURLToGo);
+        $this->Viewer()->Assign('URL', $sURLToGo);
         $this->SetTemplateAction('redirectpage');
     }
 

@@ -27,14 +27,14 @@ class PluginAceadminpanel_ActionAdmin_EventParams extends PluginAceadminpanel_In
             }
         }
 
-        $this->Viewer_Assign('sParamPageUrlReserved', implode(',', $this->aConfig['reserverd_urls']));
-        $this->Viewer_Assign('sParamItemsPerPage', $this->aConfig['items_per_page']);
-        $this->Viewer_Assign('sParamVotesPerPage', $this->aConfig['votes_per_page']);
-        $this->Viewer_Assign('sParamEditFooter', htmlspecialchars($this->aConfig['edit_footer_text']));
+        $this->Viewer()->Assign('sParamPageUrlReserved', implode(',', $this->aConfig['reserverd_urls']));
+        $this->Viewer()->Assign('sParamItemsPerPage', $this->aConfig['items_per_page']);
+        $this->Viewer()->Assign('sParamVotesPerPage', $this->aConfig['votes_per_page']);
+        $this->Viewer()->Assign('sParamEditFooter', htmlspecialchars($this->aConfig['edit_footer_text']));
 
-        $this->Viewer_Assign('nParamVoteValue', $this->aConfig['vote_value']);
+        $this->Viewer()->Assign('nParamVoteValue', $this->aConfig['vote_value']);
 
-        $this->Viewer_Assign('bParamCheckPassword', $this->aConfig['check_password']);
+        $this->Viewer()->Assign('bParamCheckPassword', $this->aConfig['check_password']);
         $this->_PluginSetTemplate('params');
     }
 

@@ -42,7 +42,7 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
     public function EventOpenSearch()
     {
         Router::SetIsShowStats(false);
-        $this->Viewer_Assign('sAdminMail', Config::Get('sys.mail.from_email'));
+        $this->Viewer()->Assign('sAdminMail', Config::Get('sys.mail.from_email'));
     }
 
     // ---
@@ -82,9 +82,9 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
             $oTopic->setTextShort($this->ReplaceSearchedItems($RegexpForHighlight, $sTextShort));
         }
 
-        $this->Viewer_Assign('aTopics', $aTopics);
-        $this->Viewer_Assign('aPaging', $this->MakePaging($aResult ['count']));
-        $this->Viewer_Assign('aMatching', $aResult ['matches']);
+        $this->Viewer()->Assign('aTopics', $aTopics);
+        $this->Viewer()->Assign('aPaging', $this->MakePaging($aResult ['count']));
+        $this->Viewer()->Assign('aMatching', $aResult ['matches']);
     }
 
     // ---
@@ -339,7 +339,7 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
     private function MakePaging($iCount)
     {
         $this->iResultCount = $iCount;
-        return $this->Viewer_MakePaging(
+        return $this->Viewer()->MakePaging(
             $iCount,
             $this->iCurrentPage,
             $this->iPerPage,
@@ -388,9 +388,9 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
             $oComment->setText($this->ReplaceSearchedItems($RegexpForHighlight, $sText));
         }
 
-        $this->Viewer_Assign('aComments', $aComments);
-        $this->Viewer_Assign('aPaging', $this->MakePaging($aResult ['count']));
-        $this->Viewer_Assign('aMatching', $aResult ['matches']);
+        $this->Viewer()->Assign('aComments', $aComments);
+        $this->Viewer()->Assign('aPaging', $this->MakePaging($aResult ['count']));
+        $this->Viewer()->Assign('aMatching', $aResult ['matches']);
     }
 
     // ---
@@ -446,9 +446,9 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
             $i++;
         }
 
-        $this->Viewer_Assign('aUsersRating', $aUsers);
-        $this->Viewer_Assign('aPaging', $this->MakePaging($aResult ['count']));
-        $this->Viewer_Assign('aMatching', $aResult ['matches']);
+        $this->Viewer()->Assign('aUsersRating', $aUsers);
+        $this->Viewer()->Assign('aPaging', $this->MakePaging($aResult ['count']));
+        $this->Viewer()->Assign('aMatching', $aResult ['matches']);
     }
 
     // ---
@@ -485,9 +485,9 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
             $oBlog->setDescription($this->ReplaceSearchedItems($RegexpForHighlight, $sText));
         }
 
-        $this->Viewer_Assign('aBlogs', $aBlogs);
-        $this->Viewer_Assign('aPaging', $this->MakePaging($aResult ['count']));
-        $this->Viewer_Assign('aMatching', $aResult ['matches']);
+        $this->Viewer()->Assign('aBlogs', $aBlogs);
+        $this->Viewer()->Assign('aPaging', $this->MakePaging($aResult ['count']));
+        $this->Viewer()->Assign('aMatching', $aResult ['matches']);
     }
 
     // --- Dictionaries ---
@@ -518,8 +518,8 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
 
         // nothing to highlight
 
-        $this->Viewer_Assign('aTopics', $aTopics);
-        $this->Viewer_Assign('aPaging', $this->MakePaging($aResult ['count']));
+        $this->Viewer()->Assign('aTopics', $aTopics);
+        $this->Viewer()->Assign('aPaging', $this->MakePaging($aResult ['count']));
     }
 
     // ---
@@ -551,14 +551,14 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
         // setup count of searched query
         $aRes ['aCounts'][$aReq ['sType']] = $this->iResultCount;
 
-        $this->Viewer_AddHtmlTitle(Lang::get('plugin.simplesearch.Search_On') . $this->OriginalQuerySafe);
+        $this->Viewer()->AddHtmlTitle(Lang::get('plugin.simplesearch.Search_On') . $this->OriginalQuerySafe);
 
-        $this->Viewer_Assign('aReq', $aReq);
-        $this->Viewer_Assign('aRes', $aRes);
-        $this->Viewer_Assign('bIsResults', $this->iResultCount);
-        $this->Viewer_Assign('aOpenCloseBlogsForCurrentUserObj', $this->aAccessibleOpenCloseBlogsForCurrentUserObj);
-        $this->Viewer_Assign('iSearchInOneBlogSelected', $this->iSearchInOneBlogSelected);
-        $this->Viewer_Assign('iFavoriteUserId', (bool)$this->iFavoriteUserId);
+        $this->Viewer()->Assign('aReq', $aReq);
+        $this->Viewer()->Assign('aRes', $aRes);
+        $this->Viewer()->Assign('bIsResults', $this->iResultCount);
+        $this->Viewer()->Assign('aOpenCloseBlogsForCurrentUserObj', $this->aAccessibleOpenCloseBlogsForCurrentUserObj);
+        $this->Viewer()->Assign('iSearchInOneBlogSelected', $this->iSearchInOneBlogSelected);
+        $this->Viewer()->Assign('iFavoriteUserId', (bool)$this->iFavoriteUserId);
     }
 
     // ---

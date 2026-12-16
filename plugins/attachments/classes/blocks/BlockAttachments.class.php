@@ -16,6 +16,6 @@ class PluginAttachments_BlockAttachments extends Block
             $aFiles = $oTopic->getAttachments();
         }
 
-        $this->Viewer_Assign('aFiles', $aFiles);
+        $this->Viewer()->Assign('aFiles', $aFiles);
     }
 }

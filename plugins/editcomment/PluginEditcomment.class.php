@@ -55,8 +55,8 @@ class PluginEditcomment extends Plugin
      */
     public function Init()
     {
-        $this->Viewer_AppendScript($this->GetTemplateFilePath(__CLASS__, 'js/comments.js'));
-        $this->Viewer_AppendStyle($this->GetTemplateFilePath(__CLASS__, 'css/style.css'));
+        $this->Viewer()->AppendScript($this->GetTemplateFilePath(__CLASS__, 'js/comments.js'));
+        $this->Viewer()->AppendStyle($this->GetTemplateFilePath(__CLASS__, 'css/style.css'));
         if (Config::Get('plugin.editcomment.max_history_depth') < 0)
             Config::Set('plugin.editcomment.max_history_depth', 0);
     }

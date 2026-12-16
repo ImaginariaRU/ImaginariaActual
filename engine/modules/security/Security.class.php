@@ -89,7 +89,7 @@ class ModuleSecurity extends Module
     public function SetSessionKey()
     {
         $sCode = $this->GenerateSessionKey();
-        $this->Viewer_Assign('LIVESTREET_SECURITY_KEY', $sCode);
+        $this->Viewer()->Assign('LIVESTREET_SECURITY_KEY', $sCode);
 
         return $sCode;
     }

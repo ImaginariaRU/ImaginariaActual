@@ -56,7 +56,7 @@ class ActionRegistration extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle(Lang::get('registration'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('registration'));
     }
 
     /**
@@ -104,7 +104,7 @@ class ActionRegistration extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Создаем объект пользователя и устанавливаем сценарий валидации
          */
@@ -158,7 +158,7 @@ class ActionRegistration extends Action
             /**
              * Получаем ошибки
              */
-            $this->Viewer_AssignAjax('aErrors', $oUser->_getValidateErrors());
+            $this->Viewer()->AssignAjax('aErrors', $oUser->_getValidateErrors());
         }
     }
 
@@ -170,7 +170,7 @@ class ActionRegistration extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Создаем объект пользователя и устанавливаем сценарий валидации
          */
@@ -230,7 +230,7 @@ class ActionRegistration extends Action
                      * Отправляем на мыло письмо о подтверждении регистрации
                      */
                     $this->Notify_SendRegistrationActivate($oUser, getRequestStr('password'));
-                    $this->Viewer_AssignAjax('sUrlRedirect', Router::GetPath('registration') . 'confirm/');
+                    $this->Viewer()->AssignAjax('sUrlRedirect', Router::GetPath('registration') . 'confirm/');
                 } else {
                     $this->Notify_SendRegistration($oUser, getRequestStr('password'));
                     $oUser = $this->User_GetUserById($oUser->getId());
@@ -246,7 +246,7 @@ class ActionRegistration extends Action
                     if (getRequestStr('return-path')) {
                         $sUrl = getRequestStr('return-path');
                     }
-                    $this->Viewer_AssignAjax('sUrlRedirect', $sUrl ? $sUrl : Config::Get('path.root.web'));
+                    $this->Viewer()->AssignAjax('sUrlRedirect', $sUrl ? $sUrl : Config::Get('path.root.web'));
                     $this->Message_AddNoticeSingle(Lang::get('registration_ok'));
                 }
             } else {
@@ -257,7 +257,7 @@ class ActionRegistration extends Action
             /**
              * Получаем ошибки
              */
-            $this->Viewer_AssignAjax('aErrors', $oUser->_getValidateErrors());
+            $this->Viewer()->AssignAjax('aErrors', $oUser->_getValidateErrors());
         }
     }
 
@@ -333,7 +333,7 @@ class ActionRegistration extends Action
          */
         if ($this->User_Update($oUser)) {
             $this->DropInviteRegister();
-            $this->Viewer_Assign('bRefreshToHome', true);
+            $this->Viewer()->Assign('bRefreshToHome', true);
             $this->User_Authorization($oUser, false);
             return;
         } else {

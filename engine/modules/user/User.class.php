@@ -712,10 +712,10 @@ class ModuleUser extends Module
     public function Shutdown()
     {
         if ($this->oUserCurrent) {
-            $this->Viewer_Assign('iUserCurrentCountTalkNew', $this->Talk_GetCountTalkNew($this->oUserCurrent->getId()));
-            $this->Viewer_Assign('iUserCurrentCountTopicDraft', $this->Topic_GetCountDraftTopicsByUserId($this->oUserCurrent->getId()));
+            $this->Viewer()->Assign('iUserCurrentCountTalkNew', $this->Talk_GetCountTalkNew($this->oUserCurrent->getId()));
+            $this->Viewer()->Assign('iUserCurrentCountTopicDraft', $this->Topic_GetCountDraftTopicsByUserId($this->oUserCurrent->getId()));
         }
-        $this->Viewer_Assign('oUserCurrent', $this->oUserCurrent);
+        $this->Viewer()->Assign('oUserCurrent', $this->oUserCurrent);
     }
 
     /**

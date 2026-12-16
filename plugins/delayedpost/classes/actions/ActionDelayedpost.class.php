@@ -30,9 +30,9 @@ class PluginDelayedpost_ActionDelayedpost extends ActionPlugin
         $aTopics = $this->PluginDelayedpost_Delayedpost_GetDelayedTopics($this->oUserCurrent->getId());
         $aCollection = $aTopics['collection'];
 
-        $this->Viewer_Assign('aTopics', $aCollection);
-        $this->Viewer_Assign('sMenuItemSelect', 'add_blog');
-        $this->Viewer_Assign('sMenuItemSelectForDP', 'delayed');
+        $this->Viewer()->Assign('aTopics', $aCollection);
+        $this->Viewer()->Assign('sMenuItemSelect', 'add_blog');
+        $this->Viewer()->Assign('sMenuItemSelectForDP', 'delayed');
     }
 
 }

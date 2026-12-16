@@ -28,7 +28,7 @@ class PluginShowvotes extends Plugin
     public function Init()
     {
         if ($this->PluginShowvotes_ModuleVote_IsAllowed()) {
-            $this->Viewer_AppendScript(Plugin::GetTemplatePath(__CLASS__) . "js/poshytip_tooltip.js");
+            $this->Viewer()->AppendScript(Plugin::GetTemplatePath(__CLASS__) . "js/poshytip_tooltip.js");
         }
         return true;
     }

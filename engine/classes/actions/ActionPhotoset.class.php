@@ -59,7 +59,7 @@ class ActionPhotoset extends Action
          */
         $this->oUserCurrent = $this->User_GetUserCurrent();
         $this->SetDefaultEvent('add');
-        $this->Viewer_AddHtmlTitle(Lang::get('topic_photoset_title'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('topic_photoset_title'));
         /**
          * Загружаем в шаблон JS текстовки
          */
@@ -75,9 +75,9 @@ class ActionPhotoset extends Action
      */
     public function EventShutdown()
     {
-        $this->Viewer_Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
-        $this->Viewer_Assign('sMenuItemSelect', $this->sMenuItemSelect);
-        $this->Viewer_Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
+        $this->Viewer()->Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
+        $this->Viewer()->Assign('sMenuItemSelect', $this->sMenuItemSelect);
+        $this->Viewer()->Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
     }
 
 
@@ -109,7 +109,7 @@ class ActionPhotoset extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Существует ли топик
          */
@@ -130,9 +130,9 @@ class ActionPhotoset extends Action
             foreach ($aPhotos as $oPhoto) {
                 $aResult[] = array('id' => $oPhoto->getId(), 'path_thumb' => $oPhoto->getWebPath('50crop'), 'path' => $oPhoto->getWebPath(), 'description' => $oPhoto->getDescription());
             }
-            $this->Viewer_AssignAjax('photos', $aResult);
+            $this->Viewer()->AssignAjax('photos', $aResult);
         }
-        $this->Viewer_AssignAjax('bHaveNext', count($aPhotos) == Config::Get('module.topic.photoset.per_page'));
+        $this->Viewer()->AssignAjax('bHaveNext', count($aPhotos) == Config::Get('module.topic.photoset.per_page'));
     }
 
     /**
@@ -144,7 +144,7 @@ class ActionPhotoset extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Проверяем авторизован ли юзер
          */
@@ -197,7 +197,7 @@ class ActionPhotoset extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Проверяем авторизован ли юзер
          */
@@ -235,9 +235,9 @@ class ActionPhotoset extends Action
          * В зависимости от типа загрузчика устанавливается тип ответа
          */
         if (getRequest('is_iframe')) {
-            $this->Viewer_SetResponseAjax('jsonIframe', false);
+            $this->Viewer()->SetResponseAjax('jsonIframe', false);
         } else {
-            $this->Viewer_SetResponseAjax('json');
+            $this->Viewer()->SetResponseAjax('json');
         }
         /**
          * Проверяем авторизован ли юзер
@@ -314,8 +314,8 @@ class ActionPhotoset extends Action
                     $this->Topic_UpdateTopic($oTopic);
                 }
 
-                $this->Viewer_AssignAjax('file', $oPhoto->getWebPath('100crop'));
-                $this->Viewer_AssignAjax('id', $oPhoto->getId());
+                $this->Viewer()->AssignAjax('file', $oPhoto->getWebPath('100crop'));
+                $this->Viewer()->AssignAjax('id', $oPhoto->getId());
                 $this->Message_AddNotice(Lang::get('topic_photoset_photo_added'), Lang::get('attention'));
             } else {
                 $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
@@ -364,8 +364,8 @@ class ActionPhotoset extends Action
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aBlogsAllow', $this->Blog_GetBlogsAllowByUser($this->oUserCurrent));
-        $this->Viewer_AddHtmlTitle(Lang::get('topic_photoset_title_edit'));
+        $this->Viewer()->Assign('aBlogsAllow', $this->Blog_GetBlogsAllowByUser($this->oUserCurrent));
+        $this->Viewer()->AddHtmlTitle(Lang::get('topic_photoset_title_edit'));
         /**
          * Устанавливаем шаблон вывода
          */
@@ -396,7 +396,7 @@ class ActionPhotoset extends Action
             $_REQUEST['topic_forbid_comment'] = $oTopic->getForbidComment();
             $_REQUEST['topic_main_photo'] = $oTopic->getPhotosetMainPhotoId();
         }
-        $this->Viewer_Assign('aPhotos', $this->Topic_getPhotosByTopicId($oTopic->getId()));
+        $this->Viewer()->Assign('aPhotos', $this->Topic_getPhotosByTopicId($oTopic->getId()));
     }
 
     /**
@@ -604,8 +604,8 @@ class ActionPhotoset extends Action
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aBlogsAllow', $this->Blog_GetBlogsAllowByUser($this->oUserCurrent));
-        $this->Viewer_AddHtmlTitle(Lang::get('topic_photoset_title_create'));
+        $this->Viewer()->Assign('aBlogsAllow', $this->Blog_GetBlogsAllowByUser($this->oUserCurrent));
+        $this->Viewer()->AddHtmlTitle(Lang::get('topic_photoset_title_create'));
 
         if (!is_numeric(getRequest('topic_id'))) {
             $_REQUEST['topic_id'] = '';
@@ -631,7 +631,7 @@ class ActionPhotoset extends Action
                 'httponly' => false,
                 'samesite' => 'Lax',
             ]);
-            $this->Viewer_Assign('aPhotos', $this->Topic_getPhotosByTargetTmp($_COOKIE['ls_photoset_target_tmp']));
+            $this->Viewer()->Assign('aPhotos', $this->Topic_getPhotosByTargetTmp($_COOKIE['ls_photoset_target_tmp']));
         }
         /**
          * Обрабатываем отправку формы

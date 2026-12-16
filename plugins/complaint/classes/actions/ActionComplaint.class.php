@@ -27,7 +27,7 @@ class PluginComplaint_ActionComplaint extends ActionPlugin
      */
     public function EventAjaxComplaint()
     {
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Пользователь авторизован?
          */
@@ -93,12 +93,12 @@ class PluginComplaint_ActionComplaint extends ActionPlugin
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('plugin.complaint.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('complaint') . 'admin');
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('plugin.complaint.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('complaint') . 'admin');
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aComplaints', $aComplaints);
-        $this->Viewer_Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aComplaints', $aComplaints);
+        $this->Viewer()->Assign('aPaging', $aPaging);
         /**
          * Устанавливаем шаблон вывода
          */

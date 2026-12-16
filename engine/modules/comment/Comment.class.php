@@ -711,7 +711,7 @@ class ModuleComment extends Module
 
         $iMaxIdComment = max($aComments);
         $aCmts = $this->GetCommentsAdditionalData($aComments);
-        $oViewerLocal = $this->Viewer_GetLocalViewer();
+        $oViewerLocal = $this->Viewer()->GetLocalViewer();
         $oViewerLocal->Assign('oUserCurrent', $this->User_GetUserCurrent());
         $oViewerLocal->Assign('bOneComment', true);
         if ($sTargetType != 'topic') {

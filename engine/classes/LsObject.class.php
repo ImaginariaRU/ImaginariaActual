@@ -24,5 +24,14 @@
 #[AllowDynamicProperties]
 abstract class LsObject
 {
-
+    /**
+     * Явный аксессор модуля Viewer.
+     * Замена магическому вызову $this->Viewer()->Method().
+     *
+     * @return ModuleViewer
+     */
+    protected function Viewer(): ModuleViewer
+    {
+        return Engine::getInstance()->GetModuleObject('Viewer');
+    }
 }

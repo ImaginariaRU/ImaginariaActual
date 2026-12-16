@@ -39,7 +39,7 @@ class BlockTagsCountry extends Block
         /**
          * Выводим в шаблон
          */
-        $this->Viewer_Assign("aCountryList", $aCountries);
+        $this->Viewer()->Assign("aCountryList", $aCountries);
     }
 }
 

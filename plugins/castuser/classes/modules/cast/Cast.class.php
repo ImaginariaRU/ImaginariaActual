@@ -57,7 +57,7 @@ class PluginCastuser_ModuleCast extends Module
     		
     		$this->oUserCurrent = $this->User_GetUserCurrent();    		
     		
-    		$oViewerLocal = $this->Viewer_GetLocalViewer();
+    		$oViewerLocal = $this->Viewer()->GetLocalViewer();
 			$oViewerLocal->Assign('oUser', $this->oUserCurrent);
 			$oViewerLocal->Assign('oTarget', $oTarget);
 			$oViewerLocal->Assign('oParentTarget', $oParentTarget);

@@ -1,3 +1,12 @@
+imaginaria (2.2.0) stable; urgency=medium
+
+  * [+] LsObject::Viewer() — явный аксессор модуля Viewer (ModuleViewer)
+  * [*] 976 магических вызовов $this->Viewer_Method() заменены на $this->Viewer()->Method() в 123 файлах
+  * [*] 2 вызова Engine::getInstance()->Viewer_* в Smarty-плагинах переведены на GetModuleObject('Viewer')
+  * [*] magic Viewer: 976 → 0
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Wed, 16 Dec 2026 18:24:54 +0300
+
 imaginaria (2.1.1) stable; urgency=medium
 
   * [*] словари плагинов перенесены из templates/language/russian*.php в статические методы GetLangDictionary() классов PluginXxx

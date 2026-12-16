@@ -51,9 +51,9 @@ class ActionStream extends Action
         } else {
             $this->SetDefaultEvent('all');
         }
-        $this->Viewer_Assign('aStreamEventTypes', $this->Stream_getEventTypes());
+        $this->Viewer()->Assign('aStreamEventTypes', $this->Stream_getEventTypes());
 
-        $this->Viewer_Assign('sMenuHeadItemSelect', 'stream');
+        $this->Viewer()->Assign('sMenuHeadItemSelect', 'stream');
         /**
          * Загружаем в шаблон JS текстовки
          */
@@ -71,7 +71,7 @@ class ActionStream extends Action
         /**
          * Загружаем в шаблон необходимые переменные
          */
-        $this->Viewer_Assign('sMenuItemSelect', $this->sMenuItemSelect);
+        $this->Viewer()->Assign('sMenuItemSelect', $this->sMenuItemSelect);
     }
 
     /**
@@ -103,16 +103,16 @@ class ActionStream extends Action
         if (!$this->oUserCurrent) {
             parent::EventNotFound();
         }
-        $this->Viewer_AddBlock('right', 'streamConfig');
+        $this->Viewer()->AddBlock('right', 'streamConfig');
         /**
          * Читаем события
          */
         $aEvents = $this->Stream_Read();
-        $this->Viewer_Assign('bDisableGetMoreButton', $this->Stream_GetCountByReaderId($this->oUserCurrent->getId()) < Config::Get('module.stream.count_default'));
-        $this->Viewer_Assign('aStreamEvents', $aEvents);
+        $this->Viewer()->Assign('bDisableGetMoreButton', $this->Stream_GetCountByReaderId($this->oUserCurrent->getId()) < Config::Get('module.stream.count_default'));
+        $this->Viewer()->Assign('aStreamEvents', $aEvents);
         if (count($aEvents)) {
             $oEvenLast = end($aEvents);
-            $this->Viewer_Assign('iStreamLastId', $oEvenLast->getId());
+            $this->Viewer()->Assign('iStreamLastId', $oEvenLast->getId());
         }
     }
 
@@ -127,11 +127,11 @@ class ActionStream extends Action
          * Читаем события
          */
         $aEvents = $this->Stream_ReadAll();
-        $this->Viewer_Assign('bDisableGetMoreButton', $this->Stream_GetCountAll() < Config::Get('module.stream.count_default'));
-        $this->Viewer_Assign('aStreamEvents', $aEvents);
+        $this->Viewer()->Assign('bDisableGetMoreButton', $this->Stream_GetCountAll() < Config::Get('module.stream.count_default'));
+        $this->Viewer()->Assign('aStreamEvents', $aEvents);
         if (count($aEvents)) {
             $oEvenLast = end($aEvents);
-            $this->Viewer_Assign('iStreamLastId', $oEvenLast->getId());
+            $this->Viewer()->Assign('iStreamLastId', $oEvenLast->getId());
         }
     }
 
@@ -144,7 +144,7 @@ class ActionStream extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Пользователь авторизован?
          */
@@ -170,7 +170,7 @@ class ActionStream extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Пользователь авторизован?
          */
@@ -190,18 +190,18 @@ class ActionStream extends Action
          */
         $aEvents = $this->Stream_Read(null, $iFromId);
 
-        $oViewer = $this->Viewer_GetLocalViewer();
+        $oViewer = $this->Viewer()->GetLocalViewer();
         $oViewer->Assign('aStreamEvents', $aEvents);
         $oViewer->Assign('sDateLast', getRequestStr('date_last'));
         if (count($aEvents)) {
             $oEvenLast = end($aEvents);
-            $this->Viewer_AssignAjax('iStreamLastId', $oEvenLast->getId());
+            $this->Viewer()->AssignAjax('iStreamLastId', $oEvenLast->getId());
         }
         /**
          * Возвращаем данные в ajax ответе
          */
-        $this->Viewer_AssignAjax('result', $oViewer->Fetch('actions/ActionStream/events.tpl'));
-        $this->Viewer_AssignAjax('events_count', count($aEvents));
+        $this->Viewer()->AssignAjax('result', $oViewer->Fetch('actions/ActionStream/events.tpl'));
+        $this->Viewer()->AssignAjax('events_count', count($aEvents));
     }
 
     /**
@@ -213,7 +213,7 @@ class ActionStream extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Пользователь авторизован?
          */
@@ -233,18 +233,18 @@ class ActionStream extends Action
          */
         $aEvents = $this->Stream_ReadAll(null, $iFromId);
 
-        $oViewer = $this->Viewer_GetLocalViewer();
+        $oViewer = $this->Viewer()->GetLocalViewer();
         $oViewer->Assign('aStreamEvents', $aEvents);
         $oViewer->Assign('sDateLast', getRequestStr('date_last'));
         if (count($aEvents)) {
             $oEvenLast = end($aEvents);
-            $this->Viewer_AssignAjax('iStreamLastId', $oEvenLast->getId());
+            $this->Viewer()->AssignAjax('iStreamLastId', $oEvenLast->getId());
         }
         /**
          * Возвращаем данные в ajax ответе
          */
-        $this->Viewer_AssignAjax('result', $oViewer->Fetch('actions/ActionStream/events.tpl'));
-        $this->Viewer_AssignAjax('events_count', count($aEvents));
+        $this->Viewer()->AssignAjax('result', $oViewer->Fetch('actions/ActionStream/events.tpl'));
+        $this->Viewer()->AssignAjax('events_count', count($aEvents));
     }
 
     /**
@@ -256,7 +256,7 @@ class ActionStream extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Пользователь авторизован?
          */
@@ -280,18 +280,18 @@ class ActionStream extends Action
          */
         $aEvents = $this->Stream_ReadByUserId($oUser->getId(), null, $iFromId);
 
-        $oViewer = $this->Viewer_GetLocalViewer();
+        $oViewer = $this->Viewer()->GetLocalViewer();
         $oViewer->Assign('aStreamEvents', $aEvents);
         $oViewer->Assign('sDateLast', getRequestStr('date_last'));
         if (count($aEvents)) {
             $oEvenLast = end($aEvents);
-            $this->Viewer_AssignAjax('iStreamLastId', $oEvenLast->getId());
+            $this->Viewer()->AssignAjax('iStreamLastId', $oEvenLast->getId());
         }
         /**
          * Возвращаем данные в ajax ответе
          */
-        $this->Viewer_AssignAjax('result', $oViewer->Fetch('actions/ActionStream/events.tpl'));
-        $this->Viewer_AssignAjax('events_count', count($aEvents));
+        $this->Viewer()->AssignAjax('result', $oViewer->Fetch('actions/ActionStream/events.tpl'));
+        $this->Viewer()->AssignAjax('events_count', count($aEvents));
     }
 
     /**
@@ -303,7 +303,7 @@ class ActionStream extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Пользователь авторизован?
          */
@@ -336,7 +336,7 @@ class ActionStream extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Пользователь авторизован?
          */
@@ -363,10 +363,10 @@ class ActionStream extends Action
          * Подписываем на пользователя
          */
         $this->Stream_subscribeUser($this->oUserCurrent->getId(), $oUser->getId());
-        $this->Viewer_AssignAjax('uid', $oUser->getId());
-        $this->Viewer_AssignAjax('user_login', $oUser->getLogin());
-        $this->Viewer_AssignAjax('user_web_path', $oUser->getUserWebPath());
-        $this->Viewer_AssignAjax('user_avatar_48', $oUser->getProfileAvatarPath(48));
+        $this->Viewer()->AssignAjax('uid', $oUser->getId());
+        $this->Viewer()->AssignAjax('user_login', $oUser->getLogin());
+        $this->Viewer()->AssignAjax('user_web_path', $oUser->getUserWebPath());
+        $this->Viewer()->AssignAjax('user_avatar_48', $oUser->getProfileAvatarPath(48));
         $this->Message_AddNotice(Lang::get('userfeed_subscribes_updated'), Lang::get('attention'));
     }
 
@@ -379,7 +379,7 @@ class ActionStream extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Пользователь авторизован?
          */

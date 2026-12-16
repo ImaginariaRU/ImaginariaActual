@@ -43,8 +43,8 @@ class PluginAttachments_HookAttachments extends Hook
     public function AddStylesAndJS()
     {
         $sTemplateWebPath = Plugin::GetTemplateWebPath(__CLASS__);
-        $this->Viewer_AppendStyle($sTemplateWebPath . 'css/style.css');
-        $this->Viewer_AppendScript($sTemplateWebPath . 'js/init.js');
+        $this->Viewer()->AppendStyle($sTemplateWebPath . 'css/style.css');
+        $this->Viewer()->AppendScript($sTemplateWebPath . 'js/init.js');
     }
 
     /**
@@ -52,7 +52,7 @@ class PluginAttachments_HookAttachments extends Hook
      */
     public function TopicBegin()
     {
-        return $this->Viewer_Fetch(Plugin::GetTemplatePath(__CLASS__) . 'topic_begin.tpl');
+        return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'topic_begin.tpl');
     }
 
     /**
@@ -61,8 +61,8 @@ class PluginAttachments_HookAttachments extends Hook
      */
     public function TopicShowGenInfo($aVars)
     {
-        $this->Viewer_Assign('oTopic', $aVars ['topic']);
-        return $this->Viewer_Fetch(Plugin::GetTemplatePath(__CLASS__) . 'topic_gen_info.tpl');
+        $this->Viewer()->Assign('oTopic', $aVars ['topic']);
+        return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'topic_gen_info.tpl');
     }
 
     /**
@@ -71,8 +71,8 @@ class PluginAttachments_HookAttachments extends Hook
      */
     public function TopicShowFullInfo($aVars)
     {
-        $this->Viewer_Assign('oTopic', $aVars ['topic']);
-        return $this->Viewer_Fetch(Plugin::GetTemplatePath(__CLASS__) . 'topic_info_file_list.tpl');
+        $this->Viewer()->Assign('oTopic', $aVars ['topic']);
+        return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'topic_info_file_list.tpl');
     }
 
     /**
@@ -83,7 +83,7 @@ class PluginAttachments_HookAttachments extends Hook
         $oTopic = $aVars['oTopic'];
         $aFiles = $oTopic->getAttachments();
 
-        $this->Viewer_Assign('aFiles', $aFiles);
+        $this->Viewer()->Assign('aFiles', $aFiles);
     }
 
     /**

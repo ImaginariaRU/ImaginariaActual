@@ -51,8 +51,8 @@ class PluginAceadminpanel_ActionAdmin_Event extends PluginAceadminpanel_Inherit_
         }
         if (!$this->oUserCurrent) $this->oUserCurrent = $this->User_GetUserCurrent();
 
-        $this->Viewer_Assign('ROUTE_PAGE_ADMIN', ROUTE_PAGE_ADMIN);
-        $this->Viewer_Assign('sModuleVersion', $this->PluginAceadminpanel_Admin_getVersion(true));
+        $this->Viewer()->Assign('ROUTE_PAGE_ADMIN', ROUTE_PAGE_ADMIN);
+        $this->Viewer()->Assign('sModuleVersion', $this->PluginAceadminpanel_Admin_getVersion(true));
 
         $this->_InitParams();
         $this->aConfig = array_merge($this->aConfig, HelperPlugin::GetConfig());
@@ -83,9 +83,9 @@ class PluginAceadminpanel_ActionAdmin_Event extends PluginAceadminpanel_Inherit_
 
         $sHtmlTitle = Lang::get('adm_title') . ' v.' . $this->PluginAceadminpanel_Admin_getVersion();
 
-        //$this->Viewer_AddTemplateDir(HelperPlugin::GetTemplatePath(), true);
-        $this->Viewer_AddHtmlTitle($sHtmlTitle);
-        $this->Viewer_Assign('sAdminTitle', 'aceAdminPanel v.' . $this->PluginAceadminpanel_Admin_getVersion());
+        //$this->Viewer()->AddTemplateDir(HelperPlugin::GetTemplatePath(), true);
+        $this->Viewer()->AddHtmlTitle($sHtmlTitle);
+        $this->Viewer()->Assign('sAdminTitle', 'aceAdminPanel v.' . $this->PluginAceadminpanel_Admin_getVersion());
     }
 
     public function EventDenied()
@@ -174,24 +174,24 @@ class PluginAceadminpanel_ActionAdmin_Event extends PluginAceadminpanel_Inherit_
     {
         parent::EventShutdown();
 
-        $this->Viewer_Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
-        $this->Viewer_Assign('sMenuItemSelect', $this->sMenuItemSelect);
-        $this->Viewer_Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
-        $this->Viewer_Assign('sMenuNavItemSelect', $this->sMenuNavItemSelect);
+        $this->Viewer()->Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
+        $this->Viewer()->Assign('sMenuItemSelect', $this->sMenuItemSelect);
+        $this->Viewer()->Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
+        $this->Viewer()->Assign('sMenuNavItemSelect', $this->sMenuNavItemSelect);
 
-        $this->Viewer_Assign('aModConfig', $this->aConfig);
-        $this->Viewer_Assign('DIR_PLUGIN_SKIN', Plugin::GetTemplatePath($this->sPlugin));
+        $this->Viewer()->Assign('aModConfig', $this->aConfig);
+        $this->Viewer()->Assign('DIR_PLUGIN_SKIN', Plugin::GetTemplatePath($this->sPlugin));
         //$sWebPluginSkin=ACE::Path2Url(Plugin::GetTemplatePath($this->sPlugin));
         $sWebPluginSkin = Config::Get('path.admin.skin') . '/';
-        $this->Viewer_Assign('sWebPluginPath', Config::Get('path.root.web') . '/plugins/' . $this->sPlugin);
-        $this->Viewer_Assign('sWebPluginSkin', $sWebPluginSkin);
+        $this->Viewer()->Assign('sWebPluginPath', Config::Get('path.root.web') . '/plugins/' . $this->sPlugin);
+        $this->Viewer()->Assign('sWebPluginSkin', $sWebPluginSkin);
 
-        $this->Viewer_Assign('sTemplatePath', HelperPlugin::GetTemplatePath());
-        $this->Viewer_Assign('sTemplatePathAction', HelperPlugin::GetTemplateActionPath());
-        $this->Viewer_Assign('aPluginInfo', $this->aPluginInfo);
-        $this->Viewer_Assign('sPageRef', $this->sPageRef);
-        $this->Viewer_Assign('sFormAction', $this->sFormAction);
-        $this->Viewer_Assign('LS_VERSION', LS_VERSION);
+        $this->Viewer()->Assign('sTemplatePath', HelperPlugin::GetTemplatePath());
+        $this->Viewer()->Assign('sTemplatePathAction', HelperPlugin::GetTemplateActionPath());
+        $this->Viewer()->Assign('aPluginInfo', $this->aPluginInfo);
+        $this->Viewer()->Assign('sPageRef', $this->sPageRef);
+        $this->Viewer()->Assign('sFormAction', $this->sFormAction);
+        $this->Viewer()->Assign('LS_VERSION', LS_VERSION);
 
         //$this->Hook_AddExecFunction('template_body_begin', array($this, '_CssUrls'));
     }

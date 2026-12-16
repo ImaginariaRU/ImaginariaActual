@@ -42,7 +42,7 @@ class PluginSktc extends Plugin
     // Инициализация плагина
     public function Init()
     {
-        $this->Viewer_AppendStyle(Plugin::GetTemplatePath(__CLASS__) . "css/style.css"); // Добавление своего CSS
+        $this->Viewer()->AppendStyle(Plugin::GetTemplatePath(__CLASS__) . "css/style.css"); // Добавление своего CSS
     }
 
     /**

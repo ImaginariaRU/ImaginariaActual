@@ -66,7 +66,7 @@ class ActionQuestion extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle(Lang::get('topic_question_title'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('topic_question_title'));
         /**
          * Загружаем в шаблон JS текстовки
          */
@@ -81,9 +81,9 @@ class ActionQuestion extends Action
      */
     public function EventShutdown()
     {
-        $this->Viewer_Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
-        $this->Viewer_Assign('sMenuItemSelect', $this->sMenuItemSelect);
-        $this->Viewer_Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
+        $this->Viewer()->Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
+        $this->Viewer()->Assign('sMenuItemSelect', $this->sMenuItemSelect);
+        $this->Viewer()->Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
     }
 
 
@@ -134,9 +134,9 @@ class ActionQuestion extends Action
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aBlogsAllow', $this->Blog_GetBlogsAllowByUser($this->oUserCurrent));
-        $this->Viewer_Assign('bEditDisabled', $oTopic->getQuestionCountVote() == 0 ? false : true);
-        $this->Viewer_AddHtmlTitle(Lang::get('topic_question_title_edit'));
+        $this->Viewer()->Assign('aBlogsAllow', $this->Blog_GetBlogsAllowByUser($this->oUserCurrent));
+        $this->Viewer()->Assign('bEditDisabled', $oTopic->getQuestionCountVote() == 0 ? false : true);
+        $this->Viewer()->AddHtmlTitle(Lang::get('topic_question_title_edit'));
         /**
          * Устанавливаем шаблон вывода
          */
@@ -385,9 +385,9 @@ class ActionQuestion extends Action
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aBlogsAllow', $this->Blog_GetBlogsAllowByUser($this->oUserCurrent));
-        $this->Viewer_Assign('bEditDisabled', false);
-        $this->Viewer_AddHtmlTitle(Lang::get('topic_question_title_create'));
+        $this->Viewer()->Assign('aBlogsAllow', $this->Blog_GetBlogsAllowByUser($this->oUserCurrent));
+        $this->Viewer()->Assign('bEditDisabled', false);
+        $this->Viewer()->AddHtmlTitle(Lang::get('topic_question_title_create'));
         /**
          * Обрабатываем отправку формы
          */

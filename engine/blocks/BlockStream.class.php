@@ -32,13 +32,13 @@ class BlockStream extends Block
          * Получаем комментарии
          */
         if ($aComments = $this->Comment_GetCommentsOnline('topic', Config::Get('block.stream.row'))) {
-            $oViewer = $this->Viewer_GetLocalViewer();
+            $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('aComments', $aComments);
             /**
              * Формируем результат в виде шаблона и возвращаем
              */
             $sTextResult = $oViewer->Fetch("blocks/block.stream_comment.tpl");
-            $this->Viewer_Assign('sStreamComments', $sTextResult);
+            $this->Viewer()->Assign('sStreamComments', $sTextResult);
         }
     }
 }

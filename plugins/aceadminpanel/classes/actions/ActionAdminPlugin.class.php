@@ -28,8 +28,8 @@ class ActionAdminPlugin extends ActionPlugin
     public function __construct($oEngin, $sAction)
     {
         parent::__construct($oEngin, $sAction);
-        $this->Viewer_Assign('tpl_content', '');
-        $this->Viewer_Assign('tpl_include', '');
+        $this->Viewer()->Assign('tpl_content', '');
+        $this->Viewer()->Assign('tpl_include', '');
         if ($this->User_IsAuthorization())
             $this->oUserCurrent = $this->User_GetUserCurrent();
         if (parent::GetParam(0) == 'ext') {
@@ -112,7 +112,7 @@ class ActionAdminPlugin extends ActionPlugin
         }
         $sTemplate = ACE::LocalPath($sTemplate, ACE::GetPluginsDir());
         //var_dump($s);exit;
-        $this->Viewer_Assign('include_tpl', $sTemplate);
+        $this->Viewer()->Assign('include_tpl', $sTemplate);
     }
 
 

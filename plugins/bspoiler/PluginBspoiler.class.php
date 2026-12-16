@@ -54,8 +54,8 @@ class PluginBspoiler extends Plugin
         $sTemplatesUrl = Plugin::GetTemplatePath('PluginBspoiler');
 
         // Добавление своего CSS и JS
-        $this->Viewer_AppendStyle($sTemplatesUrl . "/css/style.css");
-        $this->Viewer_AppendScript($sTemplatesUrl . "/js/bspoiler.js");
+        $this->Viewer()->AppendStyle($sTemplatesUrl . "/css/style.css");
+        $this->Viewer()->AppendScript($sTemplatesUrl . "/js/bspoiler.js");
     }
 
 }

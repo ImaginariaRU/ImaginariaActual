@@ -33,13 +33,13 @@ class BlockBlogs extends Block
          */
         if ($aResult = $this->Blog_GetBlogsRating(1, Config::Get('block.blogs.row'))) {
             $aBlogs = $aResult['collection'];
-            $oViewer = $this->Viewer_GetLocalViewer();
+            $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('aBlogs', $aBlogs);
             /**
              * Формируем результат в виде шаблона и возвращаем
              */
             $sTextResult = $oViewer->Fetch("blocks/block.blogs_top.tpl");
-            $this->Viewer_Assign('sBlogsTop', $sTextResult);
+            $this->Viewer()->Assign('sBlogsTop', $sTextResult);
         }
     }
 }

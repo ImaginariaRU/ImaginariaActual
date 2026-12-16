@@ -81,8 +81,8 @@ class ActionRss extends Action
          * Формируем ответ
          */
         $this->InitRss();
-        $this->Viewer_Assign('aChannel', $aChannel);
-        $this->Viewer_Assign('aItems', $topics);
+        $this->Viewer()->Assign('aChannel', $aChannel);
+        $this->Viewer()->Assign('aItems', $topics);
         $this->SetTemplateAction('index');
         
     }
@@ -127,8 +127,8 @@ class ActionRss extends Action
          * Формируем ответ
          */
         $this->InitRss();
-        $this->Viewer_Assign('aChannel', $aChannel);
-        $this->Viewer_Assign('aItems', $topics);
+        $this->Viewer()->Assign('aChannel', $aChannel);
+        $this->Viewer()->Assign('aItems', $topics);
         $this->SetTemplateAction('index');
     }
 
@@ -177,8 +177,8 @@ class ActionRss extends Action
          * Формируем ответ
          */
         $this->InitRss();
-        $this->Viewer_Assign('aChannel', $aChannel);
-        $this->Viewer_Assign('aItems', $topics);
+        $this->Viewer()->Assign('aChannel', $aChannel);
+        $this->Viewer()->Assign('aItems', $topics);
         $this->SetTemplateAction('index');
     }
 
@@ -256,8 +256,8 @@ class ActionRss extends Action
          * Формируем ответ
          */
         $this->InitRss();
-        $this->Viewer_Assign('aChannel', $aChannel);
-        $this->Viewer_Assign('aItems', $comments);
+        $this->Viewer()->Assign('aChannel', $aChannel);
+        $this->Viewer()->Assign('aItems', $comments);
         $this->SetTemplateAction('index');
     }
 
@@ -305,8 +305,8 @@ class ActionRss extends Action
          * Формируем ответ
          */
         $this->InitRss();
-        $this->Viewer_Assign('aChannel', $aChannel);
-        $this->Viewer_Assign('aItems', $comments);
+        $this->Viewer()->Assign('aChannel', $aChannel);
+        $this->Viewer()->Assign('aItems', $comments);
         $this->SetTemplateAction('index');
     }
 
@@ -348,8 +348,8 @@ class ActionRss extends Action
          * Формируем ответ
          */
         $this->InitRss();
-        $this->Viewer_Assign('aChannel', $aChannel);
-        $this->Viewer_Assign('aItems', $topics);
+        $this->Viewer()->Assign('aChannel', $aChannel);
+        $this->Viewer()->Assign('aItems', $topics);
         $this->SetTemplateAction('index');
     }
 
@@ -395,8 +395,8 @@ class ActionRss extends Action
          * Формируем ответ
          */
         $this->InitRss();
-        $this->Viewer_Assign('aChannel', $aChannel);
-        $this->Viewer_Assign('aItems', $topics);
+        $this->Viewer()->Assign('aChannel', $aChannel);
+        $this->Viewer()->Assign('aItems', $topics);
         $this->SetTemplateAction('index');
     }
 
@@ -449,8 +449,8 @@ class ActionRss extends Action
          * Формируем ответ
          */
         $this->InitRss();
-        $this->Viewer_Assign('aChannel', $aChannel);
-        $this->Viewer_Assign('aItems', $topics);
+        $this->Viewer()->Assign('aChannel', $aChannel);
+        $this->Viewer()->Assign('aItems', $topics);
         $this->SetTemplateAction('index');
     }
 

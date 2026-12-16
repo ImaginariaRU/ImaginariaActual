@@ -37,7 +37,7 @@ class PluginOnlyupvote extends Plugin
 
     public function Init()
     {
-        $this->Viewer_AppendStyle(Plugin::GetTemplatePath(__CLASS__) . "css/style.css"); // Добавление своего CSS
+        $this->Viewer()->AppendStyle(Plugin::GetTemplatePath(__CLASS__) . "css/style.css"); // Добавление своего CSS
     }
 
     /**

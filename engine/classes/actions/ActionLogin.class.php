@@ -63,7 +63,7 @@ class ActionLogin extends Action
         /**
          * Устанвливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Логин и пароль являются строками?
          */
@@ -96,7 +96,7 @@ class ActionLogin extends Action
                 if (getRequestStr('return-path')) {
                     $sUrl = getRequestStr('return-path');
                 }
-                $this->Viewer_AssignAjax('sUrlRedirect', $sUrl ? $sUrl : Config::Get('path.root.web'));
+                $this->Viewer()->AssignAjax('sUrlRedirect', $sUrl ? $sUrl : Config::Get('path.root.web'));
                 return;
             }
         }
@@ -112,7 +112,7 @@ class ActionLogin extends Action
             Router::Location(Config::Get('path.root.web') . '/');
         }
 
-        $this->Viewer_AddHtmlTitle(Lang::get('reactivation'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('reactivation'));
     }
 
     /**
@@ -120,7 +120,7 @@ class ActionLogin extends Action
      */
     protected function EventAjaxReactivation()
     {
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
 
         if ((func_check(getRequestStr('mail'), 'mail') and $oUser = $this->User_GetUserByMail(getRequestStr('mail')))) {
             if ($oUser->getActivate()) {
@@ -152,7 +152,7 @@ class ActionLogin extends Action
         if ($this->User_GetUserCurrent()) {
             Router::Location(Config::Get('path.root.web') . '/');
         }
-        $this->Viewer_AddHtmlTitle(Lang::get('login'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('login'));
     }
 
     /**
@@ -163,7 +163,7 @@ class ActionLogin extends Action
     {
         $this->Security_ValidateSendForm();
         $this->User_Logout();
-        $this->Viewer_Assign('bRefreshToHome', true);
+        $this->Viewer()->Assign('bRefreshToHome', true);
     }
 
     /**
@@ -174,7 +174,7 @@ class ActionLogin extends Action
         /**
          * Устанвливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Пользователь с таким емайлом существует?
          */
@@ -207,7 +207,7 @@ class ActionLogin extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle(Lang::get('password_reminder'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('password_reminder'));
         /**
          * Проверка кода на восстановление пароля и генерация нового пароля
          */

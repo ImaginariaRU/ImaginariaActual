@@ -40,8 +40,8 @@ class PluginAceadminpanel_ActionAdmin_EventDb extends PluginAceadminpanel_Inheri
         }
         $aJoinedBlogs = $this->PluginAceadminpanel_Admin_GetUnlinkedBlogsForUsers();
         $aCommentsOnlineBlogs = $this->PluginAceadminpanel_Admin_GetUnlinkedBlogsForCommentsOnline();
-        $this->Viewer_Assign('aJoinedBlogs', $aJoinedBlogs);
-        $this->Viewer_Assign('aCommentsOnlineBlogs', $aCommentsOnlineBlogs);
+        $this->Viewer()->Assign('aJoinedBlogs', $aJoinedBlogs);
+        $this->Viewer()->Assign('aCommentsOnlineBlogs', $aCommentsOnlineBlogs);
         $this->_PluginSetTemplate('db_blogs');
     }
 

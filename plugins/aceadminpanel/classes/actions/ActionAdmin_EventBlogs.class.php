@@ -39,7 +39,7 @@ class PluginAceadminpanel_ActionAdmin_EventBlogs extends PluginAceadminpanel_Inh
 
         $iCount = 0;
         $aResult = $this->PluginAceadminpanel_Admin_GetBlogList($iCount, $iPage, $this->aConfig['items_per_page'], $aParams);
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, $this->aConfig['items_per_page'], 4,
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, $this->aConfig['items_per_page'], 4,
             Config::Get('path.root.web') . '/admin/blogs/list' . ($sMode ? '/' . $sMode
                 : ''));
 
@@ -48,12 +48,12 @@ class PluginAceadminpanel_ActionAdmin_EventBlogs extends PluginAceadminpanel_Inh
             $iCount += $aRow['blog_cnt'];
         }
 
-        $this->Viewer_Assign('iBlogsTotal', $iCount);
-        $this->Viewer_Assign('aBlogTypes', $aBlogTypes);
-        $this->Viewer_Assign('aBlogs', $aResult['collection']);
-        $this->Viewer_Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
-        $this->Viewer_Assign('sMode', $sMode);
-        $this->Viewer_Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('iBlogsTotal', $iCount);
+        $this->Viewer()->Assign('aBlogTypes', $aBlogTypes);
+        $this->Viewer()->Assign('aBlogs', $aResult['collection']);
+        $this->Viewer()->Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
+        $this->Viewer()->Assign('sMode', $sMode);
+        $this->Viewer()->Assign('aPaging', $aPaging);
 
     }
 

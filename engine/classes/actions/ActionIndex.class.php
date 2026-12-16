@@ -80,12 +80,12 @@ class ActionIndex extends Action
      */
     public function EventShutdown()
     {
-        $this->Viewer_Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
-        $this->Viewer_Assign('sMenuItemSelect', $this->sMenuItemSelect);
-        $this->Viewer_Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
-        $this->Viewer_Assign('iCountTopicsNew', $this->iCountTopicsNew);
-        $this->Viewer_Assign('iCountTopicsCollectiveNew', $this->iCountTopicsCollectiveNew);
-        $this->Viewer_Assign('iCountTopicsPersonalNew', $this->iCountTopicsPersonalNew);
+        $this->Viewer()->Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
+        $this->Viewer()->Assign('sMenuItemSelect', $this->sMenuItemSelect);
+        $this->Viewer()->Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
+        $this->Viewer()->Assign('iCountTopicsNew', $this->iCountTopicsNew);
+        $this->Viewer()->Assign('iCountTopicsCollectiveNew', $this->iCountTopicsCollectiveNew);
+        $this->Viewer()->Assign('iCountTopicsPersonalNew', $this->iCountTopicsPersonalNew);
     }
 
 
@@ -125,7 +125,7 @@ class ActionIndex extends Action
          */
         $iPage = $this->GetParamEventMatch(0, 2) ? $this->GetParamEventMatch(0, 2) : 1;
         if ($iPage == 1 and !getRequest('period')) {
-            $this->Viewer_SetHtmlCanonical(Router::GetPath('index') . 'top/');
+            $this->Viewer()->SetHtmlCanonical(Router::GetPath('index') . 'top/');
         }
         /**
          * Получаем список топиков
@@ -146,14 +146,14 @@ class ActionIndex extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('index') . 'top', array('period' => $sPeriod));
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('index') . 'top', array('period' => $sPeriod));
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aTopics', $aTopics);
-        $this->Viewer_Assign('aPaging', $aPaging);
-        $this->Viewer_Assign('sPeriodSelectCurrent', $sPeriod);
-        $this->Viewer_Assign('sPeriodSelectRoot', Router::GetPath('index') . 'top/');
+        $this->Viewer()->Assign('aTopics', $aTopics);
+        $this->Viewer()->Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('sPeriodSelectCurrent', $sPeriod);
+        $this->Viewer()->Assign('sPeriodSelectRoot', Router::GetPath('index') . 'top/');
         /**
          * Устанавливаем шаблон вывода
          */
@@ -178,7 +178,7 @@ class ActionIndex extends Action
          */
         $iPage = $this->GetParamEventMatch(0, 2) ? $this->GetParamEventMatch(0, 2) : 1;
         if ($iPage == 1 and !getRequest('period')) {
-            $this->Viewer_SetHtmlCanonical(Router::GetPath('index') . 'discussed/');
+            $this->Viewer()->SetHtmlCanonical(Router::GetPath('index') . 'discussed/');
         }
         /**
          * Получаем список топиков
@@ -199,14 +199,14 @@ class ActionIndex extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('index') . 'discussed', array('period' => $sPeriod));
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('index') . 'discussed', array('period' => $sPeriod));
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aTopics', $aTopics);
-        $this->Viewer_Assign('aPaging', $aPaging);
-        $this->Viewer_Assign('sPeriodSelectCurrent', $sPeriod);
-        $this->Viewer_Assign('sPeriodSelectRoot', Router::GetPath('index') . 'discussed/');
+        $this->Viewer()->Assign('aTopics', $aTopics);
+        $this->Viewer()->Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('sPeriodSelectCurrent', $sPeriod);
+        $this->Viewer()->Assign('sPeriodSelectRoot', Router::GetPath('index') . 'discussed/');
         /**
          * Устанавливаем шаблон вывода
          */
@@ -218,7 +218,7 @@ class ActionIndex extends Action
      */
     protected function EventNew()
     {
-        $this->Viewer_SetHtmlRssAlternate(Router::GetPath('rss') . 'new/', Config::Get('view.name'));
+        $this->Viewer()->SetHtmlRssAlternate(Router::GetPath('rss') . 'new/', Config::Get('view.name'));
         /**
          * Меню
          */
@@ -239,12 +239,12 @@ class ActionIndex extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('index') . 'new');
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('index') . 'new');
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aTopics', $aTopics);
-        $this->Viewer_Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aTopics', $aTopics);
+        $this->Viewer()->Assign('aPaging', $aPaging);
         /**
          * Устанавливаем шаблон вывода
          */
@@ -256,7 +256,7 @@ class ActionIndex extends Action
      */
     protected function EventNewAll()
     {
-        $this->Viewer_SetHtmlRssAlternate(Router::GetPath('rss') . 'new/', Config::Get('view.name'));
+        $this->Viewer()->SetHtmlRssAlternate(Router::GetPath('rss') . 'new/', Config::Get('view.name'));
         /**
          * Меню
          */
@@ -277,12 +277,12 @@ class ActionIndex extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('index') . 'newall');
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('index') . 'newall');
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aTopics', $aTopics);
-        $this->Viewer_Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aTopics', $aTopics);
+        $this->Viewer()->Assign('aPaging', $aPaging);
         /**
          * Устанавливаем шаблон вывода
          */
@@ -295,7 +295,7 @@ class ActionIndex extends Action
      */
     protected function EventIndex()
     {
-        $this->Viewer_SetHtmlRssAlternate(Router::GetPath('rss') . 'index/', Config::Get('view.name'));
+        $this->Viewer()->SetHtmlRssAlternate(Router::GetPath('rss') . 'index/', Config::Get('view.name'));
         /**
          * Меню
          */
@@ -308,7 +308,7 @@ class ActionIndex extends Action
          * Устанавливаем основной URL для поисковиков
          */
         if ($iPage == 1) {
-            $this->Viewer_SetHtmlCanonical(Config::Get('path.root.web') . '/');
+            $this->Viewer()->SetHtmlCanonical(Config::Get('path.root.web') . '/');
         }
         /**
          * Получаем список топиков
@@ -322,12 +322,12 @@ class ActionIndex extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('index'));
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('index'));
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aTopics', $aTopics);
-        $this->Viewer_Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aTopics', $aTopics);
+        $this->Viewer()->Assign('aPaging', $aPaging);
         /**
          * Устанавливаем шаблон вывода
          */

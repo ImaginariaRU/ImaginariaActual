@@ -47,7 +47,7 @@ class ActionTag extends Action
         /**
          * Загружаем в шаблон необходимые переменные
          */
-        $this->Viewer_Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
+        $this->Viewer()->Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
     }
 
 
@@ -90,16 +90,16 @@ class ActionTag extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('tag') . htmlspecialchars($sTag));
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('tag') . htmlspecialchars($sTag));
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aPaging', $aPaging);
-        $this->Viewer_Assign('aTopics', $aTopics);
-        $this->Viewer_Assign('sTag', $sTag);
-        $this->Viewer_AddHtmlTitle(Lang::get('tag_title'));
-        $this->Viewer_AddHtmlTitle($sTag);
-        $this->Viewer_SetHtmlRssAlternate(Router::GetPath('rss') . 'tag/' . $sTag . '/', $sTag);
+        $this->Viewer()->Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aTopics', $aTopics);
+        $this->Viewer()->Assign('sTag', $sTag);
+        $this->Viewer()->AddHtmlTitle(Lang::get('tag_title'));
+        $this->Viewer()->AddHtmlTitle($sTag);
+        $this->Viewer()->SetHtmlRssAlternate(Router::GetPath('rss') . 'tag/' . $sTag . '/', $sTag);
         /**
          * Устанавливаем шаблон вывода
          */

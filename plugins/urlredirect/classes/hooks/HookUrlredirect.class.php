@@ -35,7 +35,7 @@ class PluginUrlredirect_HookUrlredirect extends Hook
         if (!Config::Get('plugin.urlredirect.Highlight_External_Links')) return false;
 
         $sTemplateWebPath = Plugin::GetTemplateWebPath(__CLASS__);
-        $this->Viewer_AppendStyle($sTemplateWebPath . 'css/style.css');
+        $this->Viewer()->AppendStyle($sTemplateWebPath . 'css/style.css');
     }
 
 }

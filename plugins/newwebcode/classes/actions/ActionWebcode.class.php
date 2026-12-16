@@ -33,7 +33,7 @@ class PluginNewwebcode_ActionWebcode extends ActionPlugin
                     }
                 }
             }
-            $this->Viewer_Assign('aEntities', $aEntities);
+            $this->Viewer()->Assign('aEntities', $aEntities);
             $this->setDefaultEvent('default');
         }
     }
@@ -51,6 +51,6 @@ class PluginNewwebcode_ActionWebcode extends ActionPlugin
 
     public function EventShutdown()
     {
-        $this->Viewer_Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
+        $this->Viewer()->Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
     }
 }

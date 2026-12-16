@@ -443,7 +443,7 @@ class ModuleViewer extends Module
      * @param string $sGroup Группа блоков
      * @param array $aBlocks Список названий блоков с параметрами
      * <pre>
-     * $this->Viewer_AddBlocks('right',array('tags',array('block'=>'stream','priority'=>100)));
+     * $this->Viewer()->AddBlocks('right',array('tags',array('block'=>'stream','priority'=>100)));
      * </pre>
      * @param bool $ClearBlocks Очищать или нет перед добавлением блоки в данной группе
      */

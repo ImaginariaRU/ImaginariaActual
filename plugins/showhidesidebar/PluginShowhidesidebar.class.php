@@ -34,7 +34,7 @@ class PluginShowhidesidebar extends Plugin
 
     public function Init()
     {
-        $this->Viewer_AppendStyle(Plugin::GetTemplateWebPath('showhidesidebar') . 'css/style.css');
+        $this->Viewer()->AppendStyle(Plugin::GetTemplateWebPath('showhidesidebar') . 'css/style.css');
 
         /**
          * Раньше это подключалось так:
@@ -47,7 +47,7 @@ class PluginShowhidesidebar extends Plugin
          *
          * https://jqueryui.com/download/
          */
-        $this->Viewer_AppendScript(Plugin::GetTemplatePath(__CLASS__) . 'js/jquery-ui.min.v1.8.24.js'); // работает
+        $this->Viewer()->AppendScript(Plugin::GetTemplatePath(__CLASS__) . 'js/jquery-ui.min.v1.8.24.js'); // работает
     }
 
 

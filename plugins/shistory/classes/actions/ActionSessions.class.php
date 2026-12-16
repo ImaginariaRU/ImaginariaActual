@@ -15,21 +15,21 @@ class PluginSHistory_ActionSessions extends ActionSettings
             return Router::Action('error');
         }
         $this->oUserCurrent = $this->User_GetUserCurrent();
-        $this->Viewer_Assign('sTemplateWebPathPlugin', Plugin::GetTemplateWebPath(__CLASS__));
+        $this->Viewer()->Assign('sTemplateWebPathPlugin', Plugin::GetTemplateWebPath(__CLASS__));
         $this->SetDefaultEvent('index');
     }
 
     function EventIndex()
     {
-        $this->Viewer_AddHtmlTitle('История сессий');
+        $this->Viewer()->AddHtmlTitle('История сессий');
 
         $userBrowser = $this->PluginSHistory_Sessions_getUserBrowser();
         $userOs = $this->PluginSHistory_Sessions_getUserOs();
 
         $gTest = '';
-        $this->Viewer_Assign('gTest', $gTest);
+        $this->Viewer()->Assign('gTest', $gTest);
 
-        $this->Viewer_Assign('aHistoryRows', $this->PluginSHistory_Sessions_getSessionsRows($this->oUserCurrent->getId()));
+        $this->Viewer()->Assign('aHistoryRows', $this->PluginSHistory_Sessions_getSessionsRows($this->oUserCurrent->getId()));
     }
 
     protected function RegisterEvent()

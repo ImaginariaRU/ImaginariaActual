@@ -325,7 +325,7 @@ class ModulePlugin extends Module
                     /**
                      * Очищаем компиленые шаблоны от Smarty
                      */
-                    $oSmarty = $this->Viewer_GetSmartyObject();
+                    $oSmarty = $this->Viewer()->GetSmartyObject();
                     $oSmarty->clearCompiledTemplate();
                 }
                 return $bResult;

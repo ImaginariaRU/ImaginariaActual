@@ -44,18 +44,18 @@ class HookStatisticsPerformance extends Hook
          */
         $iTimeInit = $oEngine->GetTimeInit();
         $iTimeFull = round(microtime(true) - $iTimeInit, 3);
-        $this->Viewer_Assign('iTimeFullPerformance', $iTimeFull);
+        $this->Viewer()->Assign('iTimeFullPerformance', $iTimeFull);
         /**
          * Получаем статистику по кешу и БД
          */
         $aStats = $oEngine->getStats();
         $aStats['cache']['time'] = round($aStats['cache']['time'], 5);
-        $this->Viewer_Assign('aStatsPerformance', $aStats);
-        $this->Viewer_Assign('bIsShowStatsPerformance', Router::GetIsShowStats());
+        $this->Viewer()->Assign('aStatsPerformance', $aStats);
+        $this->Viewer()->Assign('bIsShowStatsPerformance', Router::GetIsShowStats());
         /**
          * В ответ рендерим шаблон статистики
          */
-        return $this->Viewer_Fetch('statistics_performance.tpl');
+        return $this->Viewer()->Fetch('statistics_performance.tpl');
     }
 }
 

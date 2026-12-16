@@ -45,7 +45,7 @@ class ActionUserfeed extends Action
         }
         $this->SetDefaultEvent('index');
 
-        $this->Viewer_Assign('sMenuItemSelect', 'feed');
+        $this->Viewer()->Assign('sMenuItemSelect', 'feed');
     }
 
     /**
@@ -63,9 +63,9 @@ class ActionUserfeed extends Action
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('iCountTopicsCollectiveNew', $iCountTopicsCollectiveNew);
-        $this->Viewer_Assign('iCountTopicsPersonalNew', $iCountTopicsPersonalNew);
-        $this->Viewer_Assign('iCountTopicsNew', $iCountTopicsNew);
+        $this->Viewer()->Assign('iCountTopicsCollectiveNew', $iCountTopicsCollectiveNew);
+        $this->Viewer()->Assign('iCountTopicsPersonalNew', $iCountTopicsPersonalNew);
+        $this->Viewer()->Assign('iCountTopicsNew', $iCountTopicsNew);
     }
 
     /**
@@ -95,14 +95,14 @@ class ActionUserfeed extends Action
          * Вызов хуков
          */
         $this->Hook_Run('topics_list_show', array('aTopics' => $aTopics));
-        $this->Viewer_Assign('aTopics', $aTopics);
+        $this->Viewer()->Assign('aTopics', $aTopics);
         if (count($aTopics)) {
-            $this->Viewer_Assign('iUserfeedLastId', end($aTopics)->getId());
+            $this->Viewer()->Assign('iUserfeedLastId', end($aTopics)->getId());
         }
         if (count($aTopics) < Config::Get('module.userfeed.count_default')) {
-            $this->Viewer_Assign('bDisableGetMoreButton', true);
+            $this->Viewer()->Assign('bDisableGetMoreButton', true);
         } else {
-            $this->Viewer_Assign('bDisableGetMoreButton', false);
+            $this->Viewer()->Assign('bDisableGetMoreButton', false);
         }
         $this->SetTemplateAction('list');
     }
@@ -116,7 +116,7 @@ class ActionUserfeed extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Проверяем последний просмотренный ID топика
          */
@@ -136,13 +136,13 @@ class ActionUserfeed extends Action
         /**
          * Загружаем данные в ajax ответ
          */
-        $oViewer = $this->Viewer_GetLocalViewer();
+        $oViewer = $this->Viewer()->GetLocalViewer();
         $oViewer->Assign('aTopics', $aTopics);
-        $this->Viewer_AssignAjax('result', $oViewer->Fetch('topic_list.tpl'));
-        $this->Viewer_AssignAjax('topics_count', count($aTopics));
+        $this->Viewer()->AssignAjax('result', $oViewer->Fetch('topic_list.tpl'));
+        $this->Viewer()->AssignAjax('topics_count', count($aTopics));
 
         if (count($aTopics)) {
-            $this->Viewer_AssignAjax('iUserfeedLastId', end($aTopics)->getId());
+            $this->Viewer()->AssignAjax('iUserfeedLastId', end($aTopics)->getId());
         }
     }
 
@@ -155,7 +155,7 @@ class ActionUserfeed extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Проверяем наличие ID блога или пользователя
          */
@@ -212,7 +212,7 @@ class ActionUserfeed extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Передан ли логин
          */
@@ -242,12 +242,12 @@ class ActionUserfeed extends Action
         /**
          * Загружаем данные ajax ответ
          */
-        $this->Viewer_AssignAjax('uid', $oUser->getId());
-        $this->Viewer_AssignAjax('user_login', $oUser->getLogin());
-        $this->Viewer_AssignAjax('user_web_path', $oUser->getUserWebPath());
-        $this->Viewer_AssignAjax('user_avatar_48', $oUser->getProfileAvatarPath(48));
-        $this->Viewer_AssignAjax('lang_error_msg', Lang::get('userfeed_subscribes_already_subscribed'));
-        $this->Viewer_AssignAjax('lang_error_title', Lang::get('error'));
+        $this->Viewer()->AssignAjax('uid', $oUser->getId());
+        $this->Viewer()->AssignAjax('user_login', $oUser->getLogin());
+        $this->Viewer()->AssignAjax('user_web_path', $oUser->getUserWebPath());
+        $this->Viewer()->AssignAjax('user_avatar_48', $oUser->getProfileAvatarPath(48));
+        $this->Viewer()->AssignAjax('lang_error_msg', Lang::get('userfeed_subscribes_already_subscribed'));
+        $this->Viewer()->AssignAjax('lang_error_title', Lang::get('error'));
         $this->Message_AddNotice(Lang::get('userfeed_subscribes_updated'), Lang::get('attention'));
     }
 
@@ -260,7 +260,7 @@ class ActionUserfeed extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         if (!getRequest('id')) {
             $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
             return;

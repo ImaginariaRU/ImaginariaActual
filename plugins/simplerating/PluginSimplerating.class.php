@@ -53,7 +53,7 @@ class PluginSimplerating extends Plugin
      */
     public function Init()
     {
-        $this->Viewer_AppendStyle(Plugin::GetTemplateWebPath(__CLASS__) . 'css/simplerating.css');
+        $this->Viewer()->AppendStyle(Plugin::GetTemplateWebPath(__CLASS__) . 'css/simplerating.css');
     }
 }
 

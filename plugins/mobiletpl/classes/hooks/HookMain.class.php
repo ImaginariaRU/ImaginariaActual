@@ -46,13 +46,13 @@ class PluginMobiletpl_HookMain extends Hook
         $iCountCommentFavourite = $this->Comment_GetCountCommentsFavouriteByUserId($oUserCurrent->getId());
         $iCountNoteUser = $this->User_GetCountUserNotesByUserId($oUserCurrent->getId());
 
-        $this->Viewer_Assign('iCountWallUserCurrent', $this->Wall_GetCountWall(array('wall_user_id' => $oUserCurrent->getId(), 'pid' => null)));
+        $this->Viewer()->Assign('iCountWallUserCurrent', $this->Wall_GetCountWall(array('wall_user_id' => $oUserCurrent->getId(), 'pid' => null)));
         /**
          * Общее число публикаций и избранного
          */
-        $this->Viewer_Assign('iCountCreatedUserCurrent', $iCountNoteUser + $iCountTopicUser + $iCountCommentUser);
-        $this->Viewer_Assign('iCountFavouriteUserCurrent', $iCountCommentFavourite + $iCountTopicFavourite);
-        $this->Viewer_Assign('iCountFriendsUserCurrent', $this->User_GetCountUsersFriend($oUserCurrent->getId()));
+        $this->Viewer()->Assign('iCountCreatedUserCurrent', $iCountNoteUser + $iCountTopicUser + $iCountCommentUser);
+        $this->Viewer()->Assign('iCountFavouriteUserCurrent', $iCountCommentFavourite + $iCountTopicFavourite);
+        $this->Viewer()->Assign('iCountFriendsUserCurrent', $this->User_GetCountUsersFriend($oUserCurrent->getId()));
     }
 
     /**
@@ -78,7 +78,7 @@ class PluginMobiletpl_HookMain extends Hook
     public function MenuItem()
     {
         if (!$this->PluginMobiletpl_Main_IsMobileTemplate()) {
-            return $this->Viewer_Fetch(Plugin::GetTemplatePath(__CLASS__) . 'inject.navigate-item.tpl');
+            return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'inject.navigate-item.tpl');
         }
     }
 
@@ -90,8 +90,8 @@ class PluginMobiletpl_HookMain extends Hook
              */
             $oUser = $aParams['oUserProfile'];
             $oTopic = $this->PluginMobiletpl_Main_GetTopicLastbyUserId($oUser->getId());
-            $this->Viewer_Assign('oTopicUserProfileLast', $oTopic);
-            return $this->Viewer_Fetch(Plugin::GetTemplatePath(__CLASS__) . 'inject.profile.whois.activity-item.tpl');
+            $this->Viewer()->Assign('oTopicUserProfileLast', $oTopic);
+            return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'inject.profile.whois.activity-item.tpl');
         }
     }
 

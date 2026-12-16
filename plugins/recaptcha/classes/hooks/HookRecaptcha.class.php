@@ -38,14 +38,14 @@ class PluginRecaptcha_HookRecaptcha extends Hook
 
     public function Recaptcha()
     {
-        $this->Viewer_Assign('site_public_key', Config::Get('plugin.recaptcha.public_key'));
-        return $this->Viewer_Fetch(Plugin::GetTemplatePath(__CLASS__) . 'inject.recaptcha.tpl');
+        $this->Viewer()->Assign('site_public_key', Config::Get('plugin.recaptcha.public_key'));
+        return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'inject.recaptcha.tpl');
     }
 
     public function Recaptcha_modal()
     {
-        $this->Viewer_Assign('site_public_key', Config::Get('plugin.recaptcha.public_key'));
+        $this->Viewer()->Assign('site_public_key', Config::Get('plugin.recaptcha.public_key'));
 
-        return $this->Viewer_Fetch(Plugin::GetTemplatePath(__CLASS__) . 'inject.recaptcha_modal.tpl');
+        return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'inject.recaptcha_modal.tpl');
     }
 }

@@ -123,22 +123,22 @@ class ActionBlog extends Action
         /**
          * Загружаем в шаблон необходимые переменные
          */
-        $this->Viewer_Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
-        $this->Viewer_Assign('sMenuItemSelect', $this->sMenuItemSelect);
-        $this->Viewer_Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
-        $this->Viewer_Assign('sMenuSubBlogUrl', $this->sMenuSubBlogUrl);
-        $this->Viewer_Assign('iCountTopicsCollectiveNew', $this->iCountTopicsCollectiveNew);
-        $this->Viewer_Assign('iCountTopicsPersonalNew', $this->iCountTopicsPersonalNew);
-        $this->Viewer_Assign('iCountTopicsBlogNew', $this->iCountTopicsBlogNew);
-        $this->Viewer_Assign('iCountTopicsNew', $this->iCountTopicsNew);
+        $this->Viewer()->Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
+        $this->Viewer()->Assign('sMenuItemSelect', $this->sMenuItemSelect);
+        $this->Viewer()->Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
+        $this->Viewer()->Assign('sMenuSubBlogUrl', $this->sMenuSubBlogUrl);
+        $this->Viewer()->Assign('iCountTopicsCollectiveNew', $this->iCountTopicsCollectiveNew);
+        $this->Viewer()->Assign('iCountTopicsPersonalNew', $this->iCountTopicsPersonalNew);
+        $this->Viewer()->Assign('iCountTopicsBlogNew', $this->iCountTopicsBlogNew);
+        $this->Viewer()->Assign('iCountTopicsNew', $this->iCountTopicsNew);
 
-        $this->Viewer_Assign('BLOG_USER_ROLE_GUEST', ModuleBlog::BLOG_USER_ROLE_GUEST);
-        $this->Viewer_Assign('BLOG_USER_ROLE_USER', ModuleBlog::BLOG_USER_ROLE_USER);
-        $this->Viewer_Assign('BLOG_USER_ROLE_MODERATOR', ModuleBlog::BLOG_USER_ROLE_MODERATOR);
-        $this->Viewer_Assign('BLOG_USER_ROLE_ADMINISTRATOR', ModuleBlog::BLOG_USER_ROLE_ADMINISTRATOR);
-        $this->Viewer_Assign('BLOG_USER_ROLE_INVITE', ModuleBlog::BLOG_USER_ROLE_INVITE);
-        $this->Viewer_Assign('BLOG_USER_ROLE_REJECT', ModuleBlog::BLOG_USER_ROLE_REJECT);
-        $this->Viewer_Assign('BLOG_USER_ROLE_BAN', ModuleBlog::BLOG_USER_ROLE_BAN);
+        $this->Viewer()->Assign('BLOG_USER_ROLE_GUEST', ModuleBlog::BLOG_USER_ROLE_GUEST);
+        $this->Viewer()->Assign('BLOG_USER_ROLE_USER', ModuleBlog::BLOG_USER_ROLE_USER);
+        $this->Viewer()->Assign('BLOG_USER_ROLE_MODERATOR', ModuleBlog::BLOG_USER_ROLE_MODERATOR);
+        $this->Viewer()->Assign('BLOG_USER_ROLE_ADMINISTRATOR', ModuleBlog::BLOG_USER_ROLE_ADMINISTRATOR);
+        $this->Viewer()->Assign('BLOG_USER_ROLE_INVITE', ModuleBlog::BLOG_USER_ROLE_INVITE);
+        $this->Viewer()->Assign('BLOG_USER_ROLE_REJECT', ModuleBlog::BLOG_USER_ROLE_REJECT);
+        $this->Viewer()->Assign('BLOG_USER_ROLE_BAN', ModuleBlog::BLOG_USER_ROLE_BAN);
     }
 
 
@@ -197,7 +197,7 @@ class ActionBlog extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle(Lang::get('blog_create'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('blog_create'));
         /**
          * Меню
          */
@@ -406,10 +406,10 @@ class ActionBlog extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle($oBlog->getTitle());
-        $this->Viewer_AddHtmlTitle(Lang::get('blog_edit'));
+        $this->Viewer()->AddHtmlTitle($oBlog->getTitle());
+        $this->Viewer()->AddHtmlTitle(Lang::get('blog_edit'));
 
-        $this->Viewer_Assign('oBlogEdit', $oBlog);
+        $this->Viewer()->Assign('oBlogEdit', $oBlog);
         /**
          * Устанавливаем шалон для вывода
          */
@@ -582,16 +582,16 @@ class ActionBlog extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.blog.users_per_page'), Config::Get('pagination.pages.count'), Router::GetPath('blog') . "admin/{$oBlog->getId()}");
-        $this->Viewer_Assign('aPaging', $aPaging);
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.blog.users_per_page'), Config::Get('pagination.pages.count'), Router::GetPath('blog') . "admin/{$oBlog->getId()}");
+        $this->Viewer()->Assign('aPaging', $aPaging);
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle($oBlog->getTitle());
-        $this->Viewer_AddHtmlTitle(Lang::get('blog_admin'));
+        $this->Viewer()->AddHtmlTitle($oBlog->getTitle());
+        $this->Viewer()->AddHtmlTitle(Lang::get('blog_admin'));
 
-        $this->Viewer_Assign('oBlogEdit', $oBlog);
-        $this->Viewer_Assign('aBlogUsers', $aBlogUsers);
+        $this->Viewer()->Assign('oBlogEdit', $oBlog);
+        $this->Viewer()->Assign('aBlogUsers', $aBlogUsers);
         /**
          * Устанавливаем шалон для вывода
          */
@@ -602,8 +602,8 @@ class ActionBlog extends Action
          */
         if ($oBlog->getType() == 'close') {
             $aBlogUsersInvited = $this->Blog_GetBlogUsersByBlogId($oBlog->getId(), ModuleBlog::BLOG_USER_ROLE_INVITE, null);
-            $this->Viewer_Assign('aBlogUsersInvited', $aBlogUsersInvited['collection']);
-            $this->Viewer_AddBlock('right', 'actions/ActionBlog/invited.tpl');
+            $this->Viewer()->Assign('aBlogUsersInvited', $aBlogUsersInvited['collection']);
+            $this->Viewer()->AddBlock('right', 'actions/ActionBlog/invited.tpl');
         }
     }
 
@@ -630,7 +630,7 @@ class ActionBlog extends Action
          */
         $iPage = $this->GetParamEventMatch(0, 2) ? $this->GetParamEventMatch(0, 2) : 1;
         if ($iPage == 1 and !getRequest('period')) {
-            $this->Viewer_SetHtmlCanonical(Router::GetPath('blog') . $sShowType . '/');
+            $this->Viewer()->SetHtmlCanonical(Router::GetPath('blog') . $sShowType . '/');
         }
         /**
          * Получаем список топиков
@@ -651,7 +651,7 @@ class ActionBlog extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('blog') . $sShowType, in_array($sShowType, array('discussed', 'top')) ? array('period' => $sPeriod) : array());
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('blog') . $sShowType, in_array($sShowType, array('discussed', 'top')) ? array('period' => $sPeriod) : array());
         /**
          * Вызов хуков
          */
@@ -659,11 +659,11 @@ class ActionBlog extends Action
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aTopics', $aTopics);
-        $this->Viewer_Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aTopics', $aTopics);
+        $this->Viewer()->Assign('aPaging', $aPaging);
         if (in_array($sShowType, array('discussed', 'top'))) {
-            $this->Viewer_Assign('sPeriodSelectCurrent', $sPeriod);
-            $this->Viewer_Assign('sPeriodSelectRoot', Router::GetPath('blog') . $sShowType . '/');
+            $this->Viewer()->Assign('sPeriodSelectCurrent', $sPeriod);
+            $this->Viewer()->Assign('sPeriodSelectRoot', Router::GetPath('blog') . $sShowType . '/');
         }
         /**
          * Устанавливаем шаблон вывода
@@ -755,13 +755,13 @@ class ActionBlog extends Action
          * Если используется постраничность для комментариев - формируем ее
          */
         if (Config::Get('module.comment.use_nested') and Config::Get('module.comment.nested_per_page')) {
-            $aPaging = $this->Viewer_MakePaging($aReturn['count'], $iPage, Config::Get('module.comment.nested_per_page'), Config::Get('pagination.pages.count'), '');
+            $aPaging = $this->Viewer()->MakePaging($aReturn['count'], $iPage, Config::Get('module.comment.nested_per_page'), Config::Get('pagination.pages.count'), '');
             if (!Config::Get('module.comment.nested_page_reverse') and $aPaging) {
                 // переворачиваем страницы в обратном порядке
                 $aPaging['aPagesLeft'] = array_reverse($aPaging['aPagesLeft']);
                 $aPaging['aPagesRight'] = array_reverse($aPaging['aPagesRight']);
             }
-            $this->Viewer_Assign('aPagingCmt', $aPaging);
+            $this->Viewer()->Assign('aPagingCmt', $aPaging);
         }
         /**
          * Отмечаем дату прочтения топика
@@ -779,9 +779,9 @@ class ActionBlog extends Action
          * Выставляем SEO данные
          */
         $sTextSeo = strip_tags($oTopic->getText());
-        $this->Viewer_SetHtmlDescription(func_text_words($sTextSeo, Config::Get('seo.description_words_count')));
-        $this->Viewer_SetHtmlKeywords($oTopic->getTags());
-        $this->Viewer_SetHtmlCanonical($oTopic->getUrl());
+        $this->Viewer()->SetHtmlDescription(func_text_words($sTextSeo, Config::Get('seo.description_words_count')));
+        $this->Viewer()->SetHtmlKeywords($oTopic->getTags());
+        $this->Viewer()->SetHtmlCanonical($oTopic->getUrl());
         /**
          * Вызов хуков
          */
@@ -789,15 +789,15 @@ class ActionBlog extends Action
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('oTopic', $oTopic);
-        $this->Viewer_Assign('aComments', $aComments);
-        $this->Viewer_Assign('iMaxIdComment', $iMaxIdComment);
+        $this->Viewer()->Assign('oTopic', $oTopic);
+        $this->Viewer()->Assign('aComments', $aComments);
+        $this->Viewer()->Assign('iMaxIdComment', $iMaxIdComment);
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle($oTopic->getBlog()->getTitle());
-        $this->Viewer_AddHtmlTitle($oTopic->getTitle());
-        $this->Viewer_SetHtmlRssAlternate(Router::GetPath('rss') . 'comments/' . $oTopic->getId() . '/', $oTopic->getTitle());
+        $this->Viewer()->AddHtmlTitle($oTopic->getBlog()->getTitle());
+        $this->Viewer()->AddHtmlTitle($oTopic->getTitle());
+        $this->Viewer()->SetHtmlRssAlternate(Router::GetPath('rss') . 'comments/' . $oTopic->getId() . '/', $oTopic->getTitle());
         /**
          * Устанавливаем шаблон вывода
          */
@@ -918,7 +918,7 @@ class ActionBlog extends Action
         if ($this->Comment_AddComment($oCommentNew)) {
             $this->Hook_Run('comment_add_after', array('oCommentNew' => $oCommentNew, 'oCommentParent' => $oCommentParent, 'oTopic' => $oTopic));
 
-            $this->Viewer_AssignAjax('sCommentId', $oCommentNew->getId());
+            $this->Viewer()->AssignAjax('sCommentId', $oCommentNew->getId());
             if ($oTopic->getPublish()) {
                 /**
                  * Добавляем коммент в прямой эфир если топик не в черновиках
@@ -993,8 +993,8 @@ class ActionBlog extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aBlogUsersResult['count'], $iPage, Config::Get('module.blog.users_per_page'), Config::Get('pagination.pages.count'), $oBlog->getUrlFull() . 'users');
-        $this->Viewer_Assign('aPaging', $aPaging);
+        $aPaging = $this->Viewer()->MakePaging($aBlogUsersResult['count'], $iPage, Config::Get('module.blog.users_per_page'), Config::Get('pagination.pages.count'), $oBlog->getUrlFull() . 'users');
+        $this->Viewer()->Assign('aPaging', $aPaging);
         /**
          * Вызов хуков
          */
@@ -1002,13 +1002,13 @@ class ActionBlog extends Action
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aBlogUsers', $aBlogUsers);
-        $this->Viewer_Assign('iCountBlogUsers', $aBlogUsersResult['count']);
-        $this->Viewer_Assign('oBlog', $oBlog);
+        $this->Viewer()->Assign('aBlogUsers', $aBlogUsers);
+        $this->Viewer()->Assign('iCountBlogUsers', $aBlogUsersResult['count']);
+        $this->Viewer()->Assign('oBlog', $oBlog);
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle($oBlog->getTitle());
+        $this->Viewer()->AddHtmlTitle($oBlog->getTitle());
         /**
          * Устанавливаем шаблон вывода
          */
@@ -1061,7 +1061,7 @@ class ActionBlog extends Action
          */
         $iPage = $this->GetParamEventMatch(($sShowType == 'good') ? 0 : 1, 2) ? $this->GetParamEventMatch(($sShowType == 'good') ? 0 : 1, 2) : 1;
         if ($iPage == 1 and !getRequest('period') and in_array($sShowType, array('discussed', 'top'))) {
-            $this->Viewer_SetHtmlCanonical($oBlog->getUrlFull() . $sShowType . '/');
+            $this->Viewer()->SetHtmlCanonical($oBlog->getUrlFull() . $sShowType . '/');
         }
 
         if (!$bCloseBlog) {
@@ -1081,25 +1081,25 @@ class ActionBlog extends Action
              * Формируем постраничность
              */
             $aPaging = ($sShowType == 'good')
-                ? $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), rtrim($oBlog->getUrlFull(), '/'))
-                : $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), $oBlog->getUrlFull() . $sShowType, array('period' => $sPeriod));
+                ? $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), rtrim($oBlog->getUrlFull(), '/'))
+                : $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), $oBlog->getUrlFull() . $sShowType, array('period' => $sPeriod));
             /**
              * Получаем число новых топиков в текущем блоге
              */
             $this->iCountTopicsBlogNew = $this->Topic_GetCountTopicsByBlogNew($oBlog);
 
-            $this->Viewer_Assign('aPaging', $aPaging);
-            $this->Viewer_Assign('aTopics', $aTopics);
+            $this->Viewer()->Assign('aPaging', $aPaging);
+            $this->Viewer()->Assign('aTopics', $aTopics);
             if (in_array($sShowType, array('discussed', 'top'))) {
-                $this->Viewer_Assign('sPeriodSelectCurrent', $sPeriod);
-                $this->Viewer_Assign('sPeriodSelectRoot', $oBlog->getUrlFull() . $sShowType . '/');
+                $this->Viewer()->Assign('sPeriodSelectCurrent', $sPeriod);
+                $this->Viewer()->Assign('sPeriodSelectRoot', $oBlog->getUrlFull() . $sShowType . '/');
             }
         }
         /**
          * Выставляем SEO данные
          */
         $sTextSeo = strip_tags($oBlog->getDescription());
-        $this->Viewer_SetHtmlDescription(func_text_words($sTextSeo, Config::Get('seo.description_words_count')));
+        $this->Viewer()->SetHtmlDescription(func_text_words($sTextSeo, Config::Get('seo.description_words_count')));
         /**
          * Получаем список юзеров блога
          */
@@ -1116,7 +1116,7 @@ class ActionBlog extends Action
             $aBlogs = $this->Blog_GetBlogs();
             unset($aBlogs[$oBlog->getId()]);
 
-            $this->Viewer_Assign('aBlogs', $aBlogs);
+            $this->Viewer()->Assign('aBlogs', $aBlogs);
         }
         /**
          * Вызов хуков
@@ -1125,19 +1125,19 @@ class ActionBlog extends Action
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aBlogUsers', $aBlogUsers);
-        $this->Viewer_Assign('aBlogModerators', $aBlogModerators);
-        $this->Viewer_Assign('aBlogAdministrators', $aBlogAdministrators);
-        $this->Viewer_Assign('iCountBlogUsers', $aBlogUsersResult['count']);
-        $this->Viewer_Assign('iCountBlogModerators', $aBlogModeratorsResult['count']);
-        $this->Viewer_Assign('iCountBlogAdministrators', $aBlogAdministratorsResult['count'] + 1);
-        $this->Viewer_Assign('oBlog', $oBlog);
-        $this->Viewer_Assign('bCloseBlog', $bCloseBlog);
+        $this->Viewer()->Assign('aBlogUsers', $aBlogUsers);
+        $this->Viewer()->Assign('aBlogModerators', $aBlogModerators);
+        $this->Viewer()->Assign('aBlogAdministrators', $aBlogAdministrators);
+        $this->Viewer()->Assign('iCountBlogUsers', $aBlogUsersResult['count']);
+        $this->Viewer()->Assign('iCountBlogModerators', $aBlogModeratorsResult['count']);
+        $this->Viewer()->Assign('iCountBlogAdministrators', $aBlogAdministratorsResult['count'] + 1);
+        $this->Viewer()->Assign('oBlog', $oBlog);
+        $this->Viewer()->Assign('bCloseBlog', $bCloseBlog);
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle($oBlog->getTitle());
-        $this->Viewer_SetHtmlRssAlternate(Router::GetPath('rss') . 'blog/' . $oBlog->getUrl() . '/', $oBlog->getTitle());
+        $this->Viewer()->AddHtmlTitle($oBlog->getTitle());
+        $this->Viewer()->SetHtmlRssAlternate(Router::GetPath('rss') . 'blog/' . $oBlog->getUrl() . '/', $oBlog->getTitle());
         /**
          * Устанавливаем шаблон вывода
          */
@@ -1153,7 +1153,7 @@ class ActionBlog extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         $this->SubmitComment();
     }
 
@@ -1166,7 +1166,7 @@ class ActionBlog extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Пользователь авторизован?
          */
@@ -1191,7 +1191,7 @@ class ActionBlog extends Action
          */
         if (getRequest('bUsePaging', null, 'post') and $selfIdComment) {
             if ($oComment = $this->Comment_GetCommentById($selfIdComment) and $oComment->getTargetId() == $oTopic->getId() and $oComment->getTargetType() == 'topic') {
-                $oViewerLocal = $this->Viewer_GetLocalViewer();
+                $oViewerLocal = $this->Viewer()->GetLocalViewer();
                 $oViewerLocal->Assign('oUserCurrent', $this->oUserCurrent);
                 $oViewerLocal->Assign('bOneComment', true);
 
@@ -1231,8 +1231,8 @@ class ActionBlog extends Action
             }
         }
 
-        $this->Viewer_AssignAjax('iMaxIdComment', $iMaxIdComment);
-        $this->Viewer_AssignAjax('aComments', $aComments);
+        $this->Viewer()->AssignAjax('iMaxIdComment', $iMaxIdComment);
+        $this->Viewer()->AssignAjax('aComments', $aComments);
     }
 
     /**
@@ -1244,7 +1244,7 @@ class ActionBlog extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         $sUsers = getRequest('users', null, 'post');
         $sBlogId = getRequestStr('idBlog', null, 'post');
         /**
@@ -1381,7 +1381,7 @@ class ActionBlog extends Action
         /**
          * Передаем во вьевер массив с результатами обработки по каждому пользователю
          */
-        $this->Viewer_AssignAjax('aUsers', $aResult);
+        $this->Viewer()->AssignAjax('aUsers', $aResult);
     }
 
     /**
@@ -1443,7 +1443,7 @@ class ActionBlog extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         $sUserId = getRequestStr('idUser', null, 'post');
         $sBlogId = getRequestStr('idBlog', null, 'post');
         /**
@@ -1495,7 +1495,7 @@ class ActionBlog extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         $sUserId = getRequestStr('idUser', null, 'post');
         $sBlogId = getRequestStr('idBlog', null, 'post');
         /**
@@ -1709,7 +1709,7 @@ class ActionBlog extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         $sBlogId = getRequestStr('idBlog', null, 'post');
         /**
          * Определяем тип блога и получаем его
@@ -1726,7 +1726,7 @@ class ActionBlog extends Action
          */
         if ($oBlog) {
             $sText = $oBlog->getDescription();
-            $this->Viewer_AssignAjax('sText', $sText);
+            $this->Viewer()->AssignAjax('sText', $sText);
         }
     }
 
@@ -1739,7 +1739,7 @@ class ActionBlog extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Пользователь авторизован?
          */
@@ -1784,13 +1784,13 @@ class ActionBlog extends Action
                 }
                 if ($bResult) {
                     $this->Message_AddNoticeSingle(Lang::get('blog_join_ok'), Lang::get('attention'));
-                    $this->Viewer_AssignAjax('bState', true);
+                    $this->Viewer()->AssignAjax('bState', true);
                     /**
                      * Увеличиваем число читателей блога
                      */
                     $oBlog->setCountUser($oBlog->getCountUser() + 1);
                     $this->Blog_UpdateBlog($oBlog);
-                    $this->Viewer_AssignAjax('iCountUser', $oBlog->getCountUser());
+                    $this->Viewer()->AssignAjax('iCountUser', $oBlog->getCountUser());
                     /**
                      * Добавляем событие в ленту
                      */
@@ -1817,13 +1817,13 @@ class ActionBlog extends Action
              */
             if ($this->Blog_DeleteRelationBlogUser($oBlogUser)) {
                 $this->Message_AddNoticeSingle(Lang::get('blog_leave_ok'), Lang::get('attention'));
-                $this->Viewer_AssignAjax('bState', false);
+                $this->Viewer()->AssignAjax('bState', false);
                 /**
                  * Уменьшаем число читателей блога
                  */
                 $oBlog->setCountUser($oBlog->getCountUser() - 1);
                 $this->Blog_UpdateBlog($oBlog);
-                $this->Viewer_AssignAjax('iCountUser', $oBlog->getCountUser());
+                $this->Viewer()->AssignAjax('iCountUser', $oBlog->getCountUser());
                 /**
                  * Удаляем подписку на этот блог в ленте пользователя
                  */

@@ -25,7 +25,7 @@ class PluginChangemail_ActionLogin extends PluginChangemail_Inherit_ActionLogin
      */
     protected function EventChangemail()
     {
-        $this->Viewer_AddHtmlTitle(Lang::get('plugin.changemail.changemail'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('plugin.changemail.changemail'));
 
         /**
          * Проверка кода на восстановление пароля и генерация нового пароля
@@ -38,7 +38,7 @@ class PluginChangemail_ActionLogin extends PluginChangemail_Inherit_ActionLogin
                         $oChangeMail->setDateUsed(date("Y-m-d H:i:s"));
                         $oChangeMail->setIsUsed(1);
                         $this->User_UpdateChangemail($oChangeMail);
-                        $this->Viewer_Assign('bRefreshToHome', true);
+                        $this->Viewer()->Assign('bRefreshToHome', true);
                         $this->Message_AddNotice(Lang::get('plugin.changemail.setting_email_change_succes'));
 
                         return;

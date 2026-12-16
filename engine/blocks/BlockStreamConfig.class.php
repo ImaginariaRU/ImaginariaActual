@@ -36,11 +36,11 @@ class BlockStreamConfig extends Block
              * Получаем и прогружаем необходимые переменные в шаблон
              */
             $aTypesList = $this->Stream_getTypesList($oUserCurrent->getId());
-            $this->Viewer_Assign('aStreamTypesList', $aTypesList);
+            $this->Viewer()->Assign('aStreamTypesList', $aTypesList);
             $aUserSubscribes = $this->Stream_getUserSubscribes($oUserCurrent->getId());
             $aFriends = $this->User_getUsersFriend($oUserCurrent->getId());
-            $this->Viewer_Assign('aStreamSubscribedUsers', $aUserSubscribes);
-            $this->Viewer_Assign('aStreamFriends', $aFriends['collection']);
+            $this->Viewer()->Assign('aStreamSubscribedUsers', $aUserSubscribes);
+            $this->Viewer()->Assign('aStreamFriends', $aFriends['collection']);
         }
     }
 }

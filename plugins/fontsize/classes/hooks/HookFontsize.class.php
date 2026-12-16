@@ -37,22 +37,22 @@ class PluginFontsize_HookFontsize extends Hook
     {
         // add CSS and JS
         $sTemplateWebPath = Plugin::GetTemplateWebPath(__CLASS__);
-        $this->Viewer_AppendStyle($sTemplateWebPath . 'css/style.css');
-        $this->Viewer_AppendScript($sTemplateWebPath . 'js/init.js');
+        $this->Viewer()->AppendStyle($sTemplateWebPath . 'css/style.css');
+        $this->Viewer()->AppendScript($sTemplateWebPath . 'js/init.js');
     }
 
     // ---
 
     public function TopicContent()
     {
-        return $this->Viewer_Fetch(Plugin::GetTemplatePath(__CLASS__) . 'topic_content.tpl');
+        return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'topic_content.tpl');
     }
 
     // ---
 
     public function FooterEnd()
     {
-        return $this->Viewer_Fetch(Plugin::GetTemplatePath(__CLASS__) . 'footer_end.tpl');
+        return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'footer_end.tpl');
     }
 
 }

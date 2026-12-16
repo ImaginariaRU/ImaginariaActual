@@ -36,7 +36,7 @@ class PluginSimplesearch_HookSimplesearch extends Hook
     public function AddStylesAndJS()
     {
         $sTemplateWebPath = Plugin::GetTemplateWebPath(__CLASS__);
-        $this->Viewer_AppendStyle($sTemplateWebPath . 'css/style.css');
+        $this->Viewer()->AppendStyle($sTemplateWebPath . 'css/style.css');
     }
 
     // ---
@@ -44,7 +44,7 @@ class PluginSimplesearch_HookSimplesearch extends Hook
     public function BodyBegin()
     {
         if (Config::Get('plugin.simplesearch.Enable_Auto_Completer')) {
-            return $this->Viewer_Fetch(Plugin::GetTemplatePath(__CLASS__) . 'body_begin.tpl');
+            return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'body_begin.tpl');
         }
         return false;
     }
@@ -53,8 +53,8 @@ class PluginSimplesearch_HookSimplesearch extends Hook
 
     public function BlogInfo($aVars)
     {
-        $this->Viewer_Assign('aReq', array('sType' => 'topics', 'q' => ''));
-        $this->Viewer_Assign('iSearchInOneBlogSelected', $aVars ['oBlog']->getId());
+        $this->Viewer()->Assign('aReq', array('sType' => 'topics', 'q' => ''));
+        $this->Viewer()->Assign('iSearchInOneBlogSelected', $aVars ['oBlog']->getId());
 
         //
         // --- Blogs selectors ---
@@ -65,9 +65,9 @@ class PluginSimplesearch_HookSimplesearch extends Hook
             array('open', 'close')
         );
         // set list of blogs for template
-        $this->Viewer_Assign('aOpenCloseBlogsForCurrentUserObj', $this->Blog_GetBlogsAdditionalData($aBlogsData ['openclose'], array()));
+        $this->Viewer()->Assign('aOpenCloseBlogsForCurrentUserObj', $this->Blog_GetBlogsAdditionalData($aBlogsData ['openclose'], array()));
 
-        return $this->Viewer_Fetch(Plugin::GetTemplatePath(__CLASS__) . 'search_form_wrapper.tpl');
+        return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'search_form_wrapper.tpl');
     }
 
 }

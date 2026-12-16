@@ -43,8 +43,8 @@ class PluginConfigengine_HookConfigengine extends Hook
     {
         // add CSS and JS
         $sTemplateWebPath = Plugin::GetTemplateWebPath(__CLASS__);
-        $this->Viewer_AppendStyle($sTemplateWebPath . 'css/style.css');
-        $this->Viewer_AppendScript($sTemplateWebPath . 'js/init.js');
+        $this->Viewer()->AppendStyle($sTemplateWebPath . 'css/style.css');
+        $this->Viewer()->AppendScript($sTemplateWebPath . 'js/init.js');
     }
 
 }

@@ -38,7 +38,7 @@ class PluginNewwebcode_HookWebcode extends Hook
 
     public function menu_admin()
     {
-        return $this->Viewer_Fetch(Plugin::GetTemplatePath(__CLASS__) . 'menu_admin.tpl');
+        return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'menu_admin.tpl');
     }
 
     public function __call($name, $arguments)

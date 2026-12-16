@@ -14,7 +14,7 @@ class PluginAttachments_BlockUnlinked extends Block
             $oUserCurrent = $this->User_GetUserCurrent();
             $aFiles = $this->PluginAttachments_Attachments_GetUnlinkedAttachmentsByUserId($oUserCurrent->getId());
 
-            $this->Viewer_Assign('aFiles', $aFiles);
+            $this->Viewer()->Assign('aFiles', $aFiles);
         }
     }
 }

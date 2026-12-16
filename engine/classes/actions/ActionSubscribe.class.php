@@ -91,7 +91,7 @@ class ActionSubscribe extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Получаем емайл подписки и проверяем его на валидность
          */

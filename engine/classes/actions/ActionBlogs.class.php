@@ -59,7 +59,7 @@ class ActionBlogs extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Получаем из реквеста первые буквы блога
          */
@@ -77,11 +77,11 @@ class ActionBlogs extends Action
         /**
          * Формируем и возвращает ответ
          */
-        $oViewer = $this->Viewer_GetLocalViewer();
+        $oViewer = $this->Viewer()->GetLocalViewer();
         $oViewer->Assign('aBlogs', $aResult['collection']);
         $oViewer->Assign('oUserCurrent', $this->User_GetUserCurrent());
         $oViewer->Assign('sBlogsEmptyList', Lang::get('blogs_search_empty'));
-        $this->Viewer_AssignAjax('sText', $oViewer->Fetch("blog_list.tpl"));
+        $this->Viewer()->AssignAjax('sText', $oViewer->Fetch("blog_list.tpl"));
     }
 
     /**
@@ -121,19 +121,19 @@ class ActionBlogs extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.blog.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('blogs'), array('order' => $sOrder, 'order_way' => $sOrderWay));
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.blog.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('blogs'), array('order' => $sOrder, 'order_way' => $sOrderWay));
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aPaging', $aPaging);
-        $this->Viewer_Assign("aBlogs", $aBlogs);
-        $this->Viewer_Assign("sBlogOrder", htmlspecialchars($sOrder));
-        $this->Viewer_Assign("sBlogOrderWay", htmlspecialchars($sOrderWay));
-        $this->Viewer_Assign("sBlogOrderWayNext", htmlspecialchars($sOrderWay == 'desc' ? 'asc' : 'desc'));
+        $this->Viewer()->Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign("aBlogs", $aBlogs);
+        $this->Viewer()->Assign("sBlogOrder", htmlspecialchars($sOrder));
+        $this->Viewer()->Assign("sBlogOrderWay", htmlspecialchars($sOrderWay));
+        $this->Viewer()->Assign("sBlogOrderWayNext", htmlspecialchars($sOrderWay == 'desc' ? 'asc' : 'desc'));
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle(Lang::get('blog_menu_all_list'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('blog_menu_all_list'));
         /**
          * Устанавливаем шаблон вывода
          */

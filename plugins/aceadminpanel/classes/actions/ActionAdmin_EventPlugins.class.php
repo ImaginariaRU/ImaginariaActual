@@ -113,9 +113,9 @@ class PluginAceadminpanel_ActionAdmin_EventPlugins extends PluginAceadminpanel_I
             }
         }
 
-        $this->Viewer_Assign('aPluginList', $aPlugins);
-        $this->Viewer_AddHtmlTitle(Lang::get('plugins_administartion_title'));
-        $this->Viewer_Assign('sMode', $sMode);
+        $this->Viewer()->Assign('aPluginList', $aPlugins);
+        $this->Viewer()->AddHtmlTitle(Lang::get('plugins_administartion_title'));
+        $this->Viewer()->Assign('sMode', $sMode);
 
         $this->SetTemplateAction('plugins_list');
     }

@@ -348,10 +348,10 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
             $this->EventUsersProfileInfo($oUserProfile);
         }
 
-        $this->Viewer_Assign('sMode', $sMode);
-        $this->Viewer_Assign('oUserProfile', $oUserProfile);
-        $this->Viewer_Assign('aUserVoteStat', $aUserVoteStat);
-        $this->Viewer_Assign('nParamVoteValue', $this->aConfig['vote_value']);
+        $this->Viewer()->Assign('sMode', $sMode);
+        $this->Viewer()->Assign('oUserProfile', $oUserProfile);
+        $this->Viewer()->Assign('aUserVoteStat', $aUserVoteStat);
+        $this->Viewer()->Assign('nParamVoteValue', $this->aConfig['vote_value']);
 
         $this->_PluginSetTemplate('users_profile');
     }
@@ -368,11 +368,11 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
 
         $aResult = $this->Topic_GetTopicsPersonalByUser($oUserProfile->getId(), 1, $iPage, $this->aConfig['items_per_page']);
         $aTopics = $aResult['collection'];
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, $this->aConfig['items_per_page'], 4,
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, $this->aConfig['items_per_page'], 4,
             Config::Get('path.root.web') . '/' . ROUTE_PAGE_ADMIN . '/profile/' . $oUserProfile->getLogin() . '/topics/');
 
-        $this->Viewer_Assign('aTopics', $aTopics);
-        $this->Viewer_Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aTopics', $aTopics);
+        $this->Viewer()->Assign('aPaging', $aPaging);
 
     }
 
@@ -381,7 +381,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
         $sMode = 'blogs';
 
         $aBlogs = $this->PluginAceadminpanel_Admin_GetBlogsByUserId($oUserProfile->GetId());
-        $this->Viewer_Assign('aBlogs', $aBlogs);
+        $this->Viewer()->Assign('aBlogs', $aBlogs);
     }
 
     protected function EventUsersProfileComments($oUserProfile)
@@ -396,31 +396,31 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
 
         $aResult = $this->Comment_GetCommentsByUserId($oUserProfile->getId(), 'topic', $iPage, $this->aConfig['items_per_page']);
         $aComments = $aResult['collection'];
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, $this->aConfig['items_per_page'], 4, Config::Get('path.root.web') . '/' . ROUTE_PAGE_ADMIN . '/profile/' . $oUserProfile->getLogin() . '/comments/');
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, $this->aConfig['items_per_page'], 4, Config::Get('path.root.web') . '/' . ROUTE_PAGE_ADMIN . '/profile/' . $oUserProfile->getLogin() . '/comments/');
 
-        $this->Viewer_Assign('aComments', $aComments);
-        $this->Viewer_Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aComments', $aComments);
+        $this->Viewer()->Assign('aPaging', $aPaging);
     }
 
     protected function EventUsersProfileVotedBy($oUserProfile)
     {
         $aVotes = $this->PluginAceadminpanel_Admin_GetVotedByUser($oUserProfile->getId(), $this->aConfig['votes_per_page']);
 
-        $this->Viewer_Assign('aVoted', $aVotes);
+        $this->Viewer()->Assign('aVoted', $aVotes);
     }
 
     protected function EventUsersProfileVotesFor($oUserProfile)
     {
         $aVotes = $this->PluginAceadminpanel_Admin_GetVotesForUser($oUserProfile->getId(), $this->aConfig['votes_per_page']);
 
-        $this->Viewer_Assign('aVotes', $aVotes);
+        $this->Viewer()->Assign('aVotes', $aVotes);
     }
 
     protected function EventUsersProfileIps($oUserProfile)
     {
         $aIps = $this->PluginAceadminpanel_Admin_GetUserIps($oUserProfile->getId());
 
-        $this->Viewer_Assign('aIps', $aIps);
+        $this->Viewer()->Assign('aIps', $aIps);
     }
 
     protected function EventUsersProfileInfo($oUserProfile)
@@ -431,10 +431,10 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
         if (Config::Get('general.reg.invite')) {
             // * Получаем список тех кого пригласил юзер
             $aUsersInvite = $this->User_GetUsersInvite($oUserProfile->getId());
-            $this->Viewer_Assign('aUsersInvite', $aUsersInvite);
+            $this->Viewer()->Assign('aUsersInvite', $aUsersInvite);
             // * Получаем того юзера, кто пригласил текущего
             $oUserInviteFrom = $this->User_GetUserInviteFrom($oUserProfile->getId());
-            $this->Viewer_Assign('oUserInviteFrom', $oUserInviteFrom);
+            $this->Viewer()->Assign('oUserInviteFrom', $oUserInviteFrom);
         }
         // * Получаем список блогов в которых состоит юзер
         $aBlogUsers = $this->Blog_GetBlogUsersByUserId($oUserProfile->getId(), ModuleBlog::BLOG_USER_ROLE_USER);
@@ -448,12 +448,12 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
         $aLastTopics = $this->Topic_GetTopicsPersonalByUser($oUserProfile->getId(), 1, $nUserTopicCount, 1, 5);
 
         // * Загружаем переменные в шаблон
-        $this->Viewer_Assign('aBlogsUser', $aBlogUsers);
-        $this->Viewer_Assign('aBlogsModeration', $aBlogModerators);
-        $this->Viewer_Assign('aBlogsAdministration', $aBlogAdministrators);
-        $this->Viewer_Assign('aBlogsOwner', $aBlogsOwner);
-        $this->Viewer_Assign('aUsersFriend', $aUsersFriend);
-        $this->Viewer_Assign('aLastTopicList', $aLastTopics['collection']);
+        $this->Viewer()->Assign('aBlogsUser', $aBlogUsers);
+        $this->Viewer()->Assign('aBlogsModeration', $aBlogModerators);
+        $this->Viewer()->Assign('aBlogsAdministration', $aBlogAdministrators);
+        $this->Viewer()->Assign('aBlogsOwner', $aBlogsOwner);
+        $this->Viewer()->Assign('aUsersFriend', $aUsersFriend);
+        $this->Viewer()->Assign('aLastTopicList', $aLastTopics['collection']);
     }
 
     protected function EventUsersInvites()
@@ -527,30 +527,30 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
             $aInvites = $aResult['collection'];
 
             // Формируем постраничность
-            $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, $this->aConfig['items_per_page'], 4, Config::Get('path.root.web') . '/' . ROUTE_PAGE_ADMIN . '/users/invites');
+            $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, $this->aConfig['items_per_page'], 4, Config::Get('path.root.web') . '/' . ROUTE_PAGE_ADMIN . '/users/invites');
             if ($aPaging) {
-                $this->Viewer_Assign('aPaging', $aPaging);
+                $this->Viewer()->Assign('aPaging', $aPaging);
             }
-            $this->Viewer_Assign('aInvites', $aInvites);
-            $this->Viewer_Assign('iCount', $aResult['count']);
+            $this->Viewer()->Assign('aInvites', $aInvites);
+            $this->Viewer()->Assign('iCount', $aResult['count']);
         }
-        $this->Viewer_Assign('sMode', $sMode);
+        $this->Viewer()->Assign('sMode', $sMode);
 
         if ($this->oUserCurrent->isAdministrator()) {
             $iCountInviteAvailable = -1;
         } else {
             $iCountInviteAvailable = $this->User_GetCountInviteAvailable($this->oUserCurrent);
         }
-        $this->Viewer_Assign('iCountInviteAvailable', $iCountInviteAvailable);
-        $this->Viewer_Assign('iCountInviteUsed', $this->User_GetCountInviteUsed($this->oUserCurrent->getId()));
-        $this->Viewer_Assign('sInviteMode', $sInviteMode);
-        $this->Viewer_Assign('iInviteCount', $iInviteCount);
-        $this->Viewer_Assign('USER_USE_INVITE', Config::Get('general.reg.invite'));
-        $this->Viewer_Assign('aNewInviteList', $aNewInviteList);
-        $this->Viewer_Assign('sInviteOrder', getRequest('invite_order'));
-        $this->Viewer_Assign('sInviteSort', getRequest('invite_sort'));
+        $this->Viewer()->Assign('iCountInviteAvailable', $iCountInviteAvailable);
+        $this->Viewer()->Assign('iCountInviteUsed', $this->User_GetCountInviteUsed($this->oUserCurrent->getId()));
+        $this->Viewer()->Assign('sInviteMode', $sInviteMode);
+        $this->Viewer()->Assign('iInviteCount', $iInviteCount);
+        $this->Viewer()->Assign('USER_USE_INVITE', Config::Get('general.reg.invite'));
+        $this->Viewer()->Assign('aNewInviteList', $aNewInviteList);
+        $this->Viewer()->Assign('sInviteOrder', getRequest('invite_order'));
+        $this->Viewer()->Assign('sInviteSort', getRequest('invite_sort'));
 
-        $this->Viewer_Assign('include_tpl', Plugin::GetTemplatePath($this->sPlugin) . '/actions/ActionAdmin/users/users_invites.tpl');
+        $this->Viewer()->Assign('include_tpl', Plugin::GetTemplatePath($this->sPlugin) . '/actions/ActionAdmin/users/users_invites.tpl');
     }
 
     protected function EventUsersDelAdministrator()
@@ -711,15 +711,15 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
          * Формируем постраничность
          */
         if ($sMode == 'admins') {
-            $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, $this->aConfig['items_per_page'], 4, Router::GetPath('admin') . 'users/admins');
+            $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, $this->aConfig['items_per_page'], 4, Router::GetPath('admin') . 'users/admins');
         } else {
-            $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, $this->aConfig['items_per_page'], 4, Router::GetPath('admin') . 'users');
+            $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, $this->aConfig['items_per_page'], 4, Router::GetPath('admin') . 'users');
         }
         $aStat = $this->User_GetStatUsers();
 
         // * Загружаем переменные в шаблон
         if ($aUserList) {
-            $this->Viewer_Assign('aPaging', $aPaging);
+            $this->Viewer()->Assign('aPaging', $aPaging);
         }
         if (isset($aFilter['admin'])) unset($aFilter['admin']); // чтобы блок в админке не раскрывался
 
@@ -731,18 +731,18 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
         $aUserFilterIp = explode('.', str_replace('*', '', $sUserFilterIp));
         $sUserFilterIp = implode($aUserFilterIp);
 
-        $this->Viewer_Assign('aUserList', $aUserList);
-        $this->Viewer_Assign('aStat', $aStat);
-        $this->Viewer_Assign('sMode', $sMode);
-        $this->Viewer_Assign('sUserListSort', $sUserListSort);
-        $this->Viewer_Assign('sUserListOrder', $sUserListOrder);
+        $this->Viewer()->Assign('aUserList', $aUserList);
+        $this->Viewer()->Assign('aStat', $aStat);
+        $this->Viewer()->Assign('sMode', $sMode);
+        $this->Viewer()->Assign('sUserListSort', $sUserListSort);
+        $this->Viewer()->Assign('sUserListOrder', $sUserListOrder);
 
-        $this->Viewer_Assign('sUserFilterLogin', $sUserFilterLogin);
-        $this->Viewer_Assign('aUserFilterIp', $aUserFilterIp);
-        $this->Viewer_Assign('sUserFilterIp', $sUserFilterIp);
-        $this->Viewer_Assign('aFilter', $aFilter);
-        $this->Viewer_Assign('aSort', $aSort);
-        $this->Viewer_Assign('USER_USE_ACTIVATION', Config::Get('general.reg.activation'));
+        $this->Viewer()->Assign('sUserFilterLogin', $sUserFilterLogin);
+        $this->Viewer()->Assign('aUserFilterIp', $aUserFilterIp);
+        $this->Viewer()->Assign('sUserFilterIp', $sUserFilterIp);
+        $this->Viewer()->Assign('aFilter', $aFilter);
+        $this->Viewer()->Assign('aSort', $aSort);
+        $this->Viewer()->Assign('USER_USE_ACTIVATION', Config::Get('general.reg.activation'));
 
         $this->_PluginSetTemplate('users_list');
     }

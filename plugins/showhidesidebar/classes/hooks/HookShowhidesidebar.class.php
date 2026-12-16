@@ -53,7 +53,7 @@ class PluginShowhidesidebar_HookShowhidesidebar extends Hook
         if (in_array(Router::GetAction(), Config::Get('plugin.showhidesidebar.action_off'))) {
             return;
         }
-        return $this->Viewer_Fetch(Plugin::GetTemplatePath('showhidesidebar') . '/body_begin.tpl');
+        return $this->Viewer()->Fetch(Plugin::GetTemplatePath('showhidesidebar') . '/body_begin.tpl');
     }
 
     public function Copyright()

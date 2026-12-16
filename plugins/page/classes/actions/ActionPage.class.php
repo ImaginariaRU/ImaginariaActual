@@ -71,15 +71,15 @@ class PluginPage_ActionPage extends ActionPlugin
         /**
          * Заполняем HTML теги и SEO
          */
-        $this->Viewer_AddHtmlTitle($oPage->getTitle());
+        $this->Viewer()->AddHtmlTitle($oPage->getTitle());
         if ($oPage->getSeoKeywords()) {
-            $this->Viewer_SetHtmlKeywords($oPage->getSeoKeywords());
+            $this->Viewer()->SetHtmlKeywords($oPage->getSeoKeywords());
         }
         if ($oPage->getSeoDescription()) {
-            $this->Viewer_SetHtmlDescription($oPage->getSeoDescription());
+            $this->Viewer()->SetHtmlDescription($oPage->getSeoDescription());
         }
 
-        $this->Viewer_Assign('oPage', $oPage);
+        $this->Viewer()->Assign('oPage', $oPage);
         /**
          * Устанавливаем шаблон для вывода
          */
@@ -100,7 +100,7 @@ class PluginPage_ActionPage extends ActionPlugin
             return $this->EventNotFound();
         }
 
-        $this->Viewer_AddHtmlTitle(Lang::get('plugin.page.admin'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('plugin.page.admin'));
         /**
          * Обработка создания новой странички
          */
@@ -132,7 +132,7 @@ class PluginPage_ActionPage extends ActionPlugin
                      */
                     $this->SubmitEditPage($oPageEdit);
                 }
-                $this->Viewer_Assign('oPageEdit', $oPageEdit);
+                $this->Viewer()->Assign('oPageEdit', $oPageEdit);
             } else {
                 $this->Message_AddError(Lang::get('plugin.page.edit_notfound'), Lang::get('error'));
                 $this->SetParam(0, null);
@@ -182,7 +182,7 @@ class PluginPage_ActionPage extends ActionPlugin
             $this->PluginPage_Page_SetPagesPidToNull();
             $aPages = $this->PluginPage_Page_GetPages();
         }
-        $this->Viewer_Assign('aPages', $aPages);
+        $this->Viewer()->Assign('aPages', $aPages);
     }
 
     /**

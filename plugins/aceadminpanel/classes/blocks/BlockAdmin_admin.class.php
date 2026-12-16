@@ -22,7 +22,7 @@ class PluginAceadminpanel_BlockAdmin_Admin extends Block
         $oUserCurrent = $this->User_GetUserCurrent();
         if ($oUserCurrent) {
             $aTalkList = $this->Talk_GetTalksByUserId($oUserCurrent->getId(), 1, $nAdminMsgCount);
-            $this->Viewer_Assign('aTalks', $aTalkList['collection']);
+            $this->Viewer()->Assign('aTalks', $aTalkList['collection']);
         }
     }
 }

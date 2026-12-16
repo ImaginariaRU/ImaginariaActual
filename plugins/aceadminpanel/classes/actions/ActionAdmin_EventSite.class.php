@@ -433,7 +433,7 @@ class PluginAceadminpanel_ActionAdmin_EventSite extends PluginAceadminpanel_Inhe
     {
         if (isPost('adm_reset_submit')) {
             $this->_EventSiteResetSubmit();
-            $this->Viewer_Assign('submit_cache_save', 1);
+            $this->Viewer()->Assign('submit_cache_save', 1);
         }
     }
 
@@ -468,8 +468,8 @@ class PluginAceadminpanel_ActionAdmin_EventSite extends PluginAceadminpanel_Inhe
         if (isPost('submit_data_save')) {
             $this->SaveConfig($sMode);
         }
-        $this->Viewer_Assign('aFields', $this->aFields[$this->sMenuNavItemSelect]);
-        $this->Viewer_Assign('sSavedPrefix', $this->sPlugin . '.saved');
+        $this->Viewer()->Assign('aFields', $this->aFields[$this->sMenuNavItemSelect]);
+        $this->Viewer()->Assign('sSavedPrefix', $this->sPlugin . '.saved');
     }
 
     /* ================ reset ================ */

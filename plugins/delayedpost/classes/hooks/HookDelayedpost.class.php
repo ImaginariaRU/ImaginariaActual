@@ -105,18 +105,18 @@ class PluginDelayedpost_HookDelayedpost extends Hook
                 $_REQUEST ['topic_date_add'] = $ThisTopicDate;
             }
         }
-        $oViewer = $this->Viewer_GetLocalViewer();
+        $oViewer = $this->Viewer()->GetLocalViewer();
 
         if (empty ($ThisTopicDate)) {
             $ThisTopicDate = date("Y-m-d H:i:s");
         }
 
         if (!empty ($ThisTopicDate)) {
-            $this->Viewer_Assign('aTopicYear', mb_substr($ThisTopicDate, 0, 4, 'utf-8')); // need to be accessable in sidebar
-            $this->Viewer_Assign('aTopicMonth', mb_substr($ThisTopicDate, 5, 2, 'utf-8'));
-            $this->Viewer_Assign('aTopicDay', mb_substr($ThisTopicDate, 8, 2, 'utf-8'));
-            $this->Viewer_Assign('aTopicHour', mb_substr($ThisTopicDate, 11, 2, 'utf-8'));
-            $this->Viewer_Assign('aTopicMinute', mb_substr($ThisTopicDate, 14, 2, 'utf-8'));
+            $this->Viewer()->Assign('aTopicYear', mb_substr($ThisTopicDate, 0, 4, 'utf-8')); // need to be accessable in sidebar
+            $this->Viewer()->Assign('aTopicMonth', mb_substr($ThisTopicDate, 5, 2, 'utf-8'));
+            $this->Viewer()->Assign('aTopicDay', mb_substr($ThisTopicDate, 8, 2, 'utf-8'));
+            $this->Viewer()->Assign('aTopicHour', mb_substr($ThisTopicDate, 11, 2, 'utf-8'));
+            $this->Viewer()->Assign('aTopicMinute', mb_substr($ThisTopicDate, 14, 2, 'utf-8'));
             $oViewer->Assign('oUserCurrent', $this->User_GetUserCurrent());
         }
         return $oViewer->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'delayedpost.form.tpl');
@@ -188,7 +188,7 @@ class PluginDelayedpost_HookDelayedpost extends Hook
      */
     public function MenuTopicAction()
     {
-        return $this->Viewer_Fetch(Plugin::GetTemplatePath(__CLASS__) . 'menu_topic.tpl');
+        return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'menu_topic.tpl');
     }
 
     /**
@@ -198,7 +198,7 @@ class PluginDelayedpost_HookDelayedpost extends Hook
     {
         $sCurrentEvent = Router::GetActionEvent();
         if ($sCurrentEvent == 'add' or $sCurrentEvent == 'edit')
-            return $this->Viewer_Fetch(Plugin::GetTemplatePath(__CLASS__) . 'body_begin.tpl');
+            return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'body_begin.tpl');
     }
 
     /**
@@ -216,8 +216,8 @@ class PluginDelayedpost_HookDelayedpost extends Hook
                 $aTopics = $this->PluginDelayedpost_Delayedpost_GetDelayedTopics($iByUserId);
                 if ($aTopics) $iTopicsCount = $aTopics['count'];
                 if ($iTopicsCount) {
-                    $this->Viewer_Assign('iTopicsCount', $iTopicsCount);
-                    return $this->Viewer_Fetch(Plugin::GetTemplatePath(__CLASS__) . 'main_menu.tpl');
+                    $this->Viewer()->Assign('iTopicsCount', $iTopicsCount);
+                    return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'main_menu.tpl');
                 }
 
             }

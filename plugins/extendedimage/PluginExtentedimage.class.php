@@ -29,13 +29,13 @@ class PluginExtentedimage extends Plugin
     public function Init()
     {
 
-        $this->Viewer_AppendScript(
+        $this->Viewer()->AppendScript(
             Plugin::GetTemplatePath(__CLASS__) . '/js/script.js'
         );
-        $this->Viewer_AppendStyle(
+        $this->Viewer()->AppendStyle(
             Plugin::GetTemplatePath(__CLASS__) . "/css/jquery.fancybox.css"
         );
-        $this->Viewer_AppendScript(
+        $this->Viewer()->AppendScript(
             Plugin::GetTemplatePath(__CLASS__) . '/js/jquery.fancybox.pack.js'
         );
 

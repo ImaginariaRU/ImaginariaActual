@@ -16,13 +16,13 @@ class PluginSktc_BlockTags extends PluginSktc_Inherit_BlockTags
     {
         $aTags = $this->oEngine->Topic_GetOpenTopicTags(Config::Get('block.tags.tags_count'));
         if ($aTags) {
-            $this->Viewer_Assign("aTags", $aTags);
+            $this->Viewer()->Assign("aTags", $aTags);
         }
         if ($oUserCurrent = $this->User_getUserCurrent()) {
             $aTags = $this->oEngine->Topic_GetOpenTopicTags(Config::Get('block.tags.personal_tags_count'), $oUserCurrent->getId());
 
             if ($aTags) {
-                $this->Viewer_Assign("aTagsUser", $aTags);
+                $this->Viewer()->Assign("aTagsUser", $aTags);
             }
         }
     }

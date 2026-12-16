@@ -39,7 +39,7 @@ class ActionAjax extends Action
         /**
          * Устанавливаем формат ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Получаем текущего пользователя
          */
@@ -110,7 +110,7 @@ class ActionAjax extends Action
         /**
          * Получаем локальный вьюер для рендеринга шаблона
          */
-        $oViewer = $this->Viewer_GetLocalViewer();
+        $oViewer = $this->Viewer()->GetLocalViewer();
 
         $oViewer->Assign('oBlog', $oBlog);
         if ($oBlog->getType() != 'close' or $oBlog->getUserIsJoin()) {
@@ -124,7 +124,7 @@ class ActionAjax extends Action
         /**
          * Устанавливаем переменные для ajax ответа
          */
-        $this->Viewer_AssignAjax('sText', $oViewer->Fetch("infobox.info.blog.tpl"));
+        $this->Viewer()->AssignAjax('sText', $oViewer->Fetch("infobox.info.blog.tpl"));
     }
 
     /**
@@ -158,7 +158,7 @@ class ActionAjax extends Action
         /**
          * Устанавливаем переменные для ajax ответа
          */
-        $this->Viewer_AssignAjax('aRegions', $aRegions);
+        $this->Viewer()->AssignAjax('aRegions', $aRegions);
     }
 
     /**
@@ -192,7 +192,7 @@ class ActionAjax extends Action
         /**
          * Устанавливаем переменные для ajax ответа
          */
-        $this->Viewer_AssignAjax('aCities', $aCities);
+        $this->Viewer()->AssignAjax('aCities', $aCities);
     }
 
     /**
@@ -266,7 +266,7 @@ class ActionAjax extends Action
         $oComment->setCountVote($oComment->getCountVote() + 1);
         if ($this->Vote_AddVote($oTopicCommentVote) and $this->Comment_UpdateComment($oComment)) {
             $this->Message_AddNoticeSingle(Lang::get('comment_vote_ok'), Lang::get('attention'));
-            $this->Viewer_AssignAjax('iRating', $oComment->getRating());
+            $this->Viewer()->AssignAjax('iRating', $oComment->getRating());
             /**
              * Добавляем событие в ленту
              */
@@ -361,7 +361,7 @@ class ActionAjax extends Action
             } else {
                 $this->Message_AddNoticeSingle(Lang::get('topic_vote_ok_abstain'), Lang::get('attention'));
             }
-            $this->Viewer_AssignAjax('iRating', $oTopic->getRating());
+            $this->Viewer()->AssignAjax('iRating', $oTopic->getRating());
             /**
              * Добавляем событие в ленту
              */
@@ -423,8 +423,8 @@ class ActionAjax extends Action
                     $oBlogVote->setValue($iVal);
                     $oBlog->setCountVote($oBlog->getCountVote() + 1);
                     if ($this->Vote_AddVote($oBlogVote) and $this->Blog_UpdateBlog($oBlog)) {
-                        $this->Viewer_AssignAjax('iCountVote', $oBlog->getCountVote());
-                        $this->Viewer_AssignAjax('iRating', $oBlog->getRating());
+                        $this->Viewer()->AssignAjax('iCountVote', $oBlog->getCountVote());
+                        $this->Viewer()->AssignAjax('iRating', $oBlog->getRating());
                         $this->Message_AddNoticeSingle(Lang::get('blog_vote_ok'), Lang::get('attention'));
                         /**
                          * Добавляем событие в ленту
@@ -516,9 +516,9 @@ class ActionAjax extends Action
         $oUser->setCountVote($oUser->getCountVote() + 1);
         if ($this->Vote_AddVote($oUserVote) and $this->User_Update($oUser)) {
             $this->Message_AddNoticeSingle(Lang::get('user_vote_ok'), Lang::get('attention'));
-            $this->Viewer_AssignAjax('iRating', $oUser->getRating());
-            $this->Viewer_AssignAjax('iSkill', $oUser->getSkill());
-            $this->Viewer_AssignAjax('iCountVote', $oUser->getCountVote());
+            $this->Viewer()->AssignAjax('iRating', $oUser->getRating());
+            $this->Viewer()->AssignAjax('iSkill', $oUser->getSkill());
+            $this->Viewer()->AssignAjax('iCountVote', $oUser->getCountVote());
             /**
              * Добавляем событие в ленту
              */
@@ -595,9 +595,9 @@ class ActionAjax extends Action
 
         if ($this->Topic_AddTopicQuestionVote($oTopicQuestionVote) and $this->Topic_updateTopic($oTopic)) {
             $this->Message_AddNoticeSingle(Lang::get('topic_question_vote_ok'), Lang::get('attention'));
-            $oViewer = $this->Viewer_GetLocalViewer();
+            $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('oTopic', $oTopic);
-            $this->Viewer_AssignAjax('sText', $oViewer->Fetch("question_result.tpl"));
+            $this->Viewer()->AssignAjax('sText', $oViewer->Fetch("question_result.tpl"));
         } else {
             $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
@@ -645,7 +645,7 @@ class ActionAjax extends Action
             } else {
                 $oFavourite->setTags(join(',', $aTagsNew));
             }
-            $this->Viewer_AssignAjax('aTags', $aTagsReturn);
+            $this->Viewer()->AssignAjax('aTags', $aTagsReturn);
             $this->Favourite_UpdateFavourite($oFavourite);
             return;
         }
@@ -703,8 +703,8 @@ class ActionAjax extends Action
             $oTopic->setCountFavourite($oTopic->getCountFavourite() + 1);
             if ($this->Topic_AddFavouriteTopic($oFavouriteTopicNew) and $this->Topic_UpdateTopic($oTopic)) {
                 $this->Message_AddNoticeSingle(Lang::get('topic_favourite_add_ok'), Lang::get('attention'));
-                $this->Viewer_AssignAjax('bState', true);
-                $this->Viewer_AssignAjax('iCount', $oTopic->getCountFavourite());
+                $this->Viewer()->AssignAjax('bState', true);
+                $this->Viewer()->AssignAjax('iCount', $oTopic->getCountFavourite());
             } else {
                 $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
@@ -722,8 +722,8 @@ class ActionAjax extends Action
             $oTopic->setCountFavourite($oTopic->getCountFavourite() - 1);
             if ($this->Topic_DeleteFavouriteTopic($oFavouriteTopic) and $this->Topic_UpdateTopic($oTopic)) {
                 $this->Message_AddNoticeSingle(Lang::get('topic_favourite_del_ok'), Lang::get('attention'));
-                $this->Viewer_AssignAjax('bState', false);
-                $this->Viewer_AssignAjax('iCount', $oTopic->getCountFavourite());
+                $this->Viewer()->AssignAjax('bState', false);
+                $this->Viewer()->AssignAjax('iCount', $oTopic->getCountFavourite());
             } else {
                 $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
@@ -775,8 +775,8 @@ class ActionAjax extends Action
             $oComment->setCountFavourite($oComment->getCountFavourite() + 1);
             if ($this->Comment_AddFavouriteComment($oFavouriteCommentNew) and $this->Comment_UpdateComment($oComment)) {
                 $this->Message_AddNoticeSingle(Lang::get('comment_favourite_add_ok'), Lang::get('attention'));
-                $this->Viewer_AssignAjax('bState', true);
-                $this->Viewer_AssignAjax('iCount', $oComment->getCountFavourite());
+                $this->Viewer()->AssignAjax('bState', true);
+                $this->Viewer()->AssignAjax('iCount', $oComment->getCountFavourite());
             } else {
                 $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
@@ -794,8 +794,8 @@ class ActionAjax extends Action
             $oComment->setCountFavourite($oComment->getCountFavourite() - 1);
             if ($this->Comment_DeleteFavouriteComment($oFavouriteComment) and $this->Comment_UpdateComment($oComment)) {
                 $this->Message_AddNoticeSingle(Lang::get('comment_favourite_del_ok'), Lang::get('attention'));
-                $this->Viewer_AssignAjax('bState', false);
-                $this->Viewer_AssignAjax('iCount', $oComment->getCountFavourite());
+                $this->Viewer()->AssignAjax('bState', false);
+                $this->Viewer()->AssignAjax('iCount', $oComment->getCountFavourite());
             } else {
                 $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
@@ -846,7 +846,7 @@ class ActionAjax extends Action
             );
             if ($this->Talk_AddFavouriteTalk($oFavouriteTalkNew)) {
                 $this->Message_AddNoticeSingle(Lang::get('talk_favourite_add_ok'), Lang::get('attention'));
-                $this->Viewer_AssignAjax('bState', true);
+                $this->Viewer()->AssignAjax('bState', true);
             } else {
                 $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
@@ -863,7 +863,7 @@ class ActionAjax extends Action
         if ($oFavouriteTalk and !$iType) {
             if ($this->Talk_DeleteFavouriteTalk($oFavouriteTalk)) {
                 $this->Message_AddNoticeSingle(Lang::get('talk_favourite_del_ok'), Lang::get('attention'));
-                $this->Viewer_AssignAjax('bState', false);
+                $this->Viewer()->AssignAjax('bState', false);
             } else {
                 $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
@@ -880,10 +880,10 @@ class ActionAjax extends Action
     protected function EventStreamComment()
     {
         if ($aComments = $this->Comment_GetCommentsOnline('topic', Config::Get('block.stream.row'))) {
-            $oViewer = $this->Viewer_GetLocalViewer();
+            $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('aComments', $aComments);
             $sTextResult = $oViewer->Fetch("blocks/block.stream_comment.tpl");
-            $this->Viewer_AssignAjax('sText', $sTextResult);
+            $this->Viewer()->AssignAjax('sText', $sTextResult);
         } else {
             $this->Message_AddErrorSingle(Lang::get('block_stream_comments_no'), Lang::get('attention'));
             return;
@@ -898,10 +898,10 @@ class ActionAjax extends Action
     protected function EventStreamTopic()
     {
         if ($oTopics = $this->Topic_GetTopicsLast(Config::Get('block.stream.row'))) {
-            $oViewer = $this->Viewer_GetLocalViewer();
+            $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('oTopics', $oTopics);
             $sTextResult = $oViewer->Fetch("blocks/block.stream_topic.tpl");
-            $this->Viewer_AssignAjax('sText', $sTextResult);
+            $this->Viewer()->AssignAjax('sText', $sTextResult);
         } else {
             $this->Message_AddErrorSingle(Lang::get('block_stream_topics_no'), Lang::get('attention'));
             return;
@@ -920,10 +920,10 @@ class ActionAjax extends Action
          */
         if ($aResult = $this->Blog_GetBlogsRating(1, Config::Get('block.blogs.row'))) {
             $aBlogs = $aResult['collection'];
-            $oViewer = $this->Viewer_GetLocalViewer();
+            $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('aBlogs', $aBlogs);
             $sTextResult = $oViewer->Fetch("blocks/block.blogs_top.tpl");
-            $this->Viewer_AssignAjax('sText', $sTextResult);
+            $this->Viewer()->AssignAjax('sText', $sTextResult);
         } else {
             $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
@@ -948,10 +948,10 @@ class ActionAjax extends Action
          * Получаем список блогов и формируем ответ
          */
         if ($aBlogs = $this->Blog_GetBlogsRatingSelf($this->oUserCurrent->getId(), Config::Get('block.blogs.row'))) {
-            $oViewer = $this->Viewer_GetLocalViewer();
+            $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('aBlogs', $aBlogs);
             $sTextResult = $oViewer->Fetch("blocks/block.blogs_top.tpl");
-            $this->Viewer_AssignAjax('sText', $sTextResult);
+            $this->Viewer()->AssignAjax('sText', $sTextResult);
         } else {
             $this->Message_AddErrorSingle(Lang::get('block_blogs_self_error'), Lang::get('attention'));
             return;
@@ -976,10 +976,10 @@ class ActionAjax extends Action
          * Получаем список блогов и формируем ответ
          */
         if ($aBlogs = $this->Blog_GetBlogsRatingJoin($this->oUserCurrent->getId(), Config::Get('block.blogs.row'))) {
-            $oViewer = $this->Viewer_GetLocalViewer();
+            $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('aBlogs', $aBlogs);
             $sTextResult = $oViewer->Fetch("blocks/block.blogs_top.tpl");
-            $this->Viewer_AssignAjax('sText', $sTextResult);
+            $this->Viewer()->AssignAjax('sText', $sTextResult);
         } else {
             $this->Message_AddErrorSingle(Lang::get('block_blogs_join_error'), Lang::get('attention'));
             return;
@@ -996,7 +996,7 @@ class ActionAjax extends Action
          * Т.к. используется обработка отправки формы, то устанавливаем тип ответа 'jsonIframe' (тот же JSON только обернутый в textarea)
          * Это позволяет избежать ошибок в некоторых браузерах, например, Opera
          */
-        $this->Viewer_SetResponseAjax('jsonIframe', false);
+        $this->Viewer()->SetResponseAjax('jsonIframe', false);
         /**
          * Пользователь авторизован?
          */
@@ -1041,17 +1041,17 @@ class ActionAjax extends Action
         /**
          * Рендерим шаблон для предпросмотра топика
          */
-        $oViewer = $this->Viewer_GetLocalViewer();
+        $oViewer = $this->Viewer()->GetLocalViewer();
         $oViewer->Assign('oTopic', $oTopic);
         $sTemplate = "topic_preview_{$oTopic->getType()}.tpl";
-        if (!$this->Viewer_TemplateExists($sTemplate)) {
+        if (!$this->Viewer()->TemplateExists($sTemplate)) {
             $sTemplate = 'topic_preview_topic.tpl';
         }
         $sTextResult = $oViewer->Fetch($sTemplate);
         /**
          * Передаем результат в ajax ответ
          */
-        $this->Viewer_AssignAjax('sText', $sTextResult);
+        $this->Viewer()->AssignAjax('sText', $sTextResult);
         return true;
     }
 
@@ -1074,7 +1074,7 @@ class ActionAjax extends Action
         /**
          * Передаем результат в ajax ответ
          */
-        $this->Viewer_AssignAjax('sText', $sTextResult);
+        $this->Viewer()->AssignAjax('sText', $sTextResult);
     }
 
     /**
@@ -1087,7 +1087,7 @@ class ActionAjax extends Action
          * Т.к. используется обработка отправки формы, то устанавливаем тип ответа 'jsonIframe' (тот же JSON только обернутый в textarea)
          * Это позволяет избежать ошибок в некоторых браузерах, например, Opera
          */
-        $this->Viewer_SetResponseAjax('jsonIframe', false);
+        $this->Viewer()->SetResponseAjax('jsonIframe', false);
         /**
          * Пользователь авторизован?
          */
@@ -1137,7 +1137,7 @@ class ActionAjax extends Action
          */
         if ($sFile) {
             $sText = $this->Image_BuildHTML($sFile, $_REQUEST);
-            $this->Viewer_AssignAjax('sText', $sText);
+            $this->Viewer()->AssignAjax('sText', $sText);
         }
     }
 
@@ -1164,7 +1164,7 @@ class ActionAjax extends Action
         /**
          * Передаем результат в ajax ответ
          */
-        $this->Viewer_AssignAjax('aItems', $aItems);
+        $this->Viewer()->AssignAjax('aItems', $aItems);
     }
 
     /**
@@ -1190,7 +1190,7 @@ class ActionAjax extends Action
         /**
          * Передаем результат в ajax ответ
          */
-        $this->Viewer_AssignAjax('aItems', $aItems);
+        $this->Viewer()->AssignAjax('aItems', $aItems);
     }
 
     /**
@@ -1242,7 +1242,7 @@ class ActionAjax extends Action
          * Показываем сообщение и передаем переменные в ajax ответ
          */
         $this->Message_AddNoticeSingle($sMsg, Lang::get('attention'));
-        $this->Viewer_AssignAjax('bState', $bState);
-        $this->Viewer_AssignAjax('sTextToggle', $sTextToggle);
+        $this->Viewer()->AssignAjax('bState', $bState);
+        $this->Viewer()->AssignAjax('sTextToggle', $sTextToggle);
     }
 }

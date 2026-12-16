@@ -53,12 +53,12 @@ class PluginUserstatus extends Plugin
         /**
          * Подключаем CSS
          */
-        $this->Viewer_AppendStyle(Plugin::GetTemplatePath(__CLASS__) . 'css/userstatus.css');
+        $this->Viewer()->AppendStyle(Plugin::GetTemplatePath(__CLASS__) . 'css/userstatus.css');
         /**
          * Подключаем JS
          */
-        $this->Viewer_AppendScript(Plugin::GetPath(__CLASS__) . 'templates/framework/js/userstatus.js');
-        $this->Viewer_Assign('sTemplatePathStatus', rtrim(Plugin::GetTemplatePath(__CLASS__), '/'));
+        $this->Viewer()->AppendScript(Plugin::GetPath(__CLASS__) . 'templates/framework/js/userstatus.js');
+        $this->Viewer()->Assign('sTemplatePathStatus', rtrim(Plugin::GetTemplatePath(__CLASS__), '/'));
     }
 
     /**

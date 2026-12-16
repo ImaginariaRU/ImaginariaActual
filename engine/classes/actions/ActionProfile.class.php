@@ -68,8 +68,8 @@ class ActionProfile extends Action
          * Получаем записи стены
          */
         $aWall = $this->Wall_GetWall(array('wall_user_id' => $this->oUserProfile->getId(), 'pid' => null), array('id' => 'desc'), 1, Config::Get('module.wall.per_page'));
-        $this->Viewer_Assign('aWall', $aWall['collection']);
-        $this->Viewer_Assign('iCountWall', $aWall['count']);
+        $this->Viewer()->Assign('aWall', $aWall['collection']);
+        $this->Viewer()->Assign('iCountWall', $aWall['count']);
         /**
          * Устанавливаем шаблон вывода
          */
@@ -103,7 +103,7 @@ class ActionProfile extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Пользователь авторизован?
          */
@@ -161,7 +161,7 @@ class ActionProfile extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Пользователь авторизован?
          */
@@ -195,7 +195,7 @@ class ActionProfile extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         if (!$this->CheckUserProfile()) {
             return parent::EventNotFound();
         }
@@ -218,11 +218,11 @@ class ActionProfile extends Action
          * Получаем сообщения и формируем ответ
          */
         $aWall = $this->Wall_GetWall($aFilter, array('id' => 'desc'), 1, Config::Get('module.wall.per_page'));
-        $this->Viewer_Assign('aWall', $aWall['collection']);
-        $this->Viewer_Assign('oUserCurrent', $this->oUserCurrent); // хак, т.к. к этому моменту текущий юзер не загружен в шаблон
-        $this->Viewer_AssignAjax('sText', $this->Viewer_Fetch('actions/ActionProfile/wall_items.tpl'));
-        $this->Viewer_AssignAjax('iCountWall', $aWall['count']);
-        $this->Viewer_AssignAjax('iCountWallReturn', count($aWall['collection']));
+        $this->Viewer()->Assign('aWall', $aWall['collection']);
+        $this->Viewer()->Assign('oUserCurrent', $this->oUserCurrent); // хак, т.к. к этому моменту текущий юзер не загружен в шаблон
+        $this->Viewer()->AssignAjax('sText', $this->Viewer()->Fetch('actions/ActionProfile/wall_items.tpl'));
+        $this->Viewer()->AssignAjax('iCountWall', $aWall['count']);
+        $this->Viewer()->AssignAjax('iCountWallReturn', count($aWall['collection']));
     }
 
     /**
@@ -233,7 +233,7 @@ class ActionProfile extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         if (!$this->CheckUserProfile()) {
             return parent::EventNotFound();
         }
@@ -260,10 +260,10 @@ class ActionProfile extends Action
          * Необходимо вернуть все ответы, но ставим "разумное" ограничение
          */
         $aWall = $this->Wall_GetWall($aFilter, array('id' => 'asc'), 1, 300);
-        $this->Viewer_Assign('aReplyWall', $aWall['collection']);
-        $this->Viewer_AssignAjax('sText', $this->Viewer_Fetch('actions/ActionProfile/wall_items_reply.tpl'));
-        $this->Viewer_AssignAjax('iCountWall', $aWall['count']);
-        $this->Viewer_AssignAjax('iCountWallReturn', count($aWall['collection']));
+        $this->Viewer()->Assign('aReplyWall', $aWall['collection']);
+        $this->Viewer()->AssignAjax('sText', $this->Viewer()->Fetch('actions/ActionProfile/wall_items_reply.tpl'));
+        $this->Viewer()->AssignAjax('iCountWall', $aWall['count']);
+        $this->Viewer()->AssignAjax('iCountWallReturn', count($aWall['collection']));
     }
 
     /**
@@ -274,7 +274,7 @@ class ActionProfile extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Пользователь авторизован?
          */
@@ -295,7 +295,7 @@ class ActionProfile extends Action
              */
             $oNote->setText(htmlspecialchars(strip_tags($oNote->getText())));
             if ($this->User_SaveNote($oNote)) {
-                $this->Viewer_AssignAjax('sText', $oNote->getText());
+                $this->Viewer()->AssignAjax('sText', $oNote->getText());
             } else {
                 $this->Message_AddError(Lang::get('user_note_save_error'), Lang::get('error'));
             }
@@ -312,7 +312,7 @@ class ActionProfile extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         if (!$this->oUserCurrent) {
             return parent::EventNotFound();
         }
@@ -353,14 +353,14 @@ class ActionProfile extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.user.usernote_per_page'), Config::Get('pagination.pages.count'), $this->oUserProfile->getUserWebPath() . 'created/notes');
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.user.usernote_per_page'), Config::Get('pagination.pages.count'), $this->oUserProfile->getUserWebPath() . 'created/notes');
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aPaging', $aPaging);
-        $this->Viewer_Assign('aNotes', $aNotes);
-        $this->Viewer_AddHtmlTitle(Lang::get('user_menu_profile') . ' ' . $this->oUserProfile->getLogin());
-        $this->Viewer_AddHtmlTitle(Lang::get('user_menu_profile_notes'));
+        $this->Viewer()->Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aNotes', $aNotes);
+        $this->Viewer()->AddHtmlTitle(Lang::get('user_menu_profile') . ' ' . $this->oUserProfile->getLogin());
+        $this->Viewer()->AddHtmlTitle(Lang::get('user_menu_profile_notes'));
         /**
          * Устанавливаем шаблон вывода
          */
@@ -488,7 +488,7 @@ class ActionProfile extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         $sUserId = getRequestStr('idUser', null, 'post');
         /**
          * Если пользователь не авторизирован, возвращаем ошибку
@@ -554,7 +554,7 @@ class ActionProfile extends Action
 
                 $oViewerLocal = $this->GetViewerLocal();
                 $oViewerLocal->Assign('oUserFriend', $oFriend);
-                $this->Viewer_AssignAjax('sToggleText', $oViewerLocal->Fetch("actions/ActionProfile/friend_item.tpl"));
+                $this->Viewer()->AssignAjax('sToggleText', $oViewerLocal->Fetch("actions/ActionProfile/friend_item.tpl"));
 
             } else {
                 $this->Message_AddErrorSingle(
@@ -582,7 +582,7 @@ class ActionProfile extends Action
         /**
          * Получаем HTML код inject-объекта
          */
-        $oViewerLocal = $this->Viewer_GetLocalViewer();
+        $oViewerLocal = $this->Viewer()->GetLocalViewer();
         $oViewerLocal->Assign('oUserCurrent', $this->oUserCurrent);
         $oViewerLocal->Assign('oUserProfile', $this->oUserProfile);
 
@@ -603,7 +603,7 @@ class ActionProfile extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         $sUserId = getRequestStr('idUser');
         $sUserText = getRequestStr('userText', '');
         /**
@@ -698,7 +698,7 @@ class ActionProfile extends Action
 
                     $oViewerLocal = $this->GetViewerLocal();
                     $oViewerLocal->Assign('oUserFriend', $oFriend);
-                    $this->Viewer_AssignAjax('sToggleText', $oViewerLocal->Fetch("actions/ActionProfile/friend_item.tpl"));
+                    $this->Viewer()->AssignAjax('sToggleText', $oViewerLocal->Fetch("actions/ActionProfile/friend_item.tpl"));
 
                 } else {
                     $this->Message_AddErrorSingle(
@@ -798,7 +798,7 @@ class ActionProfile extends Action
 
         $oViewerLocal = $this->GetViewerLocal();
         $oViewerLocal->Assign('oUserFriend', $oFriendNew);
-        $this->Viewer_AssignAjax('sToggleText', $oViewerLocal->Fetch("actions/ActionProfile/friend_item.tpl"));
+        $this->Viewer()->AssignAjax('sToggleText', $oViewerLocal->Fetch("actions/ActionProfile/friend_item.tpl"));
     }
 
     /**
@@ -809,7 +809,7 @@ class ActionProfile extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         $sUserId = getRequestStr('idUser', null, 'post');
         /**
          * Если пользователь не авторизирован, возвращаем ошибку
@@ -865,7 +865,7 @@ class ActionProfile extends Action
 
             $oViewerLocal = $this->GetViewerLocal();
             $oViewerLocal->Assign('oUserFriend', $oFriend);
-            $this->Viewer_AssignAjax('sToggleText', $oViewerLocal->Fetch("actions/ActionProfile/friend_item.tpl"));
+            $this->Viewer()->AssignAjax('sToggleText', $oViewerLocal->Fetch("actions/ActionProfile/friend_item.tpl"));
 
             /**
              * Отправляем пользователю сообщение об удалении дружеской связи
@@ -919,7 +919,7 @@ class ActionProfile extends Action
                 'oChangemail' => $oChangemail,
             ));
 
-        $this->Viewer_Assign('sText', Lang::get('settings_profile_mail_change_to_notice'));
+        $this->Viewer()->Assign('sText', Lang::get('settings_profile_mail_change_to_notice'));
         $this->SetTemplateAction('changemail_confirm');
     }
 
@@ -944,7 +944,7 @@ class ActionProfile extends Action
         $oUser->setMail($oChangemail->getMailTo());
         $this->User_Update($oUser);
 
-        $this->Viewer_Assign('sText', Lang::get('settings_profile_mail_change_ok', array('mail' => htmlspecialchars($oChangemail->getMailTo()))));
+        $this->Viewer()->Assign('sText', Lang::get('settings_profile_mail_change_ok', array('mail' => htmlspecialchars($oChangemail->getMailTo()))));
         $this->SetTemplateAction('changemail_confirm');
     }
 
@@ -965,33 +965,33 @@ class ActionProfile extends Action
         $iCountCommentFavourite = $this->Comment_GetCountCommentsFavouriteByUserId($this->oUserProfile->getId());
         $iCountNoteUser = $this->User_GetCountUserNotesByUserId($this->oUserProfile->getId());
 
-        $this->Viewer_Assign('oUserProfile', $this->oUserProfile);
-        $this->Viewer_Assign('iCountTopicUser', $iCountTopicUser);
-        $this->Viewer_Assign('iCountCommentUser', $iCountCommentUser);
-        $this->Viewer_Assign('iCountTopicFavourite', $iCountTopicFavourite);
-        $this->Viewer_Assign('iCountCommentFavourite', $iCountCommentFavourite);
-        $this->Viewer_Assign('iCountNoteUser', $iCountNoteUser);
-        $this->Viewer_Assign('iCountWallUser', $this->Wall_GetCountWall(array('wall_user_id' => $this->oUserProfile->getId(), 'pid' => null)));
+        $this->Viewer()->Assign('oUserProfile', $this->oUserProfile);
+        $this->Viewer()->Assign('iCountTopicUser', $iCountTopicUser);
+        $this->Viewer()->Assign('iCountCommentUser', $iCountCommentUser);
+        $this->Viewer()->Assign('iCountTopicFavourite', $iCountTopicFavourite);
+        $this->Viewer()->Assign('iCountCommentFavourite', $iCountCommentFavourite);
+        $this->Viewer()->Assign('iCountNoteUser', $iCountNoteUser);
+        $this->Viewer()->Assign('iCountWallUser', $this->Wall_GetCountWall(array('wall_user_id' => $this->oUserProfile->getId(), 'pid' => null)));
         /**
          * Общее число публикация и избранного
          */
-        $this->Viewer_Assign('iCountCreated', (($this->oUserCurrent and $this->oUserCurrent->getId() == $this->oUserProfile->getId()) ? $iCountNoteUser : 0) + $iCountTopicUser + $iCountCommentUser);
-        $this->Viewer_Assign('iCountFavourite', $iCountCommentFavourite + $iCountTopicFavourite);
+        $this->Viewer()->Assign('iCountCreated', (($this->oUserCurrent and $this->oUserCurrent->getId() == $this->oUserProfile->getId()) ? $iCountNoteUser : 0) + $iCountTopicUser + $iCountCommentUser);
+        $this->Viewer()->Assign('iCountFavourite', $iCountCommentFavourite + $iCountTopicFavourite);
         /**
          * Заметка текущего пользователя о юзере
          */
         if ($this->oUserCurrent) {
-            $this->Viewer_Assign('oUserNote', $this->oUserProfile->getUserNote());
+            $this->Viewer()->Assign('oUserNote', $this->oUserProfile->getUserNote());
         }
-        $this->Viewer_Assign('iCountFriendsUser', $this->User_GetCountUsersFriend($this->oUserProfile->getId()));
+        $this->Viewer()->Assign('iCountFriendsUser', $this->User_GetCountUsersFriend($this->oUserProfile->getId()));
 
-        $this->Viewer_Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
-        $this->Viewer_Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
-        $this->Viewer_Assign('USER_FRIEND_NULL', ModuleUser::USER_FRIEND_NULL);
-        $this->Viewer_Assign('USER_FRIEND_OFFER', ModuleUser::USER_FRIEND_OFFER);
-        $this->Viewer_Assign('USER_FRIEND_ACCEPT', ModuleUser::USER_FRIEND_ACCEPT);
-        $this->Viewer_Assign('USER_FRIEND_REJECT', ModuleUser::USER_FRIEND_REJECT);
-        $this->Viewer_Assign('USER_FRIEND_DELETE', ModuleUser::USER_FRIEND_DELETE);
+        $this->Viewer()->Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
+        $this->Viewer()->Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
+        $this->Viewer()->Assign('USER_FRIEND_NULL', ModuleUser::USER_FRIEND_NULL);
+        $this->Viewer()->Assign('USER_FRIEND_OFFER', ModuleUser::USER_FRIEND_OFFER);
+        $this->Viewer()->Assign('USER_FRIEND_ACCEPT', ModuleUser::USER_FRIEND_ACCEPT);
+        $this->Viewer()->Assign('USER_FRIEND_REJECT', ModuleUser::USER_FRIEND_REJECT);
+        $this->Viewer()->Assign('USER_FRIEND_DELETE', ModuleUser::USER_FRIEND_DELETE);
     }
 
     /**
@@ -1043,11 +1043,11 @@ class ActionProfile extends Action
          * Читаем события
          */
         $aEvents = $this->Stream_ReadByUserId($this->oUserProfile->getId());
-        $this->Viewer_Assign('bDisableGetMoreButton', $this->Stream_GetCountByUserId($this->oUserProfile->getId()) < Config::Get('module.stream.count_default'));
-        $this->Viewer_Assign('aStreamEvents', $aEvents);
+        $this->Viewer()->Assign('bDisableGetMoreButton', $this->Stream_GetCountByUserId($this->oUserProfile->getId()) < Config::Get('module.stream.count_default'));
+        $this->Viewer()->Assign('aStreamEvents', $aEvents);
         if (count($aEvents)) {
             $oEvenLast = end($aEvents);
-            $this->Viewer_Assign('iStreamLastId', $oEvenLast->getId());
+            $this->Viewer()->Assign('iStreamLastId', $oEvenLast->getId());
         }
         $this->SetTemplateAction('stream');
     }
@@ -1072,13 +1072,13 @@ class ActionProfile extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.user.per_page'), Config::Get('pagination.pages.count'), $this->oUserProfile->getUserWebPath() . 'friends');
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.user.per_page'), Config::Get('pagination.pages.count'), $this->oUserProfile->getUserWebPath() . 'friends');
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aPaging', $aPaging);
-        $this->Viewer_Assign('aFriends', $aFriends);
-        $this->Viewer_AddHtmlTitle(Lang::get('user_menu_profile_friends') . ' ' . $this->oUserProfile->getLogin());
+        $this->Viewer()->Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aFriends', $aFriends);
+        $this->Viewer()->AddHtmlTitle(Lang::get('user_menu_profile_friends') . ' ' . $this->oUserProfile->getLogin());
 
         $this->SetTemplateAction('friends');
     }
@@ -1112,15 +1112,15 @@ class ActionProfile extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), $this->oUserProfile->getUserWebPath() . 'created/topics');
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), $this->oUserProfile->getUserWebPath() . 'created/topics');
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aPaging', $aPaging);
-        $this->Viewer_Assign('aTopics', $aTopics);
-        $this->Viewer_AddHtmlTitle(Lang::get('user_menu_publication') . ' ' . $this->oUserProfile->getLogin());
-        $this->Viewer_AddHtmlTitle(Lang::get('user_menu_publication_blog'));
-        $this->Viewer_SetHtmlRssAlternate(Router::GetPath('rss') . 'personal_blog/' . $this->oUserProfile->getLogin() . '/', $this->oUserProfile->getLogin());
+        $this->Viewer()->Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aTopics', $aTopics);
+        $this->Viewer()->AddHtmlTitle(Lang::get('user_menu_publication') . ' ' . $this->oUserProfile->getLogin());
+        $this->Viewer()->AddHtmlTitle(Lang::get('user_menu_publication_blog'));
+        $this->Viewer()->SetHtmlRssAlternate(Router::GetPath('rss') . 'personal_blog/' . $this->oUserProfile->getLogin() . '/', $this->oUserProfile->getLogin());
         /**
          * Устанавливаем шаблон вывода
          */
@@ -1148,14 +1148,14 @@ class ActionProfile extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.comment.per_page'), Config::Get('pagination.pages.count'), $this->oUserProfile->getUserWebPath() . 'created/comments');
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.comment.per_page'), Config::Get('pagination.pages.count'), $this->oUserProfile->getUserWebPath() . 'created/comments');
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aPaging', $aPaging);
-        $this->Viewer_Assign('aComments', $aComments);
-        $this->Viewer_AddHtmlTitle(Lang::get('user_menu_publication') . ' ' . $this->oUserProfile->getLogin());
-        $this->Viewer_AddHtmlTitle(Lang::get('user_menu_publication_comment'));
+        $this->Viewer()->Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aComments', $aComments);
+        $this->Viewer()->AddHtmlTitle(Lang::get('user_menu_publication') . ' ' . $this->oUserProfile->getLogin());
+        $this->Viewer()->AddHtmlTitle(Lang::get('user_menu_publication_comment'));
         /**
          * Устанавливаем шаблон вывода
          */
@@ -1192,14 +1192,14 @@ class ActionProfile extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), $this->oUserProfile->getUserWebPath() . 'favourites/topics');
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), $this->oUserProfile->getUserWebPath() . 'favourites/topics');
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aPaging', $aPaging);
-        $this->Viewer_Assign('aTopics', $aTopics);
-        $this->Viewer_AddHtmlTitle(Lang::get('user_menu_profile') . ' ' . $this->oUserProfile->getLogin());
-        $this->Viewer_AddHtmlTitle(Lang::get('user_menu_profile_favourites'));
+        $this->Viewer()->Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aTopics', $aTopics);
+        $this->Viewer()->AddHtmlTitle(Lang::get('user_menu_profile') . ' ' . $this->oUserProfile->getLogin());
+        $this->Viewer()->AddHtmlTitle(Lang::get('user_menu_profile_favourites'));
         /**
          * Устанавливаем шаблон вывода
          */
@@ -1238,15 +1238,15 @@ class ActionProfile extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), $this->oUserProfile->getUserWebPath() . 'favourites/topics/tag/' . htmlspecialchars($sTag));
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), $this->oUserProfile->getUserWebPath() . 'favourites/topics/tag/' . htmlspecialchars($sTag));
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aPaging', $aPaging);
-        $this->Viewer_Assign('aTopics', $aTopics);
-        $this->Viewer_Assign('sFavouriteTag', htmlspecialchars($sTag));
-        $this->Viewer_AddHtmlTitle(Lang::get('user_menu_profile') . ' ' . $this->oUserProfile->getLogin());
-        $this->Viewer_AddHtmlTitle(Lang::get('user_menu_profile_favourites'));
+        $this->Viewer()->Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aTopics', $aTopics);
+        $this->Viewer()->Assign('sFavouriteTag', htmlspecialchars($sTag));
+        $this->Viewer()->AddHtmlTitle(Lang::get('user_menu_profile') . ' ' . $this->oUserProfile->getLogin());
+        $this->Viewer()->AddHtmlTitle(Lang::get('user_menu_profile_favourites'));
         /**
          * Устанавливаем шаблон вывода
          */
@@ -1275,14 +1275,14 @@ class ActionProfile extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.comment.per_page'), Config::Get('pagination.pages.count'), $this->oUserProfile->getUserWebPath() . 'favourites/comments');
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.comment.per_page'), Config::Get('pagination.pages.count'), $this->oUserProfile->getUserWebPath() . 'favourites/comments');
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aPaging', $aPaging);
-        $this->Viewer_Assign('aComments', $aComments);
-        $this->Viewer_AddHtmlTitle(Lang::get('user_menu_profile') . ' ' . $this->oUserProfile->getLogin());
-        $this->Viewer_AddHtmlTitle(Lang::get('user_menu_profile_favourites_comments'));
+        $this->Viewer()->Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aComments', $aComments);
+        $this->Viewer()->AddHtmlTitle(Lang::get('user_menu_profile') . ' ' . $this->oUserProfile->getLogin());
+        $this->Viewer()->AddHtmlTitle(Lang::get('user_menu_profile_favourites_comments'));
         /**
          * Устанавливаем шаблон вывода
          */
@@ -1311,12 +1311,12 @@ class ActionProfile extends Action
              * Получаем список тех кого пригласил юзер
              */
             $aUsersInvite = $this->User_GetUsersInvite($this->oUserProfile->getId());
-            $this->Viewer_Assign('aUsersInvite', $aUsersInvite);
+            $this->Viewer()->Assign('aUsersInvite', $aUsersInvite);
             /**
              * Получаем того юзера, кто пригласил текущего
              */
             $oUserInviteFrom = $this->User_GetUserInviteFrom($this->oUserProfile->getId());
-            $this->Viewer_Assign('oUserInviteFrom', $oUserInviteFrom);
+            $this->Viewer()->Assign('oUserInviteFrom', $oUserInviteFrom);
         }
         /**
          * Получаем список юзеров блога
@@ -1339,14 +1339,14 @@ class ActionProfile extends Action
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aBlogUsers', $aBlogUsers);
-        $this->Viewer_Assign('aBlogModerators', $aBlogModerators);
-        $this->Viewer_Assign('aBlogAdministrators', $aBlogAdministrators);
-        $this->Viewer_Assign('aBlogsOwner', $aBlogsOwner);
-        $this->Viewer_Assign('aUsersFriend', $aUsersFriend['collection']);
-        $this->Viewer_Assign('aUserFields', $aUserFields);
-        $this->Viewer_AddHtmlTitle(Lang::get('user_menu_profile') . ' ' . $this->oUserProfile->getLogin());
-        $this->Viewer_AddHtmlTitle(Lang::get('user_menu_profile_whois'));
+        $this->Viewer()->Assign('aBlogUsers', $aBlogUsers);
+        $this->Viewer()->Assign('aBlogModerators', $aBlogModerators);
+        $this->Viewer()->Assign('aBlogAdministrators', $aBlogAdministrators);
+        $this->Viewer()->Assign('aBlogsOwner', $aBlogsOwner);
+        $this->Viewer()->Assign('aUsersFriend', $aUsersFriend['collection']);
+        $this->Viewer()->Assign('aUserFields', $aUserFields);
+        $this->Viewer()->AddHtmlTitle(Lang::get('user_menu_profile') . ' ' . $this->oUserProfile->getLogin());
+        $this->Viewer()->AddHtmlTitle(Lang::get('user_menu_profile_whois'));
         /**
          * Устанавливаем шаблон вывода
          */

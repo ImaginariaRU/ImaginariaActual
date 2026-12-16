@@ -45,7 +45,7 @@ class ActionPeople extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle(Lang::get('people'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('people'));
     }
 
     /**
@@ -57,8 +57,8 @@ class ActionPeople extends Action
         /**
          * Загружаем в шаблон необходимые переменные
          */
-        $this->Viewer_Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
-        $this->Viewer_Assign('sMenuItemSelect', $this->sMenuItemSelect);
+        $this->Viewer()->Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
+        $this->Viewer()->Assign('sMenuItemSelect', $this->sMenuItemSelect);
     }
 
 
@@ -90,7 +90,7 @@ class ActionPeople extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         /**
          * Получаем из реквеста первые быквы для поиска пользователей по логину
          */
@@ -118,11 +118,11 @@ class ActionPeople extends Action
         /**
          * Формируем ответ
          */
-        $oViewer = $this->Viewer_GetLocalViewer();
+        $oViewer = $this->Viewer()->GetLocalViewer();
         $oViewer->Assign('aUsersList', $aResult['collection']);
         $oViewer->Assign('oUserCurrent', $this->User_GetUserCurrent());
         $oViewer->Assign('sUserListEmpty', Lang::get('user_search_empty'));
-        $this->Viewer_AssignAjax('sText', $oViewer->Fetch("user_list.tpl"));
+        $this->Viewer()->AssignAjax('sText', $oViewer->Fetch("user_list.tpl"));
     }
 
     /**
@@ -158,15 +158,15 @@ class ActionPeople extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.user.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('people') . $this->sCurrentEvent . '/' . $oCountry->getId());
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.user.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('people') . $this->sCurrentEvent . '/' . $oCountry->getId());
         /**
          * Загружаем переменные в шаблон
          */
         if ($aUsersCountry) {
-            $this->Viewer_Assign('aPaging', $aPaging);
+            $this->Viewer()->Assign('aPaging', $aPaging);
         }
-        $this->Viewer_Assign('oCountry', $oCountry);
-        $this->Viewer_Assign('aUsersCountry', $aUsersCountry);
+        $this->Viewer()->Assign('oCountry', $oCountry);
+        $this->Viewer()->Assign('aUsersCountry', $aUsersCountry);
     }
 
     /**
@@ -182,7 +182,7 @@ class ActionPeople extends Action
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aStat', $aStat);
+        $this->Viewer()->Assign('aStat', $aStat);
     }
 
     /**
@@ -218,15 +218,15 @@ class ActionPeople extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.user.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('people') . $this->sCurrentEvent . '/' . $oCity->getId());
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.user.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('people') . $this->sCurrentEvent . '/' . $oCity->getId());
         /**
          * Загружаем переменные в шаблон
          */
         if ($aUsersCity) {
-            $this->Viewer_Assign('aPaging', $aPaging);
+            $this->Viewer()->Assign('aPaging', $aPaging);
         }
-        $this->Viewer_Assign('oCity', $oCity);
-        $this->Viewer_Assign('aUsersCity', $aUsersCity);
+        $this->Viewer()->Assign('oCity', $oCity);
+        $this->Viewer()->Assign('aUsersCity', $aUsersCity);
     }
 
     /**
@@ -240,7 +240,7 @@ class ActionPeople extends Action
          * Последние по визиту на сайт
          */
         $aUsersLast = $this->User_GetUsersByDateLast(15);
-        $this->Viewer_Assign('aUsersLast', $aUsersLast);
+        $this->Viewer()->Assign('aUsersLast', $aUsersLast);
         /**
          * Получаем статистику
          */
@@ -258,7 +258,7 @@ class ActionPeople extends Action
          * Последние по регистрации
          */
         $aUsersRegister = $this->User_GetUsersByDateRegister(15);
-        $this->Viewer_Assign('aUsersRegister', $aUsersRegister);
+        $this->Viewer()->Assign('aUsersRegister', $aUsersRegister);
         /**
          * Получаем статистику
          */
@@ -304,7 +304,7 @@ class ActionPeople extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.user.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('people') . 'index', array('order' => $sOrder, 'order_way' => $sOrderWay));
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.user.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('people') . 'index', array('order' => $sOrder, 'order_way' => $sOrderWay));
         /**
          * Получаем алфавитный указатель на список пользователей
          */
@@ -312,12 +312,12 @@ class ActionPeople extends Action
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aPaging', $aPaging);
-        $this->Viewer_Assign('aUsersRating', $aUsers);
-        $this->Viewer_Assign('aPrefixUser', $aPrefixUser);
-        $this->Viewer_Assign("sUsersOrder", htmlspecialchars($sOrder));
-        $this->Viewer_Assign("sUsersOrderWay", htmlspecialchars($sOrderWay));
-        $this->Viewer_Assign("sUsersOrderWayNext", htmlspecialchars($sOrderWay == 'desc' ? 'asc' : 'desc'));
+        $this->Viewer()->Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aUsersRating', $aUsers);
+        $this->Viewer()->Assign('aPrefixUser', $aPrefixUser);
+        $this->Viewer()->Assign("sUsersOrder", htmlspecialchars($sOrder));
+        $this->Viewer()->Assign("sUsersOrderWay", htmlspecialchars($sOrderWay));
+        $this->Viewer()->Assign("sUsersOrderWayNext", htmlspecialchars($sOrderWay == 'desc' ? 'asc' : 'desc'));
         /**
          * Устанавливаем шаблон вывода
          */

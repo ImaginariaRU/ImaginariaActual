@@ -34,7 +34,7 @@ class PluginAceadminpanel_ActionAdmin_EventInfo extends PluginAceadminpanel_Inhe
         }
 
         $this->_PluginSetTemplate('info');
-        $this->Viewer_Assign('aCommonInfo', $this->_getInfoData());
+        $this->Viewer()->Assign('aCommonInfo', $this->_getInfoData());
     }
 
     public function EventInfoReport($aInfo, $sMode = 'txt')
@@ -147,7 +147,7 @@ class PluginAceadminpanel_ActionAdmin_EventInfo extends PluginAceadminpanel_Inhe
         }
 
         $aSiteStat = $this->PluginAceadminpanel_Admin_GetSiteStat();
-        $sSmartyVersion = $this->Viewer_GetSmartyVersion();
+        $sSmartyVersion = $this->Viewer()->GetSmartyVersion();
 
         $aInfo = array(
             'versions' => array(
@@ -223,7 +223,7 @@ class PluginAceadminpanel_ActionAdmin_EventInfo extends PluginAceadminpanel_Inhe
                     $aPhpInfo[$n][$m[1]] = (!isset($m[3]) OR $m[2] == $m[3]) ? $m[2] : array_slice($m, 2);
                 }
             }
-            $this->Viewer_Assign('aPhpInfo', array('collection' => $aPhpInfo, 'count' => sizeof($aPhpInfo)));
+            $this->Viewer()->Assign('aPhpInfo', array('collection' => $aPhpInfo, 'count' => sizeof($aPhpInfo)));
         } else {
             ob_start();
             phpinfo();
@@ -234,7 +234,7 @@ class PluginAceadminpanel_ActionAdmin_EventInfo extends PluginAceadminpanel_Inhe
             if (preg_match('|<style\s*[\w="/]*>(.*)<\/style>|imu', $phpinfo, $match)) $info .= $match[0];
             if (preg_match('|<body\s*[\w="/]*>(.*)<\/body>|imu', $phpinfo, $match)) $info .= $match[1];
             if (!$info) $info = $phpinfo;
-            $this->Viewer_Assign('sPhpInfo', $info);
+            $this->Viewer()->Assign('sPhpInfo', $info);
         }
         $this->PluginSetTemplate('info_phpinfo');
         $this->PluginAppendScript('phpinfo.js');

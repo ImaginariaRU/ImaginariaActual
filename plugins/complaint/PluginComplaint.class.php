@@ -27,8 +27,8 @@ class PluginComplaint extends Plugin
 
     public function Init()
     {
-        $this->Viewer_AppendScript(Plugin::GetTemplatePath(__CLASS__) . 'js/script.js');
-        $this->Viewer_AppendStyle(Plugin::GetTemplateWebPath(__CLASS__) . 'css/style.css');
+        $this->Viewer()->AppendScript(Plugin::GetTemplatePath(__CLASS__) . 'js/script.js');
+        $this->Viewer()->AppendStyle(Plugin::GetTemplateWebPath(__CLASS__) . 'css/style.css');
     }
 
     /**

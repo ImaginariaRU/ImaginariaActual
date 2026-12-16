@@ -30,9 +30,9 @@ class PluginShowvotes_HookVotes extends Hook
         $oTopic = $aParams['topic'];
         $aVotes = $this->PluginShowvotes_ModuleVote_GetTopicVoters($oTopic);
         if ($aVotes) {
-            $this->Viewer_Assign('aVotes', $aVotes);
-            $this->Viewer_Assign('oTopic', $oTopic);
-            return $this->Viewer_Fetch(Plugin::GetTemplatePath(__CLASS__) . 'topic_voters.tpl');
+            $this->Viewer()->Assign('aVotes', $aVotes);
+            $this->Viewer()->Assign('oTopic', $oTopic);
+            return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'topic_voters.tpl');
         }
     }
 }

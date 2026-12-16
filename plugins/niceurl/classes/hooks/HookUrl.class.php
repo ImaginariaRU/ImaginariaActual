@@ -250,7 +250,7 @@ class PluginNiceurl_HookUrl extends Hook
         $aBlocks = Config::Get('plugin.niceurl.topic_blocks');
         if ($aBlocks) {
             foreach ($aBlocks as $aBlock) {
-                $this->Viewer_AddBlock($aBlock['group'], $aBlock['name'], $aBlock['params'], $aBlock['priority']);
+                $this->Viewer()->AddBlock($aBlock['group'], $aBlock['name'], $aBlock['params'], $aBlock['priority']);
             }
         }
     }

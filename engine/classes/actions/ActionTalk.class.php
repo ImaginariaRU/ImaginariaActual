@@ -60,7 +60,7 @@ class ActionTalk extends Action
          */
         $this->oUserCurrent = $this->User_GetUserCurrent();
         $this->SetDefaultEvent('inbox');
-        $this->Viewer_AddHtmlTitle(Lang::get('talk_menu_inbox'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('talk_menu_inbox'));
 
         /**
          * Загружаем в шаблон JS текстовки
@@ -79,7 +79,7 @@ class ActionTalk extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         $sUsers = getRequestStr('users', null, 'post');
         /**
          * Если пользователь не авторизирован, возвращаем ошибку
@@ -162,7 +162,7 @@ class ActionTalk extends Action
         /**
          * Передаем во вьевер массив с результатами обработки по каждому пользователю
          */
-        $this->Viewer_AssignAjax('aUsers', $aResult);
+        $this->Viewer()->AssignAjax('aUsers', $aResult);
     }
 
 
@@ -180,7 +180,7 @@ class ActionTalk extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         $idTarget = getRequestStr('idTarget', null, 'post');
         /**
          * Если пользователь не авторизирован, возвращаем ошибку
@@ -247,7 +247,7 @@ class ActionTalk extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         $idTarget = getRequestStr('idTarget', null, 'post');
         $idTalk = getRequestStr('idTalk', null, 'post');
         /**
@@ -327,7 +327,7 @@ class ActionTalk extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         $sUsers = getRequestStr('users', null, 'post');
         $idTalk = getRequestStr('idTalk', null, 'post');
         /**
@@ -510,7 +510,7 @@ class ActionTalk extends Action
         /**
          * Передаем во вьевер массив результатов обработки по каждому пользователю
          */
-        $this->Viewer_AssignAjax('aUsers', $aResult);
+        $this->Viewer()->AssignAjax('aUsers', $aResult);
     }
 
     /**
@@ -521,14 +521,14 @@ class ActionTalk extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
 
         if (!$this->oUserCurrent) {
             $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         $iCountTalkNew = $this->Talk_GetCountTalkNew($this->oUserCurrent->getId());
-        $this->Viewer_AssignAjax('iCountTalkNew', $iCountTalkNew);
+        $this->Viewer()->AssignAjax('iCountTalkNew', $iCountTalkNew);
     }
 
     /**
@@ -540,7 +540,7 @@ class ActionTalk extends Action
             return;
         }
         $iCountTalkFavourite = $this->Talk_GetCountTalksFavouriteByUserId($this->oUserCurrent->getId());
-        $this->Viewer_Assign('iCountTalkFavourite', $iCountTalkFavourite);
+        $this->Viewer()->Assign('iCountTalkFavourite', $iCountTalkFavourite);
 
         $iCountTopicFavourite = $this->Topic_GetCountTopicsFavouriteByUserId($this->oUserCurrent->getId());
         $iCountTopicUser = $this->Topic_GetCountTopicsPersonalByUser($this->oUserCurrent->getId(), 1);
@@ -548,22 +548,22 @@ class ActionTalk extends Action
         $iCountCommentFavourite = $this->Comment_GetCountCommentsFavouriteByUserId($this->oUserCurrent->getId());
         $iCountNoteUser = $this->User_GetCountUserNotesByUserId($this->oUserCurrent->getId());
 
-        $this->Viewer_Assign('oUserProfile', $this->oUserCurrent);
-        $this->Viewer_Assign('iCountWallUser', $this->Wall_GetCountWall(array('wall_user_id' => $this->oUserCurrent->getId(), 'pid' => null)));
+        $this->Viewer()->Assign('oUserProfile', $this->oUserCurrent);
+        $this->Viewer()->Assign('iCountWallUser', $this->Wall_GetCountWall(array('wall_user_id' => $this->oUserCurrent->getId(), 'pid' => null)));
         /**
          * Общее число публикация и избранного
          */
-        $this->Viewer_Assign('iCountCreated', $iCountNoteUser + $iCountTopicUser + $iCountCommentUser);
-        $this->Viewer_Assign('iCountFavourite', $iCountCommentFavourite + $iCountTopicFavourite);
-        $this->Viewer_Assign('iCountFriendsUser', $this->User_GetCountUsersFriend($this->oUserCurrent->getId()));
+        $this->Viewer()->Assign('iCountCreated', $iCountNoteUser + $iCountTopicUser + $iCountCommentUser);
+        $this->Viewer()->Assign('iCountFavourite', $iCountCommentFavourite + $iCountTopicFavourite);
+        $this->Viewer()->Assign('iCountFriendsUser', $this->User_GetCountUsersFriend($this->oUserCurrent->getId()));
 
-        $this->Viewer_Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
+        $this->Viewer()->Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
         /**
          * Передаем во вьевер константы состояний участников разговора
          */
-        $this->Viewer_Assign('TALK_USER_ACTIVE', ModuleTalk::TALK_USER_ACTIVE);
-        $this->Viewer_Assign('TALK_USER_DELETE_BY_SELF', ModuleTalk::TALK_USER_DELETE_BY_SELF);
-        $this->Viewer_Assign('TALK_USER_DELETE_BY_AUTHOR', ModuleTalk::TALK_USER_DELETE_BY_AUTHOR);
+        $this->Viewer()->Assign('TALK_USER_ACTIVE', ModuleTalk::TALK_USER_ACTIVE);
+        $this->Viewer()->Assign('TALK_USER_DELETE_BY_SELF', ModuleTalk::TALK_USER_DELETE_BY_SELF);
+        $this->Viewer()->Assign('TALK_USER_DELETE_BY_AUTHOR', ModuleTalk::TALK_USER_DELETE_BY_AUTHOR);
     }
 
     /**
@@ -671,7 +671,7 @@ class ActionTalk extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging(
+        $aPaging = $this->Viewer()->MakePaging(
             $aResult['count'], $iPage, $iPerPage, Config::Get('pagination.pages.count'),
             Router::GetPath('talk') . $this->sCurrentEvent,
             array_intersect_key(
@@ -695,8 +695,8 @@ class ActionTalk extends Action
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aPaging', $aPaging);
-        $this->Viewer_Assign('aTalks', $aTalks);
+        $this->Viewer()->Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aTalks', $aTalks);
     }
 
     /**
@@ -810,7 +810,7 @@ class ActionTalk extends Action
     {
         $this->sMenuSubItemSelect = 'blacklist';
         $aUsersBlacklist = $this->Talk_GetBlacklistByUserId($this->oUserCurrent->getId());
-        $this->Viewer_Assign('aUsersBlacklist', $aUsersBlacklist);
+        $this->Viewer()->Assign('aUsersBlacklist', $aUsersBlacklist);
     }
 
     /**
@@ -834,16 +834,16 @@ class ActionTalk extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging(
+        $aPaging = $this->Viewer()->MakePaging(
             $aResult['count'], $iPage, Config::Get('module.talk.per_page'), Config::Get('pagination.pages.count'),
             Router::GetPath('talk') . $this->sCurrentEvent
         );
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aPaging', $aPaging);
-        $this->Viewer_Assign('aTalks', $aTalks);
-        $this->Viewer_AddHtmlTitle(Lang::get('talk_favourite_inbox'));
+        $this->Viewer()->Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aTalks', $aTalks);
+        $this->Viewer()->AddHtmlTitle(Lang::get('talk_favourite_inbox'));
     }
 
     /**
@@ -852,13 +852,13 @@ class ActionTalk extends Action
     protected function EventAdd()
     {
         $this->sMenuSubItemSelect = 'add';
-        $this->Viewer_AddHtmlTitle(Lang::get('talk_menu_inbox_create'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('talk_menu_inbox_create'));
         /**
          * Получаем список друзей
          */
         $aUsersFriend = $this->User_GetUsersFriend($this->oUserCurrent->getId());
         if ($aUsersFriend['collection']) {
-            $this->Viewer_Assign('aUsersFriend', $aUsersFriend['collection']);
+            $this->Viewer()->Assign('aUsersFriend', $aUsersFriend['collection']);
         }
         /**
          * Проверяем отправлена ли форма с данными
@@ -1014,10 +1014,10 @@ class ActionTalk extends Action
         $oTalkUser->setCommentCountNew(0);
         $this->Talk_UpdateTalkUser($oTalkUser);
 
-        $this->Viewer_AddHtmlTitle($oTalk->getTitle());
-        $this->Viewer_Assign('oTalk', $oTalk);
-        $this->Viewer_Assign('aComments', $aComments);
-        $this->Viewer_Assign('iMaxIdComment', $iMaxIdComment);
+        $this->Viewer()->AddHtmlTitle($oTalk->getTitle());
+        $this->Viewer()->Assign('oTalk', $oTalk);
+        $this->Viewer()->Assign('aComments', $aComments);
+        $this->Viewer()->Assign('iMaxIdComment', $iMaxIdComment);
         /**
          * Подсчитываем нужно ли отображать комментарии.
          * Комментарии не отображаются, если у вестки только один читатель
@@ -1033,7 +1033,7 @@ class ActionTalk extends Action
                 }
             }
             if ($iActiveSpeakers == 0) {
-                $this->Viewer_Assign('bNoComments', true);
+                $this->Viewer()->Assign('bNoComments', true);
             }
         }
     }
@@ -1134,7 +1134,7 @@ class ActionTalk extends Action
         if ($this->Comment_AddComment($oCommentNew)) {
             $this->Hook_Run('talk_comment_add_after', array('oCommentNew' => $oCommentNew, 'oCommentParent' => $oCommentParent, 'oTalk' => $oTalk));
 
-            $this->Viewer_AssignAjax('sCommentId', $oCommentNew->getId());
+            $this->Viewer()->AssignAjax('sCommentId', $oCommentNew->getId());
             $oTalk->setDateLast(date("Y-m-d H:i:s"));
             $oTalk->setUserIdLast($oCommentNew->getUserId());
             $oTalk->setCommentIdLast($oCommentNew->getId());
@@ -1168,7 +1168,7 @@ class ActionTalk extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         $idCommentLast = getRequestStr('idCommentLast');
         /**
          * Проверям авторизован ли пользователь
@@ -1214,8 +1214,8 @@ class ActionTalk extends Action
                 );
             }
         }
-        $this->Viewer_AssignAjax('aComments', $aComments);
-        $this->Viewer_AssignAjax('iMaxIdComment', $iMaxIdComment);
+        $this->Viewer()->AssignAjax('aComments', $aComments);
+        $this->Viewer()->AssignAjax('iMaxIdComment', $iMaxIdComment);
     }
 
     /**
@@ -1227,7 +1227,7 @@ class ActionTalk extends Action
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         $this->SubmitComment();
     }
 }

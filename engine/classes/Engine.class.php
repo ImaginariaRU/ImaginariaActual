@@ -890,7 +890,7 @@ class Engine extends LsObject
      */
     public function Shutdown()
     {
-        $this->Viewer_Assign('aLangJs', Lang::jsMessages());
+        $this->Viewer()->Assign('aLangJs', Lang::jsMessages());
         $this->ShutdownModules();
     }
 

@@ -116,13 +116,13 @@ class PluginAceadminpanel_HookAdmin extends Hook
     {
         $this->_checkPluginActivation();
 
-        $this->Viewer_Assign('MSIE6', ACE::MSIE6());
-        $this->Viewer_Assign('WEB_ADMIN_SKIN', ACE::MSIE6());
+        $this->Viewer()->Assign('MSIE6', ACE::MSIE6());
+        $this->Viewer()->Assign('WEB_ADMIN_SKIN', ACE::MSIE6());
 
         $oUser = $this->_getUser();
 
         $sScript = Config::Get('path.admin.skin') . '/assets/js/' . 'ace-admin.js?v=2';
-        $this->Viewer_AppendScript($sScript);
+        $this->Viewer()->AppendScript($sScript);
 
         // See unmerged PR : https://github.com/aVadim483/aceAdminPanel/pull/17/files
 
@@ -201,7 +201,7 @@ class PluginAceadminpanel_HookAdmin extends Hook
     public function HtmlHeadEnd()
     {
         $sTpl = HelperPlugin::GetPluginSkinPath($this->sPlugin) . 'hook.html_head_end.tpl';
-        return $this->Viewer_Fetch($sTpl);
+        return $this->Viewer()->Fetch($sTpl);
     }
 
     public function TplStatisticsPerformanceItem()
@@ -210,13 +210,13 @@ class PluginAceadminpanel_HookAdmin extends Hook
             $aMemoryStats['memory_limit'] = ini_get('memory_limit');
             $aMemoryStats['usage'] = ACE::MemSizeFormat(memory_get_usage());
             $aMemoryStats['peak_usage'] = ACE::MemSizeFormat(memory_get_peak_usage(true));
-            $this->Viewer_Assign('aMemoryStats', $aMemoryStats);
+            $this->Viewer()->Assign('aMemoryStats', $aMemoryStats);
             $sTpl = Plugin::GetTemplatePath(__CLASS__) . 'hook.statistics_performance_item.tpl';
             if (!ACE::FileExists($sTpl)) {
                 $sTpl = Plugin::GetPath(__CLASS__) . '/templates/skin/default/hook.statistics_performance_item.tpl';
             }
             if (ACE::FileExists($sTpl)) {
-                return $this->Viewer_Fetch($sTpl);
+                return $this->Viewer()->Fetch($sTpl);
             }
         }
     }
@@ -226,7 +226,7 @@ class PluginAceadminpanel_HookAdmin extends Hook
         if ($this->_checkAdmin()) {
             $sTpl = Plugin::GetTemplatePath(__CLASS__) . 'hook.profile_sidebar_end.tpl';
             if (ACE::FileExists($sTpl)) {
-                return $this->Viewer_Fetch($sTpl);
+                return $this->Viewer()->Fetch($sTpl);
             }
         }
     }

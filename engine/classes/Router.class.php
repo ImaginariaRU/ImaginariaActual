@@ -542,7 +542,7 @@ class Router extends LsObject
     {
         $this->AssignVars();
         $this->oEngine->Shutdown();
-        $this->Viewer_Display($this->oAction->GetTemplate());
+        $this->Viewer()->Display($this->oAction->GetTemplate());
         if ($bExit) {
             exit();
         }
@@ -554,10 +554,10 @@ class Router extends LsObject
      */
     protected function AssignVars()
     {
-        $this->Viewer_Assign('sAction', $this->Standart(self::$sAction));
-        $this->Viewer_Assign('sEvent', self::$sActionEvent);
-        $this->Viewer_Assign('aParams', self::$aParams);
-        $this->Viewer_Assign('PATH_WEB_CURRENT', self::$sPathWebCurrent);
+        $this->Viewer()->Assign('sAction', $this->Standart(self::$sAction));
+        $this->Viewer()->Assign('sEvent', self::$sActionEvent);
+        $this->Viewer()->Assign('aParams', self::$aParams);
+        $this->Viewer()->Assign('PATH_WEB_CURRENT', self::$sPathWebCurrent);
     }
 
     /**

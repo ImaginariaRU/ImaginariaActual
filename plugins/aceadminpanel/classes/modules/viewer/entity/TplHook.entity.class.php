@@ -23,7 +23,7 @@ class PluginAceadminpanel_ModuleViewer_EntityTplHook extends Entity
             $this->SetSourceType();
         }
         if (!$this->GetSmarty()) {
-            $this->SetSmarty($this->Viewer_GetSmartyObject());
+            $this->SetSmarty($this->Viewer()->GetSmartyObject());
         }
     }
 
@@ -63,7 +63,7 @@ class PluginAceadminpanel_ModuleViewer_EntityTplHook extends Entity
     public function GetSmarty()
     {
         if (!isset($this->_aData['smarty'])) {
-            $this->_aData['smarty'] = $this->Viewer_GetSmartyObject();
+            $this->_aData['smarty'] = $this->Viewer()->GetSmartyObject();
         }
         return $this->_aData['smarty'];
     }

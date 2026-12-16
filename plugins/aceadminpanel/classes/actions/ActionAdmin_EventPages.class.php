@@ -35,10 +35,10 @@ class PluginAceadminpanel_ActionAdmin_EventPages extends PluginAceadminpanel_Inh
 
         if ($this->GetParam(0) == 'new') { // создание новой страницы
             $this->sMenuSubItemSelect = 'new';
-            $this->Viewer_Assign('include_tpl', Plugin::GetTemplatePath($this->sPlugin) . '/actions/ActionAdmin/pages_edit.tpl');
+            $this->Viewer()->Assign('include_tpl', Plugin::GetTemplatePath($this->sPlugin) . '/actions/ActionAdmin/pages_edit.tpl');
         } elseif ($this->GetParam(0) == 'edit') { // вывод формы для редактирования
             $this->EventPagesEdit();
-            $this->Viewer_Assign('include_tpl', Plugin::GetTemplatePath($this->sPlugin) . '/actions/ActionAdmin/pages_edit.tpl');
+            $this->Viewer()->Assign('include_tpl', Plugin::GetTemplatePath($this->sPlugin) . '/actions/ActionAdmin/pages_edit.tpl');
         } elseif ($this->GetParam(0) == 'delete') { // отработка команды удаления
             $this->EventPagesDelSubmit();
             ACE::HeaderLocation(Router::GetPath('admin') . 'pages/');
@@ -50,7 +50,7 @@ class PluginAceadminpanel_ActionAdmin_EventPages extends PluginAceadminpanel_Inh
         } elseif ($this->GetParam(0) == 'options') { // вывод опций
             $this->sMenuSubItemSelect = 'options';
             $this->EventPagesOptions();
-            $this->Viewer_Assign('include_tpl', Plugin::GetTemplatePath($this->sPlugin) . '/actions/ActionAdmin/pages_options.tpl');
+            $this->Viewer()->Assign('include_tpl', Plugin::GetTemplatePath($this->sPlugin) . '/actions/ActionAdmin/pages_options.tpl');
         }
 
         // * Получаем и загружаем список всех страниц
@@ -59,7 +59,7 @@ class PluginAceadminpanel_ActionAdmin_EventPages extends PluginAceadminpanel_Inh
             $this->PluginPage_Page_SetPagesPidToNull();
             $aPages = $this->PluginPage_Page_GetPages();
         }
-        $this->Viewer_Assign('aPages', $aPages);
+        $this->Viewer()->Assign('aPages', $aPages);
     }
 
     protected function EventPagesAction($sAdminAction = null)
@@ -207,7 +207,7 @@ class PluginAceadminpanel_ActionAdmin_EventPages extends PluginAceadminpanel_Inh
                 $_REQUEST['page_sort'] = $oPageEdit->getSort();
                 $_REQUEST['page_other_url'] = $oPageEdit->getOtherUrl();
             }
-            $this->Viewer_Assign('oPageEdit', $oPageEdit);
+            $this->Viewer()->Assign('oPageEdit', $oPageEdit);
         } else {
             $this->_messageError(Lang::get('page_edit_notfound'), 'page:edit');
             $this->SetParam(0, null);
@@ -320,7 +320,7 @@ class PluginAceadminpanel_ActionAdmin_EventPages extends PluginAceadminpanel_Inh
                 $this->_messageError(Lang::get('adm_saved_err'), 'page:options');
             }
         }
-        $this->Viewer_Assign('sParamPageUrlReserved', implode(',', $this->aConfig['reserverd_urls']));
+        $this->Viewer()->Assign('sParamPageUrlReserved', implode(',', $this->aConfig['reserverd_urls']));
     }
 
     protected function RegisterEvent()

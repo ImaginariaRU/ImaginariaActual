@@ -53,7 +53,7 @@ class ActionComments extends Action
         /**
          * Загружаем в шаблон необходимые переменные
          */
-        $this->Viewer_Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
+        $this->Viewer()->Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
     }
 
 
@@ -95,17 +95,17 @@ class ActionComments extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.comment.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('comments'));
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.comment.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('comments'));
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aPaging', $aPaging);
-        $this->Viewer_Assign("aComments", $aComments);
+        $this->Viewer()->Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign("aComments", $aComments);
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle(Lang::get('comments_all'));
-        $this->Viewer_SetHtmlRssAlternate(Router::GetPath('rss') . 'allcomments/', Lang::get('comments_all'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('comments_all'));
+        $this->Viewer()->SetHtmlRssAlternate(Router::GetPath('rss') . 'allcomments/', Lang::get('comments_all'));
         /**
          * Устанавливаем шаблон вывода
          */

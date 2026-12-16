@@ -66,12 +66,12 @@ class ActionPersonalBlog extends Action
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
-        $this->Viewer_Assign('sMenuItemSelect', $this->sMenuItemSelect);
-        $this->Viewer_Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
-        $this->Viewer_Assign('iCountTopicsCollectiveNew', $iCountTopicsCollectiveNew);
-        $this->Viewer_Assign('iCountTopicsPersonalNew', $iCountTopicsPersonalNew);
-        $this->Viewer_Assign('iCountTopicsNew', $iCountTopicsNew);
+        $this->Viewer()->Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
+        $this->Viewer()->Assign('sMenuItemSelect', $this->sMenuItemSelect);
+        $this->Viewer()->Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
+        $this->Viewer()->Assign('iCountTopicsCollectiveNew', $iCountTopicsCollectiveNew);
+        $this->Viewer()->Assign('iCountTopicsPersonalNew', $iCountTopicsPersonalNew);
+        $this->Viewer()->Assign('iCountTopicsNew', $iCountTopicsNew);
     }
 
 
@@ -118,7 +118,7 @@ class ActionPersonalBlog extends Action
          */
         $iPage = $this->GetParamEventMatch(0, 2) ? $this->GetParamEventMatch(0, 2) : 1;
         if ($iPage == 1 and !getRequest('period')) {
-            $this->Viewer_SetHtmlCanonical(Router::GetPath('personal_blog') . $sShowType . '/');
+            $this->Viewer()->SetHtmlCanonical(Router::GetPath('personal_blog') . $sShowType . '/');
         }
         /**
          * Получаем список топиков
@@ -139,7 +139,7 @@ class ActionPersonalBlog extends Action
         /**
          * Формируем постраничность
          */
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('personal_blog') . $sShowType, in_array($sShowType, array('discussed', 'top')) ? array('period' => $sPeriod) : array());
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('module.topic.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('personal_blog') . $sShowType, in_array($sShowType, array('discussed', 'top')) ? array('period' => $sPeriod) : array());
         /**
          * Вызов хуков
          */
@@ -147,11 +147,11 @@ class ActionPersonalBlog extends Action
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign('aTopics', $aTopics);
-        $this->Viewer_Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aTopics', $aTopics);
+        $this->Viewer()->Assign('aPaging', $aPaging);
         if (in_array($sShowType, array('discussed', 'top'))) {
-            $this->Viewer_Assign('sPeriodSelectCurrent', $sPeriod);
-            $this->Viewer_Assign('sPeriodSelectRoot', Router::GetPath('personal_blog') . $sShowType . '/');
+            $this->Viewer()->Assign('sPeriodSelectCurrent', $sPeriod);
+            $this->Viewer()->Assign('sPeriodSelectRoot', Router::GetPath('personal_blog') . $sShowType . '/');
         }
         /**
          * Устанавливаем шаблон вывода

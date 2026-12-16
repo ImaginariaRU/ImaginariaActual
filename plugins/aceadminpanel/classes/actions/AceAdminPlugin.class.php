@@ -29,8 +29,8 @@ abstract class AceAdminPlugin extends ActionPlugin
     public function __construct($oEngin, $sAction)
     {
         parent::__construct($oEngin, $sAction);
-        $this->Viewer_Assign('tpl_content', '');
-        $this->Viewer_Assign('tpl_include', '');
+        $this->Viewer()->Assign('tpl_content', '');
+        $this->Viewer()->Assign('tpl_include', '');
         if ($this->User_IsAuthorization())
             $this->oUserCurrent = $this->User_GetUserCurrent();
     }
@@ -47,7 +47,7 @@ abstract class AceAdminPlugin extends ActionPlugin
 
         $sTemplateFile = Plugin::GetTemplatePath($this->sPluginAddon) . 'actions/ActionAdmin/' . $sTemplate . '.tpl';
         if (file_exists($sTemplateFile))
-            $this->Viewer_Assign('tpl_include', $sTemplateFile);
+            $this->Viewer()->Assign('tpl_include', $sTemplateFile);
     }
 
     public function AddBlock($sBlock, $aParams = array())
@@ -134,7 +134,7 @@ abstract class AceAdminPlugin extends ActionPlugin
             $sTemplate = Plugin::GetTemplatePath($this->sPluginAddon)
                 . 'actions/' . $sAction . '/' . $sTemplate . '.tpl';
         }
-        $this->Viewer_Assign('tpl_include', $sTemplate);
+        $this->Viewer()->Assign('tpl_include', $sTemplate);
     }
 }
 

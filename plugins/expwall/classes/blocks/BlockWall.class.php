@@ -20,7 +20,7 @@ class PluginExpwall_BlockWall extends Block
     {
         $aResult = $this->Wall_GetWall(array('pid' => null), array(), 1, Config::Get('module.wall.per_page'));
         $aWall = $aResult['collection'];
-        $this->Viewer_Assign('aWall', $aWall);
+        $this->Viewer()->Assign('aWall', $aWall);
     }
 }
 

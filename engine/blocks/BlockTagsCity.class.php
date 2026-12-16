@@ -39,7 +39,7 @@ class BlockTagsCity extends Block
         /**
          * Выводим в шаблон
          */
-        $this->Viewer_Assign("aCityList", $aCities);
+        $this->Viewer()->Assign("aCityList", $aCities);
     }
 }
 

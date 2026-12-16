@@ -28,7 +28,7 @@ class PluginEditcomment_ActionAjax extends PluginEditcomment_Inherit_ActionAjax
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
 
         if (!$this->oUserCurrent) {
             $this->Message_AddErrorSingle(Lang::get('not_access'));
@@ -53,9 +53,9 @@ class PluginEditcomment_ActionAjax extends PluginEditcomment_Inherit_ActionAjax
         foreach ($aData as $oData)
             $oData->setText($this->Text_Parser($oData->getCommentTextSource()));
 
-        $oViewerLocal = $this->Viewer_GetLocalViewer();
+        $oViewerLocal = $this->Viewer()->GetLocalViewer();
         $oViewerLocal->Assign('aHistory', $aData);
-        $this->Viewer_AssignAjax('sContent', $oViewerLocal->Fetch($this->PluginEditcomment_Editcomment_GetTemplateFilePath(__CLASS__, 'history.tpl')));
+        $this->Viewer()->AssignAjax('sContent', $oViewerLocal->Fetch($this->PluginEditcomment_Editcomment_GetTemplateFilePath(__CLASS__, 'history.tpl')));
     }
 
     protected function EventGetSource()
@@ -63,7 +63,7 @@ class PluginEditcomment_ActionAjax extends PluginEditcomment_Inherit_ActionAjax
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
 
         if (!$this->oUserCurrent) {
             $this->Message_AddErrorSingle(Lang::get('not_access'));
@@ -93,8 +93,8 @@ class PluginEditcomment_ActionAjax extends PluginEditcomment_Inherit_ActionAjax
             else
                 $sCommentSource = $oComment->getText();
 
-        $this->Viewer_AssignAjax('sCommentSource', $sCommentSource);
-        $this->Viewer_AssignAjax('bHasHistory', !is_null($oEditData));
+        $this->Viewer()->AssignAjax('sCommentSource', $sCommentSource);
+        $this->Viewer()->AssignAjax('bHasHistory', !is_null($oEditData));
     }
 
     protected function EventEdit()
@@ -102,7 +102,7 @@ class PluginEditcomment_ActionAjax extends PluginEditcomment_Inherit_ActionAjax
         /**
          * Устанавливаем формат Ajax ответа
          */
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
 
         if (!$this->oUserCurrent) {
             $this->Message_AddErrorSingle(Lang::get('not_access'));
@@ -135,13 +135,13 @@ class PluginEditcomment_ActionAjax extends PluginEditcomment_Inherit_ActionAjax
 
         if ($oOldData && $oOldData->getCommentTextSource() == getRequest('comment_text')) {
             $this->Message_AddNoticeSingle(Lang::get('plugin.editcomment.notice_nothing_changed'));
-            $this->Viewer_AssignAjax('bEdited', false);
+            $this->Viewer()->AssignAjax('bEdited', false);
         } else {
             if (Config::Get('plugin.editcomment.change_online'))
                 $oComment->setDate($sDE);
             $oComment->setEditCount($oComment->getEditCount() + 1);
             $oComment->setEditDate($sDE);
-            $oViewerLocal = $this->Viewer_GetLocalViewer();
+            $oViewerLocal = $this->Viewer()->GetLocalViewer();
             $oViewerLocal->Assign('oComment', $oComment);
             $oViewerLocal->Assign('oUserCurrent', $this->oUserCurrent);
 
@@ -183,13 +183,13 @@ class PluginEditcomment_ActionAjax extends PluginEditcomment_Inherit_ActionAjax
                     }
                 }
 
-                $this->Viewer_AssignAjax('bEdited', true);
-                $this->Viewer_AssignAjax('bCanEditMore', $this->ACL_UserCanEditComment($this->oUserCurrent, $oComment, PHP_INT_MAX) === true);
-                $this->Viewer_AssignAjax('sCommentText', $oComment->getText());
+                $this->Viewer()->AssignAjax('bEdited', true);
+                $this->Viewer()->AssignAjax('bCanEditMore', $this->ACL_UserCanEditComment($this->oUserCurrent, $oComment, PHP_INT_MAX) === true);
+                $this->Viewer()->AssignAjax('sCommentText', $oComment->getText());
             } else
                 $this->Message_AddErrorSingle(Lang::get('error'));
         }
-        $this->Viewer_AssignAjax('bCanEditMore', $this->ACL_UserCanEditComment($this->oUserCurrent, $oComment, PHP_INT_MAX) === true);
+        $this->Viewer()->AssignAjax('bCanEditMore', $this->ACL_UserCanEditComment($this->oUserCurrent, $oComment, PHP_INT_MAX) === true);
     }
 }
 

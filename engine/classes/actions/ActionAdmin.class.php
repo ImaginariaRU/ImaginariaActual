@@ -63,7 +63,7 @@ class ActionAdmin extends Action
         /**
          * Загружаем в шаблон необходимые переменные
          */
-        $this->Viewer_Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
+        $this->Viewer()->Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
     }
 
 
@@ -185,8 +185,8 @@ class ActionAdmin extends Action
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer_Assign("aPlugins", $aPlugins);
-        $this->Viewer_AddHtmlTitle(Lang::get('plugins_administartion_title'));
+        $this->Viewer()->Assign("aPlugins", $aPlugins);
+        $this->Viewer()->AddHtmlTitle(Lang::get('plugins_administartion_title'));
         /**
          * Устанавливаем шаблон вывода
          */
@@ -234,7 +234,7 @@ class ActionAdmin extends Action
                 /**
                  * Обрабатываем как ajax запрос (json)
                  */
-                $this->Viewer_SetResponseAjax('json');
+                $this->Viewer()->SetResponseAjax('json');
                 if (!$this->checkUserField()) {
                     return;
                 }
@@ -256,9 +256,9 @@ class ActionAdmin extends Action
                 /**
                  * Прогружаем переменные в ajax ответ
                  */
-                $this->Viewer_AssignAjax('id', $iId);
-                $this->Viewer_AssignAjax('lang_delete', Lang::get('user_field_delete'));
-                $this->Viewer_AssignAjax('lang_edit', Lang::get('user_field_update'));
+                $this->Viewer()->AssignAjax('id', $iId);
+                $this->Viewer()->AssignAjax('lang_delete', Lang::get('user_field_delete'));
+                $this->Viewer()->AssignAjax('lang_edit', Lang::get('user_field_update'));
                 $this->Message_AddNotice(Lang::get('user_field_added'), Lang::get('attention'));
                 break;
             /**
@@ -268,7 +268,7 @@ class ActionAdmin extends Action
                 /**
                  * Обрабатываем как ajax запрос (json)
                  */
-                $this->Viewer_SetResponseAjax('json');
+                $this->Viewer()->SetResponseAjax('json');
                 if (!getRequestStr('id')) {
                     $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
                     return;
@@ -283,7 +283,7 @@ class ActionAdmin extends Action
                 /**
                  * Обрабатываем как ajax запрос (json)
                  */
-                $this->Viewer_SetResponseAjax('json');
+                $this->Viewer()->SetResponseAjax('json');
                 if (!getRequestStr('id')) {
                     $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
                     return;
@@ -323,8 +323,8 @@ class ActionAdmin extends Action
                 /**
                  * Получаем список всех полей
                  */
-                $this->Viewer_Assign('aUserFields', $this->User_getUserFields());
-                $this->Viewer_Assign('aUserFieldTypes', $this->User_GetUserFieldTypes());
+                $this->Viewer()->Assign('aUserFields', $this->User_getUserFields());
+                $this->Viewer()->Assign('aUserFieldTypes', $this->User_GetUserFieldTypes());
                 $this->SetTemplateAction('user_fields');
         }
     }

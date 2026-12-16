@@ -24,7 +24,7 @@ class PluginComplaint_HookComplaint extends Hook
      */
     public function InjectAdmin()
     {
-        return $this->Viewer_Fetch(Plugin::GetTemplatePath(__CLASS__) . 'inject.admin.menu.tpl');
+        return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'inject.admin.menu.tpl');
     }
 
     /**
@@ -59,8 +59,8 @@ class PluginComplaint_HookComplaint extends Hook
             }
 
             //  Всё хорошо. Выводим.
-            $this->Viewer_Assign("oTopic", $oTopic);
-            return $this->Viewer_Fetch(Plugin::GetTemplatePath('complaint') . 'hook.topic.complaint.tpl');
+            $this->Viewer()->Assign("oTopic", $oTopic);
+            return $this->Viewer()->Fetch(Plugin::GetTemplatePath('complaint') . 'hook.topic.complaint.tpl');
         }
         return '';
     }

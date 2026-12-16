@@ -22,7 +22,7 @@ class PluginSHistory_HookSHistory extends Hook
 
     public function profile()
     {
-        return $this->Viewer_Fetch(Plugin::GetTemplatePath(__CLASS__) . 'inject_profile.tpl');
+        return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'inject_profile.tpl');
     }
 
 }

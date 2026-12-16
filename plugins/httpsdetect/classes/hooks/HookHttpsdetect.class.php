@@ -61,7 +61,7 @@ class PluginHttpsdetect_HookHttpsdetect extends Hook
             }
         }
         if ($bJs || $bCss) {
-            $this->Viewer_ReloadFileParams();
+            $this->Viewer()->ReloadFileParams();
         }
     }
 }

@@ -23,7 +23,7 @@ class PluginUsername extends Plugin
 
     public function Init()
     {
-        $this->Viewer_AppendScript(Plugin::GetTemplatePath(__CLASS__) . "/js/jquery.ba-replacetext.min.js");
+        $this->Viewer()->AppendScript(Plugin::GetTemplatePath(__CLASS__) . "/js/jquery.ba-replacetext.min.js");
     }
 
     /**

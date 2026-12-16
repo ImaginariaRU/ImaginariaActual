@@ -28,8 +28,8 @@ class PluginUsername_HookUsername extends Hook
             $sSelector = '.topic-content';
         }
         if ($this->User_IsAuthorization()) {
-            $this->Viewer_Assign('sSelector', $sSelector);
-            return $this->Viewer_Fetch(Plugin::GetTemplatePath(__CLASS__) . 'username.tpl');
+            $this->Viewer()->Assign('sSelector', $sSelector);
+            return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'username.tpl');
         }
     }
 }

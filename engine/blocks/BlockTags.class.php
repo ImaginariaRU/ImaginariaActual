@@ -40,7 +40,7 @@ class BlockTags extends Block
             /**
              * Устанавливаем шаблон вывода
              */
-            $this->Viewer_Assign("aTags", $aTags);
+            $this->Viewer()->Assign("aTags", $aTags);
         }
         /**
          * Теги пользователя
@@ -55,7 +55,7 @@ class BlockTags extends Block
                 /**
                  * Устанавливаем шаблон вывода
                  */
-                $this->Viewer_Assign("aTagsUser", $aTags);
+                $this->Viewer()->Assign("aTagsUser", $aTags);
             }
         }
     }

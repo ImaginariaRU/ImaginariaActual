@@ -40,9 +40,9 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
                     return;
                 }
                 // * Прогружаем переменные в ajax ответ
-                $this->Viewer_AssignAjax('id', $iId);
-                $this->Viewer_AssignAjax('lang_delete', Lang::get('user_field_delete'));
-                $this->Viewer_AssignAjax('lang_edit', Lang::get('user_field_update'));
+                $this->Viewer()->AssignAjax('id', $iId);
+                $this->Viewer()->AssignAjax('lang_delete', Lang::get('user_field_delete'));
+                $this->Viewer()->AssignAjax('lang_edit', Lang::get('user_field_update'));
                 $this->Message_AddNotice(Lang::get('user_field_added'), Lang::get('attention'));
                 break;
             // * Удаление поля
@@ -141,9 +141,9 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
                 $oUser->setCountVote($oUser->getCountVote() + 1);
                 if ($this->Vote_AddVote($oUserVote) AND $this->User_Update($oUser)) {
                     $this->Message_AddNoticeSingle(Lang::get('user_vote_ok'), Lang::get('attention'));
-                    $this->Viewer_AssignAjax('iRating', $oUser->getRating());
-                    $this->Viewer_AssignAjax('iSkill', $oUser->getSkill());
-                    $this->Viewer_AssignAjax('iCountVote', $oUser->getCountVote());
+                    $this->Viewer()->AssignAjax('iRating', $oUser->getRating());
+                    $this->Viewer()->AssignAjax('iSkill', $oUser->getSkill());
+                    $this->Viewer()->AssignAjax('iCountVote', $oUser->getCountVote());
                     // * Добавляем событие в ленту
                     $this->Stream_write($oUserVote->getVoterId(), 'vote_user', $oUser->getId());
                 } else {
@@ -161,9 +161,9 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
                     $oUser->setCountVote($oUser->getCountVote() + 1);
                     if ($this->Vote_UpdateVote($oUserVote) AND $this->User_Update($oUser)) {
                         $this->Message_AddNoticeSingle(Lang::get('user_vote_ok'), Lang::get('attention'));
-                        $this->Viewer_AssignAjax('iRating', $oUser->getRating());
-                        $this->Viewer_AssignAjax('iSkill', $oUser->getSkill());
-                        $this->Viewer_AssignAjax('iCountVote', $oUser->getCountVote());
+                        $this->Viewer()->AssignAjax('iRating', $oUser->getRating());
+                        $this->Viewer()->AssignAjax('iSkill', $oUser->getSkill());
+                        $this->Viewer()->AssignAjax('iCountVote', $oUser->getCountVote());
                     } else {
                         $this->Message_AddErrorSingle(Lang::get('adm_repeat_vote_error'), Lang::get('error'));
                     }
@@ -209,13 +209,13 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
             if ((substr($sText, 0, 4) == 'To: ') && $n = strpos($sText, 'Msg: ')) {
                 $sText = trim(substr($sText, $n + 5));
             }
-            $this->Viewer_AssignAjax('sTitle', $sTitle);
-            $this->Viewer_AssignAjax('sText', $sText);
+            $this->Viewer()->AssignAjax('sTitle', $sTitle);
+            $this->Viewer()->AssignAjax('sText', $sText);
         } else {
-            $this->Viewer_AssignAjax('sTitle', Lang::get('error'));
-            $this->Viewer_AssignAjax('sText', 'Message not found');
+            $this->Viewer()->AssignAjax('sTitle', Lang::get('error'));
+            $this->Viewer()->AssignAjax('sText', 'Message not found');
         }
-        $this->Viewer_AssignAjax('bStateError', $bStateError);
+        $this->Viewer()->AssignAjax('bStateError', $bStateError);
     }
 
 }

@@ -52,7 +52,7 @@ class ActionSearch extends Action
         }
 
         $this->SetDefaultEvent('index');
-        $this->Viewer_AddHtmlTitle(Lang::get('search'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('search'));
     }
 
     /**
@@ -68,7 +68,7 @@ class ActionSearch extends Action
     function EventOpenSearch()
     {
         Router::SetIsShowStats(false);
-        $this->Viewer_Assign('sAdminMail', Config::Get('sys.mail.from_email'));
+        $this->Viewer()->Assign('sAdminMail', Config::Get('sys.mail.from_email'));
     }
 
     /**
@@ -118,9 +118,9 @@ class ActionSearch extends Action
             /**
              *  Отправляем данные в шаблон
              */
-            $this->Viewer_Assign('bIsResults', TRUE);
-            $this->Viewer_Assign('aRes', $aRes);
-            $this->Viewer_Assign('aTopics', $aTopics);
+            $this->Viewer()->Assign('bIsResults', TRUE);
+            $this->Viewer()->Assign('aRes', $aRes);
+            $this->Viewer()->Assign('aTopics', $aTopics);
         }
     }
 
@@ -150,7 +150,7 @@ class ActionSearch extends Action
         /**
          *  Передача данных в шаблонизатор
          */
-        $this->Viewer_Assign('aReq', $aReq);
+        $this->Viewer()->Assign('aReq', $aReq);
         return $aReq;
     }
 
@@ -204,7 +204,7 @@ class ActionSearch extends Action
             /**
              * Формируем постраничный вывод
              */
-            $aPaging = $this->Viewer_MakePaging(
+            $aPaging = $this->Viewer()->MakePaging(
                 $aRes['aCounts'][$aReq['sType']],
                 $aReq['iPage'],
                 $iLimit,
@@ -214,12 +214,12 @@ class ActionSearch extends Action
                     'q' => $aReq['q']
                 )
             );
-            $this->Viewer_Assign('aPaging', $aPaging);
+            $this->Viewer()->Assign('aPaging', $aPaging);
         }
 
         $this->SetTemplateAction('results');
-        $this->Viewer_AddHtmlTitle($aReq['q']);
-        $this->Viewer_Assign('bIsResults', $this->bIsResults);
+        $this->Viewer()->AddHtmlTitle($aReq['q']);
+        $this->Viewer()->Assign('bIsResults', $this->bIsResults);
         return $aRes;
     }
 
@@ -269,8 +269,8 @@ class ActionSearch extends Action
             /**
              *  Отправляем данные в шаблон
              */
-            $this->Viewer_Assign('aRes', $aRes);
-            $this->Viewer_Assign('aComments', $aComments);
+            $this->Viewer()->Assign('aRes', $aRes);
+            $this->Viewer()->Assign('aComments', $aComments);
         }
     }
 

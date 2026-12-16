@@ -46,7 +46,7 @@ class BlockTagsFavouriteTopic extends Block
             /**
              * Устанавливаем шаблон вывода
              */
-            $this->Viewer_Assign("aFavouriteTopicTags", $aTags);
+            $this->Viewer()->Assign("aFavouriteTopicTags", $aTags);
             /**
              * Получаем список тегов пользователя
              */
@@ -58,8 +58,8 @@ class BlockTagsFavouriteTopic extends Block
             /**
              * Устанавливаем шаблон вывода
              */
-            $this->Viewer_Assign("aFavouriteTopicUserTags", $aTags);
-            $this->Viewer_Assign("oFavouriteUser", $oUser);
+            $this->Viewer()->Assign("aFavouriteTopicUserTags", $aTags);
+            $this->Viewer()->Assign("oFavouriteUser", $oUser);
         }
     }
 }

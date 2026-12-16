@@ -26,7 +26,7 @@ class PluginSkubs_HookSkubs extends Hook
     public function InsertSkubStat($aData)
     {
         $oUser = $aData['oUserProfile'];
-        $this->Viewer_Assign('aSkubBlogs', $this->PluginSkubs_ModuleSkubs_GetSkubStat($oUser->getId(), Config::Get('plugin.skubs.blogs_limit')));
-        return $this->Viewer_Fetch(Plugin::GetTemplatePath(__CLASS__) . 'skubs.tpl');
+        $this->Viewer()->Assign('aSkubBlogs', $this->PluginSkubs_ModuleSkubs_GetSkubStat($oUser->getId(), Config::Get('plugin.skubs.blogs_limit')));
+        return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'skubs.tpl');
     }
 }

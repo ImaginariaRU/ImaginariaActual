@@ -25,7 +25,7 @@ class PluginConfigengine_ActionConfigengine extends ActionPlugin
         }
         $this->SetDefaultEvent('index');
         $this->PreparePaging();
-        $this->Viewer_AddHtmlTitle(Lang::get('plugin.configengine.Title'));
+        $this->Viewer()->AddHtmlTitle(Lang::get('plugin.configengine.Title'));
     }
 
     // ---
@@ -46,15 +46,15 @@ class PluginConfigengine_ActionConfigengine extends ActionPlugin
             $this->iCurrentPage,
             $this->iPerPage
         );
-        $aPaging = $this->Viewer_MakePaging(
+        $aPaging = $this->Viewer()->MakePaging(
             $aConfigs ['count'],
             $this->iCurrentPage,
             $this->iPerPage,
             Config::Get('pagination.pages.count'),
             Router::GetPath('configengine') . $this->sCurrentEvent
         );
-        $this->Viewer_Assign('aPaging', $aPaging);
-        $this->Viewer_Assign('aCEConfigs', $aConfigs ['result']);
+        $this->Viewer()->Assign('aPaging', $aPaging);
+        $this->Viewer()->Assign('aCEConfigs', $aConfigs ['result']);
     }
 
     // ---
@@ -120,7 +120,7 @@ class PluginConfigengine_ActionConfigengine extends ActionPlugin
 
     public function DeletePluginSettingsEvent()
     {
-        $this->Viewer_SetResponseAjax('json');
+        $this->Viewer()->SetResponseAjax('json');
         if (!$sPluginName = (string)getRequest('pluginname')) return false;
         $this->PluginConfigengine_Config_DeletePluginSettings($sPluginName);
     }

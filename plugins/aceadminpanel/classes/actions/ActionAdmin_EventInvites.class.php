@@ -31,20 +31,20 @@ class PluginAceadminpanel_ActionAdmin_EventInvites extends PluginAceadminpanel_I
             $this->_inviteList();
         }
 
-        $this->Viewer_Assign('sMode', $sMode);
+        $this->Viewer()->Assign('sMode', $sMode);
 
         if ($this->oUserCurrent->isAdministrator()) {
             $iCountInviteAvailable = -1;
         } else {
             $iCountInviteAvailable = $this->User_GetCountInviteAvailable($this->oUserCurrent);
         }
-        $this->Viewer_Assign('iCountInviteAvailable', $iCountInviteAvailable);
-        $this->Viewer_Assign('iCountInviteUsed', $this->User_GetCountInviteUsed($this->oUserCurrent->getId()));
-        $this->Viewer_Assign('USER_USE_INVITE', Config::Get('general.reg.invite'));
-        $this->Viewer_Assign('sInviteOrder', getRequest('invite_order'));
-        $this->Viewer_Assign('sInviteSort', getRequest('invite_sort'));
+        $this->Viewer()->Assign('iCountInviteAvailable', $iCountInviteAvailable);
+        $this->Viewer()->Assign('iCountInviteUsed', $this->User_GetCountInviteUsed($this->oUserCurrent->getId()));
+        $this->Viewer()->Assign('USER_USE_INVITE', Config::Get('general.reg.invite'));
+        $this->Viewer()->Assign('sInviteOrder', getRequest('invite_order'));
+        $this->Viewer()->Assign('sInviteSort', getRequest('invite_sort'));
 
-        //$this->Viewer_Assign('include_tpl', Plugin::GetTemplatePath($this->sPlugin) . '/actions/ActionAdmin/users_invites.tpl');
+        //$this->Viewer()->Assign('include_tpl', Plugin::GetTemplatePath($this->sPlugin) . '/actions/ActionAdmin/users_invites.tpl');
         $this->_PluginSetTemplate('invites');
     }
 
@@ -90,9 +90,9 @@ class PluginAceadminpanel_ActionAdmin_EventInvites extends PluginAceadminpanel_I
                 }
             }
         }
-        $this->Viewer_Assign('sInviteMode', $sInviteMode);
-        $this->Viewer_Assign('iInviteCount', $iInviteCount);
-        $this->Viewer_Assign('aNewInviteList', $aNewInviteList);
+        $this->Viewer()->Assign('sInviteMode', $sInviteMode);
+        $this->Viewer()->Assign('iInviteCount', $iInviteCount);
+        $this->Viewer()->Assign('aNewInviteList', $aNewInviteList);
     }
 
     protected function _inviteList()
@@ -123,12 +123,12 @@ class PluginAceadminpanel_ActionAdmin_EventInvites extends PluginAceadminpanel_I
         $aInvites = $aResult['collection'];
 
         // Формируем постраничность
-        $aPaging = $this->Viewer_MakePaging($aResult['count'], $iPage, $this->aConfig['items_per_page'], 4, Router::GetPath('admin') . 'invites');
+        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, $this->aConfig['items_per_page'], 4, Router::GetPath('admin') . 'invites');
         if ($aPaging) {
-            $this->Viewer_Assign('aPaging', $aPaging);
+            $this->Viewer()->Assign('aPaging', $aPaging);
         }
-        $this->Viewer_Assign('aInvites', $aInvites);
-        $this->Viewer_Assign('iCount', $aResult['count']);
+        $this->Viewer()->Assign('aInvites', $aInvites);
+        $this->Viewer()->Assign('iCount', $aResult['count']);
 
     }
 

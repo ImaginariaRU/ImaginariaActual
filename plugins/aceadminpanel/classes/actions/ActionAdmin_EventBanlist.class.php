@@ -34,7 +34,7 @@ class PluginAceadminpanel_ActionAdmin_EventBanlist extends PluginAceadminpanel_I
             }
             return $this->_banlistUsers();
         }
-        $this->Viewer_Assign('sMode', $sMode);
+        $this->Viewer()->Assign('sMode', $sMode);
     }
 
     protected function _doBan($sMode)
@@ -156,14 +156,14 @@ class PluginAceadminpanel_ActionAdmin_EventBanlist extends PluginAceadminpanel_I
         $aIpList = $aResult['collection'];
 
         // Формируем постраничность
-        $aPaging = $this->Viewer_MakePaging(
+        $aPaging = $this->Viewer()->MakePaging(
             $aResult['count'], $iPage, $this->aConfig['items_per_page'], 4, Router::GetPath('admin') . 'banlist/ips/'
         );
         if ($aPaging) {
-            $this->Viewer_Assign('aPaging', $aPaging);
+            $this->Viewer()->Assign('aPaging', $aPaging);
         }
-        $this->Viewer_Assign('aIpList', $aIpList);
-        $this->Viewer_Assign('sMode', $sMode);
+        $this->Viewer()->Assign('aIpList', $aIpList);
+        $this->Viewer()->Assign('sMode', $sMode);
     }
 
     protected function _banlistUserDel()
@@ -208,21 +208,21 @@ class PluginAceadminpanel_ActionAdmin_EventBanlist extends PluginAceadminpanel_I
         $aUserList = $aResult['collection'];
 
         // Формируем постраничность
-        $aPaging = $this->Viewer_MakePaging(
+        $aPaging = $this->Viewer()->MakePaging(
             $aResult['count'], $iPage, $this->aConfig['items_per_page'], 4, Router::GetPath('admin') . 'banlist/users/'
         );
         if ($aPaging) {
-            $this->Viewer_Assign('aPaging', $aPaging);
+            $this->Viewer()->Assign('aPaging', $aPaging);
         }
 
         //if (isset($aFilter['login']) AND $aFilter['login']) $sUserFilterLogin = $aFilter['login'];
         //elseif (isset($aFilter['like']) AND $aFilter['like']) $sUserFilterLogin = $aFilter['like'];
         //else $sUserFilterLogin = '';
 
-        $this->Viewer_Assign('aUserList', $aUserList);
-        $this->Viewer_Assign('aFilter', $aFilter);
-        $this->Viewer_Assign('aSort', $aSort);
-        $this->Viewer_Assign('USER_USE_ACTIVATION', Config::Get('general.reg.activation'));
+        $this->Viewer()->Assign('aUserList', $aUserList);
+        $this->Viewer()->Assign('aFilter', $aFilter);
+        $this->Viewer()->Assign('aSort', $aSort);
+        $this->Viewer()->Assign('USER_USE_ACTIVATION', Config::Get('general.reg.activation'));
     }
 
     protected function RegisterEvent()
