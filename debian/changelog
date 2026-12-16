@@ -1,3 +1,11 @@
+imaginaria (2.3.1) stable; urgency=medium
+
+  * [*] Engine: убран костыль `_x` в GetModuleObject()
+  * [+] Engine::GetModuleInfo() — единый разбор имени модуля/вызова (Message, ModuleMessage, PluginX_Foo, PluginX_ModuleFoo)
+  * [*] GetModuleObject() и GetModule() работают через GetModuleInfo(), поведение и делегаты модулей сохранены
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Wed, 16 Dec 2026 19:48:29 +0300
+
 imaginaria (2.3.0) stable; urgency=medium
 
   * [+] LsObject::Message() — явный аксессор модуля Message (ModuleMessage)

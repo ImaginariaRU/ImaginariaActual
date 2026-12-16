@@ -959,21 +959,18 @@ class Engine extends LsObject
     /**
      * Возвращает объект модуля
      *
-     * @param string $sName Имя модуля
+     * @param string $sName Имя модуля: Message, ModuleMessage, PluginX_Foo, PluginX_ModuleFoo
+     * @return Module
+     * @throws Exception
      */
     public function GetModuleObject($sName)
     {
-        if (self::GetPluginPrefix($sName)) {
-            if (substr_count($sName, '_') < 2) {
-                $sName .= '_x';
-            }
-        } else {
-            if (substr_count($sName, '_') < 1) {
-                $sName .= '_x';
-            }
+        list($sModuleName, $sModuleClass) = $this->GetModuleInfo($sName, false);
+
+        if (isset($this->aModules[$sModuleClass])) {
+            return $this->aModules[$sModuleClass];
         }
-        $aCallArray = $this->GetModule($sName);
-        return $aCallArray[0];
+        return $this->LoadModule($sModuleClass, true);
     }
 
     /**
@@ -1000,41 +997,7 @@ class Engine extends LsObject
      */
     public function GetModule($sName)
     {
-        /**
-         * Поддержка полного синтаксиса при вызове метода модуля
-         */
-        $aInfo = self::GetClassInfo(
-            $sName,
-            self::CI_MODULE
-            | self::CI_PPREFIX
-            | self::CI_METHOD
-        );
-        if ($aInfo[self::CI_MODULE] && $aInfo[self::CI_METHOD]) {
-            $sName = $aInfo[self::CI_MODULE] . '_' . $aInfo[self::CI_METHOD];
-            if ($aInfo[self::CI_PPREFIX]) {
-                $sName = $aInfo[self::CI_PPREFIX] . $sName;
-            }
-        }
-
-        $aName = explode("_", $sName);
-
-        if (count($aName) == 2) {
-            $sModuleName = $aName[0];
-            $sModuleClass = 'Module' . $aName[0];
-            $sMethod = $aName[1];
-        } elseif (count($aName) == 3) {
-            $sModuleName = $aName[0] . '_' . $aName[1];
-            $sModuleClass = $aName[0] . '_Module' . $aName[1];
-            $sMethod = $aName[2];
-        } else {
-            throw new Exception("Undefined method module: " . $sName);
-        }
-        /**
-         * Подхватыем делегат модуля (в случае наличия такового)
-         */
-        if (!in_array($sModuleName, array('Plugin', 'Hook'))) {
-            $sModuleClass = $this->Plugin_GetDelegate('module', $sModuleClass);
-        }
+        list($sModuleName, $sModuleClass, $sMethod) = $this->GetModuleInfo($sName, true);
 
         if (isset($this->aModules[$sModuleClass])) {
             $oModule = $this->aModules[$sModuleClass];
@@ -1043,6 +1006,85 @@ class Engine extends LsObject
         }
 
         return array($oModule, $sModuleName, $sMethod);
+    }
+
+    /**
+     * Разбирает имя модуля или вызова модуля и возвращает
+     * [имя модуля, класс модуля, метод (или null)].
+     *
+     * Поддерживаемые формы:
+     *   Message / Message_Method                      -> ModuleMessage
+     *   ModuleMessage / ModuleMessage_Method          -> ModuleMessage
+     *   PluginX_Foo / PluginX_Foo_Method              -> PluginX_ModuleFoo
+     *   PluginX_ModuleFoo / PluginX_ModuleFoo_Method  -> PluginX_ModuleFoo
+     *
+     * @param string $sName
+     * @param bool   $bWithMethod
+     * @return array
+     * @throws Exception
+     */
+    protected function GetModuleInfo($sName, $bWithMethod = true)
+    {
+        $sName = (string)$sName;
+
+        if ($bWithMethod) {
+            /**
+             * Поддержка полного синтаксиса при вызове метода модуля
+             */
+            $aInfo = self::GetClassInfo(
+                $sName,
+                self::CI_MODULE
+                | self::CI_PPREFIX
+                | self::CI_METHOD
+            );
+            if ($aInfo[self::CI_MODULE] && $aInfo[self::CI_METHOD]) {
+                $sName = $aInfo[self::CI_MODULE] . '_' . $aInfo[self::CI_METHOD];
+                if ($aInfo[self::CI_PPREFIX]) {
+                    $sName = $aInfo[self::CI_PPREFIX] . $sName;
+                }
+            }
+
+            $aName = explode("_", $sName);
+
+            if (count($aName) == 2) {
+                $sModuleName = $aName[0];
+                $sModuleClass = 'Module' . $aName[0];
+                $sMethod = $aName[1];
+            } elseif (count($aName) == 3) {
+                $sModuleName = $aName[0] . '_' . $aName[1];
+                $sModuleClass = $aName[0] . '_Module' . $aName[1];
+                $sMethod = $aName[2];
+            } else {
+                throw new Exception("Undefined method module: " . $sName);
+            }
+        } else {
+            $sMethod = null;
+
+            if (preg_match('/^(Plugin[^_]+_)?Module(?:ORM|)([A-Za-z0-9]+)$/', $sName, $aMatches)) {
+                // полное имя класса: ModuleFoo / PluginX_ModuleFoo
+                $sModuleClass = $sName;
+                $sModuleName = (!empty($aMatches[1]) ? $aMatches[1] : '') . $aMatches[2];
+            } elseif (preg_match('/^(Plugin[^_]+)_([A-Za-z0-9]+)$/', $sName, $aMatches)) {
+                // плагинный модуль в короткой форме: PluginX_Foo
+                $sModuleClass = $aMatches[1] . '_Module' . $aMatches[2];
+                $sModuleName = $sName;
+            } elseif (strpos($sName, '_') === false && $sName !== '') {
+                // модуль ядра в короткой форме: Foo
+                $sModuleClass = 'Module' . $sName;
+                $sModuleName = $sName;
+            } else {
+                throw new Exception("Undefined module: " . $sName);
+            }
+        }
+
+        /**
+         * Подхватываем делегат модуля (в случае наличия такового)
+         */
+        if (!in_array($sModuleName, array('Plugin', 'Hook'))) {
+            $sModuleClass = $this->Plugin_GetDelegate('module', $sModuleClass);
+        }
+
+        return array($sModuleName, $sModuleClass, $sMethod);
     }
 
     /**
