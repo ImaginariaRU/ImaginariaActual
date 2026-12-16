@@ -37,6 +37,8 @@ class PluginHttpsdetect extends Plugin
 
     static public function CorrectUrl($sUrl, $bBidirect = true)
     {
+        $sUrl = (string)$sUrl;
+
         $bHttps = Config::Get('plugin.httpsdetect.https');
         if ($bHttps) {
             $sUrl = str_replace('http://', 'https://', $sUrl);
@@ -48,6 +50,8 @@ class PluginHttpsdetect extends Plugin
 
     static public function CorrectImages($sText, $bBidirect = true)
     {
+        $sText = (string)$sText;
+
         $bHttps = Config::Get('plugin.httpsdetect.https');
         if (Config::Get('plugin.httpsdetect.correct_img_src')) {
             $aServers = array(parse_url(Config::Get('path.root.web'), PHP_URL_HOST));

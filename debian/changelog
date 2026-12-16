@@ -1,3 +1,11 @@
+imaginaria (2.0.3) stable; urgency=medium
+
+  * [*] httpsdetect: CorrectImages()/CorrectUrl() — приведение null к строке перед preg_replace()/str_replace()
+  * [-] убрано deprecation на /profile/<user>/ при пустом user_profile_about
+  * [-] убрано deprecation на пользователях без аватара/фото (CorrectUrl)
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Wed, 16 Dec 2026 15:37:30 +0300
+
 imaginaria (2.0.2) stable; urgency=medium
 
   * [*] PHP 8.1+: убраны deprecation-предупреждения preg_match()/preg_replace() при null в subject
