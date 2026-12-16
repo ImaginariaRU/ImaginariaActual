@@ -1,4 +1,13 @@
-imaginaria (2.0.3) stable; urgency=medium
+imaginaria (2.0.4) stable; urgency=medium
+
+  * [-] убрана неиспользуемая зависимость vlucas/phpdotenv (2 low-severity advisory, Composer 2.9 блокировал установку)
+  * [-] вместе с ней ушли phpoption/phpoption и symfony/polyfill-ctype
+  * [*] обновлены foolz/sphinxql-query-builder, phpmailer/phpmailer, spatie/temporary-directory
+  * [*] karelwintersky/arris поднят до ^2.300
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Wed, 16 Dec 2026 16:09:18 +0300
+
+imaginaria (2.0.3) unstable; urgency=medium
 
   * [*] httpsdetect: CorrectImages()/CorrectUrl() — приведение null к строке перед preg_replace()/str_replace()
   * [-] убрано deprecation на /profile/<user>/ при пустом user_profile_about
