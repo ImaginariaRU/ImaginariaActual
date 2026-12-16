@@ -399,9 +399,9 @@ class ModuleBlog extends Module
     {
         $oBlog = Engine::GetEntity('Blog');
         $oBlog->setOwnerId($oUser->getId());
-        $oBlog->setTitle($this->Lang_Get('blogs_personal_title') . ' ' . $oUser->getLogin());
+        $oBlog->setTitle(Lang::get('blogs_personal_title') . ' ' . $oUser->getLogin());
         $oBlog->setType('personal');
-        $oBlog->setDescription($this->Lang_Get('blogs_personal_description'));
+        $oBlog->setDescription(Lang::get('blogs_personal_description'));
         $oBlog->setDateAdd(date("Y-m-d H:i:s"));
         $oBlog->setLimitRatingTopic(-1000);
         $oBlog->setUrl(null);
@@ -892,7 +892,7 @@ class ModuleBlog extends Module
          */
         if ($sError = $oImage->get_last_error()) {
             // Вывод сообщения об ошибки, произошедшей при создании объекта изображения
-            // $this->Message_AddError($sError,$this->Lang_Get('error'));
+            // $this->Message_AddError($sError,Lang::get('error'));
             @unlink($sFileTmp);
             return false;
         }

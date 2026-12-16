@@ -1,7 +1,7 @@
 {extends file="./users.tpl"}
 
 {block name="content"}
-    <h3>{$oLang->_adm_menu_users_profile}: {$oUserProfile->getLogin()} (ID {$oUserProfile->getId()})</h3>
+    <h3>{lang key='adm_menu_users_profile'}: {$oUserProfile->getLogin()} (ID {$oUserProfile->getId()})</h3>
     <div class="user-profile">
         <ul class="nav nav-tabs">
             <li {if $sMode=='info'}class="active"{/if}>

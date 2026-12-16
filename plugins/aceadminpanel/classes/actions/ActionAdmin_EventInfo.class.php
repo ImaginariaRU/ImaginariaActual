@@ -151,35 +151,35 @@ class PluginAceadminpanel_ActionAdmin_EventInfo extends PluginAceadminpanel_Inhe
 
         $aInfo = array(
             'versions' => array(
-                'label' => $this->Lang_Get('adm_info_versions'),
+                'label' => Lang::get('adm_info_versions'),
                 'data' => array(
-                    'php' => array('label' => $this->Lang_Get('adm_info_version_php'), 'value' => PHP_VERSION,),
-                    'smarty' => array('label' => $this->Lang_Get('adm_info_version_smarty'), 'value' => $sSmartyVersion ? $sSmartyVersion : 'n/a',),
-                    'ls' => array('label' => $this->Lang_Get('adm_info_version_ls'), 'value' => LS_VERSION,),
-                    'adminpanel' => array('label' => $this->Lang_Get('adm_info_version_adminpanel'), 'value' => $this->aPluginInfo['version'],),
+                    'php' => array('label' => Lang::get('adm_info_version_php'), 'value' => PHP_VERSION,),
+                    'smarty' => array('label' => Lang::get('adm_info_version_smarty'), 'value' => $sSmartyVersion ? $sSmartyVersion : 'n/a',),
+                    'ls' => array('label' => Lang::get('adm_info_version_ls'), 'value' => LS_VERSION,),
+                    'adminpanel' => array('label' => Lang::get('adm_info_version_adminpanel'), 'value' => $this->aPluginInfo['version'],),
                 )
 
             ),
             'site' => array(
-                'label' => $this->Lang_Get('adm_site_info'),
+                'label' => Lang::get('adm_site_info'),
                 'data' => array(
-                    'url' => array('label' => $this->Lang_Get('adm_info_site_url'), 'value' => Config::Get('path.root.web'),),
-                    'skin' => array('label' => $this->Lang_Get('adm_info_site_skin'), 'value' => Config::Get('aceadminpanel.saved.view.skin'),),
-                    //'jslib' => array('label' => $this->Lang_Get('adm_info_site_jslib'), 'value' => Config::Get('js.lib'),),
-                    'client' => array('label' => $this->Lang_Get('adm_info_site_client'), 'value' => $_SERVER['HTTP_USER_AGENT'],),
+                    'url' => array('label' => Lang::get('adm_info_site_url'), 'value' => Config::Get('path.root.web'),),
+                    'skin' => array('label' => Lang::get('adm_info_site_skin'), 'value' => Config::Get('aceadminpanel.saved.view.skin'),),
+                    //'jslib' => array('label' => Lang::get('adm_info_site_jslib'), 'value' => Config::Get('js.lib'),),
+                    'client' => array('label' => Lang::get('adm_info_site_client'), 'value' => $_SERVER['HTTP_USER_AGENT'],),
                 ),
             ),
             'plugins' => array(
-                'label' => $this->Lang_Get('adm_active_plugins'),
+                'label' => Lang::get('adm_active_plugins'),
                 'data' => $aPluginList,
             ),
             'stats' => array(
-                'label' => $this->Lang_Get('adm_site_statistics'),
+                'label' => Lang::get('adm_site_statistics'),
                 'data' => array(
-                    'users' => array('label' => $this->Lang_Get('adm_site_stat_users'), 'value' => $aSiteStat['users'],),
-                    'blogs' => array('label' => $this->Lang_Get('adm_site_stat_blogs'), 'value' => $aSiteStat['blogs'],),
-                    'topics' => array('label' => $this->Lang_Get('adm_site_stat_topics'), 'value' => $aSiteStat['topics'],),
-                    'comments' => array('label' => $this->Lang_Get('adm_site_stat_comments'), 'value' => $aSiteStat['comments'],),
+                    'users' => array('label' => Lang::get('adm_site_stat_users'), 'value' => $aSiteStat['users'],),
+                    'blogs' => array('label' => Lang::get('adm_site_stat_blogs'), 'value' => $aSiteStat['blogs'],),
+                    'topics' => array('label' => Lang::get('adm_site_stat_topics'), 'value' => $aSiteStat['topics'],),
+                    'comments' => array('label' => Lang::get('adm_site_stat_comments'), 'value' => $aSiteStat['comments'],),
                 ),
             ),
         );

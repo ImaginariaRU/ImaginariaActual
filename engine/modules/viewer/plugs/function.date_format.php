@@ -59,14 +59,7 @@ function smarty_function_date_format($aParams, &$oSmarty)
     $sDate = (empty($aParams['date'])) ? $iNow : $aParams['date'];
     $iDeclination = (!isset($aParams['declination'])) ? $iDeclinationDefault : $aParams['declination'];
     $sFormat = (empty($aParams['format'])) ? $sFormatDefault : $aParams['format'];
-    /**
-     * Если указан другой язык, подгружаем его
-     */
-    if (isset($aParams['lang']) and $aParams['lang'] != $oEngine->Lang_GetLang()) {
-        $oEngine->Lang_SetLang($aParams['lang']);
-    }
-
-    $aMonth = $oEngine->Lang_Get('month_array');
+    $aMonth = Lang::get('month_array');
     $iDate = (preg_match("/^\d+$/", $sDate)) ? $sDate : strtotime($sDate);
     $iDate += $iDiff;
 
@@ -74,7 +67,7 @@ function smarty_function_date_format($aParams, &$oSmarty)
      * Если указана необходимость выполнять проверку на NOW
      */
     if (isset($aParams['now'])) {
-        if ($iDate + $aParams['now'] > $iNow) return $oEngine->Lang_Get('date_now');
+        if ($iDate + $aParams['now'] > $iNow) return Lang::get('date_now');
     }
 
     /**
@@ -88,10 +81,10 @@ function smarty_function_date_format($aParams, &$oSmarty)
             return ($iTimeDelta != 0)
                 ? smarty_modifier_declension(
                     $iTimeDelta,
-                    $oEngine->Lang_Get('date_minutes_back', array('minutes' => $iTimeDelta)),
-                    $oEngine->Lang_GetLang()
+                    Lang::get('date_minutes_back', array('minutes' => $iTimeDelta)),
+                    Lang::LANG
                 )
-                : $oEngine->Lang_Get('date_minutes_back_less');
+                : Lang::get('date_minutes_back_less');
         }
     }
 
@@ -106,10 +99,10 @@ function smarty_function_date_format($aParams, &$oSmarty)
             return ($iTimeDelta != 0)
                 ? smarty_modifier_declension(
                     $iTimeDelta,
-                    $oEngine->Lang_Get('date_hours_back', array('hours' => $iTimeDelta)),
-                    $oEngine->Lang_GetLang()
+                    Lang::get('date_hours_back', array('hours' => $iTimeDelta)),
+                    Lang::LANG
                 )
-                : $oEngine->Lang_Get('date_hours_back_less');
+                : Lang::get('date_hours_back_less');
         }
     }
 
@@ -122,19 +115,19 @@ function smarty_function_date_format($aParams, &$oSmarty)
              * Если дата совпадает с сегодняшней
              */
             case date('Y-m-d'):
-                $sDay = $oEngine->Lang_Get('date_today');
+                $sDay = Lang::get('date_today');
                 break;
             /**
              * Если дата совпадает со вчерашней
              */
             case date('Y-m-d', mktime(0, 0, 0, date("m"), date("d") - 1, date("Y"))):
-                $sDay = $oEngine->Lang_Get('date_yesterday');
+                $sDay = Lang::get('date_yesterday');
                 break;
             /**
              * Если дата совпадает с завтрашней
              */
             case date('Y-m-d', mktime(0, 0, 0, date("m"), date("d") + 1, date("Y"))):
-                $sDay = $oEngine->Lang_Get('date_tomorrow');
+                $sDay = Lang::get('date_tomorrow');
                 break;
 
             default:

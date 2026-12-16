@@ -31,7 +31,7 @@ class ActionBlogs extends Action
         /**
          * Загружаем в шаблон JS текстовки
          */
-        $this->Lang_AddLangJs(array(
+        Lang::addJs(array(
             'blog_join', 'blog_leave'
         ));
     }
@@ -67,7 +67,7 @@ class ActionBlogs extends Action
             $sTitle = str_replace('%', '', $sTitle);
         }
         if (!$sTitle) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'));
             return;
         }
         /**
@@ -80,7 +80,7 @@ class ActionBlogs extends Action
         $oViewer = $this->Viewer_GetLocalViewer();
         $oViewer->Assign('aBlogs', $aResult['collection']);
         $oViewer->Assign('oUserCurrent', $this->User_GetUserCurrent());
-        $oViewer->Assign('sBlogsEmptyList', $this->Lang_Get('blogs_search_empty'));
+        $oViewer->Assign('sBlogsEmptyList', Lang::get('blogs_search_empty'));
         $this->Viewer_AssignAjax('sText', $oViewer->Fetch("blog_list.tpl"));
     }
 
@@ -133,7 +133,7 @@ class ActionBlogs extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('blog_menu_all_list'));
+        $this->Viewer_AddHtmlTitle(Lang::get('blog_menu_all_list'));
         /**
          * Устанавливаем шаблон вывода
          */

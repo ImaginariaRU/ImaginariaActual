@@ -81,7 +81,7 @@ class PluginAceadminpanel_ActionAdmin_Event extends PluginAceadminpanel_Inherit_
         }
         $this->aPluginInfo = array('version' => $sVerion);
 
-        $sHtmlTitle = $this->Lang_Get('adm_title') . ' v.' . $this->PluginAceadminpanel_Admin_getVersion();
+        $sHtmlTitle = Lang::get('adm_title') . ' v.' . $this->PluginAceadminpanel_Admin_getVersion();
 
         //$this->Viewer_AddTemplateDir(HelperPlugin::GetTemplatePath(), true);
         $this->Viewer_AddHtmlTitle($sHtmlTitle);
@@ -90,7 +90,7 @@ class PluginAceadminpanel_ActionAdmin_Event extends PluginAceadminpanel_Inherit_
 
     public function EventDenied()
     {
-        $this->Message_AddErrorSingle($this->Lang_Get('adm_denied_text'), $this->Lang_Get('adm_denied_title'));
+        $this->Message_AddErrorSingle(Lang::get('adm_denied_text'), Lang::get('adm_denied_title'));
         return Router::Action('error');
     }
 
@@ -124,9 +124,6 @@ class PluginAceadminpanel_ActionAdmin_Event extends PluginAceadminpanel_Inherit_
         //$this->sParamPathLanguages=Config::Get('path.root.server').'/templates/language';
 
         $this->aConfig['check_password'] = $this->PluginAceadminpanel_Admin_GetValue('param_check_password', $this->aConfig['check_password']);
-
-        $oLang = $this->Lang_Dictionary();
-        $this->Viewer_Assign('oLang', $oLang);
     }
 
     public function __call($sName, $aArgs)
@@ -202,12 +199,6 @@ class PluginAceadminpanel_ActionAdmin_Event extends PluginAceadminpanel_Inherit_
     protected function RegisterEvent()
     {
         parent::RegisterEvent();
-    }
-
-    protected function _PluginLoadLangFile($sFile)
-    {
-        $sFile = HelperPlugin::GetPluginPath() . '/templates/language/' . $sFile . '.php';
-        $this->Lang_LoadFile($sFile);
     }
 
     protected function _MessageError($msg, $cmd = null, $bUseSession = false)

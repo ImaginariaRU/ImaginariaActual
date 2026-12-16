@@ -21,7 +21,7 @@ class PluginComplaint_ModuleComplaint_EntityComplaint extends Entity
             'max' => Config::Get('plugin.complaint.text.max_length'),
             'min' => Config::Get('plugin.complaint.text.min_length'),
             'allowEmpty' => false,
-            'label' => $this->Lang_Get('plugin.complaint.error.complaint_text_limit'),
+            'label' => Lang::get('plugin.complaint.error.complaint_text_limit'),
             'on' => array('complaint'));
     }
 

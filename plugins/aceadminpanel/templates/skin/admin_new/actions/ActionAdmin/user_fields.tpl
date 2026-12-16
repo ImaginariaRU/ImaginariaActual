@@ -35,7 +35,7 @@
     </div>
     <ul class="nav nav-tabs">
         <li class="nav-tabs-add">
-            <a href="javascript:ls.userfield.showAddForm()" title="{$oLang->user_field_add}" id="userfield_form_show">
+            <a href="javascript:ls.userfield.showAddForm()" title="{lang key='user_field_add'}" id="userfield_form_show">
                 <i class="icon-plus-sign"></i>
             </a>
         </li>

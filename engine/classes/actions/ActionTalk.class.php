@@ -52,7 +52,7 @@ class ActionTalk extends Action
          * Проверяем авторизован ли юзер
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('not_access'));
+            $this->Message_AddErrorSingle(Lang::get('not_access'));
             return Router::Action('error');
         }
         /**
@@ -60,12 +60,12 @@ class ActionTalk extends Action
          */
         $this->oUserCurrent = $this->User_GetUserCurrent();
         $this->SetDefaultEvent('inbox');
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('talk_menu_inbox'));
+        $this->Viewer_AddHtmlTitle(Lang::get('talk_menu_inbox'));
 
         /**
          * Загружаем в шаблон JS текстовки
          */
-        $this->Lang_AddLangJs(array(
+        Lang::addJs(array(
             'delete'
         ));
     }
@@ -85,7 +85,7 @@ class ActionTalk extends Action
          * Если пользователь не авторизирован, возвращаем ошибку
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         $aUsers = explode(',', $sUsers);
@@ -110,8 +110,8 @@ class ActionTalk extends Action
             if (strtolower($sUser) == strtolower($this->oUserCurrent->getLogin())) {
                 $aResult[] = array(
                     'bStateError' => true,
-                    'sMsgTitle' => $this->Lang_Get('error'),
-                    'sMsg' => $this->Lang_Get('talk_blacklist_add_self')
+                    'sMsgTitle' => Lang::get('error'),
+                    'sMsg' => Lang::get('talk_blacklist_add_self')
                 );
                 continue;
             }
@@ -123,8 +123,8 @@ class ActionTalk extends Action
                     if ($this->Talk_AddUserToBlackList($oUser->getId(), $this->oUserCurrent->getId())) {
                         $aResult[] = array(
                             'bStateError' => false,
-                            'sMsgTitle' => $this->Lang_Get('attention'),
-                            'sMsg' => $this->Lang_Get('talk_blacklist_add_ok', array('login' => htmlspecialchars($sUser))),
+                            'sMsgTitle' => Lang::get('attention'),
+                            'sMsg' => Lang::get('talk_blacklist_add_ok', array('login' => htmlspecialchars($sUser))),
                             'sUserId' => $oUser->getId(),
                             'sUserLogin' => htmlspecialchars($sUser),
                             'sUserWebPath' => $oUser->getUserWebPath(),
@@ -133,8 +133,8 @@ class ActionTalk extends Action
                     } else {
                         $aResult[] = array(
                             'bStateError' => true,
-                            'sMsgTitle' => $this->Lang_Get('error'),
-                            'sMsg' => $this->Lang_Get('system_error'),
+                            'sMsgTitle' => Lang::get('error'),
+                            'sMsg' => Lang::get('system_error'),
                             'sUserLogin' => htmlspecialchars($sUser)
                         );
                     }
@@ -144,8 +144,8 @@ class ActionTalk extends Action
                      */
                     $aResult[] = array(
                         'bStateError' => true,
-                        'sMsgTitle' => $this->Lang_Get('error'),
-                        'sMsg' => $this->Lang_Get('talk_blacklist_user_already_have', array('login' => htmlspecialchars($sUser))),
+                        'sMsgTitle' => Lang::get('error'),
+                        'sMsg' => Lang::get('talk_blacklist_user_already_have', array('login' => htmlspecialchars($sUser))),
                         'sUserLogin' => htmlspecialchars($sUser)
                     );
                     continue;
@@ -153,8 +153,8 @@ class ActionTalk extends Action
             } else {
                 $aResult[] = array(
                     'bStateError' => true,
-                    'sMsgTitle' => $this->Lang_Get('error'),
-                    'sMsg' => $this->Lang_Get('user_not_found', array('login' => htmlspecialchars($sUser))),
+                    'sMsgTitle' => Lang::get('error'),
+                    'sMsg' => Lang::get('user_not_found', array('login' => htmlspecialchars($sUser))),
                     'sUserLogin' => htmlspecialchars($sUser)
                 );
             }
@@ -187,8 +187,8 @@ class ActionTalk extends Action
          */
         if (!$this->User_IsAuthorization()) {
             $this->Message_AddErrorSingle(
-                $this->Lang_Get('need_authorization'),
-                $this->Lang_Get('error')
+                Lang::get('need_authorization'),
+                Lang::get('error')
             );
             return;
         }
@@ -197,8 +197,8 @@ class ActionTalk extends Action
          */
         if (!$oUserTarget = $this->User_GetUserById($idTarget)) {
             $this->Message_AddErrorSingle(
-                $this->Lang_Get('user_not_found_by_id', array('id' => htmlspecialchars($idTarget))),
-                $this->Lang_Get('error')
+                Lang::get('user_not_found_by_id', array('id' => htmlspecialchars($idTarget))),
+                Lang::get('error')
             );
             return;
         }
@@ -211,11 +211,11 @@ class ActionTalk extends Action
          */
         if (!isset($aBlacklist[$oUserTarget->getId()])) {
             $this->Message_AddErrorSingle(
-                $this->Lang_Get(
+                Lang::get(
                     'talk_blacklist_user_not_found',
                     array('login' => $oUserTarget->getLogin())
                 ),
-                $this->Lang_Get('error')
+                Lang::get('error')
             );
             return;
         }
@@ -224,17 +224,17 @@ class ActionTalk extends Action
          */
         if (!$this->Talk_DeleteUserFromBlacklist($idTarget, $this->oUserCurrent->getId())) {
             $this->Message_AddErrorSingle(
-                $this->Lang_Get('system_error'),
-                $this->Lang_Get('error')
+                Lang::get('system_error'),
+                Lang::get('error')
             );
             return;
         }
         $this->Message_AddNoticeSingle(
-            $this->Lang_Get(
+            Lang::get(
                 'talk_blacklist_delete_ok',
                 array('login' => $oUserTarget->getLogin())
             ),
-            $this->Lang_Get('attention')
+            Lang::get('attention')
         );
     }
 
@@ -255,8 +255,8 @@ class ActionTalk extends Action
          */
         if (!$this->User_IsAuthorization()) {
             $this->Message_AddErrorSingle(
-                $this->Lang_Get('need_authorization'),
-                $this->Lang_Get('error')
+                Lang::get('need_authorization'),
+                Lang::get('error')
             );
             return;
         }
@@ -265,8 +265,8 @@ class ActionTalk extends Action
          */
         if (!$oUserTarget = $this->User_GetUserById($idTarget)) {
             $this->Message_AddErrorSingle(
-                $this->Lang_Get('user_not_found_by_id', array('id' => htmlspecialchars($idTarget))),
-                $this->Lang_Get('error')
+                Lang::get('user_not_found_by_id', array('id' => htmlspecialchars($idTarget))),
+                Lang::get('error')
             );
             return;
         }
@@ -276,8 +276,8 @@ class ActionTalk extends Action
         if ((!$oTalk = $this->Talk_GetTalkById($idTalk))
             || (($oTalk->getUserId() != $this->oUserCurrent->getId()) && !$this->oUserCurrent->isAdministrator())) {
             $this->Message_AddErrorSingle(
-                $this->Lang_Get('talk_not_found'),
-                $this->Lang_Get('error')
+                Lang::get('talk_not_found'),
+                Lang::get('error')
             );
             return;
         }
@@ -291,11 +291,11 @@ class ActionTalk extends Action
         if (!isset($aTalkUsers[$idTarget])
             || $aTalkUsers[$idTarget]->getUserActive() == ModuleTalk::TALK_USER_DELETE_BY_SELF) {
             $this->Message_AddErrorSingle(
-                $this->Lang_Get(
+                Lang::get(
                     'talk_speaker_user_not_found',
                     array('login' => $oUserTarget->getLogin())
                 ),
-                $this->Lang_Get('error')
+                Lang::get('error')
             );
             return;
         }
@@ -304,17 +304,17 @@ class ActionTalk extends Action
          */
         if (!$this->Talk_DeleteTalkUserByArray($idTalk, $idTarget, ModuleTalk::TALK_USER_DELETE_BY_AUTHOR)) {
             $this->Message_AddErrorSingle(
-                $this->Lang_Get('system_error'),
-                $this->Lang_Get('error')
+                Lang::get('system_error'),
+                Lang::get('error')
             );
             return;
         }
         $this->Message_AddNoticeSingle(
-            $this->Lang_Get(
+            Lang::get(
                 'talk_speaker_delete_ok',
                 array('login' => $oUserTarget->getLogin())
             ),
-            $this->Lang_Get('attention')
+            Lang::get('attention')
         );
     }
 
@@ -335,8 +335,8 @@ class ActionTalk extends Action
          */
         if (!$this->User_IsAuthorization()) {
             $this->Message_AddErrorSingle(
-                $this->Lang_Get('need_authorization'),
-                $this->Lang_Get('error')
+                Lang::get('need_authorization'),
+                Lang::get('error')
             );
             return;
         }
@@ -346,8 +346,8 @@ class ActionTalk extends Action
         if ((!$oTalk = $this->Talk_GetTalkById($idTalk))
             || (($oTalk->getUserId() != $this->oUserCurrent->getId()) && !$this->oUserCurrent->isAdministrator())) {
             $this->Message_AddErrorSingle(
-                $this->Lang_Get('talk_not_found'),
-                $this->Lang_Get('error')
+                Lang::get('talk_not_found'),
+                Lang::get('error')
             );
             return;
         }
@@ -364,7 +364,7 @@ class ActionTalk extends Action
          * Ограничения на максимальное число участников разговора
          */
         if (count($aTalkUsers) >= Config::Get('module.talk.max_users') and !$this->oUserCurrent->isAdministrator()) {
-            $this->Message_AddError($this->Lang_Get('talk_create_users_error_many'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('talk_create_users_error_many'), Lang::get('error'));
             return;
         }
         /**
@@ -381,8 +381,8 @@ class ActionTalk extends Action
             if (strtolower($sUser) == strtolower($this->oUserCurrent->getLogin())) {
                 $aResult[] = array(
                     'bStateError' => true,
-                    'sMsgTitle' => $this->Lang_Get('error'),
-                    'sMsg' => $this->Lang_Get('talk_speaker_add_self')
+                    'sMsgTitle' => Lang::get('error'),
+                    'sMsg' => Lang::get('talk_speaker_add_self')
                 );
                 continue;
             }
@@ -410,8 +410,8 @@ class ActionTalk extends Action
                                     $this->Notify_SendTalkNew($oUser, $this->oUserCurrent, $oTalk);
                                     $aResult[] = array(
                                         'bStateError' => false,
-                                        'sMsgTitle' => $this->Lang_Get('attention'),
-                                        'sMsg' => $this->Lang_Get('talk_speaker_add_ok', array('login', htmlspecialchars($sUser))),
+                                        'sMsgTitle' => Lang::get('attention'),
+                                        'sMsg' => Lang::get('talk_speaker_add_ok', array('login', htmlspecialchars($sUser))),
                                         'sUserId' => $oUser->getId(),
                                         'sUserLogin' => $oUser->getLogin(),
                                         'sUserLink' => $oUser->getUserWebPath(),
@@ -422,8 +422,8 @@ class ActionTalk extends Action
                                 } else {
                                     $aResult[] = array(
                                         'bStateError' => true,
-                                        'sMsgTitle' => $this->Lang_Get('error'),
-                                        'sMsg' => $this->Lang_Get('system_error')
+                                        'sMsgTitle' => Lang::get('error'),
+                                        'sMsg' => Lang::get('system_error')
                                     );
                                 }
                                 break;
@@ -433,8 +433,8 @@ class ActionTalk extends Action
                             case ModuleTalk::TALK_USER_ACTIVE:
                                 $aResult[] = array(
                                     'bStateError' => true,
-                                    'sMsgTitle' => $this->Lang_Get('error'),
-                                    'sMsg' => $this->Lang_Get('talk_speaker_user_already_exist', array('login' => htmlspecialchars($sUser)))
+                                    'sMsgTitle' => Lang::get('error'),
+                                    'sMsg' => Lang::get('talk_speaker_user_already_exist', array('login' => htmlspecialchars($sUser)))
                                 );
                                 break;
                             /**
@@ -443,16 +443,16 @@ class ActionTalk extends Action
                             case ModuleTalk::TALK_USER_DELETE_BY_SELF:
                                 $aResult[] = array(
                                     'bStateError' => true,
-                                    'sMsgTitle' => $this->Lang_Get('error'),
-                                    'sMsg' => $this->Lang_Get('talk_speaker_delete_by_self', array('login' => htmlspecialchars($sUser)))
+                                    'sMsgTitle' => Lang::get('error'),
+                                    'sMsg' => Lang::get('talk_speaker_delete_by_self', array('login' => htmlspecialchars($sUser)))
                                 );
                                 break;
 
                             default:
                                 $aResult[] = array(
                                     'bStateError' => true,
-                                    'sMsgTitle' => $this->Lang_Get('error'),
-                                    'sMsg' => $this->Lang_Get('system_error')
+                                    'sMsgTitle' => Lang::get('error'),
+                                    'sMsg' => Lang::get('system_error')
                                 );
                         }
                     } elseif (
@@ -470,8 +470,8 @@ class ActionTalk extends Action
                         $this->Notify_SendTalkNew($oUser, $this->oUserCurrent, $oTalk);
                         $aResult[] = array(
                             'bStateError' => false,
-                            'sMsgTitle' => $this->Lang_Get('attention'),
-                            'sMsg' => $this->Lang_Get('talk_speaker_add_ok', array('login', htmlspecialchars($sUser))),
+                            'sMsgTitle' => Lang::get('attention'),
+                            'sMsg' => Lang::get('talk_speaker_add_ok', array('login', htmlspecialchars($sUser))),
                             'sUserId' => $oUser->getId(),
                             'sUserLogin' => $oUser->getLogin(),
                             'sUserLink' => $oUser->getUserWebPath(),
@@ -482,8 +482,8 @@ class ActionTalk extends Action
                     } else {
                         $aResult[] = array(
                             'bStateError' => true,
-                            'sMsgTitle' => $this->Lang_Get('error'),
-                            'sMsg' => $this->Lang_Get('system_error')
+                            'sMsgTitle' => Lang::get('error'),
+                            'sMsg' => Lang::get('system_error')
                         );
                     }
                 } else {
@@ -492,8 +492,8 @@ class ActionTalk extends Action
                      */
                     $aResult[] = array(
                         'bStateError' => true,
-                        'sMsgTitle' => $this->Lang_Get('error'),
-                        'sMsg' => $this->Lang_Get('talk_user_in_blacklist', array('login' => htmlspecialchars($sUser)))
+                        'sMsgTitle' => Lang::get('error'),
+                        'sMsg' => Lang::get('talk_user_in_blacklist', array('login' => htmlspecialchars($sUser)))
                     );
                 }
             } else {
@@ -502,8 +502,8 @@ class ActionTalk extends Action
                  */
                 $aResult[] = array(
                     'bStateError' => true,
-                    'sMsgTitle' => $this->Lang_Get('error'),
-                    'sMsg' => $this->Lang_Get('user_not_found', array('login' => htmlspecialchars($sUser)))
+                    'sMsgTitle' => Lang::get('error'),
+                    'sMsg' => Lang::get('user_not_found', array('login' => htmlspecialchars($sUser)))
                 );
             }
         }
@@ -524,7 +524,7 @@ class ActionTalk extends Action
         $this->Viewer_SetResponseAjax('json');
 
         if (!$this->oUserCurrent) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         $iCountTalkNew = $this->Talk_GetCountTalkNew($this->oUserCurrent->getId());
@@ -688,8 +688,8 @@ class ActionTalk extends Action
         if (getRequest('submit_talk_filter')) {
             $this->Message_AddNotice(
                 ($aResult['count'])
-                    ? $this->Lang_Get('talk_filter_result_count', array('count' => $aResult['count']))
-                    : $this->Lang_Get('talk_filter_result_empty')
+                    ? Lang::get('talk_filter_result_count', array('count' => $aResult['count']))
+                    : Lang::get('talk_filter_result_empty')
             );
         }
         /**
@@ -722,15 +722,15 @@ class ActionTalk extends Action
                     $aFilter['date_min'] = "{$y}-{$m}-{$d}";
                 } else {
                     $this->Message_AddError(
-                        $this->Lang_Get('talk_filter_error_date_format'),
-                        $this->Lang_Get('talk_filter_error')
+                        Lang::get('talk_filter_error_date_format'),
+                        Lang::get('talk_filter_error')
                     );
                     unset($_REQUEST['start']);
                 }
             } else {
                 $this->Message_AddError(
-                    $this->Lang_Get('talk_filter_error_date_format'),
-                    $this->Lang_Get('talk_filter_error')
+                    Lang::get('talk_filter_error_date_format'),
+                    Lang::get('talk_filter_error')
                 );
                 unset($_REQUEST['start']);
             }
@@ -745,15 +745,15 @@ class ActionTalk extends Action
                     $aFilter['date_max'] = "{$y}-{$m}-{$d} 23:59:59";
                 } else {
                     $this->Message_AddError(
-                        $this->Lang_Get('talk_filter_error_date_format'),
-                        $this->Lang_Get('talk_filter_error')
+                        Lang::get('talk_filter_error_date_format'),
+                        Lang::get('talk_filter_error')
                     );
                     unset($_REQUEST['end']);
                 }
             } else {
                 $this->Message_AddError(
-                    $this->Lang_Get('talk_filter_error_date_format'),
-                    $this->Lang_Get('talk_filter_error')
+                    Lang::get('talk_filter_error_date_format'),
+                    Lang::get('talk_filter_error')
                 );
                 unset($_REQUEST['end']);
             }
@@ -843,7 +843,7 @@ class ActionTalk extends Action
          */
         $this->Viewer_Assign('aPaging', $aPaging);
         $this->Viewer_Assign('aTalks', $aTalks);
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('talk_favourite_inbox'));
+        $this->Viewer_AddHtmlTitle(Lang::get('talk_favourite_inbox'));
     }
 
     /**
@@ -852,7 +852,7 @@ class ActionTalk extends Action
     protected function EventAdd()
     {
         $this->sMenuSubItemSelect = 'add';
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('talk_menu_inbox_create'));
+        $this->Viewer_AddHtmlTitle(Lang::get('talk_menu_inbox_create'));
         /**
          * Получаем список друзей
          */
@@ -876,7 +876,7 @@ class ActionTalk extends Action
          * Проверяем разрешено ли отправлять инбокс по времени
          */
         if (!$this->ACL_CanSendTalkTime($this->oUserCurrent)) {
-            $this->Message_AddErrorSingle($this->Lang_Get('talk_time_limit'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('talk_time_limit'), Lang::get('error'));
             return false;
         }
         /**
@@ -885,7 +885,7 @@ class ActionTalk extends Action
         if ($oTalk = $this->Talk_SendTalk($this->Text_Parser(strip_tags(getRequestStr('talk_title'))), $this->Text_Parser(getRequestStr('talk_text')), $this->oUserCurrent, $this->aUsersId)) {
             Router::Location(Router::GetPath('talk') . 'read/' . $oTalk->getId() . '/');
         } else {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'));
             return Router::Action('error');
         }
     }
@@ -904,14 +904,14 @@ class ActionTalk extends Action
          * Проверяем есть ли заголовок
          */
         if (!func_check(getRequestStr('talk_title'), 'text', 2, 200)) {
-            $this->Message_AddError($this->Lang_Get('talk_create_title_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('talk_create_title_error'), Lang::get('error'));
             $bOk = false;
         }
         /**
          * Проверяем есть ли содержание топика
          */
         if (!func_check(getRequestStr('talk_text'), 'text', 2, 3000)) {
-            $this->Message_AddError($this->Lang_Get('talk_create_text_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('talk_create_text_error'), Lang::get('error'));
             $bOk = false;
         }
         /**
@@ -937,26 +937,26 @@ class ActionTalk extends Action
                         str_replace(
                             'login',
                             $oUser->getLogin(),
-                            $this->Lang_Get('talk_user_in_blacklist', array('login' => htmlspecialchars($oUser->getLogin())))
+                            Lang::get('talk_user_in_blacklist', array('login' => htmlspecialchars($oUser->getLogin())))
                         ),
-                        $this->Lang_Get('error')
+                        Lang::get('error')
                     );
                     $bOk = false;
                     continue;
                 }
             } else {
-                $this->Message_AddError($this->Lang_Get('talk_create_users_error_not_found') . ' «' . htmlspecialchars($sUser) . '»', $this->Lang_Get('error'));
+                $this->Message_AddError(Lang::get('talk_create_users_error_not_found') . ' «' . htmlspecialchars($sUser) . '»', Lang::get('error'));
                 $bOk = false;
             }
             $aUsersNew[] = $sUser;
         }
         if (!count($aUsersNew)) {
-            $this->Message_AddError($this->Lang_Get('talk_create_users_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('talk_create_users_error'), Lang::get('error'));
             $_REQUEST['talk_users'] = '';
             $bOk = false;
         } else {
             if (count($aUsersNew) > Config::Get('module.talk.max_users') and !$this->oUserCurrent->isAdministrator()) {
-                $this->Message_AddError($this->Lang_Get('talk_create_users_error_many'), $this->Lang_Get('error'));
+                $this->Message_AddError(Lang::get('talk_create_users_error_many'), Lang::get('error'));
                 $bOk = false;
             }
             $_REQUEST['talk_users'] = join(',', $aUsersNew);
@@ -1048,25 +1048,25 @@ class ActionTalk extends Action
          * Проверям авторизован ли пользователь
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
          * Проверяем разговор
          */
         if (!($oTalk = $this->Talk_GetTalkById(getRequestStr('cmt_target_id')))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         if (!($oTalkUser = $this->Talk_GetTalkUser($oTalk->getId(), $this->oUserCurrent->getId()))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
          * Проверяем разрешено ли отправлять инбокс по времени
          */
         if (!$this->ACL_CanPostTalkCommentTime($this->oUserCurrent)) {
-            $this->Message_AddErrorSingle($this->Lang_Get('talk_time_limit'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('talk_time_limit'), Lang::get('error'));
             return false;
         }
         /**
@@ -1074,7 +1074,7 @@ class ActionTalk extends Action
          */
         $sText = $this->Text_Parser(getRequestStr('comment_text'));
         if (!func_check($sText, 'text', 2, 3000)) {
-            $this->Message_AddErrorSingle($this->Lang_Get('talk_comment_add_text_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('talk_comment_add_text_error'), Lang::get('error'));
             return;
         }
         /**
@@ -1082,7 +1082,7 @@ class ActionTalk extends Action
          */
         $sParentId = (int)getRequest('reply');
         if (!func_check($sParentId, 'id')) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         $oCommentParent = null;
@@ -1091,14 +1091,14 @@ class ActionTalk extends Action
              * Проверяем существует ли комментарий на который отвечаем
              */
             if (!($oCommentParent = $this->Comment_GetCommentById($sParentId))) {
-                $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+                $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
             }
             /**
              * Проверяем из одного топика ли новый коммент и тот на который отвечаем
              */
             if ($oCommentParent->getTargetId() != $oTalk->getId()) {
-                $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+                $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
             }
         } else {
@@ -1111,7 +1111,7 @@ class ActionTalk extends Action
          * Проверка на дублирующий коммент
          */
         if ($this->Comment_GetCommentUnique($oTalk->getId(), 'talk', $this->oUserCurrent->getId(), $sParentId, md5($sText))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('topic_comment_spam'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('topic_comment_spam'), Lang::get('error'));
             return;
         }
         /**
@@ -1155,7 +1155,7 @@ class ActionTalk extends Action
              */
             $this->Talk_increaseCountCommentNew($oTalk->getId(), $oCommentNew->getUserId());
         } else {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
         }
     }
 
@@ -1174,18 +1174,18 @@ class ActionTalk extends Action
          * Проверям авторизован ли пользователь
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
          * Проверяем разговор
          */
         if (!($oTalk = $this->Talk_GetTalkById(getRequestStr('idTarget')))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         if (!($oTalkUser = $this->Talk_GetTalkUser($oTalk->getId(), $this->oUserCurrent->getId()))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**

@@ -65,9 +65,9 @@ class PluginAceadminpanel_ActionAdmin_EventBlogs extends PluginAceadminpanel_Inh
             $bOk = $this->PluginAceadminpanel_Admin_DelBlog($nBlogId);
         }
         if ($bOk) {
-            $this->_messageNotice($this->Lang_Get('adm_action_ok'), 'blog_del');
+            $this->_messageNotice(Lang::get('adm_action_ok'), 'blog_del');
         } else {
-            $this->_messageError($this->Lang_Get('adm_action_err'), 'blog_del');
+            $this->_messageError(Lang::get('adm_action_err'), 'blog_del');
         }
         $this->_gotoBackPage();
     }

@@ -68,7 +68,7 @@ class ActionLogin extends Action
          * Логин и пароль являются строками?
          */
         if (!is_string(getRequest('login')) or !is_string(getRequest('password'))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'));
             return;
         }
         /**
@@ -81,7 +81,7 @@ class ActionLogin extends Action
 
             if ($oUser->getPassword() == func_encrypt(getRequest('password'))) {
                 if (!$oUser->getActivate()) {
-                    $this->Message_AddErrorSingle($this->Lang_Get('user_not_activated', array('reactivation_path' => Router::GetPath('login') . 'reactivation')));
+                    $this->Message_AddErrorSingle(Lang::get('user_not_activated', array('reactivation_path' => Router::GetPath('login') . 'reactivation')));
                     return;
                 }
                 $bRemember = getRequest('remember', false) ? true : false;
@@ -100,7 +100,7 @@ class ActionLogin extends Action
                 return;
             }
         }
-        $this->Message_AddErrorSingle($this->Lang_Get('user_login_bad'));
+        $this->Message_AddErrorSingle(Lang::get('user_login_bad'));
     }
 
     /**
@@ -112,7 +112,7 @@ class ActionLogin extends Action
             Router::Location(Config::Get('path.root.web') . '/');
         }
 
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('reactivation'));
+        $this->Viewer_AddHtmlTitle(Lang::get('reactivation'));
     }
 
     /**
@@ -124,19 +124,19 @@ class ActionLogin extends Action
 
         if ((func_check(getRequestStr('mail'), 'mail') and $oUser = $this->User_GetUserByMail(getRequestStr('mail')))) {
             if ($oUser->getActivate()) {
-                $this->Message_AddErrorSingle($this->Lang_Get('registration_activate_error_reactivate'));
+                $this->Message_AddErrorSingle(Lang::get('registration_activate_error_reactivate'));
                 return;
             } else {
                 $oUser->setActivateKey(md5(generateRandomString() . time()));
                 if ($this->User_Update($oUser)) {
-                    $this->Message_AddNotice($this->Lang_Get('reactivation_send_link'));
+                    $this->Message_AddNotice(Lang::get('reactivation_send_link'));
                     $this->Notify_SendReactivationCode($oUser);
                     return;
                 }
             }
         }
 
-        $this->Message_AddErrorSingle($this->Lang_Get('password_reminder_bad_email'));
+        $this->Message_AddErrorSingle(Lang::get('password_reminder_bad_email'));
     }
 
     /**
@@ -152,7 +152,7 @@ class ActionLogin extends Action
         if ($this->User_GetUserCurrent()) {
             Router::Location(Config::Get('path.root.web') . '/');
         }
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('login'));
+        $this->Viewer_AddHtmlTitle(Lang::get('login'));
     }
 
     /**
@@ -190,12 +190,12 @@ class ActionLogin extends Action
             $oReminder->setIsUsed(0);
             $oReminder->setUserId($oUser->getId());
             if ($this->User_AddReminder($oReminder)) {
-                $this->Message_AddNotice($this->Lang_Get('password_reminder_send_link'));
+                $this->Message_AddNotice(Lang::get('password_reminder_send_link'));
                 $this->Notify_SendReminderCode($oUser, $oReminder);
                 return;
             }
         }
-        $this->Message_AddError($this->Lang_Get('password_reminder_bad_email'), $this->Lang_Get('error'));
+        $this->Message_AddError(Lang::get('password_reminder_bad_email'), Lang::get('error'));
     }
 
     /**
@@ -207,7 +207,7 @@ class ActionLogin extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('password_reminder'));
+        $this->Viewer_AddHtmlTitle(Lang::get('password_reminder'));
         /**
          * Проверка кода на восстановление пароля и генерация нового пароля
          */
@@ -229,7 +229,7 @@ class ActionLogin extends Action
                     }
                 }
             }
-            $this->Message_AddErrorSingle($this->Lang_Get('password_reminder_bad_code'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('password_reminder_bad_code'), Lang::get('error'));
             return Router::Action('error');
         }
     }

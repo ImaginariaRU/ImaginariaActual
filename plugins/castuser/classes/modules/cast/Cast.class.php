@@ -72,16 +72,16 @@ class PluginCastuser_ModuleCast extends Module
 			
 			$sTemplateName = 'notify.'.$sTarget.'.tpl';
 			
-			$sLangDir = Plugin::GetTemplatePath('castuser') . 'notify/' . $this->Lang_GetLang();
+			$sLangDir = Plugin::GetTemplatePath('castuser') . 'notify/' . Lang::LANG;
 			if (is_dir($sLangDir)) {
 				$sPath = $sLangDir.'/'.$sTemplateName;
 			} else {
-				$sPath = Plugin::GetTemplatePath('castuser') . 'notify/' . $this->Lang_GetLangDefault() .'/'. $sTemplateName;
+				$sPath = Plugin::GetTemplatePath('castuser') . 'notify/' . Lang::LANG .'/'. $sTemplateName;
 			}
 
 			$sText = $oViewerLocal->Fetch($sPath);
 
-			$aTitles = $this->Lang_Get('plugin.castuser.notify_title');
+			$aTitles = Lang::get('plugin.castuser.notify_title');
 			$sTitle = $aTitles[$sTarget];
 			
 			$oTalk = $this->Talk_SendTalk($sTitle, $sText, $this->oUserCurrent, array($oUser), false, false);

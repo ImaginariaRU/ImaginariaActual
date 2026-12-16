@@ -18,7 +18,7 @@
         <tr>
             <td>
                 <!-- a href="{router page='admin'}edit/comment/{$oComment->getId()}/">
-                <img src="{$sWebPluginSkin}/images/edit.gif" alt="{$oLang->page_admin_action_edit}" title="{$oLang->page_admin_action_edit}" />
+                <img src="{$sWebPluginSkin}/images/edit.gif" alt="{lang key='page_admin_action_edit'}" title="{lang key='page_admin_action_edit'}" />
             </a -->
                 <i class="icon-pencil icon-gray opacity50"></i>
             </td>

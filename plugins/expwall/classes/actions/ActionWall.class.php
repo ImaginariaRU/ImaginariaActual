@@ -102,10 +102,10 @@ class PluginExpwall_ActionWall extends ActionPlugin
                  */
                 $this->Stream_Write($oWall->getUserId(), 'add_wall', $oWall->getId());
             } else {
-                $this->Message_AddError($this->Lang_Get('wall_add_error'), $this->Lang_Get('error'));
+                $this->Message_AddError(Lang::get('wall_add_error'), Lang::get('error'));
             }
         } else {
-            $this->Message_AddError($oWall->_getValidateError(), $this->Lang_Get('error'));
+            $this->Message_AddError($oWall->_getValidateError(), Lang::get('error'));
         }
     }
 

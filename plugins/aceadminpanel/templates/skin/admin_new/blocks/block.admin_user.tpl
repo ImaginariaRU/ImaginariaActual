@@ -66,12 +66,12 @@
 
         <div class="row-fluid">
             <div class="strength span4">
-                {$oLang->user_skill}
+                {lang key='user_skill'}
                 <div class="total" id="user_skill_{$oUserProfile->getId()}">{$oUserProfile->getSkill()}</div>
             </div>
 
             <div class="voting  span6">
-                {$oLang->user_rating}
+                {lang key='user_rating'}
 
                 <div style="display: inline-block; margin: auto;">
                     <i class="icon-arrow-up icon-green adm_vote_plus"
@@ -99,7 +99,7 @@
             </div>
 
             <div class="voting  span4">
-                {$oLang->user_vote_count}
+                {lang key='user_vote_count'}
                 <div class="count">{$oUserProfile->getCountVote()}</div>
             </div>
         </div>
@@ -108,10 +108,10 @@
 
     <table class="table table-condensed vote-stat">
         <tr>
-            <th colspan="3">{$oLang->adm_user_voted} (cnt/sum)</th>
+            <th colspan="3">{lang key='adm_user_voted'} (cnt/sum)</th>
         </tr>
         <tr>
-            <td class="lable">{$oLang->adm_user_voted_topics}</td>
+            <td class="lable">{lang key='adm_user_voted_topics'}</td>
             <td class="plus">
                 {if $aUserVoteStat.cnt_topics_p}
                     {$aUserVoteStat.cnt_topics_p} / {$aUserVoteStat.sum_topics_p}
@@ -124,7 +124,7 @@
             </td>
         </tr>
         <tr>
-            <td class="lable">{$oLang->adm_user_voted_users}</td>
+            <td class="lable">{lang key='adm_user_voted_users'}</td>
             <td class="plus">
                 {if $aUserVoteStat.cnt_users_p}
                     {$aUserVoteStat.cnt_users_p} / {$aUserVoteStat.sum_users_p}
@@ -137,7 +137,7 @@
             </td>
         </tr>
         <tr>
-            <td class="lable">{$oLang->adm_user_voted_comments}</td>
+            <td class="lable">{lang key='adm_user_voted_comments'}</td>
             <td class="plus">
                 {if $aUserVoteStat.cnt_comments_p}
                     {$aUserVoteStat.cnt_comments_p} /{$aUserVoteStat.sum_comments_p}
@@ -154,8 +154,8 @@
 
 {if $oUserProfile->IsBannedByLogin()}
     <div class="alert alert-block">
-        {$oLang->adm_ban_upto}
-        : {if $oUserProfile->getBanLine()}{$oUserProfile->getBanLine()}{else}{$oLang->adm_ban_unlim}{/if}
+        {lang key='adm_ban_upto'}
+        : {if $oUserProfile->getBanLine()}{$oUserProfile->getBanLine()}{else}{lang key='adm_ban_unlim'}{/if}
         <br/>
         <strong>{$oUserProfile->getBanComment()}</strong>
     </div>

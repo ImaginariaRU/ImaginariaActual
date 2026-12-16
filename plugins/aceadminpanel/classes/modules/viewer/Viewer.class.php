@@ -274,7 +274,7 @@ class PluginAceadminpanel_ModuleViewer extends PluginAceadminpanel_Inherit_Modul
         $oViewerLocal = new $sViewerClass(Engine::getInstance());
         $oViewerLocal->Init(true);
         $oViewerLocal->VarAssign();
-        $oViewerLocal->Assign('aLang', $this->Lang_GetLangMsg());
+        $oViewerLocal->Assign('aLang', Lang::all());
 
         return $oViewerLocal;
     }

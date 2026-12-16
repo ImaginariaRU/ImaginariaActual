@@ -33,7 +33,7 @@ class ActionRegistration extends Action
          * Проверяем авторизован ли юзер
          */
         if ($this->User_IsAuthorization()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('registration_is_authorization'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('registration_is_authorization'), Lang::get('attention'));
             return Router::Action('error');
         }
 
@@ -56,7 +56,7 @@ class ActionRegistration extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('registration'));
+        $this->Viewer_AddHtmlTitle(Lang::get('registration'));
     }
 
     /**
@@ -247,10 +247,10 @@ class ActionRegistration extends Action
                         $sUrl = getRequestStr('return-path');
                     }
                     $this->Viewer_AssignAjax('sUrlRedirect', $sUrl ? $sUrl : Config::Get('path.root.web'));
-                    $this->Message_AddNoticeSingle($this->Lang_Get('registration_ok'));
+                    $this->Message_AddNoticeSingle(Lang::get('registration_ok'));
                 }
             } else {
-                $this->Message_AddErrorSingle($this->Lang_Get('system_error'));
+                $this->Message_AddErrorSingle(Lang::get('system_error'));
                 return;
             }
         } else {
@@ -313,14 +313,14 @@ class ActionRegistration extends Action
          *
          */
         if ($oUser and $oUser->getActivate()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('registration_activate_error_reactivate'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('registration_activate_error_reactivate'), Lang::get('error'));
             return Router::Action('error');
         }
         /**
          * Если что то не то
          */
         if ($bError) {
-            $this->Message_AddErrorSingle($this->Lang_Get('registration_activate_error_code'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('registration_activate_error_code'), Lang::get('error'));
             return Router::Action('error');
         }
         /**
@@ -337,7 +337,7 @@ class ActionRegistration extends Action
             $this->User_Authorization($oUser, false);
             return;
         } else {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'));
             return Router::Action('error');
         }
     }
@@ -370,7 +370,7 @@ class ActionRegistration extends Action
                 }
                 return Router::Action('registration');
             } else {
-                $this->Message_AddError($this->Lang_Get('registration_invite_code_error'), $this->Lang_Get('error'));
+                $this->Message_AddError(Lang::get('registration_invite_code_error'), Lang::get('error'));
             }
         }
     }

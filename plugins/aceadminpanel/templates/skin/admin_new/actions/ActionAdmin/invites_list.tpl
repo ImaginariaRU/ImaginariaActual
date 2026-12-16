@@ -37,50 +37,50 @@
                 <th>
                     {if $sInviteSort=='code'}
                         <a href="#"
-                           onclick="aceAdmin.sort('code', {if $sInviteOrder==1}2{else}1{/if}); return false;"><b> {$oLang->adm_invite_code}</b></a>
+                           onclick="aceAdmin.sort('code', {if $sInviteOrder==1}2{else}1{/if}); return false;"><b> {lang key='adm_invite_code'}</b></a>
                         <b>{if $sInviteOrder==1}&darr;{else}&uarr;{/if}</b>
                     {else}
-                        <a href="#" onclick="aceAdmin.sort('code', 1); return false;"> {$oLang->adm_invite_code} </a>
+                        <a href="#" onclick="aceAdmin.sort('code', 1); return false;"> {lang key='adm_invite_code'} </a>
                     {/if}
                 </th>
                 <th>
                     {if $sInviteSort=='user_from'}
                         <a href="#"
-                           onclick="aceAdmin.sort('user_from', {if $sInviteOrder==1}2{else}1{/if}); return false;"><b> {$oLang->adm_invite_user_from} </b></a>
+                           onclick="aceAdmin.sort('user_from', {if $sInviteOrder==1}2{else}1{/if}); return false;"><b> {lang key='adm_invite_user_from'} </b></a>
                         <b>{if $sInviteOrder==1}&darr;{else}&uarr;{/if}</b>
                     {else}
                         <a href="#"
-                           onclick="aceAdmin.sort('user_from', 1); return false;"> {$oLang->adm_invite_user_from} </a>
+                           onclick="aceAdmin.sort('user_from', 1); return false;"> {lang key='adm_invite_user_from'} </a>
                     {/if}
                 </th>
                 <th>
                     {if $sInviteSort=='date_add'}
                         <a href="#"
-                           onclick="aceAdmin.sort('date_add', {if $sInviteOrder==1}2{else}1{/if}); return false;"><b> {$oLang->adm_invite_date_add} </b></a>
+                           onclick="aceAdmin.sort('date_add', {if $sInviteOrder==1}2{else}1{/if}); return false;"><b> {lang key='adm_invite_date_add'} </b></a>
                         <b>{if $sInviteOrder==1}&darr;{else}&uarr;{/if}</b>
                     {else}
                         <a href="#"
-                           onclick="aceAdmin.sort('date_add', 1); return false;"> {$oLang->adm_invite_date_add} </a>
+                           onclick="aceAdmin.sort('date_add', 1); return false;"> {lang key='adm_invite_date_add'} </a>
                     {/if}
                 </th>
                 <th>
                     {if $sInviteSort=='user_to'}
                         <a href="#"
-                           onclick="aceAdmin.sort('user_to', {if $sInviteOrder==1}2{else}1{/if}); return false;"><b> {$oLang->adm_invite_user_to} </b></a>
+                           onclick="aceAdmin.sort('user_to', {if $sInviteOrder==1}2{else}1{/if}); return false;"><b> {lang key='adm_invite_user_to'} </b></a>
                         <b>{if $sInviteOrder==1}&darr;{else}&uarr;{/if}</b>
                     {else}
                         <a href="#"
-                           onclick="aceAdmin.sort('user_to', 1); return false;"> {$oLang->adm_invite_user_to} </a>
+                           onclick="aceAdmin.sort('user_to', 1); return false;"> {lang key='adm_invite_user_to'} </a>
                     {/if}
                 </th>
                 <th>
                     {if $sInviteSort=='date_used'}
                         <a href="#"
-                           onclick="aceAdmin.sort('date_used', {if $sInviteOrder==1}2{else}1{/if}); return false;"><b> {$oLang->adm_invite_date_used} </b></a>
+                           onclick="aceAdmin.sort('date_used', {if $sInviteOrder==1}2{else}1{/if}); return false;"><b> {lang key='adm_invite_date_used'} </b></a>
                         <b>{if $sInviteOrder==1}&darr;{else}&uarr;{/if}</b>
                     {else}
                         <a href="#"
-                           onclick="aceAdmin.sort('date_used', 1); return false;"> {$oLang->adm_invite_date_used} </a>
+                           onclick="aceAdmin.sort('date_used', 1); return false;"> {lang key='adm_invite_date_used'} </a>
                     {/if}
                 </th>
             </tr>
@@ -124,6 +124,6 @@
         <button class="btn btn-danger" name="btn-delete" style="float: right;">Delete</button>
         {include file='paging.tpl'}
     {else}
-        {$oLang->user_empty}
+        {lang key='user_empty'}
     {/if}
 </form>

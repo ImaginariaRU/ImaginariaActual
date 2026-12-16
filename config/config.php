@@ -143,10 +143,12 @@ $config['general']['reg']['activation'] = false; // использовать а�
 /**
  * Языковые настройки
  */
-$config['lang']['current'] = 'russian';                                                // текущий язык текстовок
-$config['lang']['default'] = 'russian';                                                // язык, который будет использовать на сайте по умолчанию
-$config['lang']['path'] = '___path.root.server___/templates/language';                // полный путь до языковых файлов
-$config['lang']['load_to_js'] = array();                                                // Массив текстовок, которые необходимо прогружать на страницу в виде JS хеша, позволяет использовать текстовки внутри js
+/**
+ * Настройки локализации
+ *
+ * Сайт одноязычный (russian), словарь и сервис — engine/Lang.class.php.
+ * Ключи lang.current / lang.default / lang.path / lang.load_to_js удалены.
+ */
 
 /**
  * Настройки ACL(Access Control List — список контроля доступа)
@@ -308,7 +310,7 @@ $config['module']['topic']['photoset']['size'] = array(             // спис�
 );
 
 // Какие модули должны быть загружены на старте
-$config['module']['autoLoad'] = array('Hook', 'Cache', 'Security', 'Session', 'Lang', 'Message', 'User');
+$config['module']['autoLoad'] = array('Hook', 'Cache', 'Security', 'Session', 'Message', 'User');
 
 /**
  * Настройка базы данных

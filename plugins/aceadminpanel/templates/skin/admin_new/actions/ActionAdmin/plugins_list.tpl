@@ -33,17 +33,17 @@
         }
     </script>
 {/literal}
-    <h3>{$oLang->adm_plugins_title}</h3>
+    <h3>{lang key='adm_plugins_title'}</h3>
     <ul class="nav nav-tabs">
         <li class="nav-tabs-add">
             <span><i class="icon-plus-sign icon-disabled"></i></span>
         </li>
         <li {if $sMode=='all' || $sMode==''}class="active"{/if}><a
-                    href="{router page='admin'}plugins/list/all/">{$oLang->_adm_all_plugins}</a></li>
+                    href="{router page='admin'}plugins/list/all/">{lang key='adm_all_plugins'}</a></li>
         <li {if $sMode=='active'}class="active"{/if}><a
-                    href="{router page='admin'}plugins/list/active/">{$oLang->_adm_active_plugins}</a></li>
+                    href="{router page='admin'}plugins/list/active/">{lang key='adm_active_plugins'}</a></li>
         <li {if $sMode=='inactive'}class="active"{/if}><a
-                    href="{router page='admin'}plugins/list/inactive/">{$oLang->_adm_inactive_plugins}</a></li>
+                    href="{router page='admin'}plugins/list/inactive/">{lang key='adm_inactive_plugins'}</a></li>
     </ul>
     <form action="{router page='admin'}plugins/" method="post" id="form_plugins_list">
         <input type="hidden" name="security_ls_key" value="{$LIVESTREET_SECURITY_KEY}"/>
@@ -53,11 +53,11 @@
                 <th>
                     <input type="checkbox" name="" onclick="aceAdmin.selectAllRows(this);"/>
                 </th>
-                <th class="name">{$oLang->plugins_plugin_name}</th>
-                <th class="version">{$oLang->plugins_plugin_version}</th>
-                <th class="author">{$oLang->plugins_plugin_author}</th>
-                <th class="action">{$oLang->plugins_plugin_action}</th>
-                <th class="">{$oLang->adm_menu_settings}</th>
+                <th class="name">{lang key='plugins_plugin_name'}</th>
+                <th class="version">{lang key='plugins_plugin_version'}</th>
+                <th class="author">{lang key='plugins_plugin_author'}</th>
+                <th class="action">{lang key='plugins_plugin_action'}</th>
+                <th class="">{lang key='adm_menu_settings'}</th>
             </tr>
             </thead>
 
@@ -83,13 +83,13 @@
                     <td class="author">{$oPlugin->GetAuthor()|escape:'html'}</td>
                     <td class="action {if $oPlugin->IsActive()}deactivate{else}activate{/if}">
                         {if $oPlugin->isActive()}
-                            <div class="btn-group btn-switch-on" title="{$oLang->adm_act_deactivate}"
+                            <div class="btn-group btn-switch-on" title="{lang key='adm_act_deactivate'}"
                                  onclick="aceAdmin.plugin.turnOff('{$oPlugin->GetId()}'); return false;">
                                 <button class="btn btn-outset"></button>
                                 <button class="btn btn-inset">ON</button>
                             </div>
                         {else}
-                            <div class="btn-group btn-switch-off" title="{$oLang->adm_act_activate}"
+                            <div class="btn-group btn-switch-off" title="{lang key='adm_act_activate'}"
                                  onclick="aceAdmin.plugin.turnOn('{$oPlugin->GetId()}'); return false;">
                                 <button class="btn btn-inset">OFF</button>
                                 <button class="btn btn-outset"></button>
@@ -105,7 +105,7 @@
             {/foreach}
             </tbody>
         </table>
-        <!-- <br/> {$oLang->adm_plugin_priority_notice} -->
+        <!-- <br/> {lang key='adm_plugin_priority_notice'} -->
         <div class="form-actions fix-on-container">
             <div class="navbar fix-on-bottom">
                 <div class="navbar-inner">
@@ -118,6 +118,6 @@
                 </div>
             </div>
         </div>
-        <!-- <input type="submit" name="submit_plugins_save" value="{$aLang.adm_save}" onclick="adminPluginSave();" /> -->
+        <!-- <input type="submit" name="submit_plugins_save" value="{lang key='adm_save'}" onclick="adminPluginSave();" /> -->
     </form>
 {/block}

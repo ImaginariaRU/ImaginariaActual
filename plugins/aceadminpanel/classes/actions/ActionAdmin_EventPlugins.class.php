@@ -114,7 +114,7 @@ class PluginAceadminpanel_ActionAdmin_EventPlugins extends PluginAceadminpanel_I
         }
 
         $this->Viewer_Assign('aPluginList', $aPlugins);
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('plugins_administartion_title'));
+        $this->Viewer_AddHtmlTitle(Lang::get('plugins_administartion_title'));
         $this->Viewer_Assign('sMode', $sMode);
 
         $this->SetTemplateAction('plugins_list');
@@ -157,13 +157,13 @@ class PluginAceadminpanel_ActionAdmin_EventPlugins extends PluginAceadminpanel_I
         if (in_array($sAction, array('activate', 'deactivate'))) {
             // * Активируем\деактивируем плагин
             if ($sAction == 'deactivate' AND ($bResult = $this->EventPluginsDeactivate($sPlugin))) {
-                $this->Message_AddNotice($this->Lang_Get('plugins_action_ok'), $this->Lang_Get('attention'), true);
+                $this->Message_AddNotice(Lang::get('plugins_action_ok'), Lang::get('attention'), true);
             } else {
                 if (!($aMessages = $this->Message_GetErrorSession()) OR !sizeof($aMessages))
-                    $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'), true);
+                    $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'), true);
             }
         } else {
-            $this->Message_AddError($this->Lang_Get('plugins_unknown_action'), $this->Lang_Get('error'), true);
+            $this->Message_AddError(Lang::get('plugins_unknown_action'), Lang::get('error'), true);
         }
         // * Возвращаемся на страницу управления плагинами
         if ($this->sPageRef)
@@ -180,10 +180,10 @@ class PluginAceadminpanel_ActionAdmin_EventPlugins extends PluginAceadminpanel_I
     protected function EventPluginsActivate($sPlugin)
     {
         if (($bResult = $this->PluginAceadminpanel_Plugin_Activate($sPlugin))) {
-            $this->Message_AddNotice($this->Lang_Get('plugins_action_ok'), $this->Lang_Get('attention'), true);
+            $this->Message_AddNotice(Lang::get('plugins_action_ok'), Lang::get('attention'), true);
         } else {
             if (!($aMessages = $this->Message_GetErrorSession()) OR !sizeof($aMessages)) {
-                $this->Message_AddErrorSingle($this->Lang_Get('system_error') . ' (unknown error)', $this->Lang_Get('error'), true);
+                $this->Message_AddErrorSingle(Lang::get('system_error') . ' (unknown error)', Lang::get('error'), true);
             }
         }
         // * Возвращаемся на страницу управления плагинами

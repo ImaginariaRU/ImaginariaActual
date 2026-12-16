@@ -1209,7 +1209,7 @@ class ModuleUser extends Module
          */
         if ($sError = $oImage->get_last_error()) {
             // Вывод сообщения об ошибки, произошедшей при создании объекта изображения
-            // $this->Message_AddError($sError,$this->Lang_Get('error'));
+            // $this->Message_AddError($sError,Lang::get('error'));
             @unlink($sFileTmp);
             return false;
         }
@@ -1326,7 +1326,7 @@ class ModuleUser extends Module
              */
             if ($sError = $oImage->get_last_error()) {
                 // Вывод сообщения об ошибки, произошедшей при создании объекта изображения
-                // $this->Message_AddError($sError,$this->Lang_Get('error'));
+                // $this->Message_AddError($sError,Lang::get('error'));
                 @unlink($sFileTmp);
                 return false;
             }
@@ -1710,7 +1710,7 @@ class ModuleUser extends Module
                  */
                 $this->Notify_Send($oChangemail->getMailTo(),
                     'notify.user_changemail_to.tpl',
-                    $this->Lang_Get('notify_subject_user_changemail'),
+                    Lang::get('notify_subject_user_changemail'),
                     array(
                         'oUser' => $oUser,
                         'oChangemail' => $oChangemail,
@@ -1722,7 +1722,7 @@ class ModuleUser extends Module
                  */
                 $this->Notify_Send($oUser,
                     'notify.user_changemail_from.tpl',
-                    $this->Lang_Get('notify_subject_user_changemail'),
+                    Lang::get('notify_subject_user_changemail'),
                     array(
                         'oUser' => $oUser,
                         'oChangemail' => $oChangemail,

@@ -72,7 +72,7 @@ class ActionSubscribe extends Action
             $oSubscribe->setDateRemove(date("Y-m-d H:i:s"));
             $this->Subscribe_UpdateSubscribe($oSubscribe);
 
-            $this->Message_AddNotice($this->Lang_Get('subscribe_change_ok'), null, true);
+            $this->Message_AddNotice(Lang::get('subscribe_change_ok'), null, true);
         }
         /**
          * Получаем URL для редиректа
@@ -100,7 +100,7 @@ class ActionSubscribe extends Action
             $sMail = $this->oUserCurrent->getMail();
         }
         if (!func_check($sMail, 'mail')) {
-            $this->Message_AddError($this->Lang_Get('registration_mail_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('registration_mail_error'), Lang::get('error'));
             return;
         }
         /**
@@ -108,7 +108,7 @@ class ActionSubscribe extends Action
          */
         $sTargetType = getRequestStr('target_type');
         if (!$this->Subscribe_IsAllowTargetType($sTargetType)) {
-            $this->Message_AddError($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         $sTargetId = getRequestStr('target_id') ? getRequestStr('target_id') : null;
@@ -119,14 +119,14 @@ class ActionSubscribe extends Action
          * Есть ли доступ к подписке гостям?
          */
         if (!$this->oUserCurrent and !$this->Subscribe_IsAllowTargetForGuest($sTargetType)) {
-            $this->Message_AddError($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
          * Проверка объекта подписки
          */
         if (!$this->Subscribe_CheckTarget($sTargetType, $sTargetId, $iValue)) {
-            $this->Message_AddError($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
@@ -135,10 +135,10 @@ class ActionSubscribe extends Action
         if ($oSubscribe = $this->Subscribe_AddSubscribeSimple($sTargetType, $sTargetId, $sMail)) {
             $oSubscribe->setStatus($iValue);
             $this->Subscribe_UpdateSubscribe($oSubscribe);
-            $this->Message_AddNotice($this->Lang_Get('subscribe_change_ok'), $this->Lang_Get('attention'));
+            $this->Message_AddNotice(Lang::get('subscribe_change_ok'), Lang::get('attention'));
             return;
         }
-        $this->Message_AddError($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+        $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
         return;
     }
 }

@@ -38,7 +38,7 @@ class PluginEditcomment_ModuleACL extends PluginEditcomment_Inherit_ModuleACL
             return true;
 
         if (!$oUser || !$oComment)
-            return $this->Lang_Get('not_access');
+            return Lang::get('not_access');
 
         if ($oUser->isAdministrator())
             return true;
@@ -48,26 +48,26 @@ class PluginEditcomment_ModuleACL extends PluginEditcomment_Inherit_ModuleACL
             return true;
 
         if ($oUser->getUserId() != $oComment->getUserId() && !$oUser->isAdministrator())
-            return $this->Lang_Get('not_access');
+            return Lang::get('not_access');
 
         if ($iCheckMask & PluginEditcomment_ModuleACL::ACL_EC_CHECK_MAX_EDIT_COUNT != 0 && Config::Get('plugin.editcomment.max_edit_count')) {
             if ($oComment->getEditCount() > Config::Get('plugin.editcomment.max_edit_count'))
-                return $this->Lang_Get('plugin.editcomment.err_max_edit_count');
+                return Lang::get('plugin.editcomment.err_max_edit_count');
         }
 
         if ($iCheckMask & PluginEditcomment_ModuleACL::ACL_EC_CHECK_MAX_EDIT_PERIOD != 0 && Config::Get('plugin.editcomment.max_edit_period')) {
             if (strtotime('+' . Config::Get('plugin.editcomment.max_edit_period') . ' second', strtotime($oComment->getEditDate())) < time())
-                return $this->Lang_Get('plugin.editcomment.err_max_edit_period');
+                return Lang::get('plugin.editcomment.err_max_edit_period');
         }
 
         if ($iCheckMask & PluginEditcomment_ModuleACL::ACL_EC_CHECK_DENY_WITH_ANSWERS != 0 && Config::Get('plugin.editcomment.deny_with_answers')) {
             if ($this->PluginEditcomment_Editcomment_HasAnswers($oComment->getId()))
-                return $this->Lang_Get('plugin.editcomment.err_deny_with_asnwers');
+                return Lang::get('plugin.editcomment.err_deny_with_asnwers');
         }
 
         if ($iCheckMask & PluginEditcomment_ModuleACL::ACL_EC_CHECK_USER_RATING != 0) {
             if ($oUser->getRating() < Config::Get('plugin.editcomment.min_user_rating'))
-                return $this->Lang_Get('plugin.editcomment.err_min_user_rating');
+                return Lang::get('plugin.editcomment.err_min_user_rating');
         }
 
         return true;

@@ -38,11 +38,11 @@ class PluginChangemail_ActionSettings extends PluginChangemail_Inherit_ActionSet
             $oChangeMail->setUserId($this->oUserCurrent->getId());
             $oChangeMail->setChangeMailTo($sChangeMailTo);
             if ($this->User_AddChangemail($oChangeMail)) {
-                $this->Notify_Send($this->oUserCurrent, 'notify.changemail.tpl', $this->Lang_Get('plugin.changemail.notify_changemail_report_title'), array('oChangeMail' => $oChangeMail, 'oUser' => $this->oUserCurrent), 'changemail');
+                $this->Notify_Send($this->oUserCurrent, 'notify.changemail.tpl', Lang::get('plugin.changemail.notify_changemail_report_title'), array('oChangeMail' => $oChangeMail, 'oUser' => $this->oUserCurrent), 'changemail');
 
             }
 
-            $this->Message_AddNotice($this->Lang_Get('plugin.changemail.settings_profile_mail_change_need_continue', array('mail' => $this->oUserCurrent->getMail())));
+            $this->Message_AddNotice(Lang::get('plugin.changemail.settings_profile_mail_change_need_continue', array('mail' => $this->oUserCurrent->getMail())));
         }
     }
 

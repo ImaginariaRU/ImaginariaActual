@@ -27,7 +27,7 @@ class PluginUp extends Plugin
      */
     public function Init()
     {
-        $this->Lang_AddLangJs(array('plugin.up.button_up'));
+        Lang::addJs(array('plugin.up.button_up'));
         $this->Viewer_AppendScript(Plugin::GetTemplateWebPath(__CLASS__) . 'js/up.js');//getTemplatePathPlugin()
         $this->Viewer_AppendStyle(Plugin::GetTemplateWebPath(__CLASS__) . 'css/up.css');
         return true;

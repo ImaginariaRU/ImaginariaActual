@@ -7,9 +7,9 @@
             <h1>aceAdminPanel &darr;</h1>
 
             <div style="margin-left:20px;">
-                {$oLang->adm_text_about}<br/>
+                {lang key='adm_text_about'}<br/>
                 {if $sMenuItemSelect=='' OR $sMenuItemSelect=='info' OR $sMenuItemSelect=='site'}
-                    {$oLang->adm_text_donate}
+                    {lang key='adm_text_donate'}
                     <div style="font-size: 1em; display: block;position: relative;left: -20px; padding-top: 10px;">
                         <form style="margin: 0; padding: 0;" action="https://money.yandex.ru/charity.xml" method="post"
                               target="_blank">

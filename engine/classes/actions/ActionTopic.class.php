@@ -68,7 +68,7 @@ class ActionTopic extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('topic_title'));
+        $this->Viewer_AddHtmlTitle(Lang::get('topic_title'));
     }
 
     /**
@@ -134,7 +134,7 @@ class ActionTopic extends Action
          * Загружаем переменные в шаблон
          */
         $this->Viewer_Assign('aBlogsAllow', $this->Blog_GetBlogsAllowByUser($this->oUserCurrent));
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('topic_topic_edit'));
+        $this->Viewer_AddHtmlTitle(Lang::get('topic_topic_edit'));
         /**
          * Устанавливаем шаблон вывода
          */
@@ -202,21 +202,21 @@ class ActionTopic extends Action
          * Если блог не определен выдаем предупреждение
          */
         if (!$oBlog) {
-            $this->Message_AddErrorSingle($this->Lang_Get('topic_create_blog_error_unknown'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('topic_create_blog_error_unknown'), Lang::get('error'));
             return false;
         }
         /**
          * Проверяем права на постинг в блог
          */
         if (!$this->ACL_IsAllowBlog($oBlog, $this->oUserCurrent)) {
-            $this->Message_AddErrorSingle($this->Lang_Get('topic_create_blog_error_noallow'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('topic_create_blog_error_noallow'), Lang::get('error'));
             return false;
         }
         /**
          * Проверяем разрешено ли постить топик по времени
          */
         if (isPost('submit_topic_publish') and !$oTopic->getPublishDraft() and !$this->ACL_CanPostTopicTime($this->oUserCurrent)) {
-            $this->Message_AddErrorSingle($this->Lang_Get('topic_time_limit'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('topic_time_limit'), Lang::get('error'));
             return;
         }
         $oTopic->setBlogId($oBlog->getId());
@@ -294,7 +294,7 @@ class ActionTopic extends Action
             }
             Router::Location($oTopic->getUrl());
         } else {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'));
             return Router::Action('error');
         }
     }
@@ -313,7 +313,7 @@ class ActionTopic extends Action
          * Валидируем топик
          */
         if (!$oTopic->_Validate()) {
-            $this->Message_AddError($oTopic->_getValidateError(), $this->Lang_Get('error'));
+            $this->Message_AddError($oTopic->_getValidateError(), Lang::get('error'));
             $bOk = false;
         }
         /**
@@ -370,7 +370,7 @@ class ActionTopic extends Action
          * Загружаем переменные в шаблон
          */
         $this->Viewer_Assign('aBlogsAllow', $this->Blog_GetBlogsAllowByUser($this->oUserCurrent));
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('topic_topic_create'));
+        $this->Viewer_AddHtmlTitle(Lang::get('topic_topic_create'));
         /**
          * Обрабатываем отправку формы
          */
@@ -421,21 +421,21 @@ class ActionTopic extends Action
          * Если блог не определен выдаем предупреждение
          */
         if (!$oBlog) {
-            $this->Message_AddErrorSingle($this->Lang_Get('topic_create_blog_error_unknown'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('topic_create_blog_error_unknown'), Lang::get('error'));
             return false;
         }
         /**
          * Проверяем права на постинг в блог
          */
         if (!$this->ACL_IsAllowBlog($oBlog, $this->oUserCurrent)) {
-            $this->Message_AddErrorSingle($this->Lang_Get('topic_create_blog_error_noallow'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('topic_create_blog_error_noallow'), Lang::get('error'));
             return false;
         }
         /**
          * Проверяем разрешено ли постить топик по времени
          */
         if (isPost('submit_topic_publish') and !$this->ACL_CanPostTopicTime($this->oUserCurrent)) {
-            $this->Message_AddErrorSingle($this->Lang_Get('topic_time_limit'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('topic_time_limit'), Lang::get('error'));
             return;
         }
         /**
@@ -512,7 +512,7 @@ class ActionTopic extends Action
             $this->Stream_write($oTopic->getUserId(), 'add_topic', $oTopic->getId(), $oTopic->getPublish() && $oBlog->getType() != 'close');
             Router::Location($oTopic->getUrl());
         } else {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'));
             return Router::Action('error');
         }
     }
@@ -545,6 +545,6 @@ class ActionTopic extends Action
          */
         $this->Viewer_Assign('aPaging', $aPaging);
         $this->Viewer_Assign('aTopics', $aTopics);
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('topic_menu_' . $this->sCurrentEvent));
+        $this->Viewer_AddHtmlTitle(Lang::get('topic_menu_' . $this->sCurrentEvent));
     }
 }

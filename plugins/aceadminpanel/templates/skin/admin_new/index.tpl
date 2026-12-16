@@ -53,10 +53,7 @@
         var SESSION_ID = '{$_sPhpSessionId}';
         var BLOG_USE_TINYMCE = '{cfg name="view.tinymce"}';
 
-        var TINYMCE_LANG = 'en';
-        {if $oConfig->GetValue('lang.current') == 'russian'}
-        TINYMCE_LANG = 'ru';
-        {/if}
+        var TINYMCE_LANG = 'ru';
 
         var aRouter = new Array();
         {foreach from=$aRouter key=sPage item=sPath}
@@ -105,7 +102,7 @@
                 <div class="nav-collapse">
                     <ul class="nav">
                         <li class="divider-vertical"></li>
-                        <li><a href="{cfg name='path.root.web'}" target="_blank">{$oLang->adm_goto_site}</a></li>
+                        <li><a href="{cfg name='path.root.web'}" target="_blank">{lang key='adm_goto_site'}</a></li>
                         {hook run='main_menu'}
                     </ul>
                 </div>

@@ -57,7 +57,7 @@ class PluginSimplerating_ActionBlogs extends PluginSimplerating_Inherit_ActionBl
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('blog_menu_all_list'));
+        $this->Viewer_AddHtmlTitle(Lang::get('blog_menu_all_list'));
         /**
          * Устанавливаем шаблон вывода
          */

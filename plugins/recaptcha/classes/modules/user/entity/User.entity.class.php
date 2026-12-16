@@ -37,7 +37,7 @@ class PluginRecaptcha_ModuleUser_EntityUser extends PluginRecaptcha_Inherit_Modu
         $checkout = $recaptcha->verify($recaptcha_response, $this->getIp());
 
         if (!$checkout->isSuccess()) {
-            return $this->Lang_Get('validate_captcha_not_valid', null, false);
+            return Lang::get('validate_captcha_not_valid', null, false);
         }
 
         return true;

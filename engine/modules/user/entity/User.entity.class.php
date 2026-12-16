@@ -63,7 +63,7 @@ class ModuleUser_EntityUser extends Entity
         if ($this->User_CheckLogin($sValue)) {
             return true;
         }
-        return $this->Lang_Get('registration_login_error');
+        return Lang::get('registration_login_error');
     }
 
     /**
@@ -78,7 +78,7 @@ class ModuleUser_EntityUser extends Entity
         if (!$this->User_GetUserByLogin($sValue)) {
             return true;
         }
-        return $this->Lang_Get('registration_login_error_used');
+        return Lang::get('registration_login_error_used');
     }
 
     /**
@@ -93,7 +93,7 @@ class ModuleUser_EntityUser extends Entity
         if (!$this->User_GetUserByMail($sValue)) {
             return true;
         }
-        return $this->Lang_Get('registration_mail_error_used');
+        return Lang::get('registration_mail_error_used');
     }
 
     /**

@@ -21,9 +21,9 @@ class PluginAceadminpanel_ActionAdmin_EventParams extends PluginAceadminpanel_In
 
         if ($this->_getRequestCheck('submit_options_save')) {
             if ($this->EventParamsSubmit()) {
-                $this->_MessageNotice($this->Lang_Get('adm_saved_ok'), 'params');
+                $this->_MessageNotice(Lang::get('adm_saved_ok'), 'params');
             } else {
-                $this->_MessageError($this->Lang_Get('adm_saved_err'), 'params');
+                $this->_MessageError(Lang::get('adm_saved_err'), 'params');
             }
         }
 

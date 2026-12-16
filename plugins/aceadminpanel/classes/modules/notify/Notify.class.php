@@ -20,7 +20,7 @@ class PluginAceadminpanel_ModuleNotify extends PluginAceadminpanel_Inherit_Modul
     public function GetTemplatePath($sName, $sPluginName = null)
     {
         if (!$sPluginName) {
-            $sLangDir = 'notify/' . $this->Lang_GetLang();
+            $sLangDir = 'notify/' . Lang::LANG;
             if (Config::Get($this->sPlugin . '.saved.path.static.skin')) {
                 $sDir = ACE::Url2Path(rtrim(Config::Get($this->sPlugin . '.saved.path.static.skin'), '/') . '/' . $sLangDir);
                 if (is_dir($sDir)) {

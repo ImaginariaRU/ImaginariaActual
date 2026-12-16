@@ -19,7 +19,7 @@
                         <label class="checkbox">
                             <input type="checkbox" id="adm_report_{$sSectionKey}" name="adm_report_{$sSectionKey}"
                                    checked="checked"/>
-                            {$oLang->_adm_button_checkin}
+                            {lang key='adm_button_checkin'}
                         </label>
                     </div>
                 </div>
@@ -28,7 +28,7 @@
         </div>
         <div class="form-actions form-horizontal fix-on-container">
             <div class="control-group">
-                <label class="control-label">{$oLang->_adm_button_report}</label>
+                <label class="control-label">{lang key='adm_button_report'}</label>
 
                 <div class="controls">
                     <label class="radio">
@@ -45,7 +45,7 @@
             <div class="navbar fix-on-bottom">
                 <div class="navbar-inner">
                     <div class="container">
-                        <input type="submit" id="butAdmReport" value="{$oLang->_adm_button_report}"
+                        <input type="submit" id="butAdmReport" value="{lang key='adm_button_report'}"
                                class="btn btn-primary pull-right"/>
                     </div>
                 </div>

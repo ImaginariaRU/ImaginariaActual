@@ -22,11 +22,11 @@
                 {if $aBlog.blog_type=='personal'}
                     <i class="icon-pencil icon-gray opacity50"></i>
                 {else}
-                    <a href="{router page='blog'}edit/{$aBlog.blog_id}/" title="{$oLang->_adm_blog_edit}">
+                    <a href="{router page='blog'}edit/{$aBlog.blog_id}/" title="{lang key='adm_blog_edit'}">
                         <i class="icon-pencil"></i></a>
                 {/if}
-                <a href="#" title="{$oLang->_adm_blog_delete}"
-                   onclick="$ace.blog.del('{$oLang->Get('adm_blog_del_confirm', "blog=>$sBlogTitle")}','{$sBlogTitle}','{$aBlog.blog_id}'); return false;">
+                <a href="#" title="{lang key='adm_blog_delete'}"
+                   onclick="$ace.blog.del('{lang key='adm_blog_del_confirm' blog=$sBlogTitle}','{$sBlogTitle}','{$aBlog.blog_id}'); return false;">
                     <i class="icon-remove"></i></a>
             </td>
             <td class="number">{$aBlog.blog_id}</td>
@@ -45,11 +45,11 @@
             <td>
                 {if $ls.plugin.aceblogextender}
                 {if $aBlog.blog_premoderation}
-                    <i class="icon icon-warning-sign" title="{$oLang->_mblog_premoderation}" rel="tooltip"></i>
+                    <i class="icon icon-warning-sign" title="{lang key='mblog_premoderation'}" rel="tooltip"></i>
                 {else}
                     <i class="icon icon-empty"></i>
                 {/if}
-                {if $aBlog.attach_allow}<i class="icon icon-tags" title="{$oLang->_mblog_attach_allow_notice}"
+                {if $aBlog.attach_allow}<i class="icon icon-tags" title="{lang key='mblog_attach_allow_notice'}"
                                            rel="tooltip">{/if}
                     {/if}
             </td>

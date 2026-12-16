@@ -55,10 +55,10 @@ class ModuleValidate_EntityValidatorRequired extends ModuleValidate_EntityValida
     {
         if ($this->requiredValue !== null) {
             if (!$this->strict && $sValue != $this->requiredValue || $this->strict && $sValue !== $this->requiredValue) {
-                return $this->getMessage($this->Lang_Get('validate_required_must_be', null, false), 'msg', array('value' => $this->requiredValue));
+                return $this->getMessage(Lang::get('validate_required_must_be', null, false), 'msg', array('value' => $this->requiredValue));
             }
         } else if ($this->isEmpty($sValue, true)) {
-            return $this->getMessage($this->Lang_Get('validate_required_cannot_blank', null, false), 'msg');
+            return $this->getMessage(Lang::get('validate_required_cannot_blank', null, false), 'msg');
         }
         return true;
     }

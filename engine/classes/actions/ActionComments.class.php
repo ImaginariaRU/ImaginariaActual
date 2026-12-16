@@ -104,8 +104,8 @@ class ActionComments extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('comments_all'));
-        $this->Viewer_SetHtmlRssAlternate(Router::GetPath('rss') . 'allcomments/', $this->Lang_Get('comments_all'));
+        $this->Viewer_AddHtmlTitle(Lang::get('comments_all'));
+        $this->Viewer_SetHtmlRssAlternate(Router::GetPath('rss') . 'allcomments/', Lang::get('comments_all'));
         /**
          * Устанавливаем шаблон вывода
          */

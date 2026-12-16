@@ -71,7 +71,7 @@
             aceAdmin.splitIp();
         });
     </script>
-    <h3>{$oLang->_adm_users_list}</h3>
+    <h3>{lang key='adm_users_list'}</h3>
     <ul class="nav nav-tabs">
         <li class="nav-tabs-add">
             <span><i class="icon-plus-sign icon-disabled"></i></span>
@@ -88,6 +88,6 @@
         {include file="$sTemplatePathAction/table_users.tpl"}
         {include file="$sTemplatePath/inc.paging.tpl"}
     {else}
-        {$oLang->user_empty}
+        {lang key='user_empty'}
     {/if}
 {/block}

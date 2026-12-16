@@ -45,7 +45,7 @@ class ActionPeople extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('people'));
+        $this->Viewer_AddHtmlTitle(Lang::get('people'));
     }
 
     /**
@@ -98,7 +98,7 @@ class ActionPeople extends Action
         if (is_string($sTitle) and mb_strlen($sTitle, 'utf-8')) {
             $sTitle = str_replace(array('_', '%'), array('\_', '\%'), $sTitle);
         } else {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'));
             return;
         }
         /**
@@ -121,7 +121,7 @@ class ActionPeople extends Action
         $oViewer = $this->Viewer_GetLocalViewer();
         $oViewer->Assign('aUsersList', $aResult['collection']);
         $oViewer->Assign('oUserCurrent', $this->User_GetUserCurrent());
-        $oViewer->Assign('sUserListEmpty', $this->Lang_Get('user_search_empty'));
+        $oViewer->Assign('sUserListEmpty', Lang::get('user_search_empty'));
         $this->Viewer_AssignAjax('sText', $oViewer->Fetch("user_list.tpl"));
     }
 

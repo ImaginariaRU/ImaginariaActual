@@ -78,7 +78,7 @@ class ModuleValidate_EntityValidatorString extends ModuleValidate_EntityValidato
     public function validate($sValue)
     {
         if (is_array($sValue)) {
-            return $this->getMessage($this->Lang_Get('validate_string_too_short', null, false), 'msgTooShort', array('min' => $this->min));
+            return $this->getMessage(Lang::get('validate_string_too_short', null, false), 'msgTooShort', array('min' => $this->min));
         }
         if ($this->allowEmpty && $this->isEmpty($sValue)) {
             return true;
@@ -88,21 +88,21 @@ class ModuleValidate_EntityValidatorString extends ModuleValidate_EntityValidato
 
         if ($this->min !== null && $iLength < $this->min) {
             return $this->getMessage(
-                $this->Lang_Get('validate_string_too_short', null, false),
+                Lang::get('validate_string_too_short', null, false),
                 'msgTooShort',
                 array('min' => $this->min, 'now' => $iLength)
             );
         }
         if ($this->max !== null && $iLength > $this->max) {
             return $this->getMessage(
-                $this->Lang_Get('validate_string_too_long', null, false),
+                Lang::get('validate_string_too_long', null, false),
                 'msgTooLong',
                 array('max' => $this->max, 'now' => $iLength)
             );
         }
         if ($this->is !== null && $iLength !== $this->is) {
             return $this->getMessage(
-                $this->Lang_Get('validate_string_no_lenght', null, false),
+                Lang::get('validate_string_no_lenght', null, false),
                 'msg',
                 array('length' => $this->is)
             );

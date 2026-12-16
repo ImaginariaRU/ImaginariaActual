@@ -65,7 +65,7 @@ function smarty_modifier_declension_russian($forms, $count)
 function smarty_modifier_declension($count, $forms, $language = '')
 {
     if (!$language)
-        $language = Engine::getInstance()->Lang_GetLang();
+        $language = Lang::LANG;
 
     $count = abs($count);
 

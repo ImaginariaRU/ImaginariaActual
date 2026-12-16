@@ -58,13 +58,13 @@ class PluginAceadminpanel_ActionAdmin_EventInvites extends PluginAceadminpanel_I
         if ($this->_getRequestCheck('adm_invite_submit')) {
             if ($sInviteMode == 'text') {
                 if ($iInviteCount <= 0) {
-                    $this->_MessageError($this->Lang_Get('adm_invaite_text_empty'));
+                    $this->_MessageError(Lang::get('adm_invaite_text_empty'));
                 } else {
                     for ($i = 0; $i < $iInviteCount; $i++) {
                         $oInvite = $this->User_GenerateInvite($this->oUserCurrent);
                         $aNewInviteList[$i + 1] = $oInvite->GetCode();
                     }
-                    $this->_MessageNotice($this->Lang_Get('adm_invaite_text_done', array('num' => $iInviteCount)));
+                    $this->_MessageNotice(Lang::get('adm_invaite_text_done', array('num' => $iInviteCount)));
                 }
             } else {
                 $sEmails = str_replace("\n", ' ', getRequest('invite_mail'));
@@ -81,12 +81,12 @@ class PluginAceadminpanel_ActionAdmin_EventInvites extends PluginAceadminpanel_I
                             $aNewInviteList[$sEmail] = $oInvite->GetCode();
                             $iInviteCount += 1;
                         } else {
-                            $aNewInviteList[$sEmail] = '### ' . $this->Lang_Get('settings_invite_mail_error') . ' ###';
+                            $aNewInviteList[$sEmail] = '### ' . Lang::get('settings_invite_mail_error') . ' ###';
                         }
                     }
                 }
                 if ($iInviteCount) {
-                    $this->_MessageNotice($this->Lang_Get('adm_invaite_mail_done', array('num' => $iInviteCount)));
+                    $this->_MessageNotice(Lang::get('adm_invaite_mail_done', array('num' => $iInviteCount)));
                 }
             }
         }
@@ -144,7 +144,7 @@ class PluginAceadminpanel_ActionAdmin_EventInvites extends PluginAceadminpanel_I
         }
         if ($aIds) {
             $nResult = $this->PluginAceadminpanel_Admin_DelInvites($aIds);
-            $this->_MessageNotice($this->Lang_Get('adm_invaite_deleted', array('num' => $nResult)));
+            $this->_MessageNotice(Lang::get('adm_invaite_deleted', array('num' => $nResult)));
         }
     }
 }

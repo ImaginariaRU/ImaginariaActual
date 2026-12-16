@@ -24,7 +24,7 @@ class PluginAceadminpanel_ActionAdmin extends ActionAdmin
         if (($result = parent::Init())) {
             return $result;
         }
-        $this->Lang_AddLangJs(
+        Lang::addJs(
             array(
                 $this->sPlugin . '_adm_select_file',
             )

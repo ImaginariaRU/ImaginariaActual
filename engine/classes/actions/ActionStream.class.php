@@ -57,7 +57,7 @@ class ActionStream extends Action
         /**
          * Загружаем в шаблон JS текстовки
          */
-        $this->Lang_AddLangJs(array(
+        Lang::addJs(array(
             'stream_subscribes_already_subscribed', 'error'
         ));
     }
@@ -152,13 +152,13 @@ class ActionStream extends Action
             parent::EventNotFound();
         }
         if (!getRequest('type')) {
-            $this->Message_AddError($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
         }
         /**
          * Активируем/деактивируем тип
          */
         $this->Stream_switchUserEventType($this->oUserCurrent->getId(), getRequestStr('type'));
-        $this->Message_AddNotice($this->Lang_Get('stream_subscribes_updated'), $this->Lang_Get('attention'));
+        $this->Message_AddNotice(Lang::get('stream_subscribes_updated'), Lang::get('attention'));
     }
 
     /**
@@ -182,7 +182,7 @@ class ActionStream extends Action
          */
         $iFromId = getRequestStr('last_id');
         if (!$iFromId) {
-            $this->Message_AddError($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
@@ -225,7 +225,7 @@ class ActionStream extends Action
          */
         $iFromId = getRequestStr('last_id');
         if (!$iFromId) {
-            $this->Message_AddError($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
@@ -268,11 +268,11 @@ class ActionStream extends Action
          */
         $iFromId = getRequestStr('last_id');
         if (!$iFromId) {
-            $this->Message_AddError($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         if (!($oUser = $this->User_GetUserById(getRequestStr('user_id')))) {
-            $this->Message_AddError($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
@@ -314,17 +314,17 @@ class ActionStream extends Action
          * Проверяем существование пользователя
          */
         if (!$this->User_getUserById(getRequestStr('id'))) {
-            $this->Message_AddError($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
         }
         if ($this->oUserCurrent->getId() == getRequestStr('id')) {
-            $this->Message_AddError($this->Lang_Get('stream_error_subscribe_to_yourself'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('stream_error_subscribe_to_yourself'), Lang::get('error'));
             return;
         }
         /**
          * Подписываем на пользователя
          */
         $this->Stream_subscribeUser($this->oUserCurrent->getId(), getRequestStr('id'));
-        $this->Message_AddNotice($this->Lang_Get('stream_subscribes_updated'), $this->Lang_Get('attention'));
+        $this->Message_AddNotice(Lang::get('stream_subscribes_updated'), Lang::get('attention'));
     }
 
     /**
@@ -344,7 +344,7 @@ class ActionStream extends Action
             parent::EventNotFound();
         }
         if (!getRequest('login') or !is_string(getRequest('login'))) {
-            $this->Message_AddError($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
@@ -352,11 +352,11 @@ class ActionStream extends Action
          */
         $oUser = $this->User_getUserByLogin(getRequestStr('login'));
         if (!$oUser) {
-            $this->Message_AddError($this->Lang_Get('user_not_found', array('login' => htmlspecialchars(getRequestStr('login')))), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('user_not_found', array('login' => htmlspecialchars(getRequestStr('login')))), Lang::get('error'));
             return;
         }
         if ($this->oUserCurrent->getId() == $oUser->getId()) {
-            $this->Message_AddError($this->Lang_Get('stream_error_subscribe_to_yourself'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('stream_error_subscribe_to_yourself'), Lang::get('error'));
             return;
         }
         /**
@@ -367,7 +367,7 @@ class ActionStream extends Action
         $this->Viewer_AssignAjax('user_login', $oUser->getLogin());
         $this->Viewer_AssignAjax('user_web_path', $oUser->getUserWebPath());
         $this->Viewer_AssignAjax('user_avatar_48', $oUser->getProfileAvatarPath(48));
-        $this->Message_AddNotice($this->Lang_Get('userfeed_subscribes_updated'), $this->Lang_Get('attention'));
+        $this->Message_AddNotice(Lang::get('userfeed_subscribes_updated'), Lang::get('attention'));
     }
 
     /**
@@ -390,12 +390,12 @@ class ActionStream extends Action
          * Пользователь с таким ID существует?
          */
         if (!$this->User_getUserById(getRequestStr('id'))) {
-            $this->Message_AddError($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
         }
         /**
          * Отписываем
          */
         $this->Stream_unsubscribeUser($this->oUserCurrent->getId(), getRequestStr('id'));
-        $this->Message_AddNotice($this->Lang_Get('stream_subscribes_updated'), $this->Lang_Get('attention'));
+        $this->Message_AddNotice(Lang::get('stream_subscribes_updated'), Lang::get('attention'));
     }
 }

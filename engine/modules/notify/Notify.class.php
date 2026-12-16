@@ -78,7 +78,7 @@ class ModuleNotify extends Module
         $this->Send(
             $oUserTo,
             'notify.comment_new.tpl',
-            $this->Lang_Get('notify_subject_comment_new'),
+            Lang::get('notify_subject_comment_new'),
             array(
                 'oUserTo' => $oUserTo,
                 'oTopic' => $oTopic,
@@ -165,13 +165,13 @@ class ModuleNotify extends Module
                 ? strtolower($aMatches[1])
                 : strtolower($sPluginName);
 
-            $sLangDir = Plugin::GetTemplatePath($sPluginName) . 'notify/' . $this->Lang_GetLang();
+            $sLangDir = Plugin::GetTemplatePath($sPluginName) . 'notify/' . Lang::LANG;
             if (is_dir($sLangDir)) {
                 return $sLangDir . '/' . $sName;
             }
-            return Plugin::GetTemplatePath($sPluginName) . 'notify/' . $this->Lang_GetLangDefault() . '/' . $sName;
+            return Plugin::GetTemplatePath($sPluginName) . 'notify/' . Lang::LANG . '/' . $sName;
         } else {
-            $sLangDir = 'notify/' . $this->Lang_GetLang();
+            $sLangDir = 'notify/' . Lang::LANG;
             /**
              * Если директория с сообщениями на текущем языке отсутствует,
              * используем язык по умолчанию
@@ -179,7 +179,7 @@ class ModuleNotify extends Module
             if (is_dir(rtrim(Config::Get('path.smarty.template'), '/') . '/' . $sLangDir)) {
                 return $sLangDir . '/' . $sName;
             }
-            return 'notify/' . $this->Lang_GetLangDefault() . '/' . $sName;
+            return 'notify/' . Lang::LANG . '/' . $sName;
         }
     }
 
@@ -203,7 +203,7 @@ class ModuleNotify extends Module
         $this->Send(
             $oUserTo,
             'notify.comment_reply.tpl',
-            $this->Lang_Get('notify_subject_comment_reply'),
+            Lang::get('notify_subject_comment_reply'),
             array(
                 'oUserTo' => $oUserTo,
                 'oTopic' => $oTopic,
@@ -234,7 +234,7 @@ class ModuleNotify extends Module
         $this->Send(
             $oUserTo,
             'notify.topic_new.tpl',
-            $this->Lang_Get('notify_subject_topic_new') . ' «' . htmlspecialchars($oBlog->getTitle()) . '»',
+            Lang::get('notify_subject_topic_new') . ' «' . htmlspecialchars($oBlog->getTitle()) . '»',
             array(
                 'oUserTo' => $oUserTo,
                 'oTopic' => $oTopic,
@@ -255,7 +255,7 @@ class ModuleNotify extends Module
         $this->Send(
             $oUser,
             'notify.reactivation.tpl',
-            $this->Lang_Get('notify_subject_reactvation'),
+            Lang::get('notify_subject_reactvation'),
             array(
                 'oUser' => $oUser,
             )
@@ -273,7 +273,7 @@ class ModuleNotify extends Module
         $this->Send(
             $oUser,
             'notify.registration_activate.tpl',
-            $this->Lang_Get('notify_subject_registration_activate'),
+            Lang::get('notify_subject_registration_activate'),
             array(
                 'oUser' => $oUser,
                 'sPassword' => $sPassword,
@@ -292,7 +292,7 @@ class ModuleNotify extends Module
         $this->Send(
             $oUser,
             'notify.registration.tpl',
-            $this->Lang_Get('notify_subject_registration'),
+            Lang::get('notify_subject_registration'),
             array(
                 'oUser' => $oUser,
                 'sPassword' => $sPassword,
@@ -312,7 +312,7 @@ class ModuleNotify extends Module
         $this->Send(
             $sMailTo,
             'notify.invite.tpl',
-            $this->Lang_Get('notify_subject_invite'),
+            Lang::get('notify_subject_invite'),
             array(
                 'sMailTo' => $sMailTo,
                 'oUserFrom' => $oUserFrom,
@@ -340,7 +340,7 @@ class ModuleNotify extends Module
         $this->Send(
             $oUserTo,
             'notify.talk_new.tpl',
-            $this->Lang_Get('notify_subject_talk_new'),
+            Lang::get('notify_subject_talk_new'),
             array(
                 'oUserTo' => $oUserTo,
                 'oUserFrom' => $oUserFrom,
@@ -370,7 +370,7 @@ class ModuleNotify extends Module
         $this->Send(
             $oUserTo,
             'notify.talk_comment_new.tpl',
-            $this->Lang_Get('notify_subject_talk_comment_new'),
+            Lang::get('notify_subject_talk_comment_new'),
             array(
                 'oUserTo' => $oUserTo,
                 'oUserFrom' => $oUserFrom,
@@ -401,7 +401,7 @@ class ModuleNotify extends Module
         $this->Send(
             $oUserTo,
             'notify.user_friend_new.tpl',
-            $this->Lang_Get('notify_subject_user_friend_new'),
+            Lang::get('notify_subject_user_friend_new'),
             array(
                 'oUserTo' => $oUserTo,
                 'oUserFrom' => $oUserFrom,
@@ -425,7 +425,7 @@ class ModuleNotify extends Module
         $this->Send(
             $oUserTo,
             'notify.blog_invite_new.tpl',
-            $this->Lang_Get('notify_subject_blog_invite_new'),
+            Lang::get('notify_subject_blog_invite_new'),
             array(
                 'oUserTo' => $oUserTo,
                 'oUserFrom' => $oUserFrom,
@@ -446,7 +446,7 @@ class ModuleNotify extends Module
         $this->Send(
             $oUser,
             'notify.reminder_code.tpl',
-            $this->Lang_Get('notify_subject_reminder_code'),
+            Lang::get('notify_subject_reminder_code'),
             array(
                 'oUser' => $oUser,
                 'oReminder' => $oReminder,
@@ -465,7 +465,7 @@ class ModuleNotify extends Module
         $this->Send(
             $oUser,
             'notify.reminder_password.tpl',
-            $this->Lang_Get('notify_subject_reminder_password'),
+            Lang::get('notify_subject_reminder_password'),
             array(
                 'oUser' => $oUser,
                 'sNewPassword' => $sNewPassword,
@@ -485,7 +485,7 @@ class ModuleNotify extends Module
         $this->Send(
             $oWallParent->getUser(),
             'notify.wall.reply.tpl',
-            $this->Lang_Get('notify_subject_wall_reply'),
+            Lang::get('notify_subject_wall_reply'),
             array(
                 'oWallParent' => $oWallParent,
                 'oUserTo' => $oWallParent->getUser(),
@@ -507,7 +507,7 @@ class ModuleNotify extends Module
         $this->Send(
             $oWall->getWallUser(),
             'notify.wall.new.tpl',
-            $this->Lang_Get('notify_subject_wall_new'),
+            Lang::get('notify_subject_wall_new'),
             array(
                 'oUserTo' => $oWall->getWallUser(),
                 'oWall' => $oWall,

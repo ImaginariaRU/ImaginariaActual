@@ -15,6 +15,21 @@
 ---------------------------------------------------------
 */
 
+require_once __DIR__ . '/Lang.class.php';
+
+/**
+ * Сахар для Lang::get(): возвращает текстовку по ключу словаря.
+ *
+ * @param string $sKey
+ * @param array  $aReplace
+ * @param bool   $bDelete
+ * @return mixed
+ */
+function lang($sKey, $aReplace = array(), $bDelete = true)
+{
+    return Lang::get($sKey, $aReplace, $bDelete);
+}
+
 /**
  * Если не стоит расширения mb
  *

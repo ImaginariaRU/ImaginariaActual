@@ -1,4 +1,4 @@
-<h4>{$oLang->_adm_user_votes_users}</h4>
+<h4>{lang key='adm_user_votes_users'}</h4>
 <table class="table table-bordered table-striped">
     <thead>
     <tr>
@@ -24,7 +24,7 @@
 
 </table>
 
-<h4>{$oLang->_adm_user_votes_blogs}</h4>
+<h4>{lang key='adm_user_votes_blogs'}</h4>
 <table class="table table-bordered table-striped">
     <thead>
     <tr>
@@ -50,7 +50,7 @@
 
 </table>
 
-<h4>{$oLang->_adm_user_votes_topics}</h4>
+<h4>{lang key='adm_user_votes_topics'}</h4>
 <table class="table table-bordered table-striped">
     <thead>
     <tr>
@@ -76,7 +76,7 @@
 
 </table>
 
-<h4>{$oLang->_adm_user_votes_comments}</h4>
+<h4>{lang key='adm_user_votes_comments'}</h4>
 <table class="table table-bordered table-striped">
     <thead>
     <tr>

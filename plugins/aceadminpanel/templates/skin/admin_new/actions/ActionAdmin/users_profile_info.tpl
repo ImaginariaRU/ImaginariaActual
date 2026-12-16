@@ -99,28 +99,28 @@
 
 <div class="profile-user -box">
 
-    <h4 class="title">{$oLang->profile_privat}</h4>
+    <h4 class="title">{lang key='profile_privat'}</h4>
     <table class="table">
         {if $oUserProfile->getProfileSex()!='other'}
             <tr>
-                <td class="adm_var">{$oLang->profile_sex}:</td>
+                <td class="adm_var">{lang key='profile_sex'}:</td>
                 <td>
                     {if $oUserProfile->getProfileSex()=='man'}
-                        {$oLang->profile_sex_man}
+                        {lang key='profile_sex_man'}
                     {else}
-                        {$oLang->profile_sex_woman}
+                        {lang key='profile_sex_woman'}
                     {/if}
                 </td>
             </tr>
         {/if}
 
         <tr>
-            <td class="adm_var">{$oLang->profile_birthday}:</td>
+            <td class="adm_var">{lang key='profile_birthday'}:</td>
             <td>{$oUserProfile->getProfileBirthday()}</td>
         </tr>
 
         <tr>
-            <td class="adm_var">{$oLang->profile_place}:</td>
+            <td class="adm_var">{lang key='profile_place'}:</td>
             <td>
                 {if $oUserProfile->getProfileCountry()}
                     <a
@@ -134,7 +134,7 @@
         </tr>
 
         <tr>
-            <td class="adm_var" id="user_profile_about_label">{$oLang->profile_about}:</td>
+            <td class="adm_var" id="user_profile_about_label">{lang key='profile_about'}:</td>
             <td class="adm_field">
                 <button class="btn btn-mini"
                         onclick="aceAdmin.editField('user_profile_about', this, 'text'); return false;">
@@ -146,7 +146,7 @@
         </tr>
 
         <tr>
-            <td class="adm_var" id="user_profile_site_label">{$oLang->profile_site}:</td>
+            <td class="adm_var" id="user_profile_site_label">{lang key='profile_site'}:</td>
             <td class="adm_field">
                 <button class="btn btn-mini"
                         onclick="aceAdmin.editField('user_profile_site', this, 'url'); return false;">
@@ -162,7 +162,7 @@
         </tr>
 
         <tr>
-            <td class="adm_var" id="user_profile_email_label">{$oLang->settings_profile_mail}:</td>
+            <td class="adm_var" id="user_profile_email_label">{lang key='settings_profile_mail'}:</td>
             <td class="adm_field">
                 <button class="btn btn-mini"
                         onclick="aceAdmin.editField('user_profile_email', this, 'email'); return false;">
@@ -186,21 +186,21 @@
                 <div class="container">
                     <button type="submit" id="edit_submit" name="edit_submit"
                             class="btn btn-primary pull-right" onclick="aceAdmin.submitData();" disabled="disabled">
-                        {$oLang->_adm_save}
+                        {lang key='adm_save'}
                     </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <h4 class="title">{$oLang->profile_activity}</h4>
+    <h4 class="title">{lang key='profile_activity'}</h4>
     <table class="table">
         <tr>
-            <td class="adm_var">{$oLang->profile_date_registration}:</td>
+            <td class="adm_var">{lang key='profile_date_registration'}:</td>
             <td>{date_format date=$oUserProfile->getDateRegister()} (ip:{$oUserProfile->getIpRegister()})</td>
         </tr>
         <tr>
-            <td class="adm_var">{$oLang->profile_date_last}:</td>
+            <td class="adm_var">{lang key='profile_date_last'}:</td>
             <td>
                 {if $oSession}
                     {date_format date=$oSession->getDateLast()} (ip:{$oSession->getIpLast()})
@@ -209,7 +209,7 @@
         </tr>
 
         <tr>
-            <td class="adm_var">{$oLang->profile_friends}:</td>
+            <td class="adm_var">{lang key='profile_friends'}:</td>
             <td class="friends">
                 {if $aUsersFrend}
                     {foreach from=$aUsersFrend item=oUserFrend}
@@ -221,7 +221,7 @@
         </tr>
 
         <tr>
-            <td class="adm_var">{$oLang->profile_friends_self}:</td>
+            <td class="adm_var">{lang key='profile_friends_self'}:</td>
             <td class="friends">
                 {if $aUsersSelfFrend}
                     {foreach from=$aUsersSelfFrend item=oUserFrend}
@@ -234,7 +234,7 @@
 
         {if $USER_USE_INVITE and $oUserInviteFrom}
             <tr>
-                <td class="adm_var">{$oLang->profile_invite_from}:</td>
+                <td class="adm_var">{lang key='profile_invite_from'}:</td>
                 <td class="friends">
                     <a href="{$oUserInviteFrom->getUserWebPath()}">{$oUserInviteFrom->getLogin()}</a>&nbsp;
                 </td>
@@ -243,7 +243,7 @@
 
         {if $USER_USE_INVITE and $aUsersInvite}
             <tr>
-                <td class="adm_var">{$oLang->profile_invite_to}:</td>
+                <td class="adm_var">{lang key='profile_invite_to'}:</td>
                 <td class="friends">
                     {foreach from=$aUsersInvite item=oUserInvite}
                         <a href="{$oUserInvite->getUserWebPath()}">{$oUserInvite->getLogin()}</a>
@@ -254,7 +254,7 @@
         {/if}
 
         <tr>
-            <td class="adm_var">{$oLang->profile_blogs_self}:</td>
+            <td class="adm_var">{lang key='profile_blogs_self'}:</td>
             <td>
                 {if $aBlogsOwner}
                     {foreach from=$aBlogsOwner item=oBlog name=blog_owner}
@@ -263,13 +263,13 @@
                         , {/if}
                     {/foreach}
                 {else}
-                    {$oLang->adm_no}
+                    {lang key='adm_no'}
                 {/if}
             </td>
         </tr>
 
         <tr>
-            <td class="adm_var">{$oLang->profile_blogs_administration}:</td>
+            <td class="adm_var">{lang key='profile_blogs_administration'}:</td>
             <td>
                 {if $aBlogsAdministration}
                     {foreach from=$aBlogsAdministration item=oBlogUser name=blog_user}
@@ -279,13 +279,13 @@
                         , {/if}
                     {/foreach}
                 {else}
-                    {$oLang->adm_no}
+                    {lang key='adm_no'}
                 {/if}
             </td>
         </tr>
 
         <tr>
-            <td class="adm_var">{$oLang->profile_blogs_moderation}:</td>
+            <td class="adm_var">{lang key='profile_blogs_moderation'}:</td>
             <td>
                 {if $aBlogsModeration}
                     {foreach from=$aBlogsModeration item=oBlogUser name=blog_user}
@@ -295,13 +295,13 @@
                         , {/if}
                     {/foreach}
                 {else}
-                    {$oLang->adm_no}
+                    {lang key='adm_no'}
                 {/if}
             </td>
         </tr>
 
         <tr>
-            <td class="adm_var">{$oLang->profile_blogs_join}:</td>
+            <td class="adm_var">{lang key='profile_blogs_join'}:</td>
             <td>
                 {if $aBlogsUser}
                     {foreach from=$aBlogsUser item=oBlogUser name=blog_user}
@@ -311,13 +311,13 @@
                         , {/if}
                     {/foreach}
                 {else}
-                    {$oLang->adm_no}
+                    {lang key='adm_no'}
                 {/if}
             </td>
         </tr>
 
         <tr>
-            <td class="adm_var">{$oLang->adm_user_wrote_topics}:</td>
+            <td class="adm_var">{lang key='adm_user_wrote_topics'}:</td>
             <td>
                 {if $oUserProfile->GetCountTopics()}{$oUserProfile->GetCountTopics()}{else}0{/if}
                 {if $aLastTopicList}
@@ -333,7 +333,7 @@
         </tr>
 
         <tr>
-            <td class="adm_var">{$oLang->adm_user_wrote_comments}:</td>
+            <td class="adm_var">{lang key='adm_user_wrote_comments'}:</td>
             <td>
                 {if $oUserProfile->GetCountComments()}{$oUserProfile->GetCountComments()}{else}0{/if}
             </td>

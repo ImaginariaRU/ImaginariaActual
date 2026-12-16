@@ -40,7 +40,7 @@
 
         aceAdmin.user.deleteConfirm = function (confirm) {
             if (!$('form .users_list').val()) {
-                ls.msg.error('Error', '{$oLang->_adm_users_not_selected}');
+                ls.msg.error('Error', '{lang key='adm_users_not_selected'}');
             } else {
                 $('#adm_users_del_confirm').modal();
             }
@@ -87,7 +87,7 @@
                         <button class="btn-block btn left" data-target="#admin_user_unban" data-toggle="collapse"
                                 data-parent="#user-comands-switch">
                             <i class="icon-thumbs-up"></i>
-                            {$oLang->_adm_users_unban}
+                            {lang key='adm_users_unban'}
                         </button>
                     </div>
 
@@ -96,13 +96,13 @@
                             <input type="hidden" name="security_ls_key" value="{$LIVESTREET_SECURITY_KEY}"/>
 
                             {if $oUserProfile->getBanLine()}
-                                {$oLang->_adm_ban_upto} {$oUserProfile->getBanLine()}
+                                {lang key='adm_ban_upto'} {$oUserProfile->getBanLine()}
                                 <br/>
                             {else}
-                                {$oLang->_adm_ban_unlim}
+                                {lang key='adm_ban_unlim'}
                                 <br/>
                             {/if}
-                            {$oLang->_adm_ban_comment}: {$oUserProfile->getBanComment()}<br/>
+                            {lang key='adm_ban_comment'}: {$oUserProfile->getBanComment()}<br/>
                             <br/>
                             <input type="hidden" name="ban_login" value="{$oUserProfile->getLogin()}"/>
                             <input type="hidden" name="adm_user_ref" value="{$sPageRef}"/>
@@ -110,7 +110,7 @@
 
                             <div class="form-actions">
                                 <button type="submit" name="adm_action_submit" class="btn btn-primary">
-                                    {$oLang->adm_users_unban}
+                                    {lang key='adm_users_unban'}
                                 </button>
                             </div>
                         </form>
@@ -122,7 +122,7 @@
                         <button class="btn-block btn left" data-target="#admin_user_ban" data-toggle="collapse"
                                 data-parent="#user-comands-switch">
                             <i class="icon-ban-circle"></i>
-                            {$oLang->_adm_users_ban}
+                            {lang key='adm_users_ban'}
                         </button>
                     </div>
 
@@ -135,23 +135,23 @@
 
                             <label class="radio">
                                 <input type="radio" name="ban_period" value="days" checked/>
-                                {$oLang->_adm_ban_for}
-                                <input type="text" name="ban_days" id="ban_days" class="num1"/> {$oLang->adm_ban_days}
+                                {lang key='adm_ban_for'}
+                                <input type="text" name="ban_days" id="ban_days" class="num1"/> {lang key='adm_ban_days'}
                             </label>
 
                             <label class="radio">
                                 <input type="radio" name="ban_period" value="unlim"/>
-                                {$oLang->_adm_ban_unlim}
+                                {lang key='adm_ban_unlim'}
                             </label>
 
-                            <label for="ban_comment">{$oLang->_adm_ban_comment}</label>
+                            <label for="ban_comment">{lang key='adm_ban_comment'}</label>
                             <input type="text" name="ban_comment" id="ban_comment" maxlength="255"/>
 
 
                             <input type="hidden" name="adm_user_ref" value="{$sPageRef}"/>
                             <input type="hidden" name="adm_user_action" value="adm_ban_user"/>
                             <button type="submit" name="adm_action_submit"
-                                    class="btn btn-primary">{$oLang->_adm_users_ban}</button>
+                                    class="btn btn-primary">{lang key='adm_users_ban'}</button>
                         </form>
                     </div>
                 </div>
@@ -165,7 +165,7 @@
                             data-parent="#user-comands-switch">
                         {if $aFilter}<i class="icon-filter icon-green pull-right"></i>{/if}
                         <i class="icon-search"></i>
-                        {$oLang->_adm_seek_users}
+                        {lang key='adm_seek_users'}
                     </button>
                 </div>
 
@@ -175,7 +175,7 @@
                         <input type="hidden" name="security_ls_key" value="{$LIVESTREET_SECURITY_KEY}"/>
 
                         <div class="row control-group {if $sUserFilterLogin}success{/if}">
-                            <label for="user_filter_login">{$oLang->_adm_user_login}</label>
+                            <label for="user_filter_login">{lang key='adm_user_login'}</label>
 
                             <div class="input-prepend">
                                 <span class="add-on"><i class="icon-user"></i></span><input type="text"
@@ -187,7 +187,7 @@
                         </div>
 
                         <div class="row control-group {if $aFilter.email}success{/if}">
-                            <label for="user_filter_email">{$oLang->_adm_user_email}</label>
+                            <label for="user_filter_email">{lang key='adm_user_email'}</label>
 
                             <div class="input-prepend">
                                 <span class="add-on">@</span><input type="text" name="user_filter_email"
@@ -195,11 +195,11 @@
                                                                     value="{$aFilter.email}" maxlength="64"
                                                                     class="wide"/>
                             </div>
-                            <span class="help-block">{$oLang->_adm_user_filter_email_notice}</span>
+                            <span class="help-block">{lang key='adm_user_filter_email_notice'}</span>
                         </div>
 
                         <div class="row control-group {if $aFilter.regdate}success{/if}">
-                            <label for="user_filter_regdate">{$oLang->_adm_users_date_reg}</label>
+                            <label for="user_filter_regdate">{lang key='adm_users_date_reg'}</label>
 
                             <div class="input-prepend">
                                 <span class="add-on"><i class="icon-calendar"></i></span><input type="text"
@@ -208,11 +208,11 @@
                                                                                                 value="{$aFilter.regdate}"
                                                                                                 class="wide"/>
                             </div>
-                            <span class="help-block">{$oLang->_adm_user_filter_regdate_notice}</span>
+                            <span class="help-block">{lang key='adm_user_filter_regdate_notice'}</span>
                         </div>
 
                         <div class="row control-group {if $sUserFilterIp}success{/if}">
-                            <label for="user_filter_ip1">{$oLang->_adm_user_ip}</label>
+                            <label for="user_filter_ip1">{lang key='adm_user_ip'}</label>
                             <input type="text" name="user_filter_ip1" id="user_filter_ip1" value="{$aUserFilterIp.0}"
                                    maxlength="3"
                                    class="ip-part" placeholder="*"/> .
@@ -225,7 +225,7 @@
                             <input type="text" name="user_filter_ip4" id="user_filter_ip4" value="{$aUserFilterIp.3}"
                                    maxlength="3"
                                    class="ip-part" placeholder="*"/>
-                            <span class="help-block">{$oLang->_adm_user_filter_ip_notice}</span>
+                            <span class="help-block">{lang key='adm_user_filter_ip_notice'}</span>
                         </div>
 
                         <input type="hidden" name="user_list_sort" id="user_list_sort" value="{$sUserListSort}"/>
@@ -233,9 +233,9 @@
                         <input type="hidden" name="adm_user_ref" value="{$sPageRef}"/>
                         <input type="hidden" name="adm_user_action" value="adm_user_seek"/>
                         <button type="submit" name="adm_action_submit"
-                                class="btn btn-primary">{$oLang->_adm_seek}</button>
+                                class="btn btn-primary">{lang key='adm_seek'}</button>
                         <button type="reset" name="adm_action_reset" class="btn"
-                                onclick="$ace.user.filterReset(this);return false;">{$oLang->_adm_reset}</button>
+                                onclick="$ace.user.filterReset(this);return false;">{lang key='adm_reset'}</button>
                     </form>
                 </div>
             </div>
@@ -244,7 +244,7 @@
                     <button class="btn-block btn left" data-target="#admin_form_send" data-toggle="collapse"
                             data-parent="#user-comands-switch">
                         <i class="icon-envelope"></i>
-                        {$oLang->_user_write_prvmsg}
+                        {lang key='user_write_prvmsg'}
                     </button>
                 </div>
 
@@ -253,7 +253,7 @@
                         <input type="hidden" name="security_ls_key" value="{$LIVESTREET_SECURITY_KEY}"/>
 
                         <div class="row">
-                            <label for="users_list">{$oLang->talk_create_users}:</label>
+                            <label for="users_list">{lang key='talk_create_users'}:</label>
                             <span class="users_list_view"></span>
                             <input type="hidden" name="users_list" id="users_list" class="users_list"/>
                         </div>
@@ -262,25 +262,25 @@
                             <label>
                                 <input type="radio" name="send_common_message" id="send_common_message_yes" value="yes"
                                        onclick="AdminMessageSeparate(this.checked)"/>
-                                {$oLang->_adm_send_common_message}
+                                {lang key='adm_send_common_message'}
                             </label>
 
                             <label>
                                 <input type="radio" name="send_common_message" id="send_common_message_no" value="no"
                                        checked
                                        onclick="AdminMessageSeparate(!this.checked)"/>
-                                {$oLang->_adm_send_separate_messages}
+                                {lang key='adm_send_separate_messages'}
                             </label>
                             <span id="send_common_notice" class="help-block"
-                                  style="display:none;">{$oLang->_adm_send_common_notice}</span>
+                                  style="display:none;">{lang key='adm_send_common_notice'}</span>
                             <span id="send_separate_notice"
-                                  class="help-block">{$oLang->_adm_send_separate_notice}</span>
+                                  class="help-block">{lang key='adm_send_separate_notice'}</span>
                         </div>
 
                         <div class="row">
-                            <label for="talk_inbox_list">{$oLang->talk_menu_inbox_list}</label>
+                            <label for="talk_inbox_list">{lang key='talk_menu_inbox_list'}</label>
                             <select name="talk_inbox_list" id="talk_inbox_list" onchange="AdminMessageSelect();">
-                                <option value="0">-- {$oLang->_talk_menu_inbox_create} --</option>
+                                <option value="0">-- {lang key='talk_menu_inbox_create'} --</option>
                                 {if $aTalks}
                                     {foreach from=$aTalks item=oTalk}
                                         <option value="{$oTalk->getId()}">{$oTalk->getTitle()|escape:'html'}</option>
@@ -290,12 +290,12 @@
                         </div>
 
                         <div class="row">
-                            <label for="talk_title">{$oLang->_talk_create_title}:</label>
+                            <label for="talk_title">{lang key='talk_create_title'}:</label>
                             <input type="text" name="talk_title" id="talk_title" maxlength="30" class="wide"/>
                         </div>
 
                         <div class="row">
-                            <label for="talk_text">{$oLang->_talk_create_text}:</label>
+                            <label for="talk_text">{lang key='talk_create_text'}:</label>
                             <textarea name="talk_text" id="talk_text" cols="80" rows="12" class="wide"></textarea>
                         </div>
 
@@ -303,7 +303,7 @@
                         <div class="row">
                             <label for="send_copy_self" class="checkbox">
                                 <input type="checkbox" name="send_copy_self" id="send_copy_self" checked/>
-                                {$oLang->_adm_send_copy_self}
+                                {lang key='adm_send_copy_self'}
                             </label>
                         </div>
 
@@ -311,8 +311,8 @@
                         <input type="hidden" name="adm_user_action" value="adm_user_message"/>
 
                         <button type="submit" name="adm_action_submit" class="btn btn-primary"
-                                onclick="return $ace.user.messageSubmit(['{$oLang->_talk_create_users_error}', '{$oLang->_talk_create_title_error}', '{$oLang->talk_create_text_error}'])">
-                            {$oLang->_talk_create_submit}
+                                onclick="return $ace.user.messageSubmit(['{lang key='talk_create_users_error'}', '{lang key='talk_create_title_error'}', '{lang key='talk_create_text_error'}'])">
+                            {lang key='talk_create_submit'}
                         </button>
 
                     </form>
@@ -325,7 +325,7 @@
                 <button class="btn-block btn left" data-target="#admin_user_setadmin" data-toggle="collapse"
                         data-parent="#user-comands-switch">
                     <i class="icon-user"></i>
-                    {$oLang->_adm_include_admin}
+                    {lang key='adm_include_admin'}
                 </button>
             </div>
 
@@ -336,7 +336,7 @@
 
                     <div class="well well-small">
                         <div class="row control-group">
-                            <label for="user_login_admin">{$oLang->_adm_user_login}</label>
+                            <label for="user_login_admin">{lang key='adm_user_login'}</label>
 
                             <div class="input-prepend">
                                 <span class="add-on"><i class="icon-user"></i></span><input type="text"
@@ -350,7 +350,7 @@
                             <input type="hidden" name="adm_user_ref" value="{$sPageRef}"/>
                             <input type="hidden" name="adm_user_action" value="adm_user_setadmin"/>
                             <button type="submit" name="adm_action_submit" class="btn btn-primary">
-                                {$oLang->_adm_include}
+                                {lang key='adm_include'}
                             </button>
                         </div>
                     </div>
@@ -363,7 +363,7 @@
                 <button class="btn-block btn left" data-target="#admin_user_del" data-toggle="collapse"
                         data-parent="#user-comands-switch">
                     <i class="icon-remove"></i>
-                    {$oLang->_adm_users_del}
+                    {lang key='adm_users_del'}
                 </button>
             </div>
 
@@ -373,12 +373,12 @@
                     <input type="hidden" name="security_ls_key" value="{$LIVESTREET_SECURITY_KEY}"/>
 
                     <div class="alert alert-block">
-                        {$oLang->_adm_users_del_warning}
+                        {lang key='adm_users_del_warning'}
                     </div>
 
                     <div class="well well-small">
                         <input type="hidden" name="adm_del_login" value=""/>
-                        {$oLang->_adm_users_del_confirm}
+                        {lang key='adm_users_del_confirm'}
 
                         <div class="form-actions">
                             <input type="hidden" name="adm_user_ref" value="{$sPageRef}"/>
@@ -386,7 +386,7 @@
                             <input type="hidden" name="adm_user_del_confirm" value="1"/>
                             <button type="submit" name="adm_action_submit" class="btn btn-primary"
                                     onclick="return $ace.user.deleteConfirm();">
-                                {$oLang->_adm_users_del}
+                                {lang key='adm_users_del'}
                             </button>
                         </div>
                     </div>
@@ -407,25 +407,25 @@
     <div id="adm_users_del_confirm" class="modal hide fade">
         <div class="modal-header">
             <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-            <h3>{$oLang->_adm_users_del_confirm}</h3>
+            <h3>{lang key='adm_users_del_confirm'}</h3>
         </div>
         <div class="modal-body alert-danger">
             <p>
-                {$oLang->_adm_users_del_warning}
+                {lang key='adm_users_del_warning'}
             </p>
         </div>
         <div class="modal-body">
             <form>
                 <p>
-                    {$oLang->_adm_selected_users}: <span class="users_list_view"></span>
+                    {lang key='adm_selected_users'}: <span class="users_list_view"></span>
                     <input type="hidden" name="users_list" class="users_list"/>
                 </p>
             </form>
         </div>
         <div class="modal-footer">
-            <a href="#" class="btn" onclick="return $ace.user.deleteSubmit(false);">{$oLang->_adm_no}</a>
+            <a href="#" class="btn" onclick="return $ace.user.deleteSubmit(false);">{lang key='adm_no'}</a>
             <a href="#" class="btn btn-danger"
-               onclick="return $ace.user.deleteSubmit(true);">{$oLang->_adm_users_del}</a>
+               onclick="return $ace.user.deleteSubmit(true);">{lang key='adm_users_del'}</a>
         </div>
     </div>
 {/block}

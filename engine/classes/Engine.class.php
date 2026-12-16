@@ -20,6 +20,7 @@ require_once(Config::Get('path.root.engine') . '/lib/ProfilerSimple/Profiler.cla
 
 define("ENGINE_CLASSES", dirname(__FILE__));
 
+require_once dirname(ENGINE_CLASSES) . '/Lang.class.php';
 require_once ENGINE_CLASSES . '/LsObject.class.php';
 require_once ENGINE_CLASSES . '/Plugin.class.php';
 require_once ENGINE_CLASSES . '/Block.class.php';
@@ -432,6 +433,10 @@ class Engine extends LsObject
          * Загружаем плагины
          */
         $this->LoadPlugins();
+        /**
+         * Загружаем словарь (русский, один на сайт)
+         */
+        Lang::boot();
         /**
          * Инициализируем хуки
          */
@@ -885,6 +890,7 @@ class Engine extends LsObject
      */
     public function Shutdown()
     {
+        $this->Viewer_Assign('aLangJs', Lang::jsMessages());
         $this->ShutdownModules();
     }
 
@@ -895,6 +901,13 @@ class Engine extends LsObject
     protected function ShutdownModules()
     {
         foreach ($this->aModules as $sKey => $oModule) {
+            if (!$oModule->isInit()) {
+                /**
+                 * Модуль загружен, но не инициализирован (например, класс-родитель
+                 * подгружен автозагрузчиком плагина) — завершать его нечего
+                 */
+                continue;
+            }
             /**
              * Замеряем время shutdown`a модуля
              */

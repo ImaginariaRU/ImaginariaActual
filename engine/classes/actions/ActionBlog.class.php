@@ -109,7 +109,7 @@ class ActionBlog extends Action
         /**
          * Загружаем в шаблон JS текстовки
          */
-        $this->Lang_AddLangJs(array(
+        Lang::addJs(array(
             'blog_join', 'blog_leave'
         ));
     }
@@ -197,7 +197,7 @@ class ActionBlog extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('blog_create'));
+        $this->Viewer_AddHtmlTitle(Lang::get('blog_create'));
         /**
          * Меню
          */
@@ -207,14 +207,14 @@ class ActionBlog extends Action
          * Проверяем авторизован ли пользователь
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('not_access'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }
         /**
          * Проверяем хватает ли рейтинга юзеру чтоб создать блог
          */
         if (!$this->ACL_CanCreateBlog($this->oUserCurrent) and !$this->oUserCurrent->isAdministrator()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('blog_create_acl'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('blog_create_acl'), Lang::get('error'));
             return Router::Action('error');
         }
         $this->Hook_Run('blog_add_show');
@@ -248,7 +248,7 @@ class ActionBlog extends Action
             if ($sPath = $this->Blog_UploadBlogAvatar($_FILES['avatar'], $oBlog)) {
                 $oBlog->setAvatar($sPath);
             } else {
-                $this->Message_AddError($this->Lang_Get('blog_create_avatar_error'), $this->Lang_Get('error'));
+                $this->Message_AddError(Lang::get('blog_create_avatar_error'), Lang::get('error'));
                 return false;
             }
         }
@@ -269,7 +269,7 @@ class ActionBlog extends Action
             $this->Stream_write($oBlog->getOwnerId(), 'add_blog', $oBlog->getId());
             Router::Location($oBlog->getUrlFull());
         } else {
-            $this->Message_AddError($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
         }
     }
 
@@ -295,7 +295,7 @@ class ActionBlog extends Action
          * Проверяем есть ли название блога
          */
         if (!func_check(getRequestStr('blog_title'), 'text', 2, 200)) {
-            $this->Message_AddError($this->Lang_Get('blog_create_title_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('blog_create_title_error'), Lang::get('error'));
             $bOk = false;
         } else {
             /**
@@ -303,7 +303,7 @@ class ActionBlog extends Action
              */
             if ($oBlogExists = $this->Blog_GetBlogByTitle(getRequestStr('blog_title'))) {
                 if (!$oBlog or $oBlog->getId() != $oBlogExists->getId()) {
-                    $this->Message_AddError($this->Lang_Get('blog_create_title_error_unique'), $this->Lang_Get('error'));
+                    $this->Message_AddError(Lang::get('blog_create_title_error_unique'), Lang::get('error'));
                     $bOk = false;
                 }
             }
@@ -316,7 +316,7 @@ class ActionBlog extends Action
             $blogUrl = preg_replace("/\s+/", '_', getRequestStr('blog_url'));
             $_REQUEST['blog_url'] = $blogUrl;
             if (!func_check(getRequestStr('blog_url'), 'login', 2, 50)) {
-                $this->Message_AddError($this->Lang_Get('blog_create_url_error'), $this->Lang_Get('error'));
+                $this->Message_AddError(Lang::get('blog_create_url_error'), Lang::get('error'));
                 $bOk = false;
             }
         }
@@ -324,7 +324,7 @@ class ActionBlog extends Action
          * Проверяем на счет плохих УРЛов
          */
         if (in_array(getRequestStr('blog_url'), $this->aBadBlogUrl)) {
-            $this->Message_AddError($this->Lang_Get('blog_create_url_error_badword') . ' ' . join(',', $this->aBadBlogUrl), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('blog_create_url_error_badword') . ' ' . join(',', $this->aBadBlogUrl), Lang::get('error'));
             $bOk = false;
         }
         /**
@@ -332,7 +332,7 @@ class ActionBlog extends Action
          */
         if ($oBlogExists = $this->Blog_GetBlogByUrl(getRequestStr('blog_url'))) {
             if (!$oBlog or $oBlog->getId() != $oBlogExists->getId()) {
-                $this->Message_AddError($this->Lang_Get('blog_create_url_error_unique'), $this->Lang_Get('error'));
+                $this->Message_AddError(Lang::get('blog_create_url_error_unique'), Lang::get('error'));
                 $bOk = false;
             }
         }
@@ -340,21 +340,21 @@ class ActionBlog extends Action
          * Проверяем есть ли описание блога
          */
         if (!func_check(getRequestStr('blog_description'), 'text', 10, 3000)) {
-            $this->Message_AddError($this->Lang_Get('blog_create_description_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('blog_create_description_error'), Lang::get('error'));
             $bOk = false;
         }
         /**
          * Проверяем доступные типы блога для создания
          */
         if (!in_array(getRequestStr('blog_type'), array('open', 'close'))) {
-            $this->Message_AddError($this->Lang_Get('blog_create_type_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('blog_create_type_error'), Lang::get('error'));
             $bOk = false;
         }
         /**
          * Преобразуем ограничение по рейтингу в число
          */
         if (!func_check(getRequestStr('blog_limit_rating_topic'), 'float')) {
-            $this->Message_AddError($this->Lang_Get('blog_create_rating_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('blog_create_rating_error'), Lang::get('error'));
             $bOk = false;
         }
         /**
@@ -392,7 +392,7 @@ class ActionBlog extends Action
          * Проверям авторизован ли пользователь
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('not_access'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }
         /**
@@ -407,7 +407,7 @@ class ActionBlog extends Action
          * Устанавливаем title страницы
          */
         $this->Viewer_AddHtmlTitle($oBlog->getTitle());
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('blog_edit'));
+        $this->Viewer_AddHtmlTitle(Lang::get('blog_edit'));
 
         $this->Viewer_Assign('oBlogEdit', $oBlog);
         /**
@@ -449,7 +449,7 @@ class ActionBlog extends Action
                 if ($sPath = $this->Blog_UploadBlogAvatar($_FILES['avatar'], $oBlog)) {
                     $oBlog->setAvatar($sPath);
                 } else {
-                    $this->Message_AddError($this->Lang_Get('blog_create_avatar_error'), $this->Lang_Get('error'));
+                    $this->Message_AddError(Lang::get('blog_create_avatar_error'), Lang::get('error'));
                     return false;
                 }
             }
@@ -468,7 +468,7 @@ class ActionBlog extends Action
                 $this->Hook_Run('blog_edit_after', array('oBlog' => $oBlog));
                 Router::Location($oBlog->getUrlFull());
             } else {
-                $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+                $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return Router::Action('error');
             }
         } else {
@@ -506,7 +506,7 @@ class ActionBlog extends Action
          * Проверям авторизован ли пользователь
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('not_access'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }
         /**
@@ -528,7 +528,7 @@ class ActionBlog extends Action
             foreach ($aUserRank as $sUserId => $sRank) {
                 $sRank = (string)$sRank;
                 if (!($oBlogUser = $this->Blog_GetBlogUserByBlogIdAndUserId($oBlog->getId(), $sUserId))) {
-                    $this->Message_AddError($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+                    $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
                     break;
                 }
                 /**
@@ -558,7 +558,7 @@ class ActionBlog extends Action
                         $oBlogUser->setUserRole(ModuleBlog::BLOG_USER_ROLE_GUEST);
                 }
                 $this->Blog_UpdateRelationBlogUser($oBlogUser);
-                $this->Message_AddNoticeSingle($this->Lang_Get('blog_admin_users_submit_ok'));
+                $this->Message_AddNoticeSingle(Lang::get('blog_admin_users_submit_ok'));
             }
             $this->Blog_UpdateBlog($oBlog);
         }
@@ -588,7 +588,7 @@ class ActionBlog extends Action
          * Устанавливаем title страницы
          */
         $this->Viewer_AddHtmlTitle($oBlog->getTitle());
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('blog_admin'));
+        $this->Viewer_AddHtmlTitle(Lang::get('blog_admin'));
 
         $this->Viewer_Assign('oBlogEdit', $oBlog);
         $this->Viewer_Assign('aBlogUsers', $aBlogUsers);
@@ -712,7 +712,7 @@ class ActionBlog extends Action
                 )
             )
         ) {
-            $this->Message_AddErrorSingle($this->Lang_Get('blog_close_show'), $this->Lang_Get('not_access'));
+            $this->Message_AddErrorSingle(Lang::get('blog_close_show'), Lang::get('not_access'));
             return Router::Action('error');
         }
         /**
@@ -814,42 +814,42 @@ class ActionBlog extends Action
          * Проверям авторизован ли пользователь
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
          * Проверяем топик
          */
         if (!($oTopic = $this->Topic_GetTopicById(getRequestStr('cmt_target_id')))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
          * Возможность постить коммент в топик в черновиках
          */
         if (!$oTopic->getPublish() and $this->oUserCurrent->getId() != $oTopic->getUserId() and !$this->oUserCurrent->isAdministrator()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
          * Проверяем разрешено ли постить комменты
          */
         if (!$this->ACL_CanPostComment($this->oUserCurrent) and !$this->oUserCurrent->isAdministrator()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('topic_comment_acl'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('topic_comment_acl'), Lang::get('error'));
             return;
         }
         /**
          * Проверяем разрешено ли постить комменты по времени
          */
         if (!$this->ACL_CanPostCommentTime($this->oUserCurrent) and !$this->oUserCurrent->isAdministrator()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('topic_comment_limit'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('topic_comment_limit'), Lang::get('error'));
             return;
         }
         /**
          * Проверяем запрет на добавления коммента автором топика
          */
         if ($oTopic->getForbidComment()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('topic_comment_notallow'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('topic_comment_notallow'), Lang::get('error'));
             return;
         }
         /**
@@ -857,7 +857,7 @@ class ActionBlog extends Action
          */
         $sText = $this->Text_Parser(getRequestStr('comment_text'));
         if (!func_check($sText, 'text', 2, 10000)) {
-            $this->Message_AddErrorSingle($this->Lang_Get('topic_comment_add_text_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('topic_comment_add_text_error'), Lang::get('error'));
             return;
         }
         /**
@@ -865,7 +865,7 @@ class ActionBlog extends Action
          */
         $sParentId = (int)getRequest('reply');
         if (!func_check($sParentId, 'id')) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         $oCommentParent = null;
@@ -874,14 +874,14 @@ class ActionBlog extends Action
              * Проверяем существует ли комментарий на который отвечаем
              */
             if (!($oCommentParent = $this->Comment_GetCommentById($sParentId))) {
-                $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+                $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
             }
             /**
              * Проверяем из одного топика ли новый коммент и тот на который отвечаем
              */
             if ($oCommentParent->getTargetId() != $oTopic->getId()) {
-                $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+                $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
             }
         } else {
@@ -894,7 +894,7 @@ class ActionBlog extends Action
          * Проверка на дублирующий коммент
          */
         if ($this->Comment_GetCommentUnique($oTopic->getId(), 'topic', $this->oUserCurrent->getId(), $sParentId, md5($sText))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('topic_comment_spam'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('topic_comment_spam'), Lang::get('error'));
             return;
         }
         /**
@@ -952,7 +952,7 @@ class ActionBlog extends Action
             /**
              * Отправка уведомления автору топика
              */
-            $this->Subscribe_Send('topic_new_comment', $oTopic->getId(), 'notify.comment_new.tpl', $this->Lang_Get('notify_subject_comment_new'), array(
+            $this->Subscribe_Send('topic_new_comment', $oTopic->getId(), 'notify.comment_new.tpl', Lang::get('notify_subject_comment_new'), array(
                 'oTopic' => $oTopic,
                 'oComment' => $oCommentNew,
                 'oUserComment' => $this->oUserCurrent,
@@ -962,7 +962,7 @@ class ActionBlog extends Action
              */
             $this->Stream_write($oCommentNew->getUserId(), 'add_comment', $oCommentNew->getId(), $oTopic->getPublish() && $oTopic->getBlog()->getType() != 'close');
         } else {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
         }
     }
 
@@ -1171,7 +1171,7 @@ class ActionBlog extends Action
          * Пользователь авторизован?
          */
         if (!$this->oUserCurrent) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
@@ -1179,7 +1179,7 @@ class ActionBlog extends Action
          */
         $idTopic = getRequestStr('idTarget', null, 'post');
         if (!($oTopic = $this->Topic_GetTopicById($idTopic))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
 
@@ -1251,7 +1251,7 @@ class ActionBlog extends Action
          * Если пользователь не авторизирован, возвращаем ошибку
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         $this->oUserCurrent = $this->User_GetUserCurrent();
@@ -1259,7 +1259,7 @@ class ActionBlog extends Action
          * Проверяем существование блога
          */
         if (!$oBlog = $this->Blog_GetBlogById($sBlogId) or !is_string($sUsers)) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
@@ -1268,7 +1268,7 @@ class ActionBlog extends Action
         $oBlogUser = $this->Blog_GetBlogUserByBlogIdAndUserId($oBlog->getId(), $this->oUserCurrent->getId());
         $bIsAdministratorBlog = $oBlogUser ? $oBlogUser->getIsAdministrator() : false;
         if ($oBlog->getOwnerId() != $this->oUserCurrent->getId() and !$this->oUserCurrent->isAdministrator() and !$bIsAdministratorBlog) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
@@ -1305,8 +1305,8 @@ class ActionBlog extends Action
             if (strtolower($sUser) == strtolower($this->oUserCurrent->getLogin())) {
                 $aResult[] = array(
                     'bStateError' => true,
-                    'sMsgTitle' => $this->Lang_Get('error'),
-                    'sMsg' => $this->Lang_Get('blog_user_invite_add_self')
+                    'sMsgTitle' => Lang::get('error'),
+                    'sMsg' => Lang::get('blog_user_invite_add_self')
                 );
                 continue;
             }
@@ -1317,8 +1317,8 @@ class ActionBlog extends Action
             if (!$oUser = $this->User_GetUserByLogin($sUser) or $oUser->getActivate() != 1) {
                 $aResult[] = array(
                     'bStateError' => true,
-                    'sMsgTitle' => $this->Lang_Get('error'),
-                    'sMsg' => $this->Lang_Get('user_not_found', array('login' => htmlspecialchars($sUser))),
+                    'sMsgTitle' => Lang::get('error'),
+                    'sMsg' => Lang::get('user_not_found', array('login' => htmlspecialchars($sUser))),
                     'sUserLogin' => htmlspecialchars($sUser)
                 );
                 continue;
@@ -1336,8 +1336,8 @@ class ActionBlog extends Action
                 if ($this->Blog_AddRelationBlogUser($oBlogUserNew)) {
                     $aResult[] = array(
                         'bStateError' => false,
-                        'sMsgTitle' => $this->Lang_Get('attention'),
-                        'sMsg' => $this->Lang_Get('blog_user_invite_add_ok', array('login' => htmlspecialchars($sUser))),
+                        'sMsgTitle' => Lang::get('attention'),
+                        'sMsg' => Lang::get('blog_user_invite_add_ok', array('login' => htmlspecialchars($sUser))),
                         'sUserLogin' => htmlspecialchars($sUser),
                         'sUserWebPath' => $oUser->getUserWebPath(),
                         'sUserAvatar48' => $oUser->getProfileAvatarPath(48)
@@ -1346,8 +1346,8 @@ class ActionBlog extends Action
                 } else {
                     $aResult[] = array(
                         'bStateError' => true,
-                        'sMsgTitle' => $this->Lang_Get('error'),
-                        'sMsg' => $this->Lang_Get('system_error'),
+                        'sMsgTitle' => Lang::get('error'),
+                        'sMsg' => Lang::get('system_error'),
                         'sUserLogin' => htmlspecialchars($sUser)
                     );
                 }
@@ -1358,20 +1358,20 @@ class ActionBlog extends Action
                  */
                 switch (true) {
                     case ($aBlogUsers[$oUser->getId()]->getUserRole() == ModuleBlog::BLOG_USER_ROLE_INVITE):
-                        $sErrorMessage = $this->Lang_Get('blog_user_already_invited', array('login' => htmlspecialchars($sUser)));
+                        $sErrorMessage = Lang::get('blog_user_already_invited', array('login' => htmlspecialchars($sUser)));
                         break;
                     case ($aBlogUsers[$oUser->getId()]->getUserRole() > ModuleBlog::BLOG_USER_ROLE_GUEST):
-                        $sErrorMessage = $this->Lang_Get('blog_user_already_exists', array('login' => htmlspecialchars($sUser)));
+                        $sErrorMessage = Lang::get('blog_user_already_exists', array('login' => htmlspecialchars($sUser)));
                         break;
                     case ($aBlogUsers[$oUser->getId()]->getUserRole() == ModuleBlog::BLOG_USER_ROLE_REJECT):
-                        $sErrorMessage = $this->Lang_Get('blog_user_already_reject', array('login' => htmlspecialchars($sUser)));
+                        $sErrorMessage = Lang::get('blog_user_already_reject', array('login' => htmlspecialchars($sUser)));
                         break;
                     default:
-                        $sErrorMessage = $this->Lang_Get('system_error');
+                        $sErrorMessage = Lang::get('system_error');
                 }
                 $aResult[] = array(
                     'bStateError' => true,
-                    'sMsgTitle' => $this->Lang_Get('error'),
+                    'sMsgTitle' => Lang::get('error'),
                     'sMsg' => $sErrorMessage,
                     'sUserLogin' => htmlspecialchars($sUser)
                 );
@@ -1393,7 +1393,7 @@ class ActionBlog extends Action
      */
     protected function SendBlogInvite($oBlog, $oUser)
     {
-        $sTitle = $this->Lang_Get(
+        $sTitle = Lang::get(
             'blog_user_invite_title',
             array(
                 'blog_title' => $oBlog->getTitle()
@@ -1411,7 +1411,7 @@ class ActionBlog extends Action
             'reject' => Router::GetPath('blog') . 'invite/reject/?code=' . $sCode
         );
 
-        $sText = $this->Lang_Get(
+        $sText = Lang::get(
             'blog_user_invite_text',
             array(
                 'login' => $this->oUserCurrent->getLogin(),
@@ -1450,7 +1450,7 @@ class ActionBlog extends Action
          * Если пользователь не авторизирован, возвращаем ошибку
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         $this->oUserCurrent = $this->User_GetUserCurrent();
@@ -1458,14 +1458,14 @@ class ActionBlog extends Action
          * Проверяем существование блога
          */
         if (!$oBlog = $this->Blog_GetBlogById($sBlogId)) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
          * Пользователь существует и активен?
          */
         if (!$oUser = $this->User_GetUserById($sUserId) or $oUser->getActivate() != 1) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
@@ -1474,16 +1474,16 @@ class ActionBlog extends Action
         $oBlogUser = $this->Blog_GetBlogUserByBlogIdAndUserId($oBlog->getId(), $this->oUserCurrent->getId());
         $bIsAdministratorBlog = $oBlogUser ? $oBlogUser->getIsAdministrator() : false;
         if ($oBlog->getOwnerId() != $this->oUserCurrent->getId() and !$this->oUserCurrent->isAdministrator() and !$bIsAdministratorBlog) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
 
         $oBlogUser = $this->Blog_GetBlogUserByBlogIdAndUserId($oBlog->getId(), $oUser->getId());
         if ($oBlogUser->getUserRole() == ModuleBlog::BLOG_USER_ROLE_INVITE) {
             $this->SendBlogInvite($oBlog, $oUser);
-            $this->Message_AddNoticeSingle($this->Lang_Get('blog_user_invite_add_ok', array('login' => $oUser->getLogin())), $this->Lang_Get('attention'));
+            $this->Message_AddNoticeSingle(Lang::get('blog_user_invite_add_ok', array('login' => $oUser->getLogin())), Lang::get('attention'));
         } else {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
         }
     }
 
@@ -1502,7 +1502,7 @@ class ActionBlog extends Action
          * Если пользователь не авторизирован, возвращаем ошибку
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         $this->oUserCurrent = $this->User_GetUserCurrent();
@@ -1510,14 +1510,14 @@ class ActionBlog extends Action
          * Проверяем существование блога
          */
         if (!$oBlog = $this->Blog_GetBlogById($sBlogId)) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
          * Пользователь существует и активен?
          */
         if (!$oUser = $this->User_GetUserById($sUserId) or $oUser->getActivate() != 1) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
@@ -1526,7 +1526,7 @@ class ActionBlog extends Action
         $oBlogUser = $this->Blog_GetBlogUserByBlogIdAndUserId($oBlog->getId(), $this->oUserCurrent->getId());
         $bIsAdministratorBlog = $oBlogUser ? $oBlogUser->getIsAdministrator() : false;
         if ($oBlog->getOwnerId() != $this->oUserCurrent->getId() and !$this->oUserCurrent->isAdministrator() and !$bIsAdministratorBlog) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
 
@@ -1536,9 +1536,9 @@ class ActionBlog extends Action
              * Удаляем связь/приглашение
              */
             $this->Blog_DeleteRelationBlogUser($oBlogUser);
-            $this->Message_AddNoticeSingle($this->Lang_Get('blog_user_invite_remove_ok', array('login' => $oUser->getLogin())), $this->Lang_Get('attention'));
+            $this->Message_AddNoticeSingle(Lang::get('blog_user_invite_remove_ok', array('login' => $oUser->getLogin())), Lang::get('attention'));
         } else {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
         }
     }
 
@@ -1584,13 +1584,13 @@ class ActionBlog extends Action
             return $this->EventNotFound();
         }
         if ($oBlogUser->getUserRole() > ModuleBlog::BLOG_USER_ROLE_GUEST) {
-            $sMessage = $this->Lang_Get('blog_user_invite_already_done');
-            $this->Message_AddError($sMessage, $this->Lang_Get('error'), true);
+            $sMessage = Lang::get('blog_user_invite_already_done');
+            $this->Message_AddError($sMessage, Lang::get('error'), true);
             Router::Location(Router::GetPath('talk'));
             return;
         }
         if (!in_array($oBlogUser->getUserRole(), array(ModuleBlog::BLOG_USER_ROLE_INVITE, ModuleBlog::BLOG_USER_ROLE_REJECT))) {
-            $this->Message_AddError($this->Lang_Get('system_error'), $this->Lang_Get('error'), true);
+            $this->Message_AddError(Lang::get('system_error'), Lang::get('error'), true);
             Router::Location(Router::GetPath('talk'));
             return;
         }
@@ -1599,7 +1599,7 @@ class ActionBlog extends Action
          */
         $oBlogUser->setUserRole(($sAction == 'accept') ? ModuleBlog::BLOG_USER_ROLE_USER : ModuleBlog::BLOG_USER_ROLE_REJECT);
         if (!$this->Blog_UpdateRelationBlogUser($oBlogUser)) {
-            $this->Message_AddError($this->Lang_Get('system_error'), $this->Lang_Get('error'), true);
+            $this->Message_AddError(Lang::get('system_error'), Lang::get('error'), true);
             Router::Location(Router::GetPath('talk'));
             return;
         }
@@ -1609,15 +1609,15 @@ class ActionBlog extends Action
              */
             $oBlog->setCountUser($oBlog->getCountUser() + 1);
             $this->Blog_UpdateBlog($oBlog);
-            $sMessage = $this->Lang_Get('blog_user_invite_accept');
+            $sMessage = Lang::get('blog_user_invite_accept');
             /**
              * Добавляем событие в ленту
              */
             $this->Stream_write($oBlogUser->getUserId(), 'join_blog', $oBlog->getId());
         } else {
-            $sMessage = $this->Lang_Get('blog_user_invite_reject');
+            $sMessage = Lang::get('blog_user_invite_reject');
         }
-        $this->Message_AddNotice($sMessage, $this->Lang_Get('attention'), true);
+        $this->Message_AddNotice($sMessage, Lang::get('attention'), true);
         /**
          * Перенаправляем на страницу личной почты
          */
@@ -1642,7 +1642,7 @@ class ActionBlog extends Action
          * Проверям авторизован ли пользователь
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('not_access'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }
         /**
@@ -1655,7 +1655,7 @@ class ActionBlog extends Action
         switch ($bAccess) {
             case ModuleACL::CAN_DELETE_BLOG_EMPTY_ONLY :
                 if (is_array($aTopics) and count($aTopics)) {
-                    $this->Message_AddErrorSingle($this->Lang_Get('blog_admin_delete_not_empty'), $this->Lang_Get('error'), true);
+                    $this->Message_AddErrorSingle(Lang::get('blog_admin_delete_not_empty'), Lang::get('error'), true);
                     Router::Location($oBlog->getUrlFull());
                 }
                 break;
@@ -1668,14 +1668,14 @@ class ActionBlog extends Action
                  */
                 if ($sBlogIdNew = getRequestStr('topic_move_to') and ($sBlogIdNew != -1) and is_array($aTopics) and count($aTopics)) {
                     if (!$oBlogNew = $this->Blog_GetBlogById($sBlogIdNew)) {
-                        $this->Message_AddErrorSingle($this->Lang_Get('blog_admin_delete_move_error'), $this->Lang_Get('error'), true);
+                        $this->Message_AddErrorSingle(Lang::get('blog_admin_delete_move_error'), Lang::get('error'), true);
                         Router::Location($oBlog->getUrlFull());
                     }
                     /**
                      * Если выбранный блог является персональным, возвращаем ошибку
                      */
                     if ($oBlogNew->getType() == 'personal') {
-                        $this->Message_AddErrorSingle($this->Lang_Get('blog_admin_delete_move_personal'), $this->Lang_Get('error'), true);
+                        $this->Message_AddErrorSingle(Lang::get('blog_admin_delete_move_personal'), Lang::get('error'), true);
                         Router::Location($oBlog->getUrlFull());
                     }
                     /**
@@ -1693,7 +1693,7 @@ class ActionBlog extends Action
         $this->Hook_Run('blog_delete_before', array('sBlogId' => $sBlogId));
         if ($this->Blog_DeleteBlog($sBlogId)) {
             $this->Hook_Run('blog_delete_after', array('sBlogId' => $sBlogId));
-            $this->Message_AddNoticeSingle($this->Lang_Get('blog_admin_delete_success'), $this->Lang_Get('attention'), true);
+            $this->Message_AddNoticeSingle(Lang::get('blog_admin_delete_success'), Lang::get('attention'), true);
             Router::Location(Router::GetPath('blogs'));
         } else {
             Router::Location($oBlog->getUrlFull());
@@ -1744,7 +1744,7 @@ class ActionBlog extends Action
          * Пользователь авторизован?
          */
         if (!$this->oUserCurrent) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
@@ -1752,14 +1752,14 @@ class ActionBlog extends Action
          */
         $idBlog = getRequestStr('idBlog', null, 'post');
         if (!($oBlog = $this->Blog_GetBlogById($idBlog))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
          * Проверяем тип блога
          */
         if (!in_array($oBlog->getType(), array('open', 'close'))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('blog_join_error_invite'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('blog_join_error_invite'), Lang::get('error'));
             return;
         }
         /**
@@ -1783,7 +1783,7 @@ class ActionBlog extends Action
                     $bResult = $this->Blog_AddRelationBlogUser($oBlogUserNew);
                 }
                 if ($bResult) {
-                    $this->Message_AddNoticeSingle($this->Lang_Get('blog_join_ok'), $this->Lang_Get('attention'));
+                    $this->Message_AddNoticeSingle(Lang::get('blog_join_ok'), Lang::get('attention'));
                     $this->Viewer_AssignAjax('bState', true);
                     /**
                      * Увеличиваем число читателей блога
@@ -1801,13 +1801,13 @@ class ActionBlog extends Action
                     $this->Userfeed_subscribeUser($this->oUserCurrent->getId(), ModuleUserfeed::SUBSCRIBE_TYPE_BLOG, $oBlog->getId());
                 } else {
                     $sMsg = ($oBlog->getType() == 'close')
-                        ? $this->Lang_Get('blog_join_error_invite')
-                        : $this->Lang_Get('system_error');
-                    $this->Message_AddErrorSingle($sMsg, $this->Lang_Get('error'));
+                        ? Lang::get('blog_join_error_invite')
+                        : Lang::get('system_error');
+                    $this->Message_AddErrorSingle($sMsg, Lang::get('error'));
                     return;
                 }
             } else {
-                $this->Message_AddErrorSingle($this->Lang_Get('blog_join_error_self'), $this->Lang_Get('attention'));
+                $this->Message_AddErrorSingle(Lang::get('blog_join_error_self'), Lang::get('attention'));
                 return;
             }
         }
@@ -1816,7 +1816,7 @@ class ActionBlog extends Action
              * Покидаем блог
              */
             if ($this->Blog_DeleteRelationBlogUser($oBlogUser)) {
-                $this->Message_AddNoticeSingle($this->Lang_Get('blog_leave_ok'), $this->Lang_Get('attention'));
+                $this->Message_AddNoticeSingle(Lang::get('blog_leave_ok'), Lang::get('attention'));
                 $this->Viewer_AssignAjax('bState', false);
                 /**
                  * Уменьшаем число читателей блога
@@ -1829,7 +1829,7 @@ class ActionBlog extends Action
                  */
                 $this->Userfeed_unsubscribeUser($this->oUserCurrent->getId(), ModuleUserfeed::SUBSCRIBE_TYPE_BLOG, $oBlog->getId());
             } else {
-                $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+                $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
             }
         }

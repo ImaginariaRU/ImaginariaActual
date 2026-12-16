@@ -106,7 +106,7 @@ class ActionAdmin extends Action
         $this->Comment_RestoreTree();
         $this->Cache_Clean();
 
-        $this->Message_AddNotice($this->Lang_Get('admin_comment_restore_tree'), $this->Lang_Get('attention'));
+        $this->Message_AddNotice(Lang::get('admin_comment_restore_tree'), Lang::get('attention'));
         $this->SetTemplateAction('index');
     }
 
@@ -122,7 +122,7 @@ class ActionAdmin extends Action
         $this->Topic_RecalculateFavourite();
         $this->Cache_Clean();
 
-        $this->Message_AddNotice($this->Lang_Get('admin_favourites_recalculated'), $this->Lang_Get('attention'));
+        $this->Message_AddNotice(Lang::get('admin_favourites_recalculated'), Lang::get('attention'));
         $this->SetTemplateAction('index');
     }
 
@@ -136,7 +136,7 @@ class ActionAdmin extends Action
         $this->Topic_RecalculateVote();
         $this->Cache_Clean();
 
-        $this->Message_AddNotice($this->Lang_Get('admin_votes_recalculated'), $this->Lang_Get('attention'));
+        $this->Message_AddNotice(Lang::get('admin_votes_recalculated'), Lang::get('attention'));
         $this->SetTemplateAction('index');
     }
 
@@ -150,7 +150,7 @@ class ActionAdmin extends Action
         $this->Blog_RecalculateCountTopic();
         $this->Cache_Clean();
 
-        $this->Message_AddNotice($this->Lang_Get('admin_topics_recalculated'), $this->Lang_Get('attention'));
+        $this->Message_AddNotice(Lang::get('admin_topics_recalculated'), Lang::get('attention'));
         $this->SetTemplateAction('index');
     }
 
@@ -186,7 +186,7 @@ class ActionAdmin extends Action
          * Загружаем переменные в шаблон
          */
         $this->Viewer_Assign("aPlugins", $aPlugins);
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('plugins_administartion_title'));
+        $this->Viewer_AddHtmlTitle(Lang::get('plugins_administartion_title'));
         /**
          * Устанавливаем шаблон вывода
          */
@@ -203,16 +203,16 @@ class ActionAdmin extends Action
     {
         $this->Security_ValidateSendForm();
         if (!in_array($sAction, array('activate', 'deactivate'))) {
-            $this->Message_AddError($this->Lang_Get('plugins_unknown_action'), $this->Lang_Get('error'), true);
+            $this->Message_AddError(Lang::get('plugins_unknown_action'), Lang::get('error'), true);
             Router::Location(Router::GetPath('plugins'));
         }
         /**
          * Активируем\деактивируем плагин
          */
         if ($bResult = $this->Plugin_Toggle($sPlugin, $sAction)) {
-            $this->Message_AddNotice($this->Lang_Get('plugins_action_ok'), $this->Lang_Get('attention'), true);
+            $this->Message_AddNotice(Lang::get('plugins_action_ok'), Lang::get('attention'), true);
         } else {
-            if (!($aMessages = $this->Message_GetErrorSession()) or !count($aMessages)) $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'), true);
+            if (!($aMessages = $this->Message_GetErrorSession()) or !count($aMessages)) $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'), true);
         }
         /**
          * Возвращаем на страницу управления плагинами
@@ -250,16 +250,16 @@ class ActionAdmin extends Action
 
                 $iId = $this->User_addUserField($oField);
                 if (!$iId) {
-                    $this->Message_AddError($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+                    $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
                     return;
                 }
                 /**
                  * Прогружаем переменные в ajax ответ
                  */
                 $this->Viewer_AssignAjax('id', $iId);
-                $this->Viewer_AssignAjax('lang_delete', $this->Lang_Get('user_field_delete'));
-                $this->Viewer_AssignAjax('lang_edit', $this->Lang_Get('user_field_update'));
-                $this->Message_AddNotice($this->Lang_Get('user_field_added'), $this->Lang_Get('attention'));
+                $this->Viewer_AssignAjax('lang_delete', Lang::get('user_field_delete'));
+                $this->Viewer_AssignAjax('lang_edit', Lang::get('user_field_update'));
+                $this->Message_AddNotice(Lang::get('user_field_added'), Lang::get('attention'));
                 break;
             /**
              * Удаление поля
@@ -270,11 +270,11 @@ class ActionAdmin extends Action
                  */
                 $this->Viewer_SetResponseAjax('json');
                 if (!getRequestStr('id')) {
-                    $this->Message_AddError($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+                    $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
                     return;
                 }
                 $this->User_deleteUserField(getRequestStr('id'));
-                $this->Message_AddNotice($this->Lang_Get('user_field_deleted'), $this->Lang_Get('attention'));
+                $this->Message_AddNotice(Lang::get('user_field_deleted'), Lang::get('attention'));
                 break;
             /**
              * Изменение поля
@@ -285,11 +285,11 @@ class ActionAdmin extends Action
                  */
                 $this->Viewer_SetResponseAjax('json');
                 if (!getRequestStr('id')) {
-                    $this->Message_AddError($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+                    $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
                     return;
                 }
                 if (!$this->User_userFieldExistsById(getRequestStr('id'))) {
-                    $this->Message_AddError($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+                    $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
                     return false;
                 }
                 if (!$this->checkUserField()) {
@@ -307,10 +307,10 @@ class ActionAdmin extends Action
                 }
 
                 if ($this->User_updateUserField($oField)) {
-                    $this->Message_AddError($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+                    $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
                     return;
                 }
-                $this->Message_AddNotice($this->Lang_Get('user_field_updated'), $this->Lang_Get('attention'));
+                $this->Message_AddNotice(Lang::get('user_field_updated'), Lang::get('attention'));
                 break;
             /**
              * Показываем страницу со списком полей
@@ -319,7 +319,7 @@ class ActionAdmin extends Action
                 /**
                  * Загружаем в шаблон JS текстовки
                  */
-                $this->Lang_AddLangJs(array('user_field_delete_confirm'));
+                Lang::addJs(array('user_field_delete_confirm'));
                 /**
                  * Получаем список всех полей
                  */
@@ -337,18 +337,18 @@ class ActionAdmin extends Action
     public function checkUserField()
     {
         if (!getRequestStr('title')) {
-            $this->Message_AddError($this->Lang_Get('user_field_error_add_no_title'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('user_field_error_add_no_title'), Lang::get('error'));
             return false;
         }
         if (!getRequestStr('name')) {
-            $this->Message_AddError($this->Lang_Get('user_field_error_add_no_name'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('user_field_error_add_no_name'), Lang::get('error'));
             return false;
         }
         /**
          * Не допускаем дубликатов по имени
          */
         if ($this->User_userFieldExistsByName(getRequestStr('name'), getRequestStr('id'))) {
-            $this->Message_AddError($this->Lang_Get('user_field_error_name_exists'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('user_field_error_name_exists'), Lang::get('error'));
             return false;
         }
         return true;

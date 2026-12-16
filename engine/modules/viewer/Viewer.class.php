@@ -243,6 +243,10 @@ class ModuleViewer extends Module
          */
         $this->InitFileParams();
         $this->sCacheDir = Config::Get('path.smarty.cache');
+
+        if (!$bLocal) {
+            $this->Assign('aLang', Lang::all());
+        }
     }
 
     /**
@@ -296,7 +300,7 @@ class ModuleViewer extends Module
         $oViewerLocal = new $sClass(Engine::getInstance());
         $oViewerLocal->Init(true);
         $oViewerLocal->VarAssign();
-        $oViewerLocal->Assign('aLang', $this->Lang_GetLangMsg());
+        $oViewerLocal->Assign('aLang', Lang::all());
         return $oViewerLocal;
     }
 

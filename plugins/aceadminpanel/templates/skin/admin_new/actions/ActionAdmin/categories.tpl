@@ -2,13 +2,13 @@
 
 {block name="content"}
     <h3>
-        {$oLang->_mblog_categories}
+        {lang key='mblog_categories'}
         {if $aParams.0=='new'}
-            &rarr; {$oLang->adm_pages_new}
+            &rarr; {lang key='adm_pages_new'}
         {elseif $aParams.0=='edit'}
-            &rarr; {$oLang->page_edit} "{$oPageEdit->getTitle()}"
+            &rarr; {lang key='page_edit'} "{$oPageEdit->getTitle()}"
         {elseif $aParams.0=='options'}
-            &rarr; {$oLang->adm_pages_options}
+            &rarr; {lang key='adm_pages_options'}
         {/if}
     </h3>
     {if $include_tpl}

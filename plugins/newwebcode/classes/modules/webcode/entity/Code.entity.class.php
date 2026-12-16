@@ -33,16 +33,16 @@ class PluginNewwebcode_ModuleWebcode_EntityCode extends Entity
     public function getTitle()
     {
         $name = $this->getName();
-        $sTitle = $this->Lang_Get('plugin.newwebcode.' . $name);
-        if (empty($sTitle) || $sTitle == 'NOT_FOUND_LANG_TEXT') $sTitle = $this->Lang_Get('plugin.newwebcode.unknown_hook', array('HOOK' => $name));
+        $sTitle = Lang::get('plugin.newwebcode.' . $name);
+        if (empty($sTitle) || $sTitle == 'NOT_FOUND_LANG_TEXT') $sTitle = Lang::get('plugin.newwebcode.unknown_hook', array('HOOK' => $name));
         return $sTitle;
     }
 
     public function getNote()
     {
         $name = $this->getName();
-        $sNote = $this->Lang_Get('plugin.newwebcode.' . $name . '_note');
-        if (empty($sNote) || $sNote == 'NOT_FOUND_LANG_TEXT') $sNote = $this->Lang_Get('plugin.newwebcode.unknown_hook_note', array('HOOK' => $name));
+        $sNote = Lang::get('plugin.newwebcode.' . $name . '_note');
+        if (empty($sNote) || $sNote == 'NOT_FOUND_LANG_TEXT') $sNote = Lang::get('plugin.newwebcode.unknown_hook_note', array('HOOK' => $name));
         return $sNote;
     }
 }

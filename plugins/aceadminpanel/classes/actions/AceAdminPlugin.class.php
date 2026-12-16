@@ -104,9 +104,9 @@ abstract class AceAdminPlugin extends ActionPlugin
 
         $sFile = ACE::FilePath(Config::Get('sys.cache.dir') . 'adm.' . $sPlugin . '.cfg');
         if (@file_put_contents($sFile, serialize(Config::Get('plugin.' . $sPlugin)))) {
-            $this->Message('notice', $this->Lang_Get('adm_saved_ok'));
+            $this->Message('notice', Lang::get('adm_saved_ok'));
         } else {
-            $this->Message('error', $this->Lang_Get('adm_saved_err'));
+            $this->Message('error', Lang::get('adm_saved_err'));
         }
     }
 

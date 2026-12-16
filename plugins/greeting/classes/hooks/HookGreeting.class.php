@@ -53,20 +53,11 @@ class PluginGreeting_HookGreeting extends Hook
 
         if ($oUserFrom = $this->User_GetUserById(Config::Get('plugin.greeting.from_user_id'))) {
 
-            // пользователь указал язык при регистрации
-            if (in_array('l10n', $this->Plugin_GetActivePlugins())) {
-                $sUserLang = getRequest('l10n_user_lang');
-
-                if ($this->PluginL10n_L10n_IsAllowedLang($sUserLang)) {
-                    $this->Lang_SetLang($sUserLang);
-                }
-            }
-
             // формируем заголовок и текст сообщения
             $sLogin = $oUserTo->getLogin();
             $sUrl = Router::GetPath('page') . Config::Get('plugin.greeting.page_name');
-            $sTitle = $this->Lang_Get('plugin.greeting.greeting_title');
-            $sText = $this->Lang_Get('plugin.greeting.greeting_text', array('name' => $sLogin, 'url' => $sUrl,));
+            $sTitle = Lang::get('plugin.greeting.greeting_title');
+            $sText = Lang::get('plugin.greeting.greeting_text', array('name' => $sLogin, 'url' => $sUrl,));
 
             // создаем разговор
             $this->SendTalk($sTitle, $sText, $oUserFrom, $oUserTo);

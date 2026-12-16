@@ -1972,7 +1972,7 @@ class ModuleTopic extends Module
          */
         if ($sError = $oImage->get_last_error()) {
             // Вывод сообщения об ошибки, произошедшей при создании объекта изображения
-            $this->Message_AddError($sError, $this->Lang_Get('error'));
+            $this->Message_AddError($sError, Lang::get('error'));
             @unlink($sFileTmp);
             return false;
         }
@@ -1980,7 +1980,7 @@ class ModuleTopic extends Module
          * Превышает максимальные размеры из конфига
          */
         if (($oImage->get_image_params('width') > Config::Get('view.img_max_width')) or ($oImage->get_image_params('height') > Config::Get('view.img_max_height'))) {
-            $this->Message_AddError($this->Lang_Get('topic_photoset_error_size'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('topic_photoset_error_size'), Lang::get('error'));
             @unlink($sFileTmp);
             return false;
         }

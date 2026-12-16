@@ -49,7 +49,6 @@ class PluginAceadminpanel extends Plugin
             'ModuleViewer' => '_ModuleViewer',
             'ModuleAdmin' => '_ModuleAdmin',
             'ModuleTopic' => '_ModuleTopic',
-            'ModuleLang' => '_ModuleLang',
             'ModuleVote' => '_ModuleVote',
             'ModuleLogger' => '_ModuleLogger',
             //'ModuleNotify' => '_ModuleNotify',
@@ -82,7 +81,7 @@ class PluginAceadminpanel extends Plugin
         $oXml = $this->GetXml();
         $sPhpNeed = (string)$oXml->requires->system->php;
         if (version_compare(PHP_VERSION, $sPhpNeed) < 0) {
-            $this->Message_AddErrorSingle('You need PHP version ' . $sPhpNeed . ' or more', $this->Lang_Get('error'), true);
+            $this->Message_AddErrorSingle('You need PHP version ' . $sPhpNeed . ' or more', Lang::get('error'), true);
             $result = false;
         } else {
             // Создание таблиц в базе данных при их отсутствии.
@@ -98,7 +97,7 @@ class PluginAceadminpanel extends Plugin
                 $this->ClearCache();
                 $this->Session_Set($this->sPlugin . '_activate', 1);
             } else {
-                $this->Message_AddErrorSingle('Cannot update database for this plugin', $this->Lang_Get('error'), true);
+                $this->Message_AddErrorSingle('Cannot update database for this plugin', Lang::get('error'), true);
             }
         }
         return $result;
@@ -120,13 +119,13 @@ class PluginAceadminpanel extends Plugin
             $this->Message_AddErrorSingle(
                 'Unable to remove content of dir <b>' . ACE::FilePath(Config::Get('path.smarty.compiled'))
                 . '</b>. It is recommended to do it manually',
-                $this->Lang_Get('attention'), true);
+                Lang::get('attention'), true);
         }
         if (!ACE::ClearDir(Config::Get('path.smarty.cache'))) {
             $this->Message_AddErrorSingle(
                 'Unable to remove content of dir <b>' . ACE::FilePath(Config::Get('path.smarty.cache'))
                 . '</b>. It is recommended to do it manually',
-                $this->Lang_Get('attention'), true);
+                Lang::get('attention'), true);
         }
         $result = ACE::ClearAllCache();
         return $result;

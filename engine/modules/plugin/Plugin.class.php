@@ -95,7 +95,7 @@ class ModulePlugin extends Module
                     /**
                      * Обрабатываем данные, считанные из XML-описания
                      */
-                    $sLang = $this->Lang_GetLang();
+                    $sLang = Lang::LANG;
 
                     $this->Xlang($oXml, 'name', $sLang);
                     $this->Xlang($oXml, 'author', $sLang);
@@ -183,12 +183,12 @@ class ModulePlugin extends Module
                         if (defined('LS_VERSION')
                             and version_compare(LS_VERSION, (string)$aPlugins[$sPlugin]['property']->requires->livestreet, '<')) {
                             $this->Message_AddError(
-                                $this->Lang_Get(
+                                Lang::get(
                                     'plugins_activation_version_error',
                                     array(
                                         'version' => $aPlugins[$sPlugin]['property']->requires->livestreet)
                                 ),
-                                $this->Lang_Get('error'),
+                                Lang::get('error'),
                                 true
                             );
                             return;
@@ -203,12 +203,12 @@ class ModulePlugin extends Module
                                 if (!in_array($sReqPlugin, $aActivePlugins)) {
                                     $iConflict++;
                                     $this->Message_AddError(
-                                        $this->Lang_Get('plugins_activation_requires_error',
+                                        Lang::get('plugins_activation_requires_error',
                                             array(
                                                 'plugin' => func_camelize($sReqPlugin)
                                             )
                                         ),
-                                        $this->Lang_Get('error'),
+                                        Lang::get('error'),
                                         true
                                     );
                                 }
@@ -233,12 +233,12 @@ class ModulePlugin extends Module
                                 $iConflict += $iCount;
                                 foreach ($aOverlap as $sResource => $aConflict) {
                                     $this->Message_AddError(
-                                        $this->Lang_Get('plugins_activation_overlap', array(
+                                        Lang::get('plugins_activation_overlap', array(
                                             'resource' => $sResource,
                                             'delegate' => $aConflict['delegate'],
                                             'plugin' => $aConflict['sign']
                                         )),
-                                        $this->Lang_Get('error'), true
+                                        Lang::get('error'), true
                                     );
                                 }
                             }
@@ -248,12 +248,12 @@ class ModulePlugin extends Module
                                 $iConflict += $iCount;
                                 foreach ($aOverlap as $sResource => $aConflict) {
                                     $this->Message_AddError(
-                                        $this->Lang_Get('plugins_activation_overlap', array(
+                                        Lang::get('plugins_activation_overlap', array(
                                             'resource' => $sResource,
                                             'delegate' => $aConflict['delegate'],
                                             'plugin' => $aConflict['sign']
                                         )),
-                                        $this->Lang_Get('error'), true
+                                        Lang::get('error'), true
                                     );
                                 }
                             }
@@ -271,11 +271,11 @@ class ModulePlugin extends Module
                                     $iConflict += count($this->aInherits[$sResource]['items']);
                                     foreach ($this->aInherits[$sResource]['items'] as $aItem) {
                                         $this->Message_AddError(
-                                            $this->Lang_Get('plugins_activation_overlap_inherit', array(
+                                            Lang::get('plugins_activation_overlap_inherit', array(
                                                 'resource' => $sResource,
                                                 'plugin' => $aItem['sign']
                                             )),
-                                            $this->Lang_Get('error'), true
+                                            Lang::get('error'), true
                                         );
                                     }
                                 }
@@ -291,7 +291,7 @@ class ModulePlugin extends Module
                     /**
                      * Исполняемый файл плагина не найден
                      */
-                    $this->Message_AddError($this->Lang_Get('plugins_activation_file_not_found'), $this->Lang_Get('error'), true);
+                    $this->Message_AddError(Lang::get('plugins_activation_file_not_found'), Lang::get('error'), true);
                     return;
                 }
 
@@ -319,7 +319,7 @@ class ModulePlugin extends Module
                      */
                     $this->Cache_Clean();
                     if (!$this->SetActivePlugins($aActivePlugins)) {
-                        $this->Message_AddError($this->Lang_Get('plugins_activation_file_write_error'), $this->Lang_Get('error'), true);
+                        $this->Message_AddError(Lang::get('plugins_activation_file_write_error'), Lang::get('error'), true);
                         return;
                     }
                     /**

@@ -25,8 +25,6 @@ class PluginAceadminpanel_ActionAdmin_EventSite extends PluginAceadminpanel_Inhe
         }
         if ($this->sCurrentEvent != 'site') return;
 
-        //$this->Lang_LoadFile('%%language%%.site_settings');
-        $this->_PluginLoadLangFile('%%language%%.site_settings');
         $this->_SetFields();
         $aConfigSet = $this->PluginAceadminpanel_Admin_GetValueArrayByPrefix('config.all.', true);
         foreach ($this->aFields as $sMode => $aModeSet) {
@@ -73,11 +71,6 @@ class PluginAceadminpanel_ActionAdmin_EventSite extends PluginAceadminpanel_Inhe
         foreach ($aDirs as $sDir)
             $aSkins[] = basename($sDir);
 
-        $aLangs = array();
-        $aDirs = glob(Config::Get('path.root.server') . '/templates/language/*.php');
-        foreach ($aDirs as $sDir)
-            $aLangs[] = basename($sDir, '.php');
-
         $this->aFields['base'] =
             array(
                 'adm_set_section_general' => array(
@@ -117,24 +110,6 @@ class PluginAceadminpanel_ActionAdmin_EventSite extends PluginAceadminpanel_Inhe
                 'adm_set_general_reg_activation' => array(
                     'type' => 'checkbox',
                     'config' => 'general.reg.activation',
-                ),
-
-                'adm_set_section_sys_lang' => array(
-                    'type' => 'section',
-                ),
-                'adm_set_lang_current' => array(
-                    'type' => 'select',
-                    'options' => $aLangs,
-                    'config' => 'lang.current',
-                    'class' => 'w100p',
-                    'valtype' => 'string',
-                ),
-                'adm_set_lang_default' => array(
-                    'type' => 'select',
-                    'options' => $aLangs,
-                    'config' => 'lang.default',
-                    'class' => 'w100p',
-                    'valtype' => 'string',
                 ),
 
                 'adm_set_section_edit' => array(
@@ -469,7 +444,7 @@ class PluginAceadminpanel_ActionAdmin_EventSite extends PluginAceadminpanel_Inhe
         if (isPost('adm_cache_clear_headfiles')) ACE::ClearHeadfilesCache();
         if (isPost('adm_cache_clear_smarty')) ACE::ClearSmartyCache();
         if (isPost('adm_reset_config_data')) $this->_ResetCustomConfig();
-        $this->Message('notice', $this->Lang_Get('adm_action_ok'), null, true);
+        $this->Message('notice', Lang::get('adm_action_ok'), null, true);
         ACE::HeaderLocation(Router::GetPath('admin') . 'site/reset/');
     }
 
@@ -544,9 +519,9 @@ class PluginAceadminpanel_ActionAdmin_EventSite extends PluginAceadminpanel_Inhe
             $sDataFile = $this->PluginAceadminpanel_Admin_GetCustomConfigFile();
             if ($sDataFile)
                 file_put_contents($sDataFile, serialize($aConfigSet));
-            $this->Message('notice', $this->Lang_Get('adm_saved_ok'), null, true);
+            $this->Message('notice', Lang::get('adm_saved_ok'), null, true);
         } else {
-            $this->Message('error', $this->Lang_Get('adm_saved_err'), null, true);
+            $this->Message('error', Lang::get('adm_saved_err'), null, true);
         }
         ACE::HeaderLocation(Router::GetPath('admin') . 'site/settings/' . $this->sMenuNavItemSelect);
     }

@@ -25,7 +25,7 @@ class PluginChangemail_ActionLogin extends PluginChangemail_Inherit_ActionLogin
      */
     protected function EventChangemail()
     {
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('plugin.changemail.changemail'));
+        $this->Viewer_AddHtmlTitle(Lang::get('plugin.changemail.changemail'));
 
         /**
          * Проверка кода на восстановление пароля и генерация нового пароля
@@ -39,13 +39,13 @@ class PluginChangemail_ActionLogin extends PluginChangemail_Inherit_ActionLogin
                         $oChangeMail->setIsUsed(1);
                         $this->User_UpdateChangemail($oChangeMail);
                         $this->Viewer_Assign('bRefreshToHome', true);
-                        $this->Message_AddNotice($this->Lang_Get('plugin.changemail.setting_email_change_succes'));
+                        $this->Message_AddNotice(Lang::get('plugin.changemail.setting_email_change_succes'));
 
                         return;
                     }
                 }
             }
-            $this->Message_AddErrorSingle($this->Lang_Get('plugin.changemail.changemail_bad_code'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('plugin.changemail.changemail_bad_code'), Lang::get('error'));
             return Router::Action('error');
         }
 

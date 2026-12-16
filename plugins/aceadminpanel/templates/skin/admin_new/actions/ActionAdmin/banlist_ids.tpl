@@ -3,11 +3,11 @@
         <thead>
         <tr>
             <th>ID</th>
-            <th>{$oLang->user}</th>
-            <th>{$oLang->_adm_users_ip_reg}</th>
+            <th>{lang key='user'}</th>
+            <th>{lang key='adm_users_ip_reg'}</th>
             <th>Last IP</th>
-            <th>{$oLang->_adm_ban_upto}</th>
-            <th>{$oLang->_adm_ban_comment}</th>
+            <th>{lang key='adm_ban_upto'}</th>
+            <th>{lang key='adm_ban_comment'}</th>
             <th>&nbsp;</th>
         </tr>
         </thead>
@@ -31,12 +31,12 @@
                 <td>{$oUser->getBanComment()}</td>
                 <td class="center">
                     <a href="{router page='admin'}banlist/users/del/{$oUser->getLogin()}/?security_ls_key={$LIVESTREET_SECURITY_KEY}"
-                       class="btn btn-mini" title="{$oLang->adm_exclude}"><i class="icon-thumbs-up"></i></a>
+                       class="btn btn-mini" title="{lang key='adm_exclude'}"><i class="icon-thumbs-up"></i></a>
                 </td>
             </tr>
         {/foreach}
         </tbody>
     </table>
 {else}
-    {$oLang->user_empty}
+    {lang key='user_empty'}
 {/if}

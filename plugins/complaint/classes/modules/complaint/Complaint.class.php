@@ -164,7 +164,7 @@ class PluginComplaint_ModuleComplaint extends Module
         $this->Notify_Send(
             Config::Get('plugin.complaint.admin_mail'),
             'notify.complaint.tpl',
-            $this->Lang_Get('plugin.complaint.notify_admin'),
+            Lang::get('plugin.complaint.notify_admin'),
             array(
                 'oComplaint' => $oComplaint,
                 'oUser' => $oComplaint->getUser(),

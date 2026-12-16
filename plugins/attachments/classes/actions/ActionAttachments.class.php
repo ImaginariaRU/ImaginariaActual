@@ -73,7 +73,7 @@ class PluginAttachments_ActionAttachments extends ActionPlugin
      */
     protected function EventReceive()
     {
-        if (!$this->CheckParams('upload')) die($this->Lang_Get('plugin.attachments.upload_universal_answer'));
+        if (!$this->CheckParams('upload')) die(Lang::get('plugin.attachments.upload_universal_answer'));
 
         $sResult = 'Null';
         $iTopicId = getRequest('topic_id');
@@ -103,7 +103,7 @@ class PluginAttachments_ActionAttachments extends ActionPlugin
                 $sResult = $this->ShowErrors();
             }
         } else {
-            print $this->Lang_Get('plugin.attachments.upload_universal_answer');
+            print Lang::get('plugin.attachments.upload_universal_answer');
         }
         $this->SetDebug($sResult);
 
@@ -119,7 +119,7 @@ class PluginAttachments_ActionAttachments extends ActionPlugin
     protected function CheckParams($sMode)
     {
         if (!$this->oUserCurrent) {
-            $this->SetError($this->Lang_Get('plugin.attachments.upload_not_logged_in'), 1, 1);
+            $this->SetError(Lang::get('plugin.attachments.upload_not_logged_in'), 1, 1);
             return false;
         }
 
@@ -177,45 +177,45 @@ class PluginAttachments_ActionAttachments extends ActionPlugin
             switch ($_FILES['newfile']['error']) {
                 case UPLOAD_ERR_INI_SIZE:
                     {
-                        $this->SetError($this->Lang_Get('plugin.attachments.upload_err_ini_size'), 1, 1);
+                        $this->SetError(Lang::get('plugin.attachments.upload_err_ini_size'), 1, 1);
                         break;
                     }
                 case UPLOAD_ERR_FORM_SIZE:
                     {
-                        $this->SetError($this->Lang_Get('plugin.attachments.upload_err_form_size'), 1, 1);
+                        $this->SetError(Lang::get('plugin.attachments.upload_err_form_size'), 1, 1);
                         break;
                     }
                 case UPLOAD_ERR_PARTIAL:
                     {
-                        $this->SetError($this->Lang_Get('plugin.attachments.upload_err_partial'), 1, 1);
+                        $this->SetError(Lang::get('plugin.attachments.upload_err_partial'), 1, 1);
                         break;
                     }
                 case UPLOAD_ERR_NO_FILE:
                     {
-                        $this->SetError($this->Lang_Get('plugin.attachments.upload_err_no_file'), 1, 1);
+                        $this->SetError(Lang::get('plugin.attachments.upload_err_no_file'), 1, 1);
                         break;
                     }
 
                 case UPLOAD_ERR_NO_TMP_DIR:
                     {
-                        $this->SetError($this->Lang_Get('plugin.attachments.upload_err_no_tmp_dir'), 1, 1);
+                        $this->SetError(Lang::get('plugin.attachments.upload_err_no_tmp_dir'), 1, 1);
                         break;
                     }
 
                 case UPLOAD_ERR_CANT_WRITE:
                     {
-                        $this->SetError($this->Lang_Get('plugin.attachments.upload_err_cant_write'), 1, 1);
+                        $this->SetError(Lang::get('plugin.attachments.upload_err_cant_write'), 1, 1);
                         break;
                     }
 
                 case UPLOAD_ERR_EXTENSION:
                     {
-                        $this->SetError($this->Lang_Get('plugin.attachments.upload_err_extension'), 1, 1);
+                        $this->SetError(Lang::get('plugin.attachments.upload_err_extension'), 1, 1);
                         break;
                     }
                 default:
                     {
-                        $this->SetError($this->Lang_Get('plugin.attachments.upload_err_unknown'), 1, 1);
+                        $this->SetError(Lang::get('plugin.attachments.upload_err_unknown'), 1, 1);
                     }
             }
             return false;
@@ -229,7 +229,7 @@ class PluginAttachments_ActionAttachments extends ActionPlugin
             $aFiles = $this->PluginAttachments_Attachments_GetAttachedFilesByTopicId($iTopicId);
             
             if (is_countable($aFiles) && (count($aFiles) >= $_max_files_per_topic)) {
-                $this->SetError($this->Lang_Get('plugin.attachments.upload_error_topic_if_full'), 1, 1);
+                $this->SetError(Lang::get('plugin.attachments.upload_error_topic_if_full'), 1, 1);
                 return false;
             }
         }
@@ -239,7 +239,7 @@ class PluginAttachments_ActionAttachments extends ActionPlugin
         $_max_unattached_files_per_user = Config::Get('plugin.attachments.max_unattached_files_per_user');
 
         if (is_countable($uFiles) && (count($uFiles) >= $_max_unattached_files_per_user)) {
-            $this->SetError($this->Lang_Get('plugin.attachments.upload_unattached_limit'), 1, 1);
+            $this->SetError(Lang::get('plugin.attachments.upload_unattached_limit'), 1, 1);
             return false;
         }
 
@@ -247,18 +247,18 @@ class PluginAttachments_ActionAttachments extends ActionPlugin
         if (!empty($iFormId)) {
             $aFiles = $this->PluginAttachments_Attachments_GetAttachedFilesByFormId($iFormId);
             if (is_countable($aFiles) && (count($aFiles) >= Config::Get('plugin.attachments.max_files_per_topic'))) {
-                $this->SetError($this->Lang_Get('plugin.attachments.upload_error_topic_if_full'), 1, 1);
+                $this->SetError(Lang::get('plugin.attachments.upload_error_topic_if_full'), 1, 1);
                 return false;
             }
         }
 
         if ($this->oUserCurrent->getRating() < Config::Get('plugin.attachments.min_rating_to_post_files')) {
-            $this->SetError($this->Lang_Get('plugin.attachments.upload_rating_to_low'), 1, 1);
+            $this->SetError(Lang::get('plugin.attachments.upload_rating_to_low'), 1, 1);
             return false;
         }
 
         if ($_FILES['newfile']['size'] > Config::Get('plugin.attachments.max_filesize_limit')) {
-            $this->SetError($this->Lang_Get('plugin.attachments.upload_file_to_big'), 1, 1);
+            $this->SetError(Lang::get('plugin.attachments.upload_file_to_big'), 1, 1);
             return false;
         }
 
@@ -306,7 +306,7 @@ class PluginAttachments_ActionAttachments extends ActionPlugin
             header('Content-Disposition: attachment; filename="' . $sFilename . '"');
             print file_get_contents($sFullPath);
         } else {
-            print $this->Lang_Get('plugin.attachments.upload_universal_answer');
+            print Lang::get('plugin.attachments.upload_universal_answer');
         }
         
         $this->SetTemplateAction('null');
@@ -318,7 +318,7 @@ class PluginAttachments_ActionAttachments extends ActionPlugin
     protected function EventDelete()
     {
         $this->Viewer_SetResponseAjax('json');
-        if (!$this->CheckParams('delete')) die($this->Lang_Get('plugin.attachments.upload_universal_answer'));
+        if (!$this->CheckParams('delete')) die(Lang::get('plugin.attachments.upload_universal_answer'));
 
         $iFileId = $this->getParam(0);
         $this->PluginAttachments_Attachments_DeleteFileById($iFileId);

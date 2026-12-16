@@ -1,14 +1,14 @@
 {extends file='index.tpl'}
 
 {block name="content"}
-    <h3>{$oLang->_adm_settings_title}</h3>
+    <h3>{lang key='adm_settings_title'}</h3>
     <ul class="nav nav-tabs">
         <li {if $sMenuNavItemSelect=='base'}class="active"{/if}><a
-                    href="{router page='admin'}site/settings/base/">{$oLang->adm_settings_base}</a></li>
+                    href="{router page='admin'}site/settings/base/">{lang key='adm_settings_base'}</a></li>
         <li {if $sMenuNavItemSelect=='sys'}class="active"{/if}><a
-                    href="{router page='admin'}site/settings/sys/">{$oLang->adm_settings_sys}</a></li>
+                    href="{router page='admin'}site/settings/sys/">{lang key='adm_settings_sys'}</a></li>
         <li {if $sMenuNavItemSelect=='acl'}class="active"{/if}><a
-                    href="{router page='admin'}site/settings/acl/">{$oLang->adm_settings_acl}</a></li>
+                    href="{router page='admin'}site/settings/acl/">{lang key='adm_settings_acl'}</a></li>
     </ul>
     <form action="" method="POST">
 
@@ -17,28 +17,28 @@
             <p class="offset1">
             {if $aItem.type=='section'}
                 {assign var="sTitle" value="$sConfigKey"}
-                <h4 class="form-actions">{$oLang->Get("`$sTitle`")}</h4>
+                <h4 class="form-actions">{lang key=$sTitle}</h4>
             {else}
                 {if $aItem.type=='checkbox'}
-                    <label class="checkbox {if ($aItem.value)}checked{/if}">{$oLang->Get("$sConfigKey")}:
+                    <label class="checkbox {if ($aItem.value)}checked{/if}">{lang key=$sConfigKey}:
                         <input type="{$aItem.type}" id="{$sConfigKey}" name="{$sConfigKey}" value="1"
                                class="{$aItem.class}"
                                {if ($aItem.value)}checked{/if} />
                     </label>
                 {elseif $aItem.type=='select'}
-                    <label for="{$sConfigKey}">{$oLang->Get("$sConfigKey")}:</label>
+                    <label for="{$sConfigKey}">{lang key=$sConfigKey}:</label>
                     <select id="{$sConfigKey}" name="{$sConfigKey}" class="{$aItem.class}">
                         {foreach from=$aItem.options item=sOption}
                             <option value="{$sOption}" {if $sOption==$aItem.value}selected{/if}>{$sOption}</option>
                         {/foreach}
                     </select>
                 {else}
-                    <label for="{$sConfigKey}">{$oLang->Get("$sConfigKey")}:</label>
+                    <label for="{$sConfigKey}">{lang key=$sConfigKey}:</label>
                     <input type="{$aItem.type}" id="{$sConfigKey}" name="{$sConfigKey}" value="{$aItem.value}"
                            class="{$aItem.class}"/>
                     <br/>
                 {/if}
-                <!-- span class="form_note">{$oLang->Get("adm_set_`$sConfigKey`_notice")}</span -->
+                <!-- span class="form_note">adm_set_{$sConfigKey}_notice</span -->
             {/if}
             </p>
         {/foreach}
@@ -47,7 +47,7 @@
             <div class="navbar fix-on-bottom">
                 <div class="navbar-inner">
                     <div class="container">
-                        <input type="submit" name="submit_data_save" value="{$oLang->_adm_save}"
+                        <input type="submit" name="submit_data_save" value="{lang key='adm_save'}"
                                class="btn btn-primary pull-right"/>
                     </div>
                 </div>

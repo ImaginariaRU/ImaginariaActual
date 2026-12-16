@@ -116,9 +116,6 @@ class PluginAceadminpanel_HookAdmin extends Hook
     {
         $this->_checkPluginActivation();
 
-        $oLang = $this->Lang_Dictionary();
-
-        $this->Viewer_Assign('oLang', $oLang);
         $this->Viewer_Assign('MSIE6', ACE::MSIE6());
         $this->Viewer_Assign('WEB_ADMIN_SKIN', ACE::MSIE6());
 
@@ -136,7 +133,7 @@ class PluginAceadminpanel_HookAdmin extends Hook
                 $aIp = ACE::GetAllUserIp();
                 foreach ($aIp as $sIp) {
                     if ($this->PluginAceadminpanel_Admin_IsBanIp($sIp)) {
-                        $this->Message_AddErrorSingle($this->Lang_Get('adm_banned2_text'), $this->Lang_Get('adm_denied_title'));
+                        $this->Message_AddErrorSingle(Lang::get('adm_banned2_text'), Lang::get('adm_denied_title'));
                         return $this->_userBanned(null);
                     }
                 }
@@ -187,11 +184,11 @@ class PluginAceadminpanel_HookAdmin extends Hook
     {
         if ($oUser AND $oUser->isBanned()) {
             if ($oUser->IsBannedUnlim()) {
-                $sText = $this->Lang_Get('adm_banned2_text');
+                $sText = Lang::get('adm_banned2_text');
             } else {
-                $sText = $this->Lang_Get('adm_banned1_text', array('date' => $oUser->GetBanLine()));
+                $sText = Lang::get('adm_banned1_text', array('date' => $oUser->GetBanLine()));
             }
-            $this->Message_AddErrorSingle($sText, $this->Lang_Get('adm_denied_title'));
+            $this->Message_AddErrorSingle($sText, Lang::get('adm_denied_title'));
             $oUser->setKey(uniqid(time(), true));
             $this->User_Update($oUser);
 

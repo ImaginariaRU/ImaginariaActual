@@ -195,11 +195,11 @@ class ActionRss extends Action
         
         $sText = $oTopic->getTextShort();
         if ($oTopic->getTextShort() != $oTopic->getText()) {
-            $sText .= "<br><a href=\"{$oTopic->getUrl()}#cut\" title=\"{$this->Lang_Get('topic_read_more')}\">";
+            $sText .= "<br><a href=\"{$oTopic->getUrl()}#cut\" title=\"{Lang::get('topic_read_more')}\">";
             if ($oTopic->getCutText()) {
                 $sText .= htmlspecialchars($oTopic->getCutText());
             } else {
-                $sText .= $this->Lang_Get('topic_read_more');
+                $sText .= Lang::get('topic_read_more');
             }
             $sText .= "</a>";
         }

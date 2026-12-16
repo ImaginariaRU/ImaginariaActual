@@ -53,7 +53,7 @@ class PluginAttachments_ModuleAttachments extends Module
         if (!is_dir(Config::Get('path.root.server') . $sDestDir)) {
             mkdir(Config::Get('path.root.server') . $sDestDir, 0777, true);
             if (!is_dir(Config::Get('path.root.server') . $sDestDir)) {
-                $this->SetError($this->Lang_Get('plugin.attachments.upload_error_creating_subfolder'));
+                $this->SetError(Lang::get('plugin.attachments.upload_error_creating_subfolder'));
                 return false;
             }
         }
@@ -64,7 +64,7 @@ class PluginAttachments_ModuleAttachments extends Module
         $this->SetDebug('p: ' . $sDestFullPath);
 
         if (!move_uploaded_file($sPath, Config::Get('path.root.server') . $sDestFullPath)) {
-            $this->SetError($this->Lang_Get('plugin.attachments.upload_error_moving_to_subfolder'));
+            $this->SetError(Lang::get('plugin.attachments.upload_error_moving_to_subfolder'));
             return false;
         }
 

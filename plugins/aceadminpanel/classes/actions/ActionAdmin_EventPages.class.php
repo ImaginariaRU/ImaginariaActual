@@ -71,9 +71,9 @@ class PluginAceadminpanel_ActionAdmin_EventPages extends PluginAceadminpanel_Inh
                 if (($sAdminAction == 'activate') OR ($sAdminAction == 'deactivate')) {
                     $oPage->setActive(($sAdminAction == 'activate') ? 1 : 0);
                     if ($this->PluginPage_Page_UpdatePage($oPage)) {
-                        $this->Message_AddNotice($this->Lang_Get('adm_action_ok'), $this->Lang_Get('attention'), true);
+                        $this->Message_AddNotice(Lang::get('adm_action_ok'), Lang::get('attention'), true);
                     } else {
-                        $this->Message_AddError($this->Lang_Get('adm_action_err'), $this->Lang_Get('error'), true);
+                        $this->Message_AddError(Lang::get('adm_action_err'), Lang::get('error'), true);
                     }
                 }
             }
@@ -120,10 +120,10 @@ class PluginAceadminpanel_ActionAdmin_EventPages extends PluginAceadminpanel_Inh
 
         // * Добавляем страницу
         if ($this->PluginPage_Page_AddPage($oPage)) {
-            $this->_messageNotice($this->Lang_Get('page_create_submit_save_ok'), 'page:add');
+            $this->_messageNotice(Lang::get('page_create_submit_save_ok'), 'page:add');
             $this->SetParam(0, null);
         } else {
-            $this->_messageError($this->Lang_Get('system_error'), 'page:add');
+            $this->_messageError(Lang::get('system_error'), 'page:add');
         }
     }
 
@@ -140,38 +140,38 @@ class PluginAceadminpanel_ActionAdmin_EventPages extends PluginAceadminpanel_Inh
 
         // * Проверяем есть ли заголовок страницы
         if (!func_check(getRequest('page_title'), 'text', 2, 200)) {
-            $this->_messageError($this->Lang_Get('page_create_title_error'), $this->Lang_Get('error'));
+            $this->_messageError(Lang::get('page_create_title_error'), Lang::get('error'));
             $bOk = false;
         }
         //  * Проверяем есть ли заголовок страницы, с заменой всех пробельных символов на "_"
         $pageUrl = preg_replace("/\s+/", '_', getRequestStr('page_url'));
         $_REQUEST['page_url'] = $pageUrl;
         if (!func_check(getRequest('page_url'), 'login', 1, 50)) {
-            $this->_messageError($this->Lang_Get('page_create_url_error'), $this->Lang_Get('error'));
+            $this->_messageError(Lang::get('page_create_url_error'), Lang::get('error'));
             $bOk = false;
         }
 
         // * Проверяем на плохие/зарезервированные УРЛы
         if (in_array(getRequest('page_url'), $this->aConfig['reserverd_urls'])) {
-            $this->_messageError($this->Lang_Get('page_create_url_error_bad') . ' ' . join(',', $this->aConfig['reserverd_urls']), $this->Lang_Get('error'));
+            $this->_messageError(Lang::get('page_create_url_error_bad') . ' ' . join(',', $this->aConfig['reserverd_urls']), Lang::get('error'));
             $bOk = false;
         }
 
         // * Проверяем есть ли содержимое страницы
         if (!func_check(getRequest('page_text'), 'text', 1, 50000)) {
-            $this->_messageError($this->Lang_Get('page_create_text_error'), $this->Lang_Get('error'));
+            $this->_messageError(Lang::get('page_create_text_error'), Lang::get('error'));
             $bOk = false;
         }
 
         // * Проверяем страницу в которую хотим вложить
         if (getRequest('page_pid') != 0 and !($oPageParent = $this->PluginPage_Page_GetPageById(getRequest('page_pid')))) {
-            $this->_messageError($this->Lang_Get('page_create_parent_page_error'), $this->Lang_Get('error'));
+            $this->_messageError(Lang::get('page_create_parent_page_error'), Lang::get('error'));
             $bOk = false;
         }
 
         // * Проверяем сортировку
         if (getRequest('page_sort') and !is_numeric(getRequest('page_sort'))) {
-            $this->Message_AddError($this->Lang_Get('page_create_sort_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('page_create_sort_error'), Lang::get('error'));
             $bOk = false;
         }
 
@@ -209,7 +209,7 @@ class PluginAceadminpanel_ActionAdmin_EventPages extends PluginAceadminpanel_Inh
             }
             $this->Viewer_Assign('oPageEdit', $oPageEdit);
         } else {
-            $this->_messageError($this->Lang_Get('page_edit_notfound'), 'page:edit');
+            $this->_messageError(Lang::get('page_edit_notfound'), 'page:edit');
             $this->SetParam(0, null);
         }
     }
@@ -228,7 +228,7 @@ class PluginAceadminpanel_ActionAdmin_EventPages extends PluginAceadminpanel_Inh
         }
 
         if ($oPageEdit->getId() == getRequest('page_pid')) {
-            $this->_messageError($this->Lang_Get('system_error'), 'page:edit');
+            $this->_messageError(Lang::get('system_error'), 'page:edit');
             return;
         }
 
@@ -256,11 +256,11 @@ class PluginAceadminpanel_ActionAdmin_EventPages extends PluginAceadminpanel_Inh
         // * Обновляем страницу
         if ($this->PluginPage_Page_UpdatePage($oPageEdit)) {
             $this->PluginPage_Page_RebuildUrlFull($oPageEdit);
-            $this->_messageNotice($this->Lang_Get('page_edit_submit_save_ok'), 'page:edit');
+            $this->_messageNotice(Lang::get('page_edit_submit_save_ok'), 'page:edit');
             $this->SetParam(0, null);
             $this->SetParam(1, null);
         } else {
-            $this->_messageError($this->Lang_Get('system_error'), 'page:edit');
+            $this->_messageError(Lang::get('system_error'), 'page:edit');
         }
     }
 
@@ -273,10 +273,10 @@ class PluginAceadminpanel_ActionAdmin_EventPages extends PluginAceadminpanel_Inh
     {
         $nPageId = $this->_getRequestCheck('page_id');
         if ($this->PluginPage_Page_DeletePageById($nPageId)) {
-            $this->_messageNotice($this->Lang_Get('page_admin_action_delete_ok'), 'page:delete', true);
+            $this->_messageNotice(Lang::get('page_admin_action_delete_ok'), 'page:delete', true);
             return true;
         } else {
-            $this->_messageError($this->Lang_Get('page_admin_action_delete_error'), 'page:delete', true);
+            $this->_messageError(Lang::get('page_admin_action_delete_error'), 'page:delete', true);
             return false;
         }
     }
@@ -315,9 +315,9 @@ class PluginAceadminpanel_ActionAdmin_EventPages extends PluginAceadminpanel_Inh
     {
         if ($this->_getRequestCheck('submit_options_save')) {
             if ($this->EventInfoParamsSubmit()) {
-                $this->_messageNotice($this->Lang_Get('adm_saved_ok'), 'page:options');
+                $this->_messageNotice(Lang::get('adm_saved_ok'), 'page:options');
             } else {
-                $this->_messageError($this->Lang_Get('adm_saved_err'), 'page:options');
+                $this->_messageError(Lang::get('adm_saved_err'), 'page:options');
             }
         }
         $this->Viewer_Assign('sParamPageUrlReserved', implode(',', $this->aConfig['reserverd_urls']));

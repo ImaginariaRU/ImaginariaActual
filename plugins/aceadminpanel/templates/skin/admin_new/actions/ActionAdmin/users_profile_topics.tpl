@@ -15,11 +15,11 @@
     {foreach from=$aTopics item=oTopic}
         <tr>
             <td align="right">
-                <a href="{router page='topic'}edit/{$oTopic->getId()}/" title="{$oLang->adm_topic_edit}">
+                <a href="{router page='topic'}edit/{$oTopic->getId()}/" title="{lang key='adm_topic_edit'}">
                     <i class="icon-pencil"></i></a>
                 &nbsp;
-                <a href="#" title="{$oLang->adm_topic_delete}"
-                   onclick="AdminTopicDelete('{$oLang->adm_topic_del_confirm}','{$oTopic->getTitle()}',{$oTopic->getId()}); return false;">
+                <a href="#" title="{lang key='adm_topic_delete'}"
+                   onclick="AdminTopicDelete('{lang key='adm_topic_del_confirm'}','{$oTopic->getTitle()}',{$oTopic->getId()}); return false;">
                     <i class="icon-remove"></i></a>
             </td>
             <td class="number">

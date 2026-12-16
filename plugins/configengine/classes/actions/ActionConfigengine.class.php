@@ -25,7 +25,7 @@ class PluginConfigengine_ActionConfigengine extends ActionPlugin
         }
         $this->SetDefaultEvent('index');
         $this->PreparePaging();
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('plugin.configengine.Title'));
+        $this->Viewer_AddHtmlTitle(Lang::get('plugin.configengine.Title'));
     }
 
     // ---
@@ -99,12 +99,12 @@ class PluginConfigengine_ActionConfigengine extends ActionPlugin
             ($aData = @unserialize($sFileData)) === false or
             ($sThisPluginNameOnly and $aData ['pluginname'] != $sThisPluginNameOnly)
         ) {
-            $this->Message_AddErrorSingle($this->Lang_Get('plugin.configengine.Wrong_File'), $this->Lang_Get('error'), true);
+            $this->Message_AddErrorSingle(Lang::get('plugin.configengine.Wrong_File'), Lang::get('error'), true);
         } else {
             // lets save settings
             $this->PluginConfigengine_Config_SaveConfig($aData ['pluginname'], $aData ['autoload'], $aData ['serialized']);
             $this->Message_AddNoticeSingle(
-                $this->Lang_Get(
+                Lang::get(
                     'plugin.configengine.Import_Was_Successful',
                     array('pluginname' => $aData ['pluginname'])
                 ),

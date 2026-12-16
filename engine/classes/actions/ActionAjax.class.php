@@ -100,11 +100,11 @@ class ActionAjax extends Action
          * Если блог существует и он не персональный
          */
         if (!is_string(getRequest('iBlogId'))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'));
             return;
         }
         if (!($oBlog = $this->Blog_GetBlogById(getRequest('iBlogId'))) or $oBlog->getType() == 'personal') {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'));
             return;
         }
         /**
@@ -141,7 +141,7 @@ class ActionAjax extends Action
          * Находим страну
          */
         if (!($oCountry = $this->Geo_GetGeoObject('country', $iCountryId))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'));
             return;
         }
         /**
@@ -175,7 +175,7 @@ class ActionAjax extends Action
          * Находим регион
          */
         if (!($oRegion = $this->Geo_GetGeoObject('region', $iRegionId))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'));
             return;
         }
         /**
@@ -205,42 +205,42 @@ class ActionAjax extends Action
          * Пользователь авторизован?
          */
         if (!$this->oUserCurrent) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
          * Комментарий существует?
          */
         if (!($oComment = $this->Comment_GetCommentById(getRequestStr('idComment', null, 'post')))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('comment_vote_error_noexists'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('comment_vote_error_noexists'), Lang::get('error'));
             return;
         }
         /**
          * Голосует автор комментария?
          */
         if ($oComment->getUserId() == $this->oUserCurrent->getId()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('comment_vote_error_self'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('comment_vote_error_self'), Lang::get('attention'));
             return;
         }
         /**
          * Пользователь уже голосовал?
          */
         if ($oTopicCommentVote = $this->Vote_GetVote($oComment->getId(), 'comment', $this->oUserCurrent->getId())) {
-            $this->Message_AddErrorSingle($this->Lang_Get('comment_vote_error_already'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('comment_vote_error_already'), Lang::get('attention'));
             return;
         }
         /**
          * Время голосования истекло?
          */
         if (strtotime($oComment->getDate()) <= time() - Config::Get('acl.vote.comment.limit_time')) {
-            $this->Message_AddErrorSingle($this->Lang_Get('comment_vote_error_time'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('comment_vote_error_time'), Lang::get('attention'));
             return;
         }
         /**
          * Пользователь имеет право голоса?
          */
         if (!$this->ACL_CanVoteComment($this->oUserCurrent, $oComment)) {
-            $this->Message_AddErrorSingle($this->Lang_Get('comment_vote_error_acl'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('comment_vote_error_acl'), Lang::get('attention'));
             return;
         }
         /**
@@ -248,7 +248,7 @@ class ActionAjax extends Action
          */
         $iValue = getRequestStr('value', null, 'post');
         if (!in_array($iValue, array('1', '-1'))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('comment_vote_error_value'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('comment_vote_error_value'), Lang::get('attention'));
             return;
         }
         /**
@@ -265,14 +265,14 @@ class ActionAjax extends Action
 
         $oComment->setCountVote($oComment->getCountVote() + 1);
         if ($this->Vote_AddVote($oTopicCommentVote) and $this->Comment_UpdateComment($oComment)) {
-            $this->Message_AddNoticeSingle($this->Lang_Get('comment_vote_ok'), $this->Lang_Get('attention'));
+            $this->Message_AddNoticeSingle(Lang::get('comment_vote_ok'), Lang::get('attention'));
             $this->Viewer_AssignAjax('iRating', $oComment->getRating());
             /**
              * Добавляем событие в ленту
              */
             $this->Stream_write($oTopicCommentVote->getVoterId(), 'vote_comment', $oComment->getId());
         } else {
-            $this->Message_AddErrorSingle($this->Lang_Get('comment_vote_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('comment_vote_error'), Lang::get('error'));
             return;
         }
     }
@@ -287,35 +287,35 @@ class ActionAjax extends Action
          * Пользователь авторизован?
          */
         if (!$this->oUserCurrent) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
          * Топик существует?
          */
         if (!($oTopic = $this->Topic_GetTopicById(getRequestStr('idTopic', null, 'post')))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
          * Голосует автор топика?
          */
         if ($oTopic->getUserId() == $this->oUserCurrent->getId()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('topic_vote_error_self'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('topic_vote_error_self'), Lang::get('attention'));
             return;
         }
         /**
          * Пользователь уже голосовал?
          */
         if ($oTopicVote = $this->Vote_GetVote($oTopic->getId(), 'topic', $this->oUserCurrent->getId())) {
-            $this->Message_AddErrorSingle($this->Lang_Get('topic_vote_error_already'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('topic_vote_error_already'), Lang::get('attention'));
             return;
         }
         /**
          * Время голосования истекло?
          */
         if (strtotime($oTopic->getDateAdd()) <= time() - Config::Get('acl.vote.topic.limit_time')) {
-            $this->Message_AddErrorSingle($this->Lang_Get('topic_vote_error_time'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('topic_vote_error_time'), Lang::get('attention'));
             return;
         }
         /**
@@ -323,14 +323,14 @@ class ActionAjax extends Action
          */
         $iValue = getRequestStr('value', null, 'post');
         if (!in_array($iValue, array('1', '-1', '0'))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('attention'));
             return;
         }
         /**
          * Права на голосование
          */
         if (!$this->ACL_CanVoteTopic($this->oUserCurrent, $oTopic) and $iValue) {
-            $this->Message_AddErrorSingle($this->Lang_Get('topic_vote_error_acl'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('topic_vote_error_acl'), Lang::get('attention'));
             return;
         }
         /**
@@ -357,9 +357,9 @@ class ActionAjax extends Action
         }
         if ($this->Vote_AddVote($oTopicVote) and $this->Topic_UpdateTopic($oTopic)) {
             if ($iValue) {
-                $this->Message_AddNoticeSingle($this->Lang_Get('topic_vote_ok'), $this->Lang_Get('attention'));
+                $this->Message_AddNoticeSingle(Lang::get('topic_vote_ok'), Lang::get('attention'));
             } else {
-                $this->Message_AddNoticeSingle($this->Lang_Get('topic_vote_ok_abstain'), $this->Lang_Get('attention'));
+                $this->Message_AddNoticeSingle(Lang::get('topic_vote_ok_abstain'), Lang::get('attention'));
             }
             $this->Viewer_AssignAjax('iRating', $oTopic->getRating());
             /**
@@ -367,7 +367,7 @@ class ActionAjax extends Action
              */
             $this->Stream_write($oTopicVote->getVoterId(), 'vote_topic', $oTopic->getId());
         } else {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
     }
@@ -382,28 +382,28 @@ class ActionAjax extends Action
          * Пользователь авторизован?
          */
         if (!$this->oUserCurrent) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
          * Блог существует?
          */
         if (!($oBlog = $this->Blog_GetBlogById(getRequestStr('idBlog', null, 'post')))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
          * Голосует за свой блог?
          */
         if ($oBlog->getOwnerId() == $this->oUserCurrent->getId()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('blog_vote_error_self'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('blog_vote_error_self'), Lang::get('attention'));
             return;
         }
         /**
          * Уже голосовал?
          */
         if ($oBlogVote = $this->Vote_GetVote($oBlog->getId(), 'blog', $this->oUserCurrent->getId())) {
-            $this->Message_AddErrorSingle($this->Lang_Get('blog_vote_error_already'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('blog_vote_error_already'), Lang::get('attention'));
             return;
         }
         /**
@@ -425,28 +425,28 @@ class ActionAjax extends Action
                     if ($this->Vote_AddVote($oBlogVote) and $this->Blog_UpdateBlog($oBlog)) {
                         $this->Viewer_AssignAjax('iCountVote', $oBlog->getCountVote());
                         $this->Viewer_AssignAjax('iRating', $oBlog->getRating());
-                        $this->Message_AddNoticeSingle($this->Lang_Get('blog_vote_ok'), $this->Lang_Get('attention'));
+                        $this->Message_AddNoticeSingle(Lang::get('blog_vote_ok'), Lang::get('attention'));
                         /**
                          * Добавляем событие в ленту
                          */
                         $this->Stream_write($oBlogVote->getVoterId(), 'vote_blog', $oBlog->getId());
                     } else {
-                        $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('attention'));
+                        $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('attention'));
                         return;
                     }
                 } else {
-                    $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('attention'));
+                    $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('attention'));
                     return;
                 }
                 break;
             case ModuleACL::CAN_VOTE_BLOG_ERROR_CLOSE:
-                $this->Message_AddErrorSingle($this->Lang_Get('blog_vote_error_close'), $this->Lang_Get('attention'));
+                $this->Message_AddErrorSingle(Lang::get('blog_vote_error_close'), Lang::get('attention'));
                 return;
                 break;
 
             default:
             case ModuleACL::CAN_VOTE_BLOG_FALSE:
-                $this->Message_AddErrorSingle($this->Lang_Get('blog_vote_error_acl'), $this->Lang_Get('attention'));
+                $this->Message_AddErrorSingle(Lang::get('blog_vote_error_acl'), Lang::get('attention'));
                 return;
                 break;
         }
@@ -462,35 +462,35 @@ class ActionAjax extends Action
          * Пользователь авторизован?
          */
         if (!$this->oUserCurrent) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
          * Пользователь существует?
          */
         if (!($oUser = $this->User_GetUserById(getRequestStr('idUser', null, 'post')))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
          * Голосует за себя?
          */
         if ($oUser->getId() == $this->oUserCurrent->getId()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('user_vote_error_self'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('user_vote_error_self'), Lang::get('attention'));
             return;
         }
         /**
          * Уже голосовал?
          */
         if ($oUserVote = $this->Vote_GetVote($oUser->getId(), 'user', $this->oUserCurrent->getId())) {
-            $this->Message_AddErrorSingle($this->Lang_Get('user_vote_error_already'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('user_vote_error_already'), Lang::get('attention'));
             return;
         }
         /**
          * Имеет право на голосование?
          */
         if (!$this->ACL_CanVoteUser($this->oUserCurrent, $oUser)) {
-            $this->Message_AddErrorSingle($this->Lang_Get('user_vote_error_acl'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('user_vote_error_acl'), Lang::get('attention'));
             return;
         }
         /**
@@ -498,7 +498,7 @@ class ActionAjax extends Action
          */
         $iValue = getRequestStr('value', null, 'post');
         if (!in_array($iValue, array('1', '-1'))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('attention'));
             return;
         }
         /**
@@ -515,7 +515,7 @@ class ActionAjax extends Action
         //$oUser->setRating($oUser->getRating()+$iValue);
         $oUser->setCountVote($oUser->getCountVote() + 1);
         if ($this->Vote_AddVote($oUserVote) and $this->User_Update($oUser)) {
-            $this->Message_AddNoticeSingle($this->Lang_Get('user_vote_ok'), $this->Lang_Get('attention'));
+            $this->Message_AddNoticeSingle(Lang::get('user_vote_ok'), Lang::get('attention'));
             $this->Viewer_AssignAjax('iRating', $oUser->getRating());
             $this->Viewer_AssignAjax('iSkill', $oUser->getSkill());
             $this->Viewer_AssignAjax('iCountVote', $oUser->getCountVote());
@@ -526,7 +526,7 @@ class ActionAjax extends Action
             //@todo: IMKA 2.0 - проверять настройку в конфиге
             $this->Stream_write($oUserVote->getVoterId(), 'vote_user', $oUser->getId());
         } else {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
     }
@@ -541,7 +541,7 @@ class ActionAjax extends Action
          * Пользователь авторизован?
          */
         if (!$this->oUserCurrent) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
@@ -553,21 +553,21 @@ class ActionAjax extends Action
          * Топик существует?
          */
         if (!($oTopic = $this->Topic_GetTopicById($idTopic))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
          * Тип топика - опрос?
          */
         if ($oTopic->getType() != 'question') {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
          * Уже голосовал?
          */
         if ($oTopicQuestionVote = $this->Topic_GetTopicQuestionVote($oTopic->getId(), $this->oUserCurrent->getId())) {
-            $this->Message_AddErrorSingle($this->Lang_Get('topic_question_vote_already'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('topic_question_vote_already'), Lang::get('error'));
             return;
         }
         /**
@@ -575,7 +575,7 @@ class ActionAjax extends Action
          */
         $aAnswer = $oTopic->getQuestionAnswers();
         if (!isset($aAnswer[$idAnswer]) and $idAnswer != -1) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
 
@@ -594,12 +594,12 @@ class ActionAjax extends Action
         $oTopicQuestionVote->setAnswer($idAnswer);
 
         if ($this->Topic_AddTopicQuestionVote($oTopicQuestionVote) and $this->Topic_updateTopic($oTopic)) {
-            $this->Message_AddNoticeSingle($this->Lang_Get('topic_question_vote_ok'), $this->Lang_Get('attention'));
+            $this->Message_AddNoticeSingle(Lang::get('topic_question_vote_ok'), Lang::get('attention'));
             $oViewer = $this->Viewer_GetLocalViewer();
             $oViewer->Assign('oTopic', $oTopic);
             $this->Viewer_AssignAjax('sText', $oViewer->Fetch("question_result.tpl"));
         } else {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
     }
@@ -614,7 +614,7 @@ class ActionAjax extends Action
          * Пользователь авторизован?
          */
         if (!$this->oUserCurrent) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
@@ -649,7 +649,7 @@ class ActionAjax extends Action
             $this->Favourite_UpdateFavourite($oFavourite);
             return;
         }
-        $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+        $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
     }
 
     /**
@@ -662,7 +662,7 @@ class ActionAjax extends Action
          * Пользователь авторизован?
          */
         if (!$this->oUserCurrent) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
@@ -670,21 +670,21 @@ class ActionAjax extends Action
          */
         $iType = getRequestStr('type', null, 'post');
         if (!in_array($iType, array('1', '0'))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
          * Топик существует?
          */
         if (!($oTopic = $this->Topic_GetTopicById(getRequestStr('idTopic', null, 'post')))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
          * Пропускаем топик из черновиков
          */
         if (!$oTopic->getPublish()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('error_favorite_topic_is_draft'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('error_favorite_topic_is_draft'), Lang::get('error'));
             return;
         }
         /**
@@ -702,30 +702,30 @@ class ActionAjax extends Action
             );
             $oTopic->setCountFavourite($oTopic->getCountFavourite() + 1);
             if ($this->Topic_AddFavouriteTopic($oFavouriteTopicNew) and $this->Topic_UpdateTopic($oTopic)) {
-                $this->Message_AddNoticeSingle($this->Lang_Get('topic_favourite_add_ok'), $this->Lang_Get('attention'));
+                $this->Message_AddNoticeSingle(Lang::get('topic_favourite_add_ok'), Lang::get('attention'));
                 $this->Viewer_AssignAjax('bState', true);
                 $this->Viewer_AssignAjax('iCount', $oTopic->getCountFavourite());
             } else {
-                $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+                $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
             }
         }
         if (!$oFavouriteTopic and !$iType) {
-            $this->Message_AddErrorSingle($this->Lang_Get('topic_favourite_add_no'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('topic_favourite_add_no'), Lang::get('error'));
             return;
         }
         if ($oFavouriteTopic and $iType) {
-            $this->Message_AddErrorSingle($this->Lang_Get('topic_favourite_add_already'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('topic_favourite_add_already'), Lang::get('error'));
             return;
         }
         if ($oFavouriteTopic and !$iType) {
             $oTopic->setCountFavourite($oTopic->getCountFavourite() - 1);
             if ($this->Topic_DeleteFavouriteTopic($oFavouriteTopic) and $this->Topic_UpdateTopic($oTopic)) {
-                $this->Message_AddNoticeSingle($this->Lang_Get('topic_favourite_del_ok'), $this->Lang_Get('attention'));
+                $this->Message_AddNoticeSingle(Lang::get('topic_favourite_del_ok'), Lang::get('attention'));
                 $this->Viewer_AssignAjax('bState', false);
                 $this->Viewer_AssignAjax('iCount', $oTopic->getCountFavourite());
             } else {
-                $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+                $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
             }
         }
@@ -741,7 +741,7 @@ class ActionAjax extends Action
          * Пользователь авторизован?
          */
         if (!$this->oUserCurrent) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
@@ -749,14 +749,14 @@ class ActionAjax extends Action
          */
         $iType = getRequestStr('type', null, 'post');
         if (!in_array($iType, array('1', '0'))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
          * Комментарий существует?
          */
         if (!($oComment = $this->Comment_GetCommentById(getRequestStr('idComment', null, 'post')))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
@@ -774,30 +774,30 @@ class ActionAjax extends Action
             );
             $oComment->setCountFavourite($oComment->getCountFavourite() + 1);
             if ($this->Comment_AddFavouriteComment($oFavouriteCommentNew) and $this->Comment_UpdateComment($oComment)) {
-                $this->Message_AddNoticeSingle($this->Lang_Get('comment_favourite_add_ok'), $this->Lang_Get('attention'));
+                $this->Message_AddNoticeSingle(Lang::get('comment_favourite_add_ok'), Lang::get('attention'));
                 $this->Viewer_AssignAjax('bState', true);
                 $this->Viewer_AssignAjax('iCount', $oComment->getCountFavourite());
             } else {
-                $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+                $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
             }
         }
         if (!$oFavouriteComment and !$iType) {
-            $this->Message_AddErrorSingle($this->Lang_Get('comment_favourite_add_no'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('comment_favourite_add_no'), Lang::get('error'));
             return;
         }
         if ($oFavouriteComment and $iType) {
-            $this->Message_AddErrorSingle($this->Lang_Get('comment_favourite_add_already'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('comment_favourite_add_already'), Lang::get('error'));
             return;
         }
         if ($oFavouriteComment and !$iType) {
             $oComment->setCountFavourite($oComment->getCountFavourite() - 1);
             if ($this->Comment_DeleteFavouriteComment($oFavouriteComment) and $this->Comment_UpdateComment($oComment)) {
-                $this->Message_AddNoticeSingle($this->Lang_Get('comment_favourite_del_ok'), $this->Lang_Get('attention'));
+                $this->Message_AddNoticeSingle(Lang::get('comment_favourite_del_ok'), Lang::get('attention'));
                 $this->Viewer_AssignAjax('bState', false);
                 $this->Viewer_AssignAjax('iCount', $oComment->getCountFavourite());
             } else {
-                $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+                $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
             }
         }
@@ -813,7 +813,7 @@ class ActionAjax extends Action
          * Пользователь авторизован?
          */
         if (!$this->oUserCurrent) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
@@ -821,14 +821,14 @@ class ActionAjax extends Action
          */
         $iType = getRequestStr('type', null, 'post');
         if (!in_array($iType, array('1', '0'))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
          *    Сообщение существует?
          */
         if (!($oTalk = $this->Talk_GetTalkById(getRequestStr('idTalk', null, 'post')))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
@@ -845,27 +845,27 @@ class ActionAjax extends Action
                 )
             );
             if ($this->Talk_AddFavouriteTalk($oFavouriteTalkNew)) {
-                $this->Message_AddNoticeSingle($this->Lang_Get('talk_favourite_add_ok'), $this->Lang_Get('attention'));
+                $this->Message_AddNoticeSingle(Lang::get('talk_favourite_add_ok'), Lang::get('attention'));
                 $this->Viewer_AssignAjax('bState', true);
             } else {
-                $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+                $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
             }
         }
         if (!$oFavouriteTalk and !$iType) {
-            $this->Message_AddErrorSingle($this->Lang_Get('talk_favourite_add_no'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('talk_favourite_add_no'), Lang::get('error'));
             return;
         }
         if ($oFavouriteTalk and $iType) {
-            $this->Message_AddErrorSingle($this->Lang_Get('talk_favourite_add_already'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('talk_favourite_add_already'), Lang::get('error'));
             return;
         }
         if ($oFavouriteTalk and !$iType) {
             if ($this->Talk_DeleteFavouriteTalk($oFavouriteTalk)) {
-                $this->Message_AddNoticeSingle($this->Lang_Get('talk_favourite_del_ok'), $this->Lang_Get('attention'));
+                $this->Message_AddNoticeSingle(Lang::get('talk_favourite_del_ok'), Lang::get('attention'));
                 $this->Viewer_AssignAjax('bState', false);
             } else {
-                $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+                $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
             }
         }
@@ -885,7 +885,7 @@ class ActionAjax extends Action
             $sTextResult = $oViewer->Fetch("blocks/block.stream_comment.tpl");
             $this->Viewer_AssignAjax('sText', $sTextResult);
         } else {
-            $this->Message_AddErrorSingle($this->Lang_Get('block_stream_comments_no'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('block_stream_comments_no'), Lang::get('attention'));
             return;
         }
     }
@@ -903,7 +903,7 @@ class ActionAjax extends Action
             $sTextResult = $oViewer->Fetch("blocks/block.stream_topic.tpl");
             $this->Viewer_AssignAjax('sText', $sTextResult);
         } else {
-            $this->Message_AddErrorSingle($this->Lang_Get('block_stream_topics_no'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('block_stream_topics_no'), Lang::get('attention'));
             return;
         }
     }
@@ -925,7 +925,7 @@ class ActionAjax extends Action
             $sTextResult = $oViewer->Fetch("blocks/block.blogs_top.tpl");
             $this->Viewer_AssignAjax('sText', $sTextResult);
         } else {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
     }
@@ -941,7 +941,7 @@ class ActionAjax extends Action
          * Пользователь авторизован?
          */
         if (!$this->oUserCurrent) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
@@ -953,7 +953,7 @@ class ActionAjax extends Action
             $sTextResult = $oViewer->Fetch("blocks/block.blogs_top.tpl");
             $this->Viewer_AssignAjax('sText', $sTextResult);
         } else {
-            $this->Message_AddErrorSingle($this->Lang_Get('block_blogs_self_error'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('block_blogs_self_error'), Lang::get('attention'));
             return;
         }
     }
@@ -969,7 +969,7 @@ class ActionAjax extends Action
          * Пользователь авторизован?
          */
         if (!$this->oUserCurrent) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
@@ -981,7 +981,7 @@ class ActionAjax extends Action
             $sTextResult = $oViewer->Fetch("blocks/block.blogs_top.tpl");
             $this->Viewer_AssignAjax('sText', $sTextResult);
         } else {
-            $this->Message_AddErrorSingle($this->Lang_Get('block_blogs_join_error'), $this->Lang_Get('attention'));
+            $this->Message_AddErrorSingle(Lang::get('block_blogs_join_error'), Lang::get('attention'));
             return;
         }
     }
@@ -1001,14 +1001,14 @@ class ActionAjax extends Action
          * Пользователь авторизован?
          */
         if (!$this->oUserCurrent) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
          * Допустимый тип топика?
          */
         if (!$this->Topic_IsAllowTopicType($sType = getRequestStr('topic_type'))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('topic_create_type_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('topic_create_type_error'), Lang::get('error'));
             return;
         }
         /**
@@ -1092,7 +1092,7 @@ class ActionAjax extends Action
          * Пользователь авторизован?
          */
         if (!$this->oUserCurrent) {
-            $this->Message_AddErrorSingle($this->Lang_Get('need_authorization'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         $sFile = null;
@@ -1101,7 +1101,7 @@ class ActionAjax extends Action
          */
         if (is_uploaded_file($_FILES['img_file']['tmp_name'])) {
             if (!$sFile = $this->Topic_UploadTopicImageFile($_FILES['img_file'], $this->oUserCurrent)) {
-                $this->Message_AddErrorSingle($this->Lang_Get('uploadimg_file_error'), $this->Lang_Get('error'));
+                $this->Message_AddErrorSingle(Lang::get('uploadimg_file_error'), Lang::get('error'));
                 return;
             }
         } elseif (isPost('img_url') && $_REQUEST['img_url'] != '' && $_REQUEST['img_url'] != 'http://') {
@@ -1115,20 +1115,20 @@ class ActionAjax extends Action
                     break;
 
                 case ($sFile == ModuleImage::UPLOAD_IMAGE_ERROR_READ):
-                    $this->Message_AddErrorSingle($this->Lang_Get('uploadimg_url_error_read'), $this->Lang_Get('error'));
+                    $this->Message_AddErrorSingle(Lang::get('uploadimg_url_error_read'), Lang::get('error'));
                     return;
 
                 case ($sFile == ModuleImage::UPLOAD_IMAGE_ERROR_SIZE):
-                    $this->Message_AddErrorSingle($this->Lang_Get('uploadimg_url_error_size'), $this->Lang_Get('error'));
+                    $this->Message_AddErrorSingle(Lang::get('uploadimg_url_error_size'), Lang::get('error'));
                     return;
 
                 case ($sFile == ModuleImage::UPLOAD_IMAGE_ERROR_TYPE):
-                    $this->Message_AddErrorSingle($this->Lang_Get('uploadimg_url_error_type'), $this->Lang_Get('error'));
+                    $this->Message_AddErrorSingle(Lang::get('uploadimg_url_error_type'), Lang::get('error'));
                     return;
 
                 default:
                 case ($sFile == ModuleImage::UPLOAD_IMAGE_ERROR):
-                    $this->Message_AddErrorSingle($this->Lang_Get('uploadimg_url_error'), $this->Lang_Get('error'));
+                    $this->Message_AddErrorSingle(Lang::get('uploadimg_url_error'), Lang::get('error'));
                     return;
             }
         }
@@ -1203,7 +1203,7 @@ class ActionAjax extends Action
          * Есть права на удаление комментария?
          */
         if (!$this->ACL_CanDeleteComment($this->oUserCurrent)) {
-            $this->Message_AddErrorSingle($this->Lang_Get('not_access'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return;
         }
         /**
@@ -1211,7 +1211,7 @@ class ActionAjax extends Action
          */
         $idComment = getRequestStr('idComment', null, 'post');
         if (!($oComment = $this->Comment_GetCommentById($idComment))) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
@@ -1220,7 +1220,7 @@ class ActionAjax extends Action
         $oComment->setDelete(($oComment->getDelete() + 1) % 2);
         $this->Hook_Run('comment_delete_before', array('oComment' => $oComment));
         if (!$this->Comment_UpdateCommentStatus($oComment)) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         $this->Hook_Run('comment_delete_after', array('oComment' => $oComment));
@@ -1228,11 +1228,11 @@ class ActionAjax extends Action
          * Формируем текст ответа
          */
         if ($bState = (bool)$oComment->getDelete()) {
-            $sMsg = $this->Lang_Get('comment_delete_ok');
-            $sTextToggle = $this->Lang_Get('comment_repair');
+            $sMsg = Lang::get('comment_delete_ok');
+            $sTextToggle = Lang::get('comment_repair');
         } else {
-            $sMsg = $this->Lang_Get('comment_repair_ok');
-            $sTextToggle = $this->Lang_Get('comment_delete');
+            $sMsg = Lang::get('comment_repair_ok');
+            $sTextToggle = Lang::get('comment_delete');
         }
         /**
          * Обновление события в ленте активности
@@ -1241,7 +1241,7 @@ class ActionAjax extends Action
         /**
          * Показываем сообщение и передаем переменные в ajax ответ
          */
-        $this->Message_AddNoticeSingle($sMsg, $this->Lang_Get('attention'));
+        $this->Message_AddNoticeSingle($sMsg, Lang::get('attention'));
         $this->Viewer_AssignAjax('bState', $bState);
         $this->Viewer_AssignAjax('sTextToggle', $sTextToggle);
     }

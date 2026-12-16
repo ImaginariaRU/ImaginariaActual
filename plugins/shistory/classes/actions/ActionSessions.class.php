@@ -11,7 +11,7 @@ class PluginSHistory_ActionSessions extends ActionSettings
          * Проверяем авторизован ли юзер
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('not_access'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }
         $this->oUserCurrent = $this->User_GetUserCurrent();

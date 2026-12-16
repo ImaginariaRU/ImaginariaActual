@@ -25,27 +25,13 @@ class ModuleGeo_EntityGeo extends Entity
 {
 
     /**
-     * Возвращает имя гео-объекта в зависимости от языка
+     * Возвращает имя гео-объекта (сайт одноязычный — русский)
      *
      * @return string
      */
     public function getName()
     {
-        $sName = '';
-        $sLangDef = Config::get('lang.default');
-        if ($sLangDef == 'russian') {
-            $sName = $this->getNameRu();
-        } elseif ($sLangDef == 'english') {
-            $sName = $this->getNameEn();
-        }
-
-        $sLang = Config::get('lang.current');
-        if ($sLang == 'russian' and $this->getNameRu()) {
-            $sName = $this->getNameRu();
-        } elseif ($sLang == 'english' and $this->getNameEn()) {
-            $sName = $this->getNameEn();
-        }
-        return $sName;
+        return (string)$this->getNameRu();
     }
 
     /**

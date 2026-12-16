@@ -40,14 +40,14 @@ class ModuleValidate_EntityValidatorCaptcha extends ModuleValidate_EntityValidat
     public function validate($sValue)
     {
         if (is_array($sValue)) {
-            return $this->getMessage($this->Lang_Get('validate_captcha_not_valid', null, false), 'msg');
+            return $this->getMessage(Lang::get('validate_captcha_not_valid', null, false), 'msg');
         }
         if ($this->allowEmpty && $this->isEmpty($sValue)) {
             return true;
         }
 
         if (!isset($_SESSION['captcha_keystring']) or $_SESSION['captcha_keystring'] != strtolower($sValue)) {
-            return $this->getMessage($this->Lang_Get('validate_captcha_not_valid', null, false), 'msg');
+            return $this->getMessage(Lang::get('validate_captcha_not_valid', null, false), 'msg');
         }
         return true;
     }

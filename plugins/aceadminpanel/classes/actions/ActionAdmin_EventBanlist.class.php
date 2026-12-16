@@ -83,10 +83,10 @@ class PluginAceadminpanel_ActionAdmin_EventBanlist extends PluginAceadminpanel_I
             $nDays = null;
         }
         if ($this->PluginAceadminpanel_Admin_SetBanIp($sIp1, $sIp2, $nDays, $sComment)) {
-            $this->_MessageNotice($this->Lang_Get('adm_saved_ok'), 'banip:add');
+            $this->_MessageNotice(Lang::get('adm_saved_ok'), 'banip:add');
             return true;
         } else {
-            $this->_MessageError($this->Lang_Get('adm_saved_err'), 'banip:add');
+            $this->_MessageError(Lang::get('adm_saved_err'), 'banip:add');
         }
     }
 
@@ -94,7 +94,7 @@ class PluginAceadminpanel_ActionAdmin_EventBanlist extends PluginAceadminpanel_I
     {
         $bOk = false;
         if ($sUserLogin == $this->oUserCurrent->GetLogin()) {
-            $this->_MessageError($this->Lang_Get('adm_cannot_ban_self'), 'users:ban');
+            $this->_MessageError(Lang::get('adm_cannot_ban_self'), 'users:ban');
             return false;
         }
         if (getRequest('ban_period') == 'days') {
@@ -105,16 +105,16 @@ class PluginAceadminpanel_ActionAdmin_EventBanlist extends PluginAceadminpanel_I
         $sComment = getRequest('ban_comment');
         if ($sUserLogin AND ($oUser = $this->PluginAceadminpanel_Admin_GetUserByLogin($sUserLogin))) {
             if (mb_strtolower($sUserLogin) == 'admin') {
-                $this->_MessageError($this->Lang_Get('adm_cannot_with_admin'), 'users:ban');
+                $this->_MessageError(Lang::get('adm_cannot_with_admin'), 'users:ban');
             } elseif ($oUser->IsAdministrator()) {
-                $this->_MessageError($this->Lang_Get('adm_cannot_ban_admin'), 'users:ban');
+                $this->_MessageError(Lang::get('adm_cannot_ban_admin'), 'users:ban');
             } else {
                 $this->PluginAceadminpanel_Admin_SetUserBan($oUser->GetId(), $nDays, $sComment);
-                $this->_MessageNotice($this->Lang_Get('adm_saved_ok'), 'users:ban');
+                $this->_MessageNotice(Lang::get('adm_saved_ok'), 'users:ban');
                 $bOk = true;
             }
         } else {
-            $this->_MessageError($this->Lang_Get('adm_user_not_found', Array('user' => $sUserLogin)), 'users:ban');
+            $this->_MessageError(Lang::get('adm_user_not_found', Array('user' => $sUserLogin)), 'users:ban');
         }
         return $bOk;
     }
@@ -125,9 +125,9 @@ class PluginAceadminpanel_ActionAdmin_EventBanlist extends PluginAceadminpanel_I
 
         $nId = $this->GetParam(2);
         if ($this->PluginAceadminpanel_Admin_ClearBanIp($nId)) {
-            $this->_messageNotice($this->Lang_Get('adm_saved_ok'), 'banip:delete');
+            $this->_messageNotice(Lang::get('adm_saved_ok'), 'banip:delete');
         } else {
-            $this->_messageError($this->Lang_Get('adm_saved_err'), 'banip:delete');
+            $this->_messageError(Lang::get('adm_saved_err'), 'banip:delete');
         }
         ACE::HeaderLocation(Router::GetPath('admin') . 'banlist/ips/');
     }
@@ -173,9 +173,9 @@ class PluginAceadminpanel_ActionAdmin_EventBanlist extends PluginAceadminpanel_I
         $sUserLogin = $this->GetParam(2);
         if ($sUserLogin AND ($nUserId = $this->PluginAceadminpanel_Admin_GetUserId($sUserLogin))) {
             if ($this->PluginAceadminpanel_Admin_ClearUserBan($nUserId)) {
-                $this->_messageNotice($this->Lang_Get('adm_saved_ok'), 'users:unban');
+                $this->_messageNotice(Lang::get('adm_saved_ok'), 'users:unban');
             } else {
-                $this->_messageError($this->Lang_Get('adm_saved_err'), 'users:unban');
+                $this->_messageError(Lang::get('adm_saved_err'), 'users:unban');
             }
         }
         ACE::HeaderLocation(Router::GetPath('admin') . 'banlist/users/');

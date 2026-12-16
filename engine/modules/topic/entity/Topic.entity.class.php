@@ -38,18 +38,18 @@ class ModuleTopic_EntityTopic extends Entity
         parent::Init();
         $this->aValidateRules[] = array(
             'topic_title', 'string', 'max' => 200, 'min' => 2,
-            'allowEmpty' => false, 'label' => $this->Lang_Get('topic_create_title'), 'on' => array('topic', 'link', 'photoset')
+            'allowEmpty' => false, 'label' => Lang::get('topic_create_title'), 'on' => array('topic', 'link', 'photoset')
         );
 
-        $this->aValidateRules[] = array('topic_title', 'string', 'max' => 200, 'min' => 2, 'allowEmpty' => false, 'label' => $this->Lang_Get('topic_question_create_title'), 'on' => array('question'));
-        $this->aValidateRules[] = array('topic_text_source', 'string', 'max' => Config::Get('module.topic.max_length'), 'min' => 2, 'allowEmpty' => false, 'label' => $this->Lang_Get('topic_create_text'), 'on' => array('topic', 'photoset'));
-        $this->aValidateRules[] = array('topic_text_source', 'string', 'max' => Config::Get('module.topic.link_max_length'), 'min' => 10, 'allowEmpty' => false, 'label' => $this->Lang_Get('topic_create_text'), 'on' => array('link'));
-        $this->aValidateRules[] = array('topic_text_source', 'string', 'max' => Config::Get('module.topic.question_max_length'), 'allowEmpty' => true, 'label' => $this->Lang_Get('topic_create_text'), 'on' => array('question'));
-        $this->aValidateRules[] = array('topic_tags', 'tags', 'count' => 15, 'label' => $this->Lang_Get('topic_create_tags'), 'allowEmpty' => Config::Get('module.topic.allow_empty_tags'), 'on' => array('topic', 'link', 'question', 'photoset'));
+        $this->aValidateRules[] = array('topic_title', 'string', 'max' => 200, 'min' => 2, 'allowEmpty' => false, 'label' => Lang::get('topic_question_create_title'), 'on' => array('question'));
+        $this->aValidateRules[] = array('topic_text_source', 'string', 'max' => Config::Get('module.topic.max_length'), 'min' => 2, 'allowEmpty' => false, 'label' => Lang::get('topic_create_text'), 'on' => array('topic', 'photoset'));
+        $this->aValidateRules[] = array('topic_text_source', 'string', 'max' => Config::Get('module.topic.link_max_length'), 'min' => 10, 'allowEmpty' => false, 'label' => Lang::get('topic_create_text'), 'on' => array('link'));
+        $this->aValidateRules[] = array('topic_text_source', 'string', 'max' => Config::Get('module.topic.question_max_length'), 'allowEmpty' => true, 'label' => Lang::get('topic_create_text'), 'on' => array('question'));
+        $this->aValidateRules[] = array('topic_tags', 'tags', 'count' => 15, 'label' => Lang::get('topic_create_tags'), 'allowEmpty' => Config::Get('module.topic.allow_empty_tags'), 'on' => array('topic', 'link', 'question', 'photoset'));
         $this->aValidateRules[] = array('blog_id', 'blog_id', 'on' => array('topic', 'link', 'question', 'photoset'));
         $this->aValidateRules[] = array('topic_text_source', 'topic_unique', 'on' => array('topic', 'link', 'question', 'photoset'));
         $this->aValidateRules[] = array('topic_type', 'topic_type', 'on' => array('topic', 'link', 'question', 'photoset'));
-        $this->aValidateRules[] = array('link_url', 'url', 'allowEmpty' => false, 'label' => $this->Lang_Get('topic_link_create_url'), 'on' => array('link'));
+        $this->aValidateRules[] = array('link_url', 'url', 'allowEmpty' => false, 'label' => Lang::get('topic_link_create_url'), 'on' => array('link'));
     }
 
     /**
@@ -64,7 +64,7 @@ class ModuleTopic_EntityTopic extends Entity
         if ($this->Topic_IsAllowTopicType($sValue)) {
             return true;
         }
-        return $this->Lang_Get('topic_create_type_error');
+        return Lang::get('topic_create_type_error');
     }
 
     /**
@@ -81,7 +81,7 @@ class ModuleTopic_EntityTopic extends Entity
             if ($iId = $this->getId() and $oTopicEquivalent->getId() == $iId) {
                 return true;
             }
-            return $this->Lang_Get('topic_create_text_error_unique');
+            return Lang::get('topic_create_text_error_unique');
         }
         return true;
     }
@@ -161,7 +161,7 @@ class ModuleTopic_EntityTopic extends Entity
         if ($this->Blog_GetBlogById((string)$sValue)) {
             return true;
         }
-        return $this->Lang_Get('topic_create_blog_error_unknown');
+        return Lang::get('topic_create_blog_error_unknown');
     }
 
     /**

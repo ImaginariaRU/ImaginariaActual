@@ -52,7 +52,7 @@ class ActionSettings extends Action
          * Проверяем авторизован ли юзер
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message_AddErrorSingle($this->Lang_Get('not_access'), $this->Lang_Get('error'));
+            $this->Message_AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }
         /**
@@ -63,7 +63,7 @@ class ActionSettings extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('settings_menu'));
+        $this->Viewer_AddHtmlTitle(Lang::get('settings_menu'));
     }
 
     /**
@@ -158,7 +158,7 @@ class ActionSettings extends Action
                 return;
             }
         }
-        $this->Message_AddError($this->Image_GetLastError(), $this->Lang_Get('error'));
+        $this->Message_AddError($this->Image_GetLastError(), Lang::get('error'));
         unlink($sFileTmp);
     }
 
@@ -177,7 +177,7 @@ class ActionSettings extends Action
         $sFile = $this->Session_Get('sFotoFileTmp');
         $sFilePreview = $this->Session_Get('sFotoFilePreviewTmp');
         if (!file_exists($sFile)) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'));
             return;
         }
         /**
@@ -218,9 +218,9 @@ class ActionSettings extends Action
             $this->Session_Drop('sFotoFileTmp');
             $this->Session_Drop('sFotoFilePreviewTmp');
             $this->Viewer_AssignAjax('sFile', $this->oUserCurrent->getProfileFoto());
-            $this->Viewer_AssignAjax('sTitleUpload', $this->Lang_Get('settings_profile_photo_change'));
+            $this->Viewer_AssignAjax('sTitleUpload', Lang::get('settings_profile_photo_change'));
         } else {
-            $this->Message_AddError($this->Lang_Get('settings_profile_avatar_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('settings_profile_avatar_error'), Lang::get('error'));
         }
     }
 
@@ -243,7 +243,7 @@ class ActionSettings extends Action
          * Возвращает дефолтную аватарку
          */
         $this->Viewer_AssignAjax('sFile', $this->oUserCurrent->getProfileFotoDefault());
-        $this->Viewer_AssignAjax('sTitleUpload', $this->Lang_Get('settings_profile_photo_upload'));
+        $this->Viewer_AssignAjax('sTitleUpload', Lang::get('settings_profile_photo_upload'));
     }
 
     /**
@@ -301,7 +301,7 @@ class ActionSettings extends Action
             $this->Session_Set('sAvatarFileTmp', $sFileAvatar);
             $this->Viewer_AssignAjax('sTmpFile', $this->Image_GetWebPath($sFileAvatar));
         } else {
-            $this->Message_AddError($this->Image_GetLastError(), $this->Lang_Get('error'));
+            $this->Message_AddError($this->Image_GetLastError(), Lang::get('error'));
         }
         unlink($sFileTmp);
     }
@@ -320,7 +320,7 @@ class ActionSettings extends Action
          */
         $sFileAvatar = $this->Session_Get('sAvatarFileTmp');
         if (!file_exists($sFileAvatar)) {
-            $this->Message_AddErrorSingle($this->Lang_Get('system_error'));
+            $this->Message_AddErrorSingle(Lang::get('system_error'));
             return;
         }
         /**
@@ -349,9 +349,9 @@ class ActionSettings extends Action
             $this->User_Update($this->oUserCurrent);
             $this->Session_Drop('sAvatarFileTmp');
             $this->Viewer_AssignAjax('sFile', $this->oUserCurrent->getProfileAvatarPath(100));
-            $this->Viewer_AssignAjax('sTitleUpload', $this->Lang_Get('settings_profile_avatar_change'));
+            $this->Viewer_AssignAjax('sTitleUpload', Lang::get('settings_profile_avatar_change'));
         } else {
-            $this->Message_AddError($this->Lang_Get('settings_profile_avatar_error'), $this->Lang_Get('error'));
+            $this->Message_AddError(Lang::get('settings_profile_avatar_error'), Lang::get('error'));
         }
     }
 
@@ -374,7 +374,7 @@ class ActionSettings extends Action
          * Возвращает дефолтную аватарку
          */
         $this->Viewer_AssignAjax('sFile', $this->oUserCurrent->getProfileAvatarPath(100));
-        $this->Viewer_AssignAjax('sTitleUpload', $this->Lang_Get('settings_profile_avatar_upload'));
+        $this->Viewer_AssignAjax('sTitleUpload', Lang::get('settings_profile_avatar_upload'));
     }
 
     /**
@@ -402,7 +402,7 @@ class ActionSettings extends Action
         $this->sMenuItemSelect = 'settings';
         $this->sMenuSubItemSelect = 'tuning';
 
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('settings_menu_tuning'));
+        $this->Viewer_AddHtmlTitle(Lang::get('settings_menu_tuning'));
         $aTimezoneList = array('-12', '-11', '-10', '-9.5', '-9', '-8', '-7', '-6', '-5', '-4.5', '-4', '-3.5', '-3', '-2', '-1', '0', '1', '2', '3', '3.5', '4', '4.5', '5', '5.5', '5.75', '6', '6.5', '7', '8', '8.75', '9', '9.5', '10', '10.5', '11', '11.5', '12', '12.75', '13', '14');
         $this->Viewer_Assign('aTimezoneList', $aTimezoneList);
         /**
@@ -426,10 +426,10 @@ class ActionSettings extends Action
              */
             $this->Hook_Run('settings_tuning_save_before', array('oUser' => $this->oUserCurrent));
             if ($this->User_Update($this->oUserCurrent)) {
-                $this->Message_AddNoticeSingle($this->Lang_Get('settings_tuning_submit_ok'));
+                $this->Message_AddNoticeSingle(Lang::get('settings_tuning_submit_ok'));
                 $this->Hook_Run('settings_tuning_save_after', array('oUser' => $this->oUserCurrent));
             } else {
-                $this->Message_AddErrorSingle($this->Lang_Get('system_error'));
+                $this->Message_AddErrorSingle(Lang::get('system_error'));
             }
         } else {
             if (is_null($this->oUserCurrent->getSettingsTimezone())) {
@@ -455,7 +455,7 @@ class ActionSettings extends Action
 
         $this->sMenuItemSelect = 'invite';
         $this->sMenuSubItemSelect = '';
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('settings_menu_invite'));
+        $this->Viewer_AddHtmlTitle(Lang::get('settings_menu_invite'));
         /**
          * Если отправили форму
          */
@@ -467,14 +467,14 @@ class ActionSettings extends Action
              * Есть права на отправку инфайтов?
              */
             if (!$this->ACL_CanSendInvite($this->oUserCurrent) and !$this->oUserCurrent->isAdministrator()) {
-                $this->Message_AddError($this->Lang_Get('settings_invite_available_no'), $this->Lang_Get('error'));
+                $this->Message_AddError(Lang::get('settings_invite_available_no'), Lang::get('error'));
                 $bError = true;
             }
             /**
              * Емайл корректен?
              */
             if (!func_check(getRequestStr('invite_mail'), 'mail')) {
-                $this->Message_AddError($this->Lang_Get('settings_invite_mail_error'), $this->Lang_Get('error'));
+                $this->Message_AddError(Lang::get('settings_invite_mail_error'), Lang::get('error'));
                 $bError = true;
             }
             /**
@@ -487,7 +487,7 @@ class ActionSettings extends Action
             if (!$bError) {
                 $oInvite = $this->User_GenerateInvite($this->oUserCurrent);
                 $this->Notify_SendInvite($this->oUserCurrent, getRequestStr('invite_mail'), $oInvite);
-                $this->Message_AddNoticeSingle($this->Lang_Get('settings_invite_submit_ok'));
+                $this->Message_AddNoticeSingle(Lang::get('settings_invite_submit_ok'));
                 $this->Hook_Run('settings_invate_send_after', array('oUser' => $this->oUserCurrent));
             }
         }
@@ -504,7 +504,7 @@ class ActionSettings extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('settings_menu_profile'));
+        $this->Viewer_AddHtmlTitle(Lang::get('settings_menu_profile'));
         $this->sMenuSubItemSelect = 'account';
         /**
          * Если нажали кнопку "Сохранить"
@@ -518,11 +518,11 @@ class ActionSettings extends Action
              */
             if (func_check(getRequestStr('mail'), 'mail')) {
                 if ($oUserMail = $this->User_GetUserByMail(getRequestStr('mail')) and $oUserMail->getId() != $this->oUserCurrent->getId()) {
-                    $this->Message_AddError($this->Lang_Get('settings_profile_mail_error_used'), $this->Lang_Get('error'));
+                    $this->Message_AddError(Lang::get('settings_profile_mail_error_used'), Lang::get('error'));
                     $bError = true;
                 }
             } else {
-                $this->Message_AddError($this->Lang_Get('settings_profile_mail_error'), $this->Lang_Get('error'));
+                $this->Message_AddError(Lang::get('settings_profile_mail_error'), Lang::get('error'));
                 $bError = true;
             }
             /**
@@ -535,15 +535,15 @@ class ActionSettings extends Action
                             $this->oUserCurrent->setPassword(func_encrypt(getRequestStr('password')));
                         } else {
                             $bError = true;
-                            $this->Message_AddError($this->Lang_Get('settings_profile_password_current_error'), $this->Lang_Get('error'));
+                            $this->Message_AddError(Lang::get('settings_profile_password_current_error'), Lang::get('error'));
                         }
                     } else {
                         $bError = true;
-                        $this->Message_AddError($this->Lang_Get('settings_profile_password_confirm_error'), $this->Lang_Get('error'));
+                        $this->Message_AddError(Lang::get('settings_profile_password_confirm_error'), Lang::get('error'));
                     }
                 } else {
                     $bError = true;
-                    $this->Message_AddError($this->Lang_Get('settings_profile_password_new_error'), $this->Lang_Get('error'));
+                    $this->Message_AddError(Lang::get('settings_profile_password_new_error'), Lang::get('error'));
                 }
             }
             /**
@@ -559,23 +559,23 @@ class ActionSettings extends Action
              */
             if (!$bError) {
                 if ($this->User_Update($this->oUserCurrent)) {
-                    $this->Message_AddNoticeSingle($this->Lang_Get('settings_account_submit_ok'));
+                    $this->Message_AddNoticeSingle(Lang::get('settings_account_submit_ok'));
                     /**
                      * Подтверждение смены емайла
                      */
                     if (getRequestStr('mail') and getRequestStr('mail') != $this->oUserCurrent->getMail()) {
                         if ($oChangemail = $this->User_MakeUserChangemail($this->oUserCurrent, getRequestStr('mail'))) {
                             if ($oChangemail->getMailFrom()) {
-                                $this->Message_AddNotice($this->Lang_Get('settings_profile_mail_change_from_notice'));
+                                $this->Message_AddNotice(Lang::get('settings_profile_mail_change_from_notice'));
                             } else {
-                                $this->Message_AddNotice($this->Lang_Get('settings_profile_mail_change_to_notice'));
+                                $this->Message_AddNotice(Lang::get('settings_profile_mail_change_to_notice'));
                             }
                         }
                     }
 
                     $this->Hook_Run('settings_account_save_after', array('oUser' => $this->oUserCurrent));
                 } else {
-                    $this->Message_AddErrorSingle($this->Lang_Get('system_error'));
+                    $this->Message_AddErrorSingle(Lang::get('system_error'));
                 }
             }
         }
@@ -590,13 +590,13 @@ class ActionSettings extends Action
         /**
          * Устанавливаем title страницы
          */
-        $this->Viewer_AddHtmlTitle($this->Lang_Get('settings_menu_profile'));
+        $this->Viewer_AddHtmlTitle(Lang::get('settings_menu_profile'));
         $this->Viewer_Assign('aUserFields', $this->User_getUserFields(''));
         $this->Viewer_Assign('aUserFieldsContact', $this->User_getUserFields(array('contact', 'social')));
         /**
          * Загружаем в шаблон JS текстовки
          */
-        $this->Lang_AddLangJs(array(
+        Lang::addJs(array(
             'settings_profile_field_error_max'
         ));
         /**
@@ -724,10 +724,10 @@ class ActionSettings extends Action
                             }
                         }
                     }
-                    $this->Message_AddNoticeSingle($this->Lang_Get('settings_profile_submit_ok'));
+                    $this->Message_AddNoticeSingle(Lang::get('settings_profile_submit_ok'));
                     $this->Hook_Run('settings_profile_save_after', array('oUser' => $this->oUserCurrent));
                 } else {
-                    $this->Message_AddErrorSingle($this->Lang_Get('system_error'));
+                    $this->Message_AddErrorSingle(Lang::get('system_error'));
                 }
             }
         }

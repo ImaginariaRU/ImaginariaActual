@@ -45,10 +45,7 @@
 		var SESSION_ID				= '{$_sPhpSessionId}';
 		var BLOG_USE_TINYMCE		= '{cfg name="view.tinymce"}';
 		
-		var TINYMCE_LANG = 'en';
-		{if $oConfig->GetValue('lang.current') == 'russian'}
-			TINYMCE_LANG = 'ru';
-		{/if}
+		var TINYMCE_LANG = 'ru';
 
 		var aRouter = new Array();
 		{foreach from=$aRouter key=sPage item=sPath}

@@ -56,7 +56,7 @@ class ModuleWall_EntityWall extends Entity
                 return true;
             }
         }
-        return $this->Lang_Get('wall_add_time_limit');
+        return Lang::get('wall_add_time_limit');
     }
 
     /**
@@ -79,7 +79,7 @@ class ModuleWall_EntityWall extends Entity
                 return true;
             }
         }
-        return $this->Lang_Get('wall_add_pid_error');
+        return Lang::get('wall_add_pid_error');
     }
 
     /**

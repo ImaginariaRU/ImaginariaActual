@@ -117,12 +117,12 @@ class PluginAceadminpanel_ModulePlugin extends AceModulePlugin
                 AND version_compare(LS_VERSION, $aPlugins[$sPlugin]['property']->requires->livestreet, '=<')
             ) {
                 $this->Message_AddError(
-                    $this->Lang_Get(
+                    Lang::get(
                         'plugins_activation_version_error',
                         array(
                             'version' => $aPlugins[$sPlugin]['property']->requires->livestreet)
                     ),
-                    $this->Lang_Get('error'),
+                    Lang::get('error'),
                     true
                 );
                 return false;
@@ -135,12 +135,12 @@ class PluginAceadminpanel_ModulePlugin extends AceModulePlugin
                     AND !version_compare(PHP_VERSION, $aPlugins[$sPlugin]['property']->requires->system->php, '>=')
                 ) {
                     $this->Message_AddError(
-                        $this->Lang_Get(
+                        Lang::get(
                             'adm_plugin_activation_error_php',
                             array(
                                 'version' => $aPlugins[$sPlugin]['property']->requires->system->php)
                         ),
-                        $this->Lang_Get('error'),
+                        Lang::get('error'),
                         true
                     );
                     return false;
@@ -157,12 +157,12 @@ class PluginAceadminpanel_ModulePlugin extends AceModulePlugin
                     if (!in_array($sReqPlugin, $aActivePlugins)) {
                         $iError++;
                         $this->Message_AddError(
-                            $this->Lang_Get('plugins_activation_requires_error',
+                            Lang::get('plugins_activation_requires_error',
                                 array(
                                     'plugin' => ucfirst($sReqPlugin)
                                 )
                             ),
-                            $this->Lang_Get('error'),
+                            Lang::get('error'),
                             true
                         );
                     } // * Проверка требуемой версии, если нужно
@@ -196,11 +196,11 @@ class PluginAceadminpanel_ModulePlugin extends AceModulePlugin
                             if (!$sReqPluginVersion) {
                                 $iError++;
                                 $this->Message_AddError(
-                                    $this->Lang_Get(
+                                    Lang::get(
                                         'adm_plugin_havenot_getversion_method',
                                         array('plugin' => $sReqPluginName)
                                     ),
-                                    $this->Lang_Get('error'),
+                                    Lang::get('error'),
                                     true
                                 );
                             } else {
@@ -209,13 +209,13 @@ class PluginAceadminpanel_ModulePlugin extends AceModulePlugin
                                     $sTextKey = 'adm_plugin_activation_reqversion_error_' . $sReqCondition;
                                     $iError++;
                                     $this->Message_AddError(
-                                        $this->Lang_Get($sTextKey,
+                                        Lang::get($sTextKey,
                                             array(
                                                 'plugin' => $sReqPluginName,
                                                 'version' => $sReqVersion
                                             )
                                         ),
-                                        $this->Lang_Get('error'),
+                                        Lang::get('error'),
                                         true
                                     );
                                 }
@@ -241,12 +241,12 @@ class PluginAceadminpanel_ModulePlugin extends AceModulePlugin
                     $iError += $iCount;
                     foreach ($aOverlap as $sResource => $aConflict) {
                         $this->Message_AddError(
-                            $this->Lang_Get('plugins_activation_overlap', array(
+                            Lang::get('plugins_activation_overlap', array(
                                 'resource' => $sResource,
                                 'delegate' => $aConflict['delegate'],
                                 'plugin' => $aConflict['sign']
                             )),
-                            $this->Lang_Get('error'), true
+                            Lang::get('error'), true
                         );
                     }
                 }
@@ -257,7 +257,7 @@ class PluginAceadminpanel_ModulePlugin extends AceModulePlugin
             $bResult = $oPlugin->Activate();
         } else {
             // * Исполняемый файл плагина не найден
-            $this->Message_AddError($this->Lang_Get('adm_plugin_file_not_found', array('file' => $sFile)), $this->Lang_Get('error'), true);
+            $this->Message_AddError(Lang::get('adm_plugin_file_not_found', array('file' => $sFile)), Lang::get('error'), true);
             return false;
         }
 
@@ -281,7 +281,7 @@ class PluginAceadminpanel_ModulePlugin extends AceModulePlugin
                 $this->SetActivePlugins($aPlugins);
             }
             if (!$bResult)
-                $this->Message_AddError($this->Lang_Get('adm_plugin_write_error', array('file' => $this->sPluginsDatFile)), $this->Lang_Get('error'), true);
+                $this->Message_AddError(Lang::get('adm_plugin_write_error', array('file' => $this->sPluginsDatFile)), Lang::get('error'), true);
         }
         return $bResult;
 

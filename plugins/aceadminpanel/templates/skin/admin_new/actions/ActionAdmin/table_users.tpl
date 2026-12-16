@@ -11,7 +11,7 @@
             Login
         </th>
         <th>
-            {$oLang->adm_users_date_reg}
+            {lang key='adm_users_date_reg'}
         </th>
 
         <th>
@@ -25,7 +25,7 @@
         {/if}
 
         <th>
-            {$oLang->adm_users_last_activity}
+            {lang key='adm_users_last_activity'}
         </th>
 
         <th>
@@ -86,7 +86,7 @@
                         {*{$oUser->getDateActivate()}*}
                         {$oUser->_getDataOne('activation_diff')} <br/> минут
                     {else}<a
-                        href="{router page='admin'}users/activate/{$oUser->getLogin()}/?security_ls_key={$LIVESTREET_SECURITY_KEY}">{$oLang->adm_users_activate}</a>{/if}
+                        href="{router page='admin'}users/activate/{$oUser->getLogin()}/?security_ls_key={$LIVESTREET_SECURITY_KEY}">{lang key='adm_users_activate'}</a>{/if}
                 </td>
             {/if}
 
@@ -99,7 +99,7 @@
                 <td class="center">
                     {if $oUser->GetLogin()!='admin'}
                         <a href="{router page='admin'}users/admins/del/?user_login={$oUser->getLogin()}&security_ls_key={$LIVESTREET_SECURITY_KEY}"
-                           class="link">{$oLang->adm_exclude}</a>
+                           class="link">{lang key='adm_exclude'}</a>
                         &nbsp;
                     {/if}
                 </td>
@@ -133,7 +133,7 @@
                 Login
             </th>
             <th>
-                {$oLang->adm_users_date_reg}
+                {lang key='adm_users_date_reg'}
             </th>
 
             <th>
@@ -147,7 +147,7 @@
             {/if}
 
             <th>
-                {$oLang->adm_users_last_activity}
+                {lang key='adm_users_last_activity'}
             </th>
 
             <th>

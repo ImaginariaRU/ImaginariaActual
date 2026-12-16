@@ -109,15 +109,15 @@
     </div>
     <div class="cl">
         <div class="cr">
-            <h1>{$oLang->_adm_users_action} &darr;</h1>
+            <h1>{lang key='adm_users_action'} &darr;</h1>
             <div style="margin-left:20px;">
                 {if $sMode=='ips'}
                     <form method="post" action="">
                         <input type="hidden" name="security_ls_key" value="{$LIVESTREET_SECURITY_KEY}"/>
                         <input type="hidden" name="adm_user_ref" value="{$sPageRef}"/>
                         <h4><span id="a1"><a href="#"
-                                             onclick="AdminBanAction(1); return false;">{$oLang->_adm_include}</a></span><span
-                                    id="t1" style="display:none;">{$oLang->_adm_include}</span></h4>
+                                             onclick="AdminBanAction(1); return false;">{lang key='adm_include'}</a></span><span
+                                    id="t1" style="display:none;">{lang key='adm_include'}</span></h4>
                         <div id="d1" style="margin-left:20px;display:none;">
                             <br/>
                             <table>
@@ -147,32 +147,32 @@
                                 </tr>
                             </table>
                             <br/>
-                            <input type="radio" name="ban_period" value="days" checked/>{$oLang->_adm_ban_for} <input
+                            <input type="radio" name="ban_period" value="days" checked/>{lang key='adm_ban_for'} <input
                                     type="text" name="ban_days" id="ban_days"
-                                    style="width:25px;padding:0;text-align:right;"/> {$oLang->_adm_ban_days}<br/>
-                            <input type="radio" name="ban_period" value="unlim"/>{$oLang->_adm_ban_unlim} <br/><br/>
-                            {$oLang->_adm_ban_comment} <input type="text" name="ban_comment" maxlength="255"
+                                    style="width:25px;padding:0;text-align:right;"/> {lang key='adm_ban_days'}<br/>
+                            <input type="radio" name="ban_period" value="unlim"/>{lang key='adm_ban_unlim'} <br/><br/>
+                            {lang key='adm_ban_comment'} <input type="text" name="ban_comment" maxlength="255"
                                                               style="width:200px;"/><br/>
                             <br/>
                             <input type="hidden" name="adm_user_action" value="adm_ban_ip"/>
-                            <input type="submit" name="adm_action_submit" value="{$oLang->_adm_include}"
+                            <input type="submit" name="adm_action_submit" value="{lang key='adm_include'}"
                                    onclick="return AdminBanIpSubmit();"/>
                         </div>
                     </form>
                 {else}
                     <h4><span id="a1"><a href="#"
-                                         onclick="AdminBanAction(1); return false;">{$oLang->_adm_seek}</a></span><span
-                                id="t1" style="display:none;">{$oLang->_adm_seek}</span></h4>
+                                         onclick="AdminBanAction(1); return false;">{lang key='adm_seek'}</a></span><span
+                                id="t1" style="display:none;">{lang key='adm_seek'}</span></h4>
                     <form method="post" action="" id="admin_form_seek">
                         <input type="hidden" name="security_ls_key" value="{$LIVESTREET_SECURITY_KEY}"/>
                         <div id="d1" style="margin-left:20px;display:none;">
                             <p>
-                                <label for="user_login_seek">{$oLang->_adm_user_login}</label><br/>
+                                <label for="user_login_seek">{lang key='adm_user_login'}</label><br/>
                                 <input type="text" name="user_login_seek" id="user_login_seek" value="{$sUserLoginSeek}"
                                        maxlength="30" style="width:250px;"/><br/>
                             </p>
                             <p>
-                                <label for="user_ip1_seek">{$oLang->_adm_user_ip}</label><br/>
+                                <label for="user_ip1_seek">{lang key='adm_user_ip'}</label><br/>
                                 <input type="text" name="user_ip1_seek" id="user_ip1_seek" value="{$aUserIp.0}"
                                        maxlength="3" style="width:30px;text-align:center;"
                                        onfocus="AdminSelect('user_ip1_seek')"/> .
@@ -186,13 +186,13 @@
                                        maxlength="3" style="width:30px;text-align:center;"
                                        onfocus="AdminSelect('user_ip4_seek')"/>
                                 <br/>
-                                <span class="help-block">{$oLang->_adm_user_ip_seek_notice}</span>
+                                <span class="help-block">{lang key='adm_user_ip_seek_notice'}</span>
                             </p>
                             <p>
-                                <label for="user_regdate_seek">{$oLang->_adm_users_date_reg}</label><br/>
+                                <label for="user_regdate_seek">{lang key='adm_users_date_reg'}</label><br/>
                                 <input type="text" name="user_regdate_seek" id="user_regdate_seek"
                                        value="{$aFilter.regdate}" maxlength="10" style="width:250px;"/><br/>
-                                <span class="help-block">{$oLang->_adm_user_regdate_seek_notice}</span>
+                                <span class="help-block">{lang key='adm_user_regdate_seek_notice'}</span>
                             </p>
                             <p>
                                 <input type="hidden" name="user_list_sort" id="user_list_sort"
@@ -201,34 +201,34 @@
                                        value="{$sUserListOrder}"/>
                                 <input type="hidden" name="adm_user_ref" value="{$sPageRef}"/>
                                 <input type="hidden" name="adm_user_action" value="adm_user_seek"/>
-                                <input type="submit" name="adm_action_submit" value="{$oLang->_adm_seek}"/>
-                                <input type="reset" name="adm_action_reset" value="{$oLang->_adm_reset}"
+                                <input type="submit" name="adm_action_submit" value="{lang key='adm_seek'}"/>
+                                <input type="reset" name="adm_action_reset" value="{lang key='adm_reset'}"
                                        onclick="AdminReset()"/>
                             </p>
                         </div>
                     </form>
-                    <h4><span id="a2"><a href="#" onclick="AdminBanAction(2); return false;">{$oLang->_adm_include}</a></span><span
-                                id="t2" style="display:none;">{$oLang->_adm_include}</span></h4>
+                    <h4><span id="a2"><a href="#" onclick="AdminBanAction(2); return false;">{lang key='adm_include'}</a></span><span
+                                id="t2" style="display:none;">{lang key='adm_include'}</span></h4>
                     <div id="d2" style="margin-left:20px;display:none;">
                         <form method="post" action="">
                             <input type="hidden" name="security_ls_key" value="{$LIVESTREET_SECURITY_KEY}"/>
                             <input type="hidden" name="adm_user_ref" value="{$sPageRef}"/>
                             <p>
-                                <label for="ban_login">{$oLang->_adm_user_login}</label><input type="text"
+                                <label for="ban_login">{lang key='adm_user_login'}</label><input type="text"
                                                                                                name="ban_login"
                                                                                                id="ban_login"
                                                                                                maxlength="30"
                                                                                                style="width:250px;"/><br/>
                             </p>
-                            <input type="radio" name="ban_period" value="days" checked/>{$oLang->_adm_ban_for} <input
+                            <input type="radio" name="ban_period" value="days" checked/>{lang key='adm_ban_for'} <input
                                     type="text" name="ban_days" id="ban_days"
-                                    style="width:25px;padding:0;text-align:right;"/> {$oLang->_adm_ban_days}<br/>
-                            <input type="radio" name="ban_period" value="unlim"/>{$oLang->_adm_ban_unlim} <br/><br/>
-                            {$oLang->_adm_ban_comment} <input type="text" name="ban_comment" maxlength="255"
+                                    style="width:25px;padding:0;text-align:right;"/> {lang key='adm_ban_days'}<br/>
+                            <input type="radio" name="ban_period" value="unlim"/>{lang key='adm_ban_unlim'} <br/><br/>
+                            {lang key='adm_ban_comment'} <input type="text" name="ban_comment" maxlength="255"
                                                               style="width:200px;"/><br/>
                             <br/>
                             <input type="hidden" name="adm_user_action" value="adm_ban_user"/>
-                            <input type="submit" name="adm_action_submit" value="{$oLang->_adm_include}"/>
+                            <input type="submit" name="adm_action_submit" value="{lang key='adm_include'}"/>
                         </form>
                     </div>
                 {/if}
