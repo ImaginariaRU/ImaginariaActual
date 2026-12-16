@@ -34,7 +34,7 @@ class PluginComplaint_ModuleComplaint extends Module
     {
         if ($sId = $this->oMapper->AddComplaint($oComplaint)) {
             $oComplaint->setId($sId);
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('complaint_new'));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('complaint_new'));
             return true;
         }
         return false;
@@ -49,7 +49,7 @@ class PluginComplaint_ModuleComplaint extends Module
     public function UpdateComplaint(PluginComplaint_ModuleComplaint_EntityComplaint $oComplaint)
     {
         if ($this->oMapper->UpdateComplaint($oComplaint)) {
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('complaint_update', "complaint_update_{$oComplaint->getId()}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('complaint_update', "complaint_update_{$oComplaint->getId()}"));
             $this->Cache_Delete("complaint_{$oComplaint->getId()}");
             return true;
         }
@@ -68,7 +68,7 @@ class PluginComplaint_ModuleComplaint extends Module
             $iComplaintId = $iComplaintId->getId();
         }
         $this->Cache_Clean(
-            Zend_Cache::CLEANING_MODE_MATCHING_TAG, array(
+            \Imaginaria\Cache\CleanMode::MATCHING_TAG, array(
                 "complaint_update"
             )
         );

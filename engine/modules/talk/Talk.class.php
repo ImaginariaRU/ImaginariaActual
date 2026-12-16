@@ -146,7 +146,7 @@ class ModuleTalk extends Module
         if ($sId = $this->oMapper->AddTalk($oTalk)) {
             $oTalk->setId($sId);
             //чистим зависимые кеши
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('talk_new', "talk_new_user_{$oTalk->getUserId()}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('talk_new', "talk_new_user_{$oTalk->getUserId()}"));
             return $oTalk;
         }
         return false;
@@ -162,7 +162,7 @@ class ModuleTalk extends Module
     {
         $this->Cache_Delete("talk_{$oTalkUser->getTalkId()}");
         $this->Cache_Clean(
-            Zend_Cache::CLEANING_MODE_MATCHING_TAG,
+            \Imaginaria\Cache\CleanMode::MATCHING_TAG,
             array(
                 "update_talk_user_{$oTalkUser->getTalkId()}"
             )
@@ -527,11 +527,11 @@ class ModuleTalk extends Module
         foreach ($aTalkId as $sTalkId) {
             $sTalkId = (string)$sTalkId;
             $this->Cache_Clean(
-                Zend_Cache::CLEANING_MODE_MATCHING_TAG,
+                \Imaginaria\Cache\CleanMode::MATCHING_TAG,
                 array("update_talk_user_{$sTalkId}")
             );
         }
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("update_talk_user"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("update_talk_user"));
         $ret = $this->oMapper->DeleteTalkUserByArray($aTalkId, $sUserId, $iActive);
 
         // Удаляем пустые беседы, если в них нет пользователей
@@ -641,7 +641,7 @@ class ModuleTalk extends Module
     public function UpdateTalkUser(ModuleTalk_EntityTalkUser $oTalkUser)
     {
         //чистим зависимые кеши
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("talk_read_user_{$oTalkUser->getUserId()}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("talk_read_user_{$oTalkUser->getUserId()}"));
         $this->Cache_Delete("talk_user_{$oTalkUser->getTalkId()}_{$oTalkUser->getUserId()}");
         return $this->oMapper->UpdateTalkUser($oTalkUser);
     }
@@ -670,8 +670,8 @@ class ModuleTalk extends Module
      */
     public function increaseCountCommentNew($sTalkId, $aExcludeId = null)
     {
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("update_talk_user_{$sTalkId}"));
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("update_talk_user"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("update_talk_user_{$sTalkId}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("update_talk_user"));
         return $this->oMapper->increaseCountCommentNew($sTalkId, $aExcludeId);
     }
 

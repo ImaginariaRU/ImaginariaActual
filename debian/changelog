@@ -1,3 +1,14 @@
+imaginaria (2.4.0) unstable; urgency=medium
+
+  * [*] Cache переписан на 3 бэкенда: File, Memory (in-process), Redis (Arris\Toolkit\RedisClient 1.1.0)
+  * [-] убраны Zend_Cache / livestreet/dklabcache; режимы очистки — Imaginaria\Cache\CleanMode
+  * [+] PSR-4 Imaginaria\ -> app/: app/Cache/Backend/{File,Memory,Redis}.php, BackendInterface
+  * [*] сериализация значений через serialize/unserialize в ModuleCache; теги — через ключи версий тегов
+  * [+] фоллбэк redis -> file при недоступности Redis; ошибки Redis не роняют сайт
+  * [+] config: секция redis (enabled, host, port, database, password, key_prefix)
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 01:22:19 +0300
+
 imaginaria (2.3.2) stable; urgency=medium
 
   * [*] aceadminpanel: ActionAdmin_EventBlogs — (string)$this->_getLastParam() перед preg_match(), убрано deprecation при /admin/blogs/ без параметров

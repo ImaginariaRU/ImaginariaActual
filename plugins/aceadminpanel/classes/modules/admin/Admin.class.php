@@ -267,14 +267,14 @@ class PluginAceadminpanel_ModuleAdmin extends Module
         }
 
         //чистим зависимые кеши
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('adm_banlist_ip'));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('adm_banlist_ip'));
         return $this->oMapper->SetBanIp($sIp1, $sIp2, $dDate, $nUnlim, $sComment);
     }
 
     public function ClearBanIp($nId)
     {
         //чистим зависимые кеши
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('adm_banlist_ip'));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('adm_banlist_ip'));
         return $this->oMapper->DelBanIp($nId);
     }
 

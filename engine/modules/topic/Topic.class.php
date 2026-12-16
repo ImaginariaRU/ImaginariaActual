@@ -112,7 +112,7 @@ class ModuleTopic extends Module
                 }
             }
             //чистим зависимые кеши
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('topic_new', "topic_update_user_{$oTopic->getUserId()}", "topic_new_blog_{$oTopic->getBlogId()}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('topic_new', "topic_update_user_{$oTopic->getUserId()}", "topic_new_blog_{$oTopic->getBlogId()}"));
             return $oTopic;
         }
         return false;
@@ -140,14 +140,14 @@ class ModuleTopic extends Module
     {
         if ($oTopicId instanceof ModuleTopic_EntityTopic) {
             $sTopicId = $oTopicId->getId();
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("topic_update_user_{$oTopicId->getUserId()}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("topic_update_user_{$oTopicId->getUserId()}"));
         } else {
             $sTopicId = $oTopicId;
         }
         /**
          * Чистим зависимые кеши
          */
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('topic_update'));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('topic_update'));
         $this->Cache_Delete("topic_{$sTopicId}");
         /**
          * Список изображений
@@ -187,7 +187,7 @@ class ModuleTopic extends Module
         /**
          * Чистим зависимые кеши
          */
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('topic_update'));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('topic_update'));
         $this->Cache_Delete("topic_{$iTopicId}");
         /**
          * Удаляем контент топика
@@ -277,7 +277,7 @@ class ModuleTopic extends Module
      */
     public function deleteTopicPhoto($oPhoto)
     {
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("photoset_photo_update"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("photoset_photo_update"));
         $this->oMapperTopic->deleteTopicPhoto($oPhoto->getId());
 
         $this->Image_RemoveFile($this->Image_GetServerPath($oPhoto->getWebPath()));
@@ -343,7 +343,7 @@ class ModuleTopic extends Module
                 $this->Comment_SetCommentsPublish($oTopic->getId(), 'topic', $oTopic->getPublish());
             }
             //чистим зависимые кеши
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('topic_update', "topic_update_user_{$oTopic->getUserId()}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('topic_update', "topic_update_user_{$oTopic->getUserId()}"));
             $this->Cache_Delete("topic_{$oTopic->getId()}");
             return true;
         }
@@ -1541,7 +1541,7 @@ class ModuleTopic extends Module
     public function increaseTopicCountComment($sTopicId)
     {
         $this->Cache_Delete("topic_{$sTopicId}");
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("topic_update"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("topic_update"));
         return $this->oMapperTopic->increaseTopicCountComment($sTopicId);
     }
 
@@ -1617,11 +1617,11 @@ class ModuleTopic extends Module
     {
         if ($this->GetTopicRead($oTopicRead->getTopicId(), $oTopicRead->getUserId())) {
             $this->Cache_Delete("topic_read_{$oTopicRead->getTopicId()}_{$oTopicRead->getUserId()}");
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("topic_read_user_{$oTopicRead->getUserId()}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("topic_read_user_{$oTopicRead->getUserId()}"));
             $this->oMapperTopic->UpdateTopicRead($oTopicRead);
         } else {
             $this->Cache_Delete("topic_read_{$oTopicRead->getTopicId()}_{$oTopicRead->getUserId()}");
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("topic_read_user_{$oTopicRead->getUserId()}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("topic_read_user_{$oTopicRead->getUserId()}"));
             $this->oMapperTopic->AddTopicRead($oTopicRead);
         }
         return true;
@@ -1668,7 +1668,7 @@ class ModuleTopic extends Module
     public function AddTopicQuestionVote(ModuleTopic_EntityTopicQuestionVote $oTopicQuestionVote)
     {
         $this->Cache_Delete("topic_question_vote_{$oTopicQuestionVote->getTopicId()}_{$oTopicQuestionVote->getVoterId()}");
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("topic_question_vote_user_{$oTopicQuestionVote->getVoterId()}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("topic_question_vote_user_{$oTopicQuestionVote->getVoterId()}"));
         return $this->oMapperTopic->AddTopicQuestionVote($oTopicQuestionVote);
     }
 
@@ -1738,7 +1738,7 @@ class ModuleTopic extends Module
      */
     public function MoveTopicsByArrayId($aTopics, $sBlogId)
     {
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("topic_update", "topic_new_blog_{$sBlogId}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("topic_update", "topic_new_blog_{$sBlogId}"));
         if ($res = $this->oMapperTopic->MoveTopicsByArrayId($aTopics, $sBlogId)) {
             // перемещаем теги
             $this->oMapperTopic->MoveTopicsTagsByArrayId($aTopics, $sBlogId);
@@ -1760,7 +1760,7 @@ class ModuleTopic extends Module
      */
     public function MoveTopics($sBlogId, $sBlogIdNew)
     {
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("topic_update", "topic_new_blog_{$sBlogId}", "topic_new_blog_{$sBlogIdNew}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("topic_update", "topic_new_blog_{$sBlogId}", "topic_new_blog_{$sBlogIdNew}"));
         if ($res = $this->oMapperTopic->MoveTopics($sBlogId, $sBlogIdNew)) {
             // перемещаем теги
             $this->oMapperTopic->MoveTopicsTags($sBlogId, $sBlogIdNew);
@@ -1873,7 +1873,7 @@ class ModuleTopic extends Module
     {
         if ($sId = $this->oMapperTopic->addTopicPhoto($oPhoto)) {
             $oPhoto->setId($sId);
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("photoset_photo_update"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("photoset_photo_update"));
             return $oPhoto;
         }
         return false;
@@ -1934,7 +1934,7 @@ class ModuleTopic extends Module
      */
     public function updateTopicPhoto($oPhoto)
     {
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("photoset_photo_update"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("photoset_photo_update"));
         $this->oMapperTopic->updateTopicPhoto($oPhoto);
     }
 

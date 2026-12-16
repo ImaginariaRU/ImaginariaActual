@@ -25,7 +25,7 @@ class PluginAceadminpanel_ModuleVote extends PluginAceadminpanel_Inherit_ModuleV
     {
         if ($this->oMapper->UpdateVote($oVote)) {
             $this->Cache_Delete("vote_{$oVote->getTargetType()}_{$oVote->getTargetId()}_{$oVote->getVoterId()}");
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("vote_update_{$oVote->getTargetType()}_{$oVote->getVoterId()}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("vote_update_{$oVote->getTargetType()}_{$oVote->getVoterId()}"));
             return true;
         }
         return false;

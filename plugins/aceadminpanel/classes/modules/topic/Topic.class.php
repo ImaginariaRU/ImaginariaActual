@@ -56,7 +56,7 @@ class PluginAceadminpanel_ModuleTopic extends PluginAceadminpanel_Inherit_Module
         $this->ClearStreamByTopic($nTopicId);
 
         // * Чистим зависимые кеши ПОСЛЕ удаления топика
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('topic_update'));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('topic_update'));
         $this->Cache_Delete('topic_' . $nTopicId);
         return true;
     }

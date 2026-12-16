@@ -227,7 +227,7 @@ abstract class ModuleORM extends Module
         // сбрасываем кеш
         if ($res === 0 or $res) {
             $sEntity = $this->Plugin_GetRootDelegater('entity', get_class($oEntity));
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array($sEntity . '_save'));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array($sEntity . '_save'));
         }
         if ($res === 0) {
             // у таблицы нет автоинремента
@@ -240,7 +240,7 @@ abstract class ModuleORM extends Module
             foreach ($oEntity->_getRelations() as $sRelName => $aRelation) {
                 if ($aRelation[0] == EntityORM::RELATION_TYPE_MANY_TO_MANY && $oEntity->$sRelName->isUpdated()) {
                     // Сброс кэша по связям
-                    $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('m2m_' . $aRelation[2] . $aRelation[4] . $oEntity->_getPrimaryKeyValue()));
+                    $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('m2m_' . $aRelation[2] . $aRelation[4] . $oEntity->_getPrimaryKeyValue()));
                     $this->_updateManyToManySet($aRelation, $oEntity->$sRelName->getCollection(), $oEntity->_getDataOne($oEntity->_getPrimaryKey()));
                     $oEntity->resetRelationsData($sRelName);
                 }
@@ -306,14 +306,14 @@ abstract class ModuleORM extends Module
                 if ($aRelation[0] == EntityORM::RELATION_TYPE_MANY_TO_MANY && $oEntity->$sRelName->isUpdated()) {
                     // Сброс кэша по связям
 
-                    $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('m2m_' . $aRelation[2] . $aRelation[4] . $oEntity->_getPrimaryKeyValue()));
+                    $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('m2m_' . $aRelation[2] . $aRelation[4] . $oEntity->_getPrimaryKeyValue()));
                     $this->_updateManyToManySet($aRelation, $oEntity->$sRelName->getCollection(), $oEntity->_getDataOne($oEntity->_getPrimaryKey()));
                     $oEntity->resetRelationsData($sRelName);
                 }
             }
             // сбрасываем кеш
             $sEntity = $this->Plugin_GetRootDelegater('entity', get_class($oEntity));
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array($sEntity . '_save'));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array($sEntity . '_save'));
             return $oEntity;
         }
         return false;
@@ -346,7 +346,7 @@ abstract class ModuleORM extends Module
         if ($res) {
             // сбрасываем кеш
             $sEntity = $this->Plugin_GetRootDelegater('entity', get_class($oEntity));
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array($sEntity . '_delete'));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array($sEntity . '_delete'));
 
             // Обновление связей many_to_many
             foreach ($oEntity->_getRelations() as $sRelName => $aRelation) {

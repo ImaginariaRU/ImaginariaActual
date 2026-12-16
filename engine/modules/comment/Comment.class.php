@@ -437,7 +437,7 @@ class ModuleComment extends Module
     {
         if (Config::Get('module.comment.use_nested')) {
             $sId = $this->oMapper->AddCommentTree($oComment);
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("comment_update"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_update"));
         } else {
             $sId = $this->oMapper->AddComment($oComment);
         }
@@ -446,7 +446,7 @@ class ModuleComment extends Module
                 $this->Topic_increaseTopicCountComment($oComment->getTargetId());
             }
             //чистим зависимые кеши
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("comment_new_{$oComment->getTargetType()}", "comment_new_user_{$oComment->getUserId()}_{$oComment->getTargetType()}", "comment_new_{$oComment->getTargetType()}_{$oComment->getTargetId()}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_new_{$oComment->getTargetType()}", "comment_new_user_{$oComment->getUserId()}_{$oComment->getTargetType()}", "comment_new_{$oComment->getTargetType()}_{$oComment->getTargetId()}"));
             $oComment->setId($sId);
             return $oComment;
         }
@@ -463,7 +463,7 @@ class ModuleComment extends Module
     {
         if ($this->oMapper->UpdateComment($oComment)) {
             //чистим зависимые кеши
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("comment_update", "comment_update_{$oComment->getTargetType()}_{$oComment->getTargetId()}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_update", "comment_update_{$oComment->getTargetType()}_{$oComment->getTargetId()}"));
             $this->Cache_Delete("comment_{$oComment->getId()}");
             return true;
         }
@@ -480,7 +480,7 @@ class ModuleComment extends Module
     {
         if ($this->oMapper->UpdateComment($oComment)) {
             //чистим зависимые кеши
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("comment_update_rating_{$oComment->getTargetType()}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_update_rating_{$oComment->getTargetType()}"));
             $this->Cache_Delete("comment_{$oComment->getId()}");
             return true;
         }
@@ -508,9 +508,9 @@ class ModuleComment extends Module
              * Чистим зависимые кеши
              */
             if (Config::Get('sys.cache.solid')) {
-                $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("comment_update"));
+                $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_update"));
             }
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("comment_update_status_{$oComment->getTargetType()}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_update_status_{$oComment->getTargetType()}"));
             $this->Cache_Delete("comment_{$oComment->getId()}");
             return true;
         }
@@ -530,7 +530,7 @@ class ModuleComment extends Module
         /**
          * Чистим кеш
          */
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("comment_online_update_{$sTargetType}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_online_update_{$sTargetType}"));
         return $this->oMapper->DeleteCommentOnlineByArrayId($aCommentId, $sTargetType);
     }
 
@@ -551,7 +551,7 @@ class ModuleComment extends Module
             return;
         }
 
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("comment_update_status_{$sTargetType}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_update_status_{$sTargetType}"));
         /**
          * Если статус публикации успешно изменен, то меняем статус в отметке "избранное".
          * Если комментарии снимаются с публикации, удаляем их из прямого эфира.
@@ -675,7 +675,7 @@ class ModuleComment extends Module
      */
     public function DeleteCommentOnlineByTargetId($sTargetId, $sTargetType)
     {
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("comment_online_update_{$sTargetType}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_online_update_{$sTargetType}"));
         return $this->oMapper->DeleteCommentOnlineByTargetId($sTargetId, $sTargetType);
     }
 
@@ -687,7 +687,7 @@ class ModuleComment extends Module
      */
     public function AddCommentOnline(ModuleComment_EntityCommentOnline $oCommentOnline)
     {
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("comment_online_update_{$oCommentOnline->getTargetType()}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_online_update_{$oCommentOnline->getTargetType()}"));
         return $this->oMapper->AddCommentOnline($oCommentOnline);
     }
 
@@ -873,9 +873,9 @@ class ModuleComment extends Module
          * Чистим зависимые кеши
          */
         if (Config::Get('sys.cache.solid')) {
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("comment_update", "comment_target_{$sTargetId}_{$sTargetType}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_update", "comment_target_{$sTargetId}_{$sTargetType}"));
         } else {
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("comment_target_{$sTargetId}_{$sTargetType}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_target_{$sTargetId}_{$sTargetType}"));
             /**
              * Удаляем кеш для каждого комментария
              */
@@ -922,7 +922,7 @@ class ModuleComment extends Module
     {
         if (!is_array($aTargetId)) $aTargetId = array($aTargetId);
         // чистим зависимые кеши
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("comment_new_{$sTargetType}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_new_{$sTargetType}"));
 
         return $this->oMapper->UpdateTargetParentByTargetId($sParentId, $sTargetType, $aTargetId);
     }
@@ -939,7 +939,7 @@ class ModuleComment extends Module
     {
         if (!is_array($aTargetId)) $aTargetId = array($aTargetId);
         // чистим зависимые кеши
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("comment_online_update_{$sTargetType}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_online_update_{$sTargetType}"));
 
         return $this->oMapper->UpdateTargetParentByTargetIdOnline($sParentId, $sTargetType, $aTargetId);
     }
@@ -954,7 +954,7 @@ class ModuleComment extends Module
      */
     public function MoveTargetParent($sParentId, $sTargetType, $sParentIdNew)
     {
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("comment_new_{$sTargetType}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_new_{$sTargetType}"));
         return $this->oMapper->MoveTargetParent($sParentId, $sTargetType, $sParentIdNew);
     }
 
@@ -968,7 +968,7 @@ class ModuleComment extends Module
      */
     public function MoveTargetParentOnline($sParentId, $sTargetType, $sParentIdNew)
     {
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("comment_online_update_{$sTargetType}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_online_update_{$sTargetType}"));
         return $this->oMapper->MoveTargetParentOnline($sParentId, $sTargetType, $sParentIdNew);
     }
 

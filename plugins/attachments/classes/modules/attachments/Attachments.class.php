@@ -204,7 +204,7 @@ class PluginAttachments_ModuleAttachments extends Module
         $this->oMapper->DeleteFileById($iFileId);
 
         $aDropcacheTags = array("delete_file_any");
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, $aDropcacheTags);
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, $aDropcacheTags);
     }
 
     /**

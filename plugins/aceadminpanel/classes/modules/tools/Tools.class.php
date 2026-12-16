@@ -24,7 +24,7 @@ class PluginAceadminpanel_ModuleTools extends Module
     public function ClearComments()
     {
         if ($this->oMapper->ClearComments()) {
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("comment_update"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_update"));
             return true;
         }
         return false;

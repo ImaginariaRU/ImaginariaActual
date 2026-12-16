@@ -15,54 +15,43 @@
 ---------------------------------------------------------
 */
 
+use Imaginaria\Cache\Backend\File as FileBackend;
+use Imaginaria\Cache\Backend\Memory as MemoryBackend;
+use Imaginaria\Cache\Backend\Redis as RedisBackend;
+use Imaginaria\Cache\BackendInterface;
+use Imaginaria\Cache\CleanMode;
+
 /**
- * Типы кеширования: file и memory
+ * Типы кеширования: file, memory (in-process), redis
  *
  */
 define('SYS_CACHE_TYPE_FILE', 'file');
 define('SYS_CACHE_TYPE_MEMORY', 'memory');
-define('SYS_CACHE_TYPE_XCACHE', 'xcache');
-define('SYS_CACHE_TYPE_LIBMEMCACHED', 'libmemcached');
+define('SYS_CACHE_TYPE_REDIS', 'redis');
 
 /**
  * Модуль кеширования.
- * Для реализации кеширования используетс библиотека Zend_Cache с бэкэндами File, Memcache и XCache.
- * Т.к. в memcache нет встроенной поддержки тегирования при кешировании, то для реализации тегов используется враппер от Дмитрия Котерова - Dklab_Cache_Backend_TagEmuWrapper.
+ *
+ * Три бэкенда: Imaginaria\Cache\Backend\File, Memory, Redis.
+ * Значения сериализуются на этом уровне (serialize/unserialize), теги
+ * реализованы через ключи версий тегов (общие для всех бэкендов).
  *
  * Пример использования:
  * <pre>
  *    // Получает пользователя по его логину
  *    public function GetUserByLogin($sLogin) {
- *        // Пытаемся получить значение из кеша
  *        if (false === ($oUser = $this->Cache_Get("user_login_{$sLogin}"))) {
- *            // Если значение из кеша получить не удалось, то обращаемся к базе данных
  *            $oUser = $this->oMapper->GetUserByLogin($sLogin);
- *            // Записываем значение в кеш
  *            $this->Cache_Set($oUser, "user_login_{$sLogin}", array(), 60*60*24*5);
  *        }
  *        return $oUser;
  *    }
  *
- *    // Обновляет пользовател в БД
+ *    // Обновляет пользователя в БД
  *    public function UpdateUser($oUser) {
- *        // Удаляем кеш конкретного пользователя
  *        $this->Cache_Delete("user_login_{$oUser->getLogin()}");
- *        // Удалем кеш со списком всех пользователей
- *        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG,array('user_update'));
- *        // Обновлем пользовател в базе данных
+ *        $this->Cache_Clean(CleanMode::MATCHING_TAG, array('user_update'));
  *        return $this->oMapper->UpdateUser($oUser);
- *    }
- *
- *    // Получает список всех пользователей
- *    public function GetUsers() {
- *        // Пытаемся получить значение из кеша
- *        if (false === ($aUserList = $this->Cache_Get("users"))) {
- *            // Если значение из кеша получить не удалось, то обращаемся к базе данных
- *            $aUserList = $this->oMapper->GetUsers();
- *            // Записываем значение в кеш
- *            $this->Cache_Set($aUserList, "users", array('user_update'), 60*60*24*5);
- *        }
- *        return $aUserList;
  *    }
  * </pre>
  *
@@ -74,7 +63,7 @@ class ModuleCache extends Module
     /**
      * Объект бэкенда кеширования
      *
-     * @var Zend_Cache_Backend
+     * @var BackendInterface|null
      */
     protected $oBackendCache = null;
     /**
@@ -84,11 +73,17 @@ class ModuleCache extends Module
      */
     protected $bUseCache;
     /**
-     * Тип кеширования, прописан в глобльном конфиге config.php
+     * Тип кеширования, прописан в глобальном конфиге config.php
      *
      * @var string
      */
     protected $sCacheType;
+    /**
+     * Префикс ключей кеша
+     *
+     * @var string
+     */
+    protected $sCachePrefix = '';
     /**
      * Статистика кеширования
      *
@@ -120,60 +115,69 @@ class ModuleCache extends Module
     /**
      * Инициализируем нужный тип кеша
      *
-     * @throws Zend_Cache_Exception
+     * @throws Exception
      */
     public function Init()
     {
-        $this->bUseCache = Config::Get('sys.cache.use');
-        $this->sCacheType = Config::Get('sys.cache.type');
+        $this->bUseCache = (bool)Config::Get('sys.cache.use');
+        $this->sCacheType = (string)Config::Get('sys.cache.type');
+        $this->sCachePrefix = (string)Config::Get('sys.cache.prefix');
 
         if (!$this->bUseCache) {
-            return false;
+            return;
         }
+
+        $aFileConfig = array(
+            'dir' => (string)Config::Get('sys.cache.dir'),
+        );
+
         if ($this->sCacheType == SYS_CACHE_TYPE_FILE) {
-            // Файловый кеш
-            $oCache = new Zend_Cache_Backend_File(
-                array(
-                    'cache_dir' => Config::Get('sys.cache.dir'),
-                    'file_name_prefix' => Config::Get('sys.cache.prefix'),
-                    'read_control_type' => 'crc32',
-                    'hashed_directory_level' => Config::Get('sys.cache.directory_level'),
-                    'read_control' => true,
-                    'file_locking' => true,
-                )
-            );
-            $this->oBackendCache = new Dklab_Cache_Backend_Profiler($oCache, array($this, 'CalcStats'));
-
+            $this->oBackendCache = new FileBackend($aFileConfig);
         } elseif ($this->sCacheType == SYS_CACHE_TYPE_MEMORY) {
-            //Кеш на основе Memcached
-            $aConfigMem = Config::Get('memcache');
-
-            $oCache = new Dklab_Cache_Backend_MemcachedMultiload($aConfigMem);
-
-            $this->oBackendCache = new Dklab_Cache_Backend_TagEmuWrapper(new Dklab_Cache_Backend_Profiler($oCache, array($this, 'CalcStats')));
-
-        } elseif ($this->sCacheType == "SYS_CACHE_TYPE_REDIS") {
-            $aConfigRedis = Config::Get('redis');
-
-            $oCache = new Zend_Cache_Backend_Redis($aConfigRedis);
-
-            $this->oBackendCache = new Dklab_Cache_Backend_TagEmuWrapper(new Dklab_Cache_Backend_Profiler($oCache, array($this, 'CalcStats')));
-
+            $this->oBackendCache = new MemoryBackend();
+        } elseif ($this->sCacheType == SYS_CACHE_TYPE_REDIS) {
+            $oRedis = new RedisBackend((array)Config::Get('redis'));
+            if ($oRedis->isAvailable()) {
+                $this->oBackendCache = $oRedis;
+            } else {
+                /**
+                 * Redis недоступен — фоллбэк на файловый кэш (в проде это tmpfs)
+                 */
+                $this->oBackendCache = new FileBackend($aFileConfig);
+                $this->sCacheType = SYS_CACHE_TYPE_FILE;
+            }
         } else {
-            throw new Exception("Wrong type of caching: " . $this->sCacheType . " (file, memory, libmemcached, xcache)");
+            throw new Exception("Wrong type of caching: " . $this->sCacheType . " (file, memory, redis)");
         }
+
+        if (!$this->oBackendCache->isAvailable()) {
+            $this->bUseCache = false;
+            $this->oBackendCache = null;
+            return;
+        }
+
         /**
          * Дабы не засорять место протухшим кешем, удаляем его в случайном порядке, например 1 из 50 раз
          */
         if (rand(1, 50) == 33) {
-            $this->Clean(Zend_Cache::CLEANING_MODE_OLD);
+            $this->Clean(CleanMode::OLD);
         }
+    }
+
+    /**
+     * Тип фактически используемого бэкенда (с учётом фоллбэка)
+     *
+     * @return string
+     */
+    public function GetBackendType()
+    {
+        return $this->sCacheType;
     }
 
     /**
      * Получить значение из кеша
      *
-     * @param string $sName Имя ключа
+     * @param string|array $sName Имя ключа
      * @return mixed|bool
      */
     public function Get($sName)
@@ -181,20 +185,32 @@ class ModuleCache extends Module
         if (!$this->bUseCache) {
             return false;
         }
-        /**
-         * Т.к. название кеша может быть любым то предварительно хешируем имя кеша
-         */
-        if (!is_array($sName)) {
-            $sName = md5(Config::Get('sys.cache.prefix') . $sName);
-            $data = $this->oBackendCache->load($sName);
-            if ($this->sCacheType == SYS_CACHE_TYPE_FILE and $data !== false) {
-                return unserialize($data);
-            } else {
-                return $data;
-            }
-        } else {
+        if (is_array($sName)) {
             return $this->multiGet($sName);
         }
+
+        $fStart = microtime(true);
+        $sRaw = $this->oBackendCache->get($this->valueKey($sName));
+        $this->touchStats('get', $fStart);
+
+        if ($sRaw === false) {
+            return false;
+        }
+
+        $aEnvelope = @unserialize($sRaw);
+        if (!is_array($aEnvelope) || !array_key_exists('data', $aEnvelope)) {
+            return false;
+        }
+
+        if (!empty($aEnvelope['tags']) && is_array($aEnvelope['tags'])) {
+            foreach ($aEnvelope['tags'] as $sTag => $sVersion) {
+                if ($this->getTagVersion($sTag) !== $sVersion) {
+                    return false;
+                }
+            }
+        }
+
+        return $aEnvelope['data'];
     }
 
     /**
@@ -221,7 +237,6 @@ class ModuleCache extends Module
 
     /**
      * Поддержка мульти-запросов к кешу
-     * Такие запросы поддерживает только memcached, поэтому для остальных типов делаем эмуляцию
      *
      * @param array $aName Имя ключа
      * @return bool|array
@@ -231,45 +246,26 @@ class ModuleCache extends Module
         if (count($aName) == 0) {
             return false;
         }
-        if ($this->sCacheType == SYS_CACHE_TYPE_MEMORY) {
-            $aKeys = array();
-            $aKv = array();
-            foreach ($aName as $sName) {
-                $aKeys[] = md5(Config::Get('sys.cache.prefix') . $sName);
-                $aKv[md5(Config::Get('sys.cache.prefix') . $sName)] = $sName;
+
+        $aData = array();
+        foreach ($aName as $key => $sName) {
+            if ((false !== ($data = $this->Get($sName)))) {
+                $aData[$sName] = $data;
             }
-            $data = $this->oBackendCache->load($aKeys);
-            if ($data and is_array($data)) {
-                $aData = array();
-                foreach ($data as $key => $value) {
-                    $aData[$aKv[$key]] = $value;
-                }
-                if (count($aData) > 0) {
-                    return $aData;
-                }
-            }
-            return false;
-        } else {
-            $aData = array();
-            foreach ($aName as $key => $sName) {
-                if ((false !== ($data = $this->Get($sName)))) {
-                    $aData[$sName] = $data;
-                }
-            }
-            if (count($aData) > 0) {
-                return $aData;
-            }
-            return false;
         }
+        if (count($aData) > 0) {
+            return $aData;
+        }
+        return false;
     }
 
     /**
      * Записать значение в кеш
      *
-     * @param mixed $data Данные для хранения в кеше
-     * @param string $sName Имя ключа
-     * @param array $aTags Список тегов, для возможности удалять сразу несколько кешей по тегу
-     * @param int $iTimeLife Время жизни кеша в секундах
+     * @param mixed  $data     Данные для хранения в кеше
+     * @param string $sName    Имя ключа
+     * @param array  $aTags    Список тегов, для возможности удалять сразу несколько кешей по тегу
+     * @param int|bool $iTimeLife Время жизни кеша в секундах; false — значение по умолчанию (3600 сек)
      * @return bool
      */
     public function Set($data, $sName, $aTags = array(), $iTimeLife = false)
@@ -277,24 +273,36 @@ class ModuleCache extends Module
         if (!$this->bUseCache) {
             return false;
         }
-        /**
-         * Т.к. название кеша может быть любым то предварительно хешируем имя кеша
-         */
-        $sName = md5(Config::Get('sys.cache.prefix') . $sName);
-        if ($this->sCacheType == SYS_CACHE_TYPE_FILE) {
-            $data = serialize($data);
+
+        $aTagVersions = array();
+        if (is_array($aTags)) {
+            foreach ($aTags as $sTag) {
+                if (is_string($sTag) && $sTag !== '') {
+                    $aTagVersions[$sTag] = $this->ensureTagVersion($sTag);
+                }
+            }
         }
-        return $this->oBackendCache->save($data, $sName, $aTags, $iTimeLife);
+
+        $sRaw = serialize(array(
+            'tags' => $aTagVersions,
+            'data' => $data,
+        ));
+
+        $fStart = microtime(true);
+        $bResult = $this->oBackendCache->set($this->valueKey($sName), $sRaw, $this->resolveTtl($iTimeLife));
+        $this->touchStats('set', $fStart);
+
+        return $bResult;
     }
 
     /**
      * Устанавливаем значение в "умном" кеша для борьбы с конкурирующими запросами
      * Дополнительно сохраняет значение во временном кеше на чуть большее время
      *
-     * @param mixed $data Данные для хранения в кеше
-     * @param string $sName Имя ключа
-     * @param array $aTags Список тегов, для возможности удалять сразу несколько кешей по тегу
-     * @param int $iTimeLife Время жизни кеша в секундах
+     * @param mixed  $data     Данные для хранения в кеше
+     * @param string $sName    Имя ключа
+     * @param array  $aTags    Список тегов, для возможности удалять сразу несколько кешей по тегу
+     * @param int    $iTimeLife Время жизни кеша в секундах
      * @return bool
      */
     public function SmartSet($data, $sName, $aTags = array(), $iTimeLife = false)
@@ -314,43 +322,43 @@ class ModuleCache extends Module
         if (!$this->bUseCache) {
             return false;
         }
-        /**
-         * Т.к. название кеша может быть любым то предварительно хешируем имя кеша
-         */
-        $sName = md5(Config::Get('sys.cache.prefix') . $sName);
-        return $this->oBackendCache->remove($sName);
+        return $this->oBackendCache->delete($this->valueKey($sName));
     }
 
     /**
      * Чистит кеши
      *
-     * @param int $cMode Режим очистки кеша
-     * @param array $aTags Список тегов, актуально для режима Zend_Cache::CLEANING_MODE_MATCHING_TAG
+     * @param string $cMode Режим очистки кеша (см. Imaginaria\Cache\CleanMode)
+     * @param array  $aTags Список тегов, актуально для режимов MATCHING_TAG / MATCHING_ANY_TAG
      * @return bool
      */
-    public function Clean($cMode = Zend_Cache::CLEANING_MODE_ALL, $aTags = array())
+    public function Clean($cMode = CleanMode::ALL, $aTags = array())
     {
         if (!$this->bUseCache) {
             return false;
         }
-        return $this->oBackendCache->clean($cMode, $aTags);
-    }
 
-    /**
-     * Подсчет статистики использования кеша
-     *
-     * @param int $iTime Время выполнения метода
-     * @param string $sMethod имя метода
-     */
-    public function CalcStats($iTime, $sMethod)
-    {
-        $this->aStats['time'] += $iTime;
-        $this->aStats['count']++;
-        if ($sMethod == 'Dklab_Cache_Backend_Profiler::load') {
-            $this->aStats['count_get']++;
-        }
-        if ($sMethod == 'Dklab_Cache_Backend_Profiler::save') {
-            $this->aStats['count_set']++;
+        switch ($cMode) {
+            case CleanMode::ALL:
+                return $this->oBackendCache->cleanAll();
+            case CleanMode::OLD:
+                return $this->oBackendCache->cleanOld();
+            case CleanMode::MATCHING_TAG:
+            case CleanMode::MATCHING_ANY_TAG:
+                if (is_string($aTags)) {
+                    $aTags = array($aTags);
+                }
+                if (!is_array($aTags)) {
+                    return false;
+                }
+                foreach ($aTags as $sTag) {
+                    if (is_string($sTag) && $sTag !== '') {
+                        $this->oBackendCache->delete($this->tagKey($sTag));
+                    }
+                }
+                return true;
+            default:
+                return false;
         }
     }
 
@@ -367,7 +375,7 @@ class ModuleCache extends Module
     /**
      * Сохраняет значение в кеше на время исполнения скрипта(сессии), некий аналог Registry
      *
-     * @param mixed $data Данные для сохранения в кеше
+     * @param mixed  $data  Данные для сохранения в кеше
      * @param string $sName Имя ключа
      */
     public function SetLife($data, $sName)
@@ -387,5 +395,91 @@ class ModuleCache extends Module
             return $this->aStoreLife[$sName];
         }
         return false;
+    }
+
+    /**
+     * Ключ значения в бэкенде
+     *
+     * @param string $sName
+     * @return string
+     */
+    protected function valueKey($sName)
+    {
+        return 'v:' . md5($this->sCachePrefix . $sName);
+    }
+
+    /**
+     * Ключ версии тега в бэкенде
+     *
+     * @param string $sTag
+     * @return string
+     */
+    protected function tagKey($sTag)
+    {
+        return 't:' . md5($this->sCachePrefix . 'tag:' . $sTag);
+    }
+
+    /**
+     * Текущая версия тега (или false, если тега ещё нет)
+     *
+     * @param string $sTag
+     * @return string|false
+     */
+    protected function getTagVersion($sTag)
+    {
+        return $this->oBackendCache->get($this->tagKey($sTag));
+    }
+
+    /**
+     * Возвращает версию тега, создавая новую при отсутствии
+     *
+     * @param string $sTag
+     * @return string
+     */
+    protected function ensureTagVersion($sTag)
+    {
+        $sKey = $this->tagKey($sTag);
+        $sVersion = $this->oBackendCache->get($sKey);
+        if ($sVersion === false || $sVersion === '') {
+            $sVersion = bin2hex(random_bytes(8));
+            $this->oBackendCache->set($sKey, $sVersion, null);
+        }
+        return $sVersion;
+    }
+
+    /**
+     * TTL для записи: false — дефолт 3600 сек, null — бессрочно, int — секунды
+     *
+     * @param mixed $iTimeLife
+     * @return int|null
+     */
+    protected function resolveTtl($iTimeLife)
+    {
+        if ($iTimeLife === null) {
+            return null;
+        }
+        if ($iTimeLife === false) {
+            return 3600;
+        }
+        $iTtl = (int)$iTimeLife;
+        return $iTtl > 0 ? $iTtl : 3600;
+    }
+
+    /**
+     * Обновление статистики
+     *
+     * @param string $sMethod
+     * @param float  $fStart
+     */
+    protected function touchStats($sMethod, $fStart)
+    {
+        $this->aStats['time'] += microtime(true) - $fStart;
+        $this->aStats['count']++;
+        if ($sMethod == 'get') {
+            $this->aStats['count_get']++;
+        }
+        if ($sMethod == 'set') {
+            $this->aStats['count_set']++;
+        }
     }
 }

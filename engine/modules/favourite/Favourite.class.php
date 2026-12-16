@@ -328,7 +328,7 @@ class ModuleFavourite extends Module
         }
         $this->SetFavouriteTags($oFavourite);
         //чистим зависимые кеши
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("favourite_{$oFavourite->getTargetType()}_change_user_{$oFavourite->getUserId()}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("favourite_{$oFavourite->getTargetType()}_change_user_{$oFavourite->getUserId()}"));
         $this->Cache_Delete("favourite_{$oFavourite->getTargetType()}_{$oFavourite->getTargetId()}_{$oFavourite->getUserId()}");
         return $this->oMapper->AddFavourite($oFavourite);
     }
@@ -400,7 +400,7 @@ class ModuleFavourite extends Module
             $oFavourite->setTags('');
         }
         $this->SetFavouriteTags($oFavourite);
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("favourite_{$oFavourite->getTargetType()}_change_user_{$oFavourite->getUserId()}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("favourite_{$oFavourite->getTargetType()}_change_user_{$oFavourite->getUserId()}"));
         $this->Cache_Delete("favourite_{$oFavourite->getTargetType()}_{$oFavourite->getTargetId()}_{$oFavourite->getUserId()}");
         return $this->oMapper->UpdateFavourite($oFavourite);
     }
@@ -415,7 +415,7 @@ class ModuleFavourite extends Module
     {
         $this->SetFavouriteTags($oFavourite, false);
         //чистим зависимые кеши
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("favourite_{$oFavourite->getTargetType()}_change_user_{$oFavourite->getUserId()}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("favourite_{$oFavourite->getTargetType()}_change_user_{$oFavourite->getUserId()}"));
         $this->Cache_Delete("favourite_{$oFavourite->getTargetType()}_{$oFavourite->getTargetId()}_{$oFavourite->getUserId()}");
         return $this->oMapper->DeleteFavourite($oFavourite);
     }
@@ -432,7 +432,7 @@ class ModuleFavourite extends Module
     {
         if (!is_array($aTargetId)) $aTargetId = array($aTargetId);
 
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("favourite_{$sTargetType}_change"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("favourite_{$sTargetType}_change"));
         return $this->oMapper->SetFavouriteTargetPublish($aTargetId, $sTargetType, $iPublish);
     }
 
@@ -449,7 +449,7 @@ class ModuleFavourite extends Module
         /**
          * Чистим зависимые кеши
          */
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("favourite_{$sTargetType}_change"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("favourite_{$sTargetType}_change"));
         $this->DeleteTagByTarget($aTargetId, $sTargetType);
         return $this->oMapper->DeleteFavouriteByTargetId($aTargetId, $sTargetType);
     }

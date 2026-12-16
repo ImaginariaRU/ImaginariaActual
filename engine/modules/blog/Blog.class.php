@@ -420,7 +420,7 @@ class ModuleBlog extends Module
         if ($sId = $this->oMapperBlog->AddBlog($oBlog)) {
             $oBlog->setId($sId);
             //чистим зависимые кеши
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('blog_new'));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('blog_new'));
             return $oBlog;
         }
         return false;
@@ -438,7 +438,7 @@ class ModuleBlog extends Module
         $res = $this->oMapperBlog->UpdateBlog($oBlog);
         if ($res) {
             //чистим зависимые кеши
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('blog_update', "blog_update_{$oBlog->getId()}", "topic_update"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('blog_update', "blog_update_{$oBlog->getId()}", "topic_update"));
             $this->Cache_Delete("blog_{$oBlog->getId()}");
             return true;
         }
@@ -454,7 +454,7 @@ class ModuleBlog extends Module
     public function AddRelationBlogUser(ModuleBlog_EntityBlogUser $oBlogUser)
     {
         if ($this->oMapperBlog->AddRelationBlogUser($oBlogUser)) {
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("blog_relation_change_{$oBlogUser->getUserId()}", "blog_relation_change_blog_{$oBlogUser->getBlogId()}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("blog_relation_change_{$oBlogUser->getUserId()}", "blog_relation_change_blog_{$oBlogUser->getBlogId()}"));
             $this->Cache_Delete("blog_relation_user_{$oBlogUser->getBlogId()}_{$oBlogUser->getUserId()}");
             return true;
         }
@@ -470,7 +470,7 @@ class ModuleBlog extends Module
     public function DeleteRelationBlogUser(ModuleBlog_EntityBlogUser $oBlogUser)
     {
         if ($this->oMapperBlog->DeleteRelationBlogUser($oBlogUser)) {
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("blog_relation_change_{$oBlogUser->getUserId()}", "blog_relation_change_blog_{$oBlogUser->getBlogId()}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("blog_relation_change_{$oBlogUser->getUserId()}", "blog_relation_change_blog_{$oBlogUser->getBlogId()}"));
             $this->Cache_Delete("blog_relation_user_{$oBlogUser->getBlogId()}_{$oBlogUser->getUserId()}");
             return true;
         }
@@ -555,7 +555,7 @@ class ModuleBlog extends Module
      */
     public function UpdateRelationBlogUser(ModuleBlog_EntityBlogUser $oBlogUser)
     {
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("blog_relation_change_{$oBlogUser->getUserId()}", "blog_relation_change_blog_{$oBlogUser->getBlogId()}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("blog_relation_change_{$oBlogUser->getUserId()}", "blog_relation_change_blog_{$oBlogUser->getBlogId()}"));
         $this->Cache_Delete("blog_relation_user_{$oBlogUser->getBlogId()}_{$oBlogUser->getUserId()}");
         return $this->oMapperBlog->UpdateRelationBlogUser($oBlogUser);
     }
@@ -829,7 +829,7 @@ class ModuleBlog extends Module
          * Чистим кеш
          */
         $this->Cache_Clean(
-            Zend_Cache::CLEANING_MODE_MATCHING_TAG,
+            \Imaginaria\Cache\CleanMode::MATCHING_TAG,
             array(
                 "blog_update", "blog_relation_change_blog_{$iBlogId}",
                 "topic_update", "comment_online_update_topic", "comment_update"
@@ -951,7 +951,7 @@ class ModuleBlog extends Module
     public function RecalculateCountTopic()
     {
         //чистим зависимые кеши
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('blog_update'));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('blog_update'));
         return $this->oMapperBlog->RecalculateCountTopic();
     }
 
@@ -964,7 +964,7 @@ class ModuleBlog extends Module
     public function RecalculateCountTopicByBlogId($iBlogId)
     {
         //чистим зависимые кеши
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('blog_update', "blog_update_{$iBlogId}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('blog_update', "blog_update_{$iBlogId}"));
         $this->Cache_Delete("blog_{$iBlogId}");
         return $this->oMapperBlog->RecalculateCountTopic($iBlogId);
     }

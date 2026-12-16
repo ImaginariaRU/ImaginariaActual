@@ -589,7 +589,7 @@ class ModuleUser extends Module
      */
     protected function CreateSession(ModuleUser_EntityUser $oUser, $sKey)
     {
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('user_session_update'));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('user_session_update'));
         $this->Cache_Delete("user_session_{$oUser->getId()}");
         $oSession = Engine::GetEntity('User_Session');
         $oSession->setUserId($oUser->getId());
@@ -649,7 +649,7 @@ class ModuleUser extends Module
         if (!Config::Get('sys.cache.use') or $data['time'] < time() - 60 * 10) {
             $data['time'] = time();
             $this->oMapper->UpdateSession($this->oSession);
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('user_session_update'));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('user_session_update'));
         }
         $this->Cache_Set($data, "user_session_{$this->oSession->getUserId()}", array(), 60 * 60 * 24 * 4);
     }
@@ -729,7 +729,7 @@ class ModuleUser extends Module
         if ($sId = $this->oMapper->Add($oUser)) {
             $oUser->setId($sId);
             //чистим зависимые кеши
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('user_new'));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('user_new'));
             /**
              * Создаем персональный блог
              */
@@ -789,7 +789,7 @@ class ModuleUser extends Module
     public function Update(ModuleUser_EntityUser $oUser)
     {
         //чистим зависимые кеши
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('user_update'));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('user_update'));
         $this->Cache_Delete("user_{$oUser->getId()}");
         return $this->oMapper->Update($oUser);
     }
@@ -934,7 +934,7 @@ class ModuleUser extends Module
     public function AddFriend(ModuleUser_EntityFriend $oFriend)
     {
         //чистим зависимые кеши
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("friend_change_user_{$oFriend->getUserFrom()}", "friend_change_user_{$oFriend->getUserTo()}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("friend_change_user_{$oFriend->getUserFrom()}", "friend_change_user_{$oFriend->getUserTo()}"));
         $this->Cache_Delete("user_friend_{$oFriend->getUserFrom()}_{$oFriend->getUserTo()}");
         $this->Cache_Delete("user_friend_{$oFriend->getUserTo()}_{$oFriend->getUserFrom()}");
 
@@ -950,7 +950,7 @@ class ModuleUser extends Module
     public function DeleteFriend(ModuleUser_EntityFriend $oFriend)
     {
         //чистим зависимые кеши
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("friend_change_user_{$oFriend->getUserFrom()}", "friend_change_user_{$oFriend->getUserTo()}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("friend_change_user_{$oFriend->getUserFrom()}", "friend_change_user_{$oFriend->getUserTo()}"));
         $this->Cache_Delete("user_friend_{$oFriend->getUserFrom()}_{$oFriend->getUserTo()}");
         $this->Cache_Delete("user_friend_{$oFriend->getUserTo()}_{$oFriend->getUserFrom()}");
 
@@ -968,7 +968,7 @@ class ModuleUser extends Module
     public function EraseFriend(ModuleUser_EntityFriend $oFriend)
     {
         //чистим зависимые кеши
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("friend_change_user_{$oFriend->getUserFrom()}", "friend_change_user_{$oFriend->getUserTo()}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("friend_change_user_{$oFriend->getUserFrom()}", "friend_change_user_{$oFriend->getUserTo()}"));
         $this->Cache_Delete("user_friend_{$oFriend->getUserFrom()}_{$oFriend->getUserTo()}");
         $this->Cache_Delete("user_friend_{$oFriend->getUserTo()}_{$oFriend->getUserFrom()}");
         return $this->oMapper->EraseFriend($oFriend);
@@ -983,7 +983,7 @@ class ModuleUser extends Module
     public function UpdateFriend(ModuleUser_EntityFriend $oFriend)
     {
         //чистим зависимые кеши
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("friend_change_user_{$oFriend->getUserFrom()}", "friend_change_user_{$oFriend->getUserTo()}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("friend_change_user_{$oFriend->getUserFrom()}", "friend_change_user_{$oFriend->getUserTo()}"));
         $this->Cache_Delete("user_friend_{$oFriend->getUserFrom()}_{$oFriend->getUserTo()}");
         $this->Cache_Delete("user_friend_{$oFriend->getUserTo()}_{$oFriend->getUserFrom()}");
         return $this->oMapper->UpdateFriend($oFriend);
@@ -1045,7 +1045,7 @@ class ModuleUser extends Module
     public function UpdateInvite(ModuleUser_EntityInvite $oInvite)
     {
         //чистим зависимые кеши
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("invate_new_to_{$oInvite->getUserToId()}", "invate_new_from_{$oInvite->getUserFromId()}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("invate_new_to_{$oInvite->getUserToId()}", "invate_new_from_{$oInvite->getUserFromId()}"));
         return $this->oMapper->UpdateInvite($oInvite);
     }
 
@@ -1579,7 +1579,7 @@ class ModuleUser extends Module
     public function DeleteUserNoteById($iId)
     {
         if ($oNote = $this->GetUserNoteById($iId)) {
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("user_note_change_by_user_{$oNote->getUserId()}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("user_note_change_by_user_{$oNote->getUserId()}"));
         }
         return $this->oMapper->DeleteUserNoteById($iId);
     }
@@ -1607,7 +1607,7 @@ class ModuleUser extends Module
             $oNote->setDateAdd(date("Y-m-d H:i:s"));
         }
 
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("user_note_change_by_user_{$oNote->getUserId()}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("user_note_change_by_user_{$oNote->getUserId()}"));
         if ($oNoteOld = $this->GetUserNote($oNote->getTargetUserId(), $oNote->getUserId())) {
             $oNoteOld->setText($oNote->getText());
             $this->oMapper->UpdateUserNote($oNoteOld);

@@ -52,7 +52,7 @@ class ModuleVote extends Module
         }
         if ($this->oMapper->AddVote($oVote)) {
             $this->Cache_Delete("vote_{$oVote->getTargetType()}_{$oVote->getTargetId()}_{$oVote->getVoterId()}");
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("vote_update_{$oVote->getTargetType()}_{$oVote->getVoterId()}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("vote_update_{$oVote->getTargetType()}_{$oVote->getVoterId()}"));
             return true;
         }
         return false;
@@ -189,7 +189,7 @@ class ModuleVote extends Module
         /**
          * Чистим зависимые кеши
          */
-        $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array("vote_update_{$sTargetType}"));
+        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("vote_update_{$sTargetType}"));
         return $this->oMapper->DeleteVoteByTarget($aTargetId, $sTargetType);
     }
 }

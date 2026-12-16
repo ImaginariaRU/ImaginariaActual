@@ -44,7 +44,7 @@ class PluginPage_ModulePage extends Module
         if ($sId = $this->oMapper->AddPage($oPage)) {
             $oPage->setId($sId);
             //чистим зависимые кеши
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('page_change', "page_change_{$oPage->getId()}", "page_change_urlfull_{$oPage->getUrlFull()}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('page_change', "page_change_{$oPage->getId()}", "page_change_urlfull_{$oPage->getUrlFull()}"));
             return true;
         }
         return false;
@@ -167,7 +167,7 @@ class PluginPage_ModulePage extends Module
     {
         if ($this->oMapper->UpdatePage($oPage)) {
             //чистим зависимые кеши
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('page_change', "page_change_{$oPage->getId()}", "page_change_urlfull_{$oPage->getUrlFull()}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('page_change', "page_change_{$oPage->getId()}", "page_change_urlfull_{$oPage->getUrlFull()}"));
             return true;
         }
         return false;
@@ -184,7 +184,7 @@ class PluginPage_ModulePage extends Module
     {
         if ($this->oMapper->deletePageById($sId)) {
             //чистим зависимые кеши
-            $this->Cache_Clean(Zend_Cache::CLEANING_MODE_MATCHING_TAG, array('page_change', "page_change_{$sId}"));
+            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('page_change', "page_change_{$sId}"));
             return true;
         }
         return false;
