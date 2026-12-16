@@ -73,7 +73,7 @@ class PluginDelayedpost_HookDelayedpost extends Hook
      */
     protected function Error($sMessage = null)
     {
-        if ($sMessage) $this->Message_AddErrorSingle($sMessage, '', true);
+        if ($sMessage) $this->Message()->AddErrorSingle($sMessage, '', true);
         return Router::Location(Router::GetPath('error'));
     }
 

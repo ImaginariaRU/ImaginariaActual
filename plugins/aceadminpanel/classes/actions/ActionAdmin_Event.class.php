@@ -90,7 +90,7 @@ class PluginAceadminpanel_ActionAdmin_Event extends PluginAceadminpanel_Inherit_
 
     public function EventDenied()
     {
-        $this->Message_AddErrorSingle(Lang::get('adm_denied_text'), Lang::get('adm_denied_title'));
+        $this->Message()->AddErrorSingle(Lang::get('adm_denied_text'), Lang::get('adm_denied_title'));
         return Router::Action('error');
     }
 
@@ -203,25 +203,25 @@ class PluginAceadminpanel_ActionAdmin_Event extends PluginAceadminpanel_Inherit_
 
     protected function _MessageError($msg, $cmd = null, $bUseSession = false)
     {
-        return $this->Message('error', $msg, $cmd, $bUseSession);
+        return $this->AdminMessage('error', $msg, $cmd, $bUseSession);
     }
 
-    public function Message($type, $msg, $cmd = null, $bUseSession = false)
+    public function AdminMessage($type, $msg, $cmd = null, $bUseSession = false)
     {
         if (Config::Get('plugin.avalogs.admin_enable') AND $this->oLogs) {
             $this->aLogsMsg[] = ' * type=>' . $type . ', cmd=>' . $cmd . ', msg=>' . $msg;
         }
         if ($type == 'error') {
-            $this->Message_AddError($msg, null, $bUseSession);
+            $this->Message()->AddError($msg, null, $bUseSession);
         } else {
-            $this->Message_AddNotice($msg, null, $bUseSession);
+            $this->Message()->AddNotice($msg, null, $bUseSession);
         }
         return $msg;
     }
 
     protected function _MessageNotice($msg, $cmd = null, $bUseSession = false)
     {
-        return $this->Message('notice', $msg, $cmd, $bUseSession);
+        return $this->AdminMessage('notice', $msg, $cmd, $bUseSession);
     }
 
     protected function _getLastParam($default = null)

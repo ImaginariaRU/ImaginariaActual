@@ -40,7 +40,7 @@ class PluginUserstatus_ActionAjax extends PluginUserstatus_Inherit_ActionAjax
     protected function EventUserStatus()
     {
         if (!$this->oUserCurrent) {
-            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
+            $this->Message()->AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         if (!$oUserStatus = $this->PluginUserstatus_User_GetStatusByUserId($this->oUserCurrent->getId())) {
@@ -53,7 +53,7 @@ class PluginUserstatus_ActionAjax extends PluginUserstatus_Inherit_ActionAjax
          * Сохраняем
          */
         if (!$this->PluginUserstatus_User_SaveStatus($oUserStatus)) {
-            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
+            $this->Message()->AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
@@ -65,7 +65,7 @@ class PluginUserstatus_ActionAjax extends PluginUserstatus_Inherit_ActionAjax
         $oViewer->Assign('oUserStatus', $oUserStatus);
         $sText = $oViewer->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'actions/ActionProfile/status_item.tpl');
         $this->Viewer()->AssignAjax('sText', $sText);
-        $this->Message_AddNoticeSingle(Lang::get('plugin.userstatus.user_status_change_ok'));
+        $this->Message()->AddNoticeSingle(Lang::get('plugin.userstatus.user_status_change_ok'));
         return;
     }
 

@@ -98,7 +98,7 @@ class ActionPeople extends Action
         if (is_string($sTitle) and mb_strlen($sTitle, 'utf-8')) {
             $sTitle = str_replace(array('_', '%'), array('\_', '\%'), $sTitle);
         } else {
-            $this->Message_AddErrorSingle(Lang::get('system_error'));
+            $this->Message()->AddErrorSingle(Lang::get('system_error'));
             return;
         }
         /**

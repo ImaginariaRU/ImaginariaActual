@@ -29,7 +29,7 @@ class PluginSimplerating_ActionAjax extends PluginSimplerating_Inherit_ActionAja
             $sTextResult = $oViewer->Fetch("blocks/block.blogs_top.tpl");
             $this->Viewer()->AssignAjax('sText', $sTextResult);
         } else {
-            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
+            $this->Message()->AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
     }
@@ -46,7 +46,7 @@ class PluginSimplerating_ActionAjax extends PluginSimplerating_Inherit_ActionAja
          * Пользователь авторизован?
          */
         if (!$this->oUserCurrent) {
-            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
+            $this->Message()->AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
@@ -59,7 +59,7 @@ class PluginSimplerating_ActionAjax extends PluginSimplerating_Inherit_ActionAja
             $sTextResult = $oViewer->Fetch("blocks/block.blogs_top.tpl");
             $this->Viewer()->AssignAjax('sText', $sTextResult);
         } else {
-            $this->Message_AddErrorSingle(Lang::get('block_blogs_self_error'), Lang::get('attention'));
+            $this->Message()->AddErrorSingle(Lang::get('block_blogs_self_error'), Lang::get('attention'));
             return;
         }
     }
@@ -75,7 +75,7 @@ class PluginSimplerating_ActionAjax extends PluginSimplerating_Inherit_ActionAja
          * Пользователь авторизован?
          */
         if (!$this->oUserCurrent) {
-            $this->Message_AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
+            $this->Message()->AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
@@ -87,7 +87,7 @@ class PluginSimplerating_ActionAjax extends PluginSimplerating_Inherit_ActionAja
             $sTextResult = $oViewer->Fetch("blocks/block.blogs_top.tpl");
             $this->Viewer()->AssignAjax('sText', $sTextResult);
         } else {
-            $this->Message_AddErrorSingle(Lang::get('block_blogs_join_error'), Lang::get('attention'));
+            $this->Message()->AddErrorSingle(Lang::get('block_blogs_join_error'), Lang::get('attention'));
             return;
         }
     }

@@ -39,13 +39,13 @@ class PluginChangemail_ActionLogin extends PluginChangemail_Inherit_ActionLogin
                         $oChangeMail->setIsUsed(1);
                         $this->User_UpdateChangemail($oChangeMail);
                         $this->Viewer()->Assign('bRefreshToHome', true);
-                        $this->Message_AddNotice(Lang::get('plugin.changemail.setting_email_change_succes'));
+                        $this->Message()->AddNotice(Lang::get('plugin.changemail.setting_email_change_succes'));
 
                         return;
                     }
                 }
             }
-            $this->Message_AddErrorSingle(Lang::get('plugin.changemail.changemail_bad_code'), Lang::get('error'));
+            $this->Message()->AddErrorSingle(Lang::get('plugin.changemail.changemail_bad_code'), Lang::get('error'));
             return Router::Action('error');
         }
 

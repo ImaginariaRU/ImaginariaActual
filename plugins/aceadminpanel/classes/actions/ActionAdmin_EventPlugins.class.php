@@ -157,13 +157,13 @@ class PluginAceadminpanel_ActionAdmin_EventPlugins extends PluginAceadminpanel_I
         if (in_array($sAction, array('activate', 'deactivate'))) {
             // * Активируем\деактивируем плагин
             if ($sAction == 'deactivate' AND ($bResult = $this->EventPluginsDeactivate($sPlugin))) {
-                $this->Message_AddNotice(Lang::get('plugins_action_ok'), Lang::get('attention'), true);
+                $this->Message()->AddNotice(Lang::get('plugins_action_ok'), Lang::get('attention'), true);
             } else {
-                if (!($aMessages = $this->Message_GetErrorSession()) OR !sizeof($aMessages))
-                    $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'), true);
+                if (!($aMessages = $this->Message()->GetErrorSession()) OR !sizeof($aMessages))
+                    $this->Message()->AddErrorSingle(Lang::get('system_error'), Lang::get('error'), true);
             }
         } else {
-            $this->Message_AddError(Lang::get('plugins_unknown_action'), Lang::get('error'), true);
+            $this->Message()->AddError(Lang::get('plugins_unknown_action'), Lang::get('error'), true);
         }
         // * Возвращаемся на страницу управления плагинами
         if ($this->sPageRef)
@@ -180,10 +180,10 @@ class PluginAceadminpanel_ActionAdmin_EventPlugins extends PluginAceadminpanel_I
     protected function EventPluginsActivate($sPlugin)
     {
         if (($bResult = $this->PluginAceadminpanel_Plugin_Activate($sPlugin))) {
-            $this->Message_AddNotice(Lang::get('plugins_action_ok'), Lang::get('attention'), true);
+            $this->Message()->AddNotice(Lang::get('plugins_action_ok'), Lang::get('attention'), true);
         } else {
-            if (!($aMessages = $this->Message_GetErrorSession()) OR !sizeof($aMessages)) {
-                $this->Message_AddErrorSingle(Lang::get('system_error') . ' (unknown error)', Lang::get('error'), true);
+            if (!($aMessages = $this->Message()->GetErrorSession()) OR !sizeof($aMessages)) {
+                $this->Message()->AddErrorSingle(Lang::get('system_error') . ' (unknown error)', Lang::get('error'), true);
             }
         }
         // * Возвращаемся на страницу управления плагинами

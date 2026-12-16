@@ -1,3 +1,12 @@
+imaginaria (2.3.0) stable; urgency=medium
+
+  * [+] LsObject::Message() — явный аксессор модуля Message (ModuleMessage)
+  * [*] 537 магических вызовов $this->Message_Method() заменены на $this->Message()->Method() в 52 файлах
+  * [*] aceadminpanel: методы ActionAdmin_Event::Message() и AceAdminPlugin::Message() переименованы в AdminMessage(), чтобы не перекрывать аксессор
+  * [*] magic Message: 537 → 0
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Wed, 16 Dec 2026 18:59:15 +0300
+
 imaginaria (2.2.0) stable; urgency=medium
 
   * [+] LsObject::Viewer() — явный аксессор модуля Viewer (ModuleViewer)

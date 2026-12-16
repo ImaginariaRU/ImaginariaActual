@@ -51,7 +51,7 @@ class PluginAttachments extends Plugin
 */
 
         if ($StringToInform) {
-            $this->Message_AddNoticeSingle($StringToInform, 'Attention! Your server configuration allows ', true);
+            $this->Message()->AddNoticeSingle($StringToInform, 'Attention! Your server configuration allows ', true);
         }
 
         return true;

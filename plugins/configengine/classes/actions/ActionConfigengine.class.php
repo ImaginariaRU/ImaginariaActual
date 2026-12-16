@@ -99,11 +99,11 @@ class PluginConfigengine_ActionConfigengine extends ActionPlugin
             ($aData = @unserialize($sFileData)) === false or
             ($sThisPluginNameOnly and $aData ['pluginname'] != $sThisPluginNameOnly)
         ) {
-            $this->Message_AddErrorSingle(Lang::get('plugin.configengine.Wrong_File'), Lang::get('error'), true);
+            $this->Message()->AddErrorSingle(Lang::get('plugin.configengine.Wrong_File'), Lang::get('error'), true);
         } else {
             // lets save settings
             $this->PluginConfigengine_Config_SaveConfig($aData ['pluginname'], $aData ['autoload'], $aData ['serialized']);
-            $this->Message_AddNoticeSingle(
+            $this->Message()->AddNoticeSingle(
                 Lang::get(
                     'plugin.configengine.Import_Was_Successful',
                     array('pluginname' => $aData ['pluginname'])

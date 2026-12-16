@@ -116,7 +116,7 @@ class PluginAceadminpanel_ModulePlugin extends AceModulePlugin
             if (defined('LS_VERSION')
                 AND version_compare(LS_VERSION, $aPlugins[$sPlugin]['property']->requires->livestreet, '=<')
             ) {
-                $this->Message_AddError(
+                $this->Message()->AddError(
                     Lang::get(
                         'plugins_activation_version_error',
                         array(
@@ -134,7 +134,7 @@ class PluginAceadminpanel_ModulePlugin extends AceModulePlugin
                 if ($aPlugins[$sPlugin]['property']->requires->system->php
                     AND !version_compare(PHP_VERSION, $aPlugins[$sPlugin]['property']->requires->system->php, '>=')
                 ) {
-                    $this->Message_AddError(
+                    $this->Message()->AddError(
                         Lang::get(
                             'adm_plugin_activation_error_php',
                             array(
@@ -156,7 +156,7 @@ class PluginAceadminpanel_ModulePlugin extends AceModulePlugin
                     // * Есть ли требуемый активный плагин
                     if (!in_array($sReqPlugin, $aActivePlugins)) {
                         $iError++;
-                        $this->Message_AddError(
+                        $this->Message()->AddError(
                             Lang::get('plugins_activation_requires_error',
                                 array(
                                     'plugin' => ucfirst($sReqPlugin)
@@ -195,7 +195,7 @@ class PluginAceadminpanel_ModulePlugin extends AceModulePlugin
 
                             if (!$sReqPluginVersion) {
                                 $iError++;
-                                $this->Message_AddError(
+                                $this->Message()->AddError(
                                     Lang::get(
                                         'adm_plugin_havenot_getversion_method',
                                         array('plugin' => $sReqPluginName)
@@ -208,7 +208,7 @@ class PluginAceadminpanel_ModulePlugin extends AceModulePlugin
                                 if (!version_compare($sReqPluginVersion, $sReqVersion, $sReqCondition)) {
                                     $sTextKey = 'adm_plugin_activation_reqversion_error_' . $sReqCondition;
                                     $iError++;
-                                    $this->Message_AddError(
+                                    $this->Message()->AddError(
                                         Lang::get($sTextKey,
                                             array(
                                                 'plugin' => $sReqPluginName,
@@ -240,7 +240,7 @@ class PluginAceadminpanel_ModulePlugin extends AceModulePlugin
                 ) {
                     $iError += $iCount;
                     foreach ($aOverlap as $sResource => $aConflict) {
-                        $this->Message_AddError(
+                        $this->Message()->AddError(
                             Lang::get('plugins_activation_overlap', array(
                                 'resource' => $sResource,
                                 'delegate' => $aConflict['delegate'],
@@ -257,7 +257,7 @@ class PluginAceadminpanel_ModulePlugin extends AceModulePlugin
             $bResult = $oPlugin->Activate();
         } else {
             // * Исполняемый файл плагина не найден
-            $this->Message_AddError(Lang::get('adm_plugin_file_not_found', array('file' => $sFile)), Lang::get('error'), true);
+            $this->Message()->AddError(Lang::get('adm_plugin_file_not_found', array('file' => $sFile)), Lang::get('error'), true);
             return false;
         }
 
@@ -281,7 +281,7 @@ class PluginAceadminpanel_ModulePlugin extends AceModulePlugin
                 $this->SetActivePlugins($aPlugins);
             }
             if (!$bResult)
-                $this->Message_AddError(Lang::get('adm_plugin_write_error', array('file' => $this->sPluginsDatFile)), Lang::get('error'), true);
+                $this->Message()->AddError(Lang::get('adm_plugin_write_error', array('file' => $this->sPluginsDatFile)), Lang::get('error'), true);
         }
         return $bResult;
 

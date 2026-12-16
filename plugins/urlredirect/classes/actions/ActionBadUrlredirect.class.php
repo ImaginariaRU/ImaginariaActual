@@ -40,7 +40,7 @@ class PluginUrlredirect_ActionBadUrlredirect extends PluginUrlredirect_ActionUrl
 
     protected function EventNotFound()
     {
-        $this->Message_AddErrorSingle(Lang::get('system_error_404'), 'Redirect error #2');
+        $this->Message()->AddErrorSingle(Lang::get('system_error_404'), 'Redirect error #2');
         return Router::Action('error');
     }
 

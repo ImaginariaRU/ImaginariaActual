@@ -1209,7 +1209,7 @@ class ModuleUser extends Module
          */
         if ($sError = $oImage->get_last_error()) {
             // Вывод сообщения об ошибки, произошедшей при создании объекта изображения
-            // $this->Message_AddError($sError,Lang::get('error'));
+            // $this->Message()->AddError($sError,Lang::get('error'));
             @unlink($sFileTmp);
             return false;
         }
@@ -1326,7 +1326,7 @@ class ModuleUser extends Module
              */
             if ($sError = $oImage->get_last_error()) {
                 // Вывод сообщения об ошибки, произошедшей при создании объекта изображения
-                // $this->Message_AddError($sError,Lang::get('error'));
+                // $this->Message()->AddError($sError,Lang::get('error'));
                 @unlink($sFileTmp);
                 return false;
             }

@@ -71,7 +71,7 @@ class ActionError extends Action
          * Например, для 404 в хидере будет послан браузеру заголовок HTTP/1.1 404 Not Found
          */
         if (array_key_exists($this->sCurrentEvent, $this->aHttpErrors)) {
-            $this->Message_AddErrorSingle(Lang::get('system_error_' . $this->sCurrentEvent), $this->sCurrentEvent);
+            $this->Message()->AddErrorSingle(Lang::get('system_error_' . $this->sCurrentEvent), $this->sCurrentEvent);
             $aHttpError = $this->aHttpErrors[$this->sCurrentEvent];
             if (isset($aHttpError['header'])) {
                 $sProtocol = isset($_SERVER['SERVER_PROTOCOL']) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.1';

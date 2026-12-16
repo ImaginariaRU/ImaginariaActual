@@ -444,7 +444,7 @@ class PluginAceadminpanel_ActionAdmin_EventSite extends PluginAceadminpanel_Inhe
         if (isPost('adm_cache_clear_headfiles')) ACE::ClearHeadfilesCache();
         if (isPost('adm_cache_clear_smarty')) ACE::ClearSmartyCache();
         if (isPost('adm_reset_config_data')) $this->_ResetCustomConfig();
-        $this->Message('notice', Lang::get('adm_action_ok'), null, true);
+        $this->AdminMessage('notice', Lang::get('adm_action_ok'), null, true);
         ACE::HeaderLocation(Router::GetPath('admin') . 'site/reset/');
     }
 
@@ -519,9 +519,9 @@ class PluginAceadminpanel_ActionAdmin_EventSite extends PluginAceadminpanel_Inhe
             $sDataFile = $this->PluginAceadminpanel_Admin_GetCustomConfigFile();
             if ($sDataFile)
                 file_put_contents($sDataFile, serialize($aConfigSet));
-            $this->Message('notice', Lang::get('adm_saved_ok'), null, true);
+            $this->AdminMessage('notice', Lang::get('adm_saved_ok'), null, true);
         } else {
-            $this->Message('error', Lang::get('adm_saved_err'), null, true);
+            $this->AdminMessage('error', Lang::get('adm_saved_err'), null, true);
         }
         ACE::HeaderLocation(Router::GetPath('admin') . 'site/settings/' . $this->sMenuNavItemSelect);
     }

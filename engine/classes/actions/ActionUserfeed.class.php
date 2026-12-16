@@ -122,7 +122,7 @@ class ActionUserfeed extends Action
          */
         $iFromId = getRequestStr('last_id');
         if (!$iFromId) {
-            $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
+            $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
@@ -160,7 +160,7 @@ class ActionUserfeed extends Action
          * Проверяем наличие ID блога или пользователя
          */
         if (!getRequest('id')) {
-            $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
+            $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
         }
         $sType = getRequestStr('type');
         $iType = null;
@@ -174,7 +174,7 @@ class ActionUserfeed extends Action
                  * Проверяем существование блога
                  */
                 if (!$this->Blog_GetBlogById(getRequestStr('id'))) {
-                    $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
+                    $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
                     return;
                 }
                 break;
@@ -184,23 +184,23 @@ class ActionUserfeed extends Action
                  * Проверяем существование пользователя
                  */
                 if (!$this->User_GetUserById(getRequestStr('id'))) {
-                    $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
+                    $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
                     return;
                 }
                 if ($this->oUserCurrent->getId() == getRequestStr('id')) {
-                    $this->Message_AddError(Lang::get('userfeed_error_subscribe_to_yourself'), Lang::get('error'));
+                    $this->Message()->AddError(Lang::get('userfeed_error_subscribe_to_yourself'), Lang::get('error'));
                     return;
                 }
                 break;
             default:
-                $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
+                $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
                 return;
         }
         /**
          * Подписываем
          */
         $this->Userfeed_subscribeUser($this->oUserCurrent->getId(), $iType, getRequestStr('id'));
-        $this->Message_AddNotice(Lang::get('userfeed_subscribes_updated'), Lang::get('attention'));
+        $this->Message()->AddNotice(Lang::get('userfeed_subscribes_updated'), Lang::get('attention'));
     }
 
     /**
@@ -217,7 +217,7 @@ class ActionUserfeed extends Action
          * Передан ли логин
          */
         if (!getRequest('login') or !is_string(getRequest('login'))) {
-            $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
+            $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
@@ -225,14 +225,14 @@ class ActionUserfeed extends Action
          */
         $oUser = $this->User_getUserByLogin(getRequestStr('login'));
         if (!$oUser) {
-            $this->Message_AddError(Lang::get('user_not_found', array('login' => htmlspecialchars(getRequestStr('login')))), Lang::get('error'));
+            $this->Message()->AddError(Lang::get('user_not_found', array('login' => htmlspecialchars(getRequestStr('login')))), Lang::get('error'));
             return;
         }
         /**
          * Не даем подписаться на самого себя
          */
         if ($this->oUserCurrent->getId() == $oUser->getId()) {
-            $this->Message_AddError(Lang::get('userfeed_error_subscribe_to_yourself'), Lang::get('error'));
+            $this->Message()->AddError(Lang::get('userfeed_error_subscribe_to_yourself'), Lang::get('error'));
             return;
         }
         /**
@@ -248,7 +248,7 @@ class ActionUserfeed extends Action
         $this->Viewer()->AssignAjax('user_avatar_48', $oUser->getProfileAvatarPath(48));
         $this->Viewer()->AssignAjax('lang_error_msg', Lang::get('userfeed_subscribes_already_subscribed'));
         $this->Viewer()->AssignAjax('lang_error_title', Lang::get('error'));
-        $this->Message_AddNotice(Lang::get('userfeed_subscribes_updated'), Lang::get('attention'));
+        $this->Message()->AddNotice(Lang::get('userfeed_subscribes_updated'), Lang::get('attention'));
     }
 
     /**
@@ -262,7 +262,7 @@ class ActionUserfeed extends Action
          */
         $this->Viewer()->SetResponseAjax('json');
         if (!getRequest('id')) {
-            $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
+            $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         $sType = getRequestStr('type');
@@ -278,13 +278,13 @@ class ActionUserfeed extends Action
                 $iType = ModuleUserfeed::SUBSCRIBE_TYPE_USER;
                 break;
             default:
-                $this->Message_AddError(Lang::get('system_error'), Lang::get('error'));
+                $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
                 return;
         }
         /**
          * Отписываем пользователя
          */
         $this->Userfeed_unsubscribeUser($this->oUserCurrent->getId(), $iType, getRequestStr('id'));
-        $this->Message_AddNotice(Lang::get('userfeed_subscribes_updated'), Lang::get('attention'));
+        $this->Message()->AddNotice(Lang::get('userfeed_subscribes_updated'), Lang::get('attention'));
     }
 }

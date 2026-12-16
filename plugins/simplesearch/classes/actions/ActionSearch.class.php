@@ -51,7 +51,7 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
     {
         $this->SetTemplateAction('results');
         if (!Config::Get('plugin.simplesearch.Enable_Topics_Search')) {
-            $this->Message_AddError(
+            $this->Message()->AddError(
                 Lang::get('plugin.simplesearch.Topics_Search_Is_Disabled'),
                 Lang::get('plugin.simplesearch.Error')
             );
@@ -138,7 +138,7 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
             Config::Get('plugin.simplesearch.Min_Length_Of_Search_Query'),
             Config::Get('plugin.simplesearch.Max_Length_Of_Search_Query')
         )) {
-            $this->Message_AddError(
+            $this->Message()->AddError(
                 Lang::get('plugin.simplesearch.Search_Query_Is_Wrong'),
                 Lang::get('plugin.simplesearch.Error')
             );
@@ -165,7 +165,7 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
                 Config::Get('plugin.simplesearch.Min_Length_Of_Search_Word'),
                 Config::Get('plugin.simplesearch.Max_Length_Of_Search_Word')
             )) {
-                $this->Message_AddError(
+                $this->Message()->AddError(
                     Lang::get('plugin.simplesearch.Search_Word_Is_Wrong', array('word' => $CurrentWord)),
                     Lang::get('plugin.simplesearch.Error')
                 );
@@ -182,7 +182,7 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
 
         // if no words to search (all words are not passed checking in previous 2 steps)
         if (count($NewSearchArray) == 0) {
-            $this->Message_AddError(
+            $this->Message()->AddError(
                 Lang::get('plugin.simplesearch.Search_Query_Is_Empty'),
                 Lang::get('plugin.simplesearch.Error')
             );
@@ -359,7 +359,7 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
     {
         $this->SetTemplateAction('results');
         if (!Config::Get('plugin.simplesearch.Enable_Comments_Search')) {
-            $this->Message_AddError(
+            $this->Message()->AddError(
                 Lang::get('plugin.simplesearch.Comments_Search_Is_Disabled'),
                 Lang::get('plugin.simplesearch.Error')
             );
@@ -399,7 +399,7 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
     {
         $this->SetTemplateAction('people');
         if (!Config::Get('plugin.simplesearch.Enable_People_Search')) {
-            $this->Message_AddError(
+            $this->Message()->AddError(
                 Lang::get('plugin.simplesearch.People_Search_Is_Disabled'),
                 Lang::get('plugin.simplesearch.Error')
             );
@@ -457,7 +457,7 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
     {
         $this->SetTemplateAction('results');
         if (!Config::Get('plugin.simplesearch.Enable_Blogs_Description_Search')) {
-            $this->Message_AddError(
+            $this->Message()->AddError(
                 Lang::get('plugin.simplesearch.Blogs_Search_Is_Disabled'),
                 Lang::get('plugin.simplesearch.Error')
             );
@@ -496,7 +496,7 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
     {
         $this->SetTemplateAction('results');
         if (!Config::Get('plugin.simplesearch.Enable_Tags_Search')) {
-            $this->Message_AddError(
+            $this->Message()->AddError(
                 Lang::get('plugin.simplesearch.Tags_Search_Is_Disabled'),
                 Lang::get('plugin.simplesearch.Error')
             );

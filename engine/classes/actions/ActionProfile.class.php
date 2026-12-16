@@ -146,10 +146,10 @@ class ActionProfile extends Action
                  */
                 $this->Stream_Write($oWall->getUserId(), 'add_wall', $oWall->getId());
             } else {
-                $this->Message_AddError(Lang::get('wall_add_error'), Lang::get('error'));
+                $this->Message()->AddError(Lang::get('wall_add_error'), Lang::get('error'));
             }
         } else {
-            $this->Message_AddError($oWall->_getValidateError(), Lang::get('error'));
+            $this->Message()->AddError($oWall->_getValidateError(), Lang::get('error'));
         }
     }
 
@@ -211,7 +211,7 @@ class ActionProfile extends Action
         } elseif (is_numeric(getRequest('iIdMore'))) {
             $aFilter['id_more'] = getRequest('iIdMore');
         } else {
-            $this->Message_AddError(Lang::get('error'));
+            $this->Message()->AddError(Lang::get('error'));
             return;
         }
         /**
@@ -252,7 +252,7 @@ class ActionProfile extends Action
         } elseif (is_numeric(getRequest('iIdMore'))) {
             $aFilter['id_more'] = getRequest('iIdMore');
         } else {
-            $this->Message_AddError(Lang::get('error'));
+            $this->Message()->AddError(Lang::get('error'));
             return;
         }
         /**
@@ -297,10 +297,10 @@ class ActionProfile extends Action
             if ($this->User_SaveNote($oNote)) {
                 $this->Viewer()->AssignAjax('sText', $oNote->getText());
             } else {
-                $this->Message_AddError(Lang::get('user_note_save_error'), Lang::get('error'));
+                $this->Message()->AddError(Lang::get('user_note_save_error'), Lang::get('error'));
             }
         } else {
-            $this->Message_AddError($oNote->_getValidateError(), Lang::get('error'));
+            $this->Message()->AddError($oNote->_getValidateError(), Lang::get('error'));
         }
     }
 
@@ -396,7 +396,7 @@ class ActionProfile extends Action
          * либо из e-mail письма-уведомления
          */
         if (!$oUser = $this->User_GetUserById($sUserId)) {
-            $this->Message_AddError(Lang::get('user_not_found'), Lang::get('error'), true);
+            $this->Message()->AddError(Lang::get('user_not_found'), Lang::get('error'), true);
             Router::Location(Router::GetPath('talk'));
             return;
         }
@@ -417,7 +417,7 @@ class ActionProfile extends Action
             $sMessage = ($oFriend)
                 ? Lang::get('user_friend_offer_already_done')
                 : Lang::get('user_friend_offer_not_found');
-            $this->Message_AddError($sMessage, Lang::get('error'), true);
+            $this->Message()->AddError($sMessage, Lang::get('error'), true);
 
             Router::Location(Router::GetPath('talk'));
             return;
@@ -436,10 +436,10 @@ class ActionProfile extends Action
                 ? Lang::get('user_friend_add_ok')
                 : Lang::get('user_friend_offer_reject');
 
-            $this->Message_AddNoticeSingle($sMessage, Lang::get('attention'), true);
+            $this->Message()->AddNoticeSingle($sMessage, Lang::get('attention'), true);
             $this->NoticeFriendOffer($oUser, $sAction);
         } else {
-            $this->Message_AddErrorSingle(
+            $this->Message()->AddErrorSingle(
                 Lang::get('system_error'),
                 Lang::get('error'),
                 true
@@ -494,7 +494,7 @@ class ActionProfile extends Action
          * Если пользователь не авторизирован, возвращаем ошибку
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message_AddErrorSingle(
+            $this->Message()->AddErrorSingle(
                 Lang::get('need_authorization'),
                 Lang::get('error')
             );
@@ -505,7 +505,7 @@ class ActionProfile extends Action
          * При попытке добавить в друзья себя, возвращаем ошибку
          */
         if ($this->oUserCurrent->getId() == $sUserId) {
-            $this->Message_AddErrorSingle(
+            $this->Message()->AddErrorSingle(
                 Lang::get('user_friend_add_self'),
                 Lang::get('error')
             );
@@ -515,7 +515,7 @@ class ActionProfile extends Action
          * Если пользователь не найден, возвращаем ошибку
          */
         if (!$oUser = $this->User_GetUserById($sUserId)) {
-            $this->Message_AddErrorSingle(
+            $this->Message()->AddErrorSingle(
                 Lang::get('user_not_found'),
                 Lang::get('error')
             );
@@ -539,7 +539,7 @@ class ActionProfile extends Action
              */
             $oFriend->setStatusByUserId(ModuleUser::USER_FRIEND_ACCEPT, $this->oUserCurrent->getId());
             if ($this->User_UpdateFriend($oFriend)) {
-                $this->Message_AddNoticeSingle(Lang::get('user_friend_add_ok'), Lang::get('attention'));
+                $this->Message()->AddNoticeSingle(Lang::get('user_friend_add_ok'), Lang::get('attention'));
                 $this->NoticeFriendOffer($oUser, 'accept');
                 /**
                  * Добавляем событие в ленту
@@ -557,7 +557,7 @@ class ActionProfile extends Action
                 $this->Viewer()->AssignAjax('sToggleText', $oViewerLocal->Fetch("actions/ActionProfile/friend_item.tpl"));
 
             } else {
-                $this->Message_AddErrorSingle(
+                $this->Message()->AddErrorSingle(
                     Lang::get('system_error'),
                     Lang::get('error')
                 );
@@ -565,7 +565,7 @@ class ActionProfile extends Action
             return;
         }
 
-        $this->Message_AddErrorSingle(
+        $this->Message()->AddErrorSingle(
             Lang::get('system_error'),
             Lang::get('error')
         );
@@ -610,7 +610,7 @@ class ActionProfile extends Action
          * Если пользователь не авторизирован, возвращаем ошибку
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message_AddErrorSingle(
+            $this->Message()->AddErrorSingle(
                 Lang::get('need_authorization'),
                 Lang::get('error')
             );
@@ -621,7 +621,7 @@ class ActionProfile extends Action
          * При попытке добавить в друзья себя, возвращаем ошибку
          */
         if ($this->oUserCurrent->getId() == $sUserId) {
-            $this->Message_AddErrorSingle(
+            $this->Message()->AddErrorSingle(
                 Lang::get('user_friend_add_self'),
                 Lang::get('error')
             );
@@ -631,7 +631,7 @@ class ActionProfile extends Action
          * Если пользователь не найден, возвращаем ошибку
          */
         if (!$oUser = $this->User_GetUserById($sUserId)) {
-            $this->Message_AddErrorSingle(
+            $this->Message()->AddErrorSingle(
                 Lang::get('user_not_found'),
                 Lang::get('error')
             );
@@ -654,7 +654,7 @@ class ActionProfile extends Action
          * то предупреждаем что этот пользователь уже является нашим другом
          */
         if ($oFriend->getFriendStatus() == ModuleUser::USER_FRIEND_OFFER + ModuleUser::USER_FRIEND_ACCEPT) {
-            $this->Message_AddErrorSingle(
+            $this->Message()->AddErrorSingle(
                 Lang::get('user_friend_already_exist'),
                 Lang::get('error')
             );
@@ -666,7 +666,7 @@ class ActionProfile extends Action
          */
         if ($oFriend->getUserFrom() == $this->oUserCurrent->getId()
             && $oFriend->getStatusTo() == ModuleUser::USER_FRIEND_REJECT) {
-            $this->Message_AddErrorSingle(
+            $this->Message()->AddErrorSingle(
                 Lang::get('user_friend_offer_reject'),
                 Lang::get('error')
             );
@@ -694,21 +694,21 @@ class ActionProfile extends Action
                      */
                     $this->Stream_write($oFriend->getUserFrom(), 'add_friend', $oFriend->getUserTo());
                     $this->Stream_write($oFriend->getUserTo(), 'add_friend', $oFriend->getUserFrom());
-                    $this->Message_AddNoticeSingle(Lang::get('user_friend_add_ok'), Lang::get('attention'));
+                    $this->Message()->AddNoticeSingle(Lang::get('user_friend_add_ok'), Lang::get('attention'));
 
                     $oViewerLocal = $this->GetViewerLocal();
                     $oViewerLocal->Assign('oUserFriend', $oFriend);
                     $this->Viewer()->AssignAjax('sToggleText', $oViewerLocal->Fetch("actions/ActionProfile/friend_item.tpl"));
 
                 } else {
-                    $this->Message_AddErrorSingle(
+                    $this->Message()->AddErrorSingle(
                         Lang::get('system_error'),
                         Lang::get('error')
                     );
                 }
                 return;
             } else {
-                $this->Message_AddErrorSingle(
+                $this->Message()->AddErrorSingle(
                     Lang::get('user_friend_add_deleted'),
                     Lang::get('error')
                 );
@@ -731,7 +731,7 @@ class ActionProfile extends Action
          * Ограничения на добавления в друзья, т.к. приглашение отправляется в личку, то и ограничиваем по ней
          */
         if (!$this->ACL_CanSendTalkTime($this->oUserCurrent)) {
-            $this->Message_AddErrorSingle(Lang::get('user_friend_add_time_limit'), Lang::get('error'));
+            $this->Message()->AddErrorSingle(Lang::get('user_friend_add_time_limit'), Lang::get('error'));
             return false;
         }
         /**
@@ -753,7 +753,7 @@ class ActionProfile extends Action
             : !$this->User_AddFriend($oFriendNew);
 
         if (!$bStateError) {
-            $this->Message_AddNoticeSingle(Lang::get('user_friend_offer_send'), Lang::get('attention'));
+            $this->Message()->AddNoticeSingle(Lang::get('user_friend_offer_send'), Lang::get('attention'));
 
             $sTitle = Lang::get(
                 'user_friend_offer_title',
@@ -793,7 +793,7 @@ class ActionProfile extends Action
              */
             $this->Talk_DeleteTalkUserByArray($oTalk->getId(), $this->oUserCurrent->getId());
         } else {
-            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
+            $this->Message()->AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
         }
 
         $oViewerLocal = $this->GetViewerLocal();
@@ -815,7 +815,7 @@ class ActionProfile extends Action
          * Если пользователь не авторизирован, возвращаем ошибку
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message_AddErrorSingle(
+            $this->Message()->AddErrorSingle(
                 Lang::get('need_authorization'),
                 Lang::get('error')
             );
@@ -826,7 +826,7 @@ class ActionProfile extends Action
          * При попытке добавить в друзья себя, возвращаем ошибку
          */
         if ($this->oUserCurrent->getId() == $sUserId) {
-            $this->Message_AddErrorSingle(
+            $this->Message()->AddErrorSingle(
                 Lang::get('user_friend_add_self'),
                 Lang::get('error')
             );
@@ -836,7 +836,7 @@ class ActionProfile extends Action
          * Если пользователь не найден, возвращаем ошибку
          */
         if (!$oUser = $this->User_GetUserById($sUserId)) {
-            $this->Message_AddErrorSingle(
+            $this->Message()->AddErrorSingle(
                 Lang::get('user_friend_del_no'),
                 Lang::get('error')
             );
@@ -851,7 +851,7 @@ class ActionProfile extends Action
         $oFriend = $this->User_GetFriend($oUser->getId(), $this->oUserCurrent->getId());
         $aAllowedFriendStatus = array(ModuleUser::USER_FRIEND_ACCEPT + ModuleUser::USER_FRIEND_OFFER, ModuleUser::USER_FRIEND_ACCEPT + ModuleUser::USER_FRIEND_ACCEPT);
         if (!$oFriend || !in_array($oFriend->getFriendStatus(), $aAllowedFriendStatus)) {
-            $this->Message_AddErrorSingle(
+            $this->Message()->AddErrorSingle(
                 Lang::get('user_friend_del_no'),
                 Lang::get('error')
             );
@@ -861,7 +861,7 @@ class ActionProfile extends Action
          * Удаляем из друзей
          */
         if ($this->User_DeleteFriend($oFriend)) {
-            $this->Message_AddNoticeSingle(Lang::get('user_friend_del_ok'), Lang::get('attention'));
+            $this->Message()->AddNoticeSingle(Lang::get('user_friend_del_ok'), Lang::get('attention'));
 
             $oViewerLocal = $this->GetViewerLocal();
             $oViewerLocal->Assign('oUserFriend', $oFriend);
@@ -886,7 +886,7 @@ class ActionProfile extends Action
             }
             return;
         } else {
-            $this->Message_AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
+            $this->Message()->AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
     }

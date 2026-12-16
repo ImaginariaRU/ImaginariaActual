@@ -64,7 +64,7 @@ class PluginAttachments_ActionAttachments extends ActionPlugin
         if ((!empty($iFileId)) and (!empty($iFormId))) {
             $this->PluginAttachments_Attachments_LinkFileToFormId($iFileId, $iFormId);
         } else {
-            $this->Message_AddErrorSingle('error: empty fileid or formid', '');
+            $this->Message()->AddErrorSingle('error: empty fileid or formid', '');
         }
     }
 

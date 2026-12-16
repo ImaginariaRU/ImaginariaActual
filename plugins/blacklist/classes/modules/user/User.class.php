@@ -26,7 +26,7 @@ class PluginBlacklist_ModuleUser extends PluginBlacklist_Inherit_ModuleUser
         ) {
             return parent::Authorization($oUser, $bRemember, $sKey);
         }
-        $this->Message_AddErrorSingle(Lang::get(Config::Get('plugin.blacklist.check_ip_exact') ? 'plugin.blacklist.user_in_exact_blacklist' : 'plugin.blacklist.user_in_blacklist'));
+        $this->Message()->AddErrorSingle(Lang::get(Config::Get('plugin.blacklist.check_ip_exact') ? 'plugin.blacklist.user_in_exact_blacklist' : 'plugin.blacklist.user_in_blacklist'));
         return false;
     }
 }

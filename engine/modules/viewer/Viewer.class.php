@@ -342,8 +342,8 @@ class ModuleViewer extends Module
         $bStateError = false;
         $sMsgTitle = '';
         $sMsg = '';
-        $aMsgError = $this->Message_GetError();
-        $aMsgNotice = $this->Message_GetNotice();
+        $aMsgError = $this->Message()->GetError();
+        $aMsgNotice = $this->Message()->GetNotice();
         if (count($aMsgError) > 0) {
             $bStateError = true;
             $sMsgTitle = $aMsgError[0]['title'];

@@ -42,7 +42,7 @@ class PluginChangemail_ActionSettings extends PluginChangemail_Inherit_ActionSet
 
             }
 
-            $this->Message_AddNotice(Lang::get('plugin.changemail.settings_profile_mail_change_need_continue', array('mail' => $this->oUserCurrent->getMail())));
+            $this->Message()->AddNotice(Lang::get('plugin.changemail.settings_profile_mail_change_need_continue', array('mail' => $this->oUserCurrent->getMail())));
         }
     }
 
