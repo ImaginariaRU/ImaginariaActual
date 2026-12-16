@@ -1,3 +1,11 @@
+imaginaria (2.4.1) unstable; urgency=medium
+
+  * [*] makefile: в сборку добавлен каталог app/ (cp -r app)
+  * [*] Lang перенесён в Imaginaria\Lang (app/Lang.php, PSR-4), удалён engine/Lang.class.php
+  * [*] кодмод: use Imaginaria\Lang в 99 файлах; Engine и functions.php используют автозагрузку composer
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 02:41:51 +0300
+
 imaginaria (2.4.0) unstable; urgency=medium
 
   * [*] Cache переписан на 3 бэкенда: File, Memory (in-process), Redis (Arris\Toolkit\RedisClient 1.1.0)

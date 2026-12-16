@@ -1,5 +1,7 @@
 <?php
 
+use Imaginaria\Lang;
+
 class PluginSimplerating_ActionBlogs extends PluginSimplerating_Inherit_ActionBlogs
 {
 

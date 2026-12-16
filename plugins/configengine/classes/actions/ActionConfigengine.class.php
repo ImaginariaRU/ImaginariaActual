@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Lang;
 /*
 	Configengine plugin
 	(P) PSNet, 2008 - 2013

@@ -1,5 +1,7 @@
 <?php
 
+use Imaginaria\Lang;
+
 class PluginSHistory_ActionSessions extends ActionSettings
 {
 

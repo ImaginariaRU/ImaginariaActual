@@ -1,5 +1,7 @@
 <?php
 
+use Imaginaria\Lang;
+
 if (!class_exists('Plugin')) {
     die(__FILE__ . ' : Hacking attemp!');
 }

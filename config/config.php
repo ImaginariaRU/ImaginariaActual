@@ -146,7 +146,7 @@ $config['general']['reg']['activation'] = false; // использовать а�
 /**
  * Настройки локализации
  *
- * Сайт одноязычный (russian), словарь и сервис — engine/Lang.class.php.
+ * Сайт одноязычный (russian), словарь и сервис — app/Lang.php (Imaginaria\Lang).
  * Ключи lang.current / lang.default / lang.path / lang.load_to_js удалены.
  */
 

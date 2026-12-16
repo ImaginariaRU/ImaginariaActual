@@ -1,5 +1,7 @@
 <?php
 
+use Imaginaria\Lang;
+
 class PluginCastuser_ModuleCast extends Module
 {
 	protected $oMapper;

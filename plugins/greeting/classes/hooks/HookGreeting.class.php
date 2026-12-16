@@ -1,5 +1,7 @@
 <?php
 
+use Imaginaria\Lang;
+
 /* ---------------------------------------------------------------------------
  * @Plugin Name: Greeting
  * @Plugin Id: greeting

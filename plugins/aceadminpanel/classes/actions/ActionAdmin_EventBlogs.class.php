@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Lang;
 /*---------------------------------------------------------------------------
 * @Plugin Name: aceAdminPanel
 * @Plugin Id: aceadminpanel

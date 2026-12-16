@@ -15,12 +15,13 @@
 ---------------------------------------------------------
 */
 
+use Imaginaria\Lang;
+
 set_include_path(get_include_path() . PATH_SEPARATOR . dirname(__FILE__));
 require_once(Config::Get('path.root.engine') . '/lib/ProfilerSimple/Profiler.class.php');
 
 define("ENGINE_CLASSES", dirname(__FILE__));
 
-require_once dirname(ENGINE_CLASSES) . '/Lang.class.php';
 require_once ENGINE_CLASSES . '/LsObject.class.php';
 require_once ENGINE_CLASSES . '/Plugin.class.php';
 require_once ENGINE_CLASSES . '/Block.class.php';

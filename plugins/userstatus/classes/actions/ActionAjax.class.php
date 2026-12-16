@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Lang;
 /*---------------------------------------------------------------------------
 * @Module Name: UserStatus
 * @Description: UserStatus for LiveStreet

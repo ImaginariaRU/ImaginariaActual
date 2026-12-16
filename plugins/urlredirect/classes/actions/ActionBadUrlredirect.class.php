@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Lang;
 /*
   Urlredirect plugin
   (P) PSNet, 2008 - 2012

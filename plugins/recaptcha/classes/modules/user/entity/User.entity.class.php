@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Lang;
 /* ---------------------------------------------------------------------------
  * @Plugin Name: reCAPTCHA v2
  * @Description: Replaces the standard captcha for reCAPTCHA v2

@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Lang;
 /*
   Simplesearch plugin
   (P) PSNet, 2008 - 2013

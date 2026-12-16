@@ -1,5 +1,7 @@
 <?php
 
+use Imaginaria\Lang;
+
 class PluginOnlyupvote_ActionAjax extends PluginOnlyupvote_Inherit_ActionAjax
 {
 

@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Lang;
 /**
  * Attachments plugin
  * (P) Rafrica.net Studio, 2010 - 2012

@@ -1,5 +1,7 @@
 <?php
 
+use Imaginaria\Lang;
+
 /**
  *
  * Class PluginAtuser_HookAtuser

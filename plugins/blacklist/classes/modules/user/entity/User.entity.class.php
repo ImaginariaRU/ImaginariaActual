@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Lang;
 /**
  * Blacklist - проверка E-Mail пользователей на наличие в базах спамеров.
  *

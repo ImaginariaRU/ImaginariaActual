@@ -1,5 +1,7 @@
 <?php
 
+use Imaginaria\Lang;
+
 class PluginSimplerating_ActionAjax extends PluginSimplerating_Inherit_ActionAjax
 {
     protected $sOrderBlogsBy;

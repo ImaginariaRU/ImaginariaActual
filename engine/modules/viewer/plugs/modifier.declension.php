@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Lang;
 /**
  * Smarty plugin - declension modifier
  * @package Smarty
