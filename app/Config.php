@@ -25,6 +25,9 @@ final class Config
     /** @var array<string, mixed> */
     private array $aConfig = array();
 
+    private static bool $bPluginDefaultsApplied = false;
+    private static string $sCacheStatus = 'none';
+
     private function __construct()
     {
     }
@@ -54,6 +57,21 @@ final class Config
             return false;
         }
 
+        $aConfig = self::parseFile($sFile);
+        return self::Load($aConfig, $bRewrite, $sInstance);
+    }
+
+    /**
+     * Читает файл конфига (PHP/YAML/JSON) и возвращает массив без изменения состояния Config.
+     *
+     * @return array<string, mixed>
+     */
+    public static function parseFile(string $sFile): array
+    {
+        if (!is_file($sFile)) {
+            return array();
+        }
+
         $sExt = strtolower(pathinfo($sFile, PATHINFO_EXTENSION));
 
         try {
@@ -64,21 +82,24 @@ final class Config
             } elseif ($sExt === 'json') {
                 $sJson = file_get_contents($sFile);
                 if ($sJson === false) {
-                    return false;
+                    return array();
                 }
                 $aConfig = json_decode($sJson, true, 512, JSON_THROW_ON_ERROR);
             } else {
-                return false;
+                throw new \RuntimeException("Unsupported config format: .{$sExt}");
             }
         } catch (\Throwable $e) {
             throw new \RuntimeException("Unable to load config file '{$sFile}': " . $e->getMessage(), 0, $e);
         }
 
+        if ($aConfig === null) {
+            return array();
+        }
         if (!is_array($aConfig)) {
-            return false;
+            throw new \RuntimeException("Config file '{$sFile}' must return an array");
         }
 
-        return self::Load($aConfig, $bRewrite, $sInstance);
+        return $aConfig;
     }
 
     /**
@@ -260,6 +281,32 @@ final class Config
         }
 
         return $aRes;
+    }
+
+    /**
+     * Флаг: дефолты плагинов уже применены при сборке/загрузке снапшота конфига.
+     */
+    public static function setPluginDefaultsApplied(bool $bApplied): void
+    {
+        self::$bPluginDefaultsApplied = $bApplied;
+    }
+
+    public static function arePluginDefaultsApplied(): bool
+    {
+        return self::$bPluginDefaultsApplied;
+    }
+
+    /**
+     * Статус Redis-кэша конфига: hit, rebuilt, fallback, disabled, none.
+     */
+    public static function setCacheStatus(string $sStatus): void
+    {
+        self::$sCacheStatus = $sStatus;
+    }
+
+    public static function getCacheStatus(): string
+    {
+        return self::$sCacheStatus;
     }
 
     /**

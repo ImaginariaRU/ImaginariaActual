@@ -15,6 +15,9 @@
 ---------------------------------------------------------
 */
 
+use Arris\Toolkit\RedisClient;
+use Imaginaria\Config;
+
 /**
  * Operations with Config object
  */
@@ -22,25 +25,169 @@ $sRootDir = dirname(__DIR__);
 require_once $sRootDir . '/vendor/autoload.php';
 require_once $sRootDir . '/app/Config.php';
 
-Config::LoadFromFile(__DIR__ . '/config.php');
-
-Config::Set("module.search", [
-    'entity_prefix' =>  '',
-    'sphinx'    =>  [
-        'host'  =>  '127.0.0.1',
-        'port'  =>  9312
-	// 'host' => 'unix:///tmp/sphinx.socket'
-    ],
-    'mode'  =>  'new'
-]);
+$bForceConfigReload = !empty($GLOBALS['LS_CONFIG_FORCE_RELOAD']);
+$sConfigCacheKey = 'Config:snapshot';
 
 /**
- * Подгружаем локальный конфиг: YAML имеет приоритет, PHP — fallback если YAML нет
+ * Локальный конфиг: YAML имеет приоритет, PHP — fallback если YAML нет.
+ * Читаем его первым, чтобы получить Redis-креды для кэша конфига.
  */
-if (file_exists(__DIR__ . '/config.local.yaml')) {
-    Config::LoadFromFile(__DIR__ . '/config.local.yaml', false);
-} elseif (file_exists(__DIR__ . '/config.local.php')) {
-    Config::LoadFromFile(__DIR__ . '/config.local.php', false);
+$sLocalYaml = __DIR__ . '/config.local.yaml';
+$sLocalPhp = __DIR__ . '/config.local.php';
+$aLocalConfig = array();
+
+if (is_file($sLocalYaml)) {
+    $aLocalConfig = Config::parseFile($sLocalYaml);
+} elseif (is_file($sLocalPhp)) {
+    $aLocalConfig = Config::parseFile($sLocalPhp);
+}
+
+/**
+ * Redis-кэш конфига (та же Redis DB, что кэш сайта).
+ * Это только кэш: источник истины — файлы и Plugin<Name>::GetConfig().
+ */
+$aRedisDefaults = array(
+    'enabled' => false,
+    'host' => '127.0.0.1',
+    'port' => 6379,
+    'database' => 8,
+    'password' => null,
+    'key_prefix' => '',
+);
+$aRedisBoot = isset($aLocalConfig['redis']) && is_array($aLocalConfig['redis'])
+    ? Config::func_array_merge_assoc($aRedisDefaults, $aLocalConfig['redis'])
+    : $aRedisDefaults;
+
+$bRedisEnabled = (bool)($aRedisBoot['enabled'] ?? false);
+$oRedis = null;
+
+if ($bRedisEnabled) {
+    try {
+        $oRedis = new RedisClient(
+            (string)($aRedisBoot['host'] ?? '127.0.0.1'),
+            (int)($aRedisBoot['port'] ?? 6379),
+            (int)($aRedisBoot['database'] ?? 8),
+            isset($aRedisBoot['password']) && $aRedisBoot['password'] !== null && $aRedisBoot['password'] !== ''
+                ? (string)$aRedisBoot['password']
+                : null,
+            true
+        );
+        $oRedis->connect();
+
+        // phpredis::select() при несуществующем номере БД молча остаётся на текущей БД
+        $iConfiguredDb = (int)($aRedisBoot['database'] ?? 8);
+        if ((int)$oRedis->getClient()->getDbNum() !== $iConfiguredDb) {
+            $oRedis = null;
+        }
+    } catch (Throwable $e) {
+        $oRedis = null;
+    }
+}
+
+if ($oRedis !== null) {
+    $sConfigCacheKey = (string)($aRedisBoot['key_prefix'] ?? '') . $sConfigCacheKey;
+}
+
+$bCacheLoaded = false;
+
+if ($oRedis !== null) {
+    try {
+        if ($bForceConfigReload) {
+            $oRedis->getClient()->del($sConfigCacheKey);
+        } else {
+            $sRawSnapshot = $oRedis->getClient()->get($sConfigCacheKey);
+            if (is_string($sRawSnapshot) && $sRawSnapshot !== '') {
+                $aEnvelope = @unserialize($sRawSnapshot, array('allowed_classes' => false));
+                if (
+                    is_array($aEnvelope)
+                    && ($aEnvelope['format'] ?? null) === 1
+                    && isset($aEnvelope['config'])
+                    && is_array($aEnvelope['config'])
+                ) {
+                    Config::Load($aEnvelope['config'], true);
+                    Config::setPluginDefaultsApplied(true);
+                    Config::setCacheStatus('hit');
+                    $bCacheLoaded = true;
+                }
+            }
+        }
+    } catch (Throwable $e) {
+        $oRedis = null;
+    }
+}
+
+if (!$bCacheLoaded) {
+    Config::LoadFromFile(__DIR__ . '/config.php');
+
+    Config::Set('module.search', [
+        'entity_prefix' => '',
+        'sphinx' => [
+            'host' => '127.0.0.1',
+            'port' => 9312
+            // 'host' => 'unix:///tmp/sphinx.socket'
+        ],
+        'mode' => 'new'
+    ]);
+
+    if (!empty($aLocalConfig)) {
+        Config::Load($aLocalConfig, false);
+    }
+
+    /**
+     * Применяем дефолты активных плагинов из Plugin<Name>::GetConfig().
+     * Побочные эффекты Configure() выполняются позднее в Engine::LoadPlugins().
+     */
+    $aPluginList = func_list_plugins();
+    if (!empty($aPluginList)) {
+        if (!class_exists('LsObject', false)) {
+            require_once $sRootDir . '/engine/classes/LsObject.class.php';
+        }
+        if (!class_exists('Plugin', false)) {
+            require_once $sRootDir . '/engine/classes/Plugin.class.php';
+        }
+
+        foreach ($aPluginList as $sPluginName) {
+            $aPluginFiles = glob($sRootDir . '/plugins/' . $sPluginName . '/Plugin*.class.php');
+            if (empty($aPluginFiles)) {
+                continue;
+            }
+            require_once $aPluginFiles[0];
+            $sPluginClass = basename($aPluginFiles[0], '.class.php');
+            if (!class_exists($sPluginClass, false) || !method_exists($sPluginClass, 'GetConfig')) {
+                continue;
+            }
+
+            $aDefaults = $sPluginClass::GetConfig();
+            if (!is_array($aDefaults)) {
+                continue;
+            }
+
+            $sConfigKey = 'plugin.' . $sPluginName;
+            $aOverrides = (array)Config::Get($sConfigKey);
+            if (!empty($aOverrides)) {
+                $aDefaults = Config::func_array_merge_assoc($aDefaults, $aOverrides);
+            }
+            if (!empty($aDefaults) || !empty($aOverrides)) {
+                Config::Set($sConfigKey, $aDefaults);
+            }
+        }
+    }
+    Config::setPluginDefaultsApplied(true);
+
+    if ($oRedis !== null) {
+        try {
+            $sEnvelope = serialize(array(
+                'format' => 1,
+                'config' => Config::Get(''),
+            ));
+            $oRedis->getClient()->set($sConfigCacheKey, $sEnvelope);
+            Config::setCacheStatus($bForceConfigReload ? 'rebuilt' : 'populated');
+        } catch (Throwable $e) {
+            Config::setCacheStatus('fallback');
+        }
+    } else {
+        Config::setCacheStatus($bRedisEnabled ? 'fallback' : 'disabled');
+    }
 }
 
 /**
@@ -78,4 +225,3 @@ if ($aPluginsList = @file($sPluginsListFile)) {
         }
     }
 }
-

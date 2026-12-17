@@ -1,6 +1,8 @@
 .idea
 vendor
 config/config.local.php
+config/config.local.yaml
+config/config.local.yml
 uploads
 cache
 logs

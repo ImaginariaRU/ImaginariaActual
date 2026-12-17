@@ -3,14 +3,12 @@
 
 declare(strict_types=1);
 
-use Arris\Toolkit\RedisClient;
-
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit(1);
 }
 
-// CLI не имеет HTTP-окружения, а config.local.php и некоторые плагины его читают.
+// CLI не имеет HTTP-окружения, а config.local.php/yaml и некоторые плагины его читают.
 $_SERVER['HTTP_HOST'] = $_SERVER['HTTP_HOST'] ?? (getenv('APP_HOST') ?: 'localhost');
 $_SERVER['SERVER_NAME'] = $_SERVER['SERVER_NAME'] ?? $_SERVER['HTTP_HOST'];
 $_SERVER['SERVER_PORT'] = $_SERVER['SERVER_PORT'] ?? 80;
@@ -20,26 +18,47 @@ $_SERVER['REMOTE_ADDR'] = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
 
 $sRoot = dirname(__DIR__);
 chdir($sRoot);
-
 require_once $sRoot . '/vendor/autoload.php';
-require_once $sRoot . '/config/loader.php';
 
 $aArgs = array_slice($GLOBALS['argv'] ?? [], 1);
 
+$sUsage = 'Usage: php admin.tools/postinst.php --redis:clear | --reload:config' . PHP_EOL;
+
 if (in_array('--help', $aArgs, true) || in_array('-h', $aArgs, true)) {
-    echo 'Usage: php admin.tools/postinst.php --redis:clear', PHP_EOL;
+    echo $sUsage;
     exit(0);
 }
 
-$aUnknownArgs = array_diff($aArgs, ['--redis:clear']);
+$aActions = array_values(array_intersect($aArgs, ['--redis:clear', '--reload:config']));
+$aUnknownArgs = array_diff($aArgs, ['--redis:clear', '--reload:config']);
 if (!empty($aUnknownArgs)) {
     fwrite(STDERR, 'Unknown argument(s): ' . implode(' ', $aUnknownArgs) . PHP_EOL);
-    fwrite(STDERR, 'Usage: php admin.tools/postinst.php --redis:clear' . PHP_EOL);
+    fwrite(STDERR, $sUsage);
+    exit(1);
+}
+if (count($aActions) !== 1) {
+    fwrite(STDERR, $sUsage);
     exit(1);
 }
 
-if (!in_array('--redis:clear', $aArgs, true)) {
-    fwrite(STDERR, 'Usage: php admin.tools/postinst.php --redis:clear' . PHP_EOL);
+$sAction = $aActions[0];
+
+if ($sAction === '--reload:config') {
+    $GLOBALS['LS_CONFIG_FORCE_RELOAD'] = true;
+}
+
+require_once $sRoot . '/config/loader.php';
+
+if ($sAction === '--reload:config') {
+    $sStatus = Config::getCacheStatus();
+    if ($sStatus === 'rebuilt') {
+        echo 'Config cache reloaded in Redis (key Config:snapshot).', PHP_EOL;
+        exit(0);
+    }
+    fwrite(STDERR, sprintf(
+        'Config cache was not reloaded in Redis (status: %s).',
+        $sStatus
+    ) . PHP_EOL);
     exit(1);
 }
 
@@ -62,7 +81,7 @@ $sPassword = isset($aRedisConfig['password']) && $aRedisConfig['password'] !== n
     : null;
 
 try {
-    $oRedis = new RedisClient($sHost, $iPort, $iDatabase, $sPassword, true);
+    $oRedis = new Arris\Toolkit\RedisClient($sHost, $iPort, $iDatabase, $sPassword, true);
     $oRedis->connect();
 
     // phpredis::select() при несуществующем номере БД возвращает false без исключения,

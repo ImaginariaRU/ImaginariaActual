@@ -1,3 +1,14 @@
+imaginaria (2.35.4) unstable; urgency=medium
+
+  * [+] config/loader.php: Redis-кэш конфига в той же Redis DB (ключ Config:snapshot, envelope format=1); при наличии снапшота конфиг читается сразу из Redis, при отсутствии собирается и сохраняется
+  * [*] загрузка локального конфига: config.local.yaml приоритетно, fallback config.local.php; для Redis-кэша проверяется фактически выбранный номер БД (getDbNum), при недоступности Redis — fallback на файлы
+  * [+] admin.tools/postinst.php --reload:config: удаляет Config:snapshot и пересобирает/перезаписывает его из файлов; --redis:clear сохранён
+  * [*] сборка снапшота включает дефолты активных плагинов Plugin<Name>::GetConfig(); Engine::LoadPlugins() пропускает повторное применение дефолтов, но всегда выполняет Configure()
+  * [*] плейсхолдеры ___...___ остаются сырыми в снапшоте и резолвятся динамически в Config::Get() — runtime-переключение view.skin/https продолжает работать
+  * [+] .gitignore: добавлены config/config.local.yaml и config/config.local.yml
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 17:59:27 +0300
+
 imaginaria (2.35.3) unstable; urgency=medium
 
   * [+] Plugin::GetConfig()/Configure(): дефолтные настройки плагинов перенесены из plugins/*/config/*.php в классы плагинов, побочные эффекты (router, block, db.table, head, jevix, path) — в Configure()
