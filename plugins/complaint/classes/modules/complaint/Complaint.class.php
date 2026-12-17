@@ -107,7 +107,7 @@ class PluginComplaint_ModuleComplaint extends Module
      */
     public function GetComplaintsByFilter($aFilter, $iPage = 0, $iPerPage = 0, $aAllowData = array(), $bOnlyIds = false)
     {
-        $s = serialize($aFilter);
+        $s = Cache::keyPart($aFilter);
         $sCacheKey = "complaint_filter_{$s}_{$iPage}_{$iPerPage}";
         $iCount = 0;
         if (false === ($data = Cache::Get($sCacheKey))) {
@@ -133,7 +133,7 @@ class PluginComplaint_ModuleComplaint extends Module
      */
     public function GetCountComplaintsByFilter($aFilter)
     {
-        $s = serialize($aFilter);
+        $s = 'filter=' . Cache::keyPart($aFilter);
         if (false === ($data = Cache::Get("complaint_count_{$s}"))) {
             $data = $this->oMapper->GetCountComplaintsByFilter($aFilter);
             Cache::Set($data, "complaint_count_{$s}", array('complaint_update', 'complaint_new'), 60 * 60 * 24 * 1);

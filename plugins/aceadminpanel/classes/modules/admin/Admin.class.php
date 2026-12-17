@@ -118,8 +118,8 @@ class PluginAceadminpanel_ModuleAdmin extends Module
      */
     public function GetUserList(&$iCount, $iCurrPage, $iPerPage, $aFilter = Array(), $aSort = Array())
     {
-        $filter = serialize($aFilter);
-        $sort = serialize($aSort);
+        $filter = 'filter=' . Cache::keyPart($aFilter);
+        $sort = 'sort=' . Cache::keyPart($aSort);
         $sCacheKey = 'adm_user_list_' . $filter . '_' . $sort . '_' . $iCurrPage . '_' . $iPerPage;
         if (false === ($data = Cache::Get($sCacheKey))) {
             $data = array('collection' => $this->oMapper->GetUserList($iCount, $iCurrPage, $iPerPage, $aFilter, $aSort), 'count' => $iCount);
@@ -226,8 +226,8 @@ class PluginAceadminpanel_ModuleAdmin extends Module
 
     public function GetBanList(&$iCount, $iCurrPage, $iPerPage, $aFilter = Array(), $aSort = Array())
     {
-        $filter = serialize($aFilter);
-        $sort = serialize($aSort);
+        $filter = 'filter=' . Cache::keyPart($aFilter);
+        $sort = 'sort=' . Cache::keyPart($aSort);
         $sCacheKey = 'adm_banlist_' . $filter . '_' . $sort . '_' . $iCurrPage . '_' . $iPerPage;
         if (false === ($data = Cache::Get($sCacheKey))) {
             $aUsersData = $this->oMapper->GetBanList($iCount, $iCurrPage, $iPerPage, $aFilter, $aSort);
@@ -496,7 +496,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
      */
     public function GetBlogList($iCount, $iCurrPage, $iPerPage, $aParam = array())
     {
-        $sCacheKey = 'adm_blog_list_' . $iCurrPage . '_' . $iPerPage . '_' . serialize($aParam);
+        $sCacheKey = 'adm_blog_list_' . $iCurrPage . '_' . $iPerPage . '_param=' . Cache::keyPart($aParam);
         if (false === ($data = Cache::Get($sCacheKey))) {
             $data = array('collection' => $this->oMapper->GetBlogList($iCount, $iCurrPage, $iPerPage, $aParam), 'count' => $iCount);
             if ($data['collection'])
@@ -527,7 +527,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
      */
     public function GetInvites($iCount, $iCurrPage, $iPerPage, $aParam = array())
     {
-        //$sCacheKey = 'adm_invite_list_' . $iCurrPage . '_' . $iPerPage . '_' . serialize($aParam);
+        //$sCacheKey = 'adm_invite_list_' . $iCurrPage . '_' . $iPerPage . '_param=' . Cache::keyPart($aParam);
         // Инвайты не кешируются, поэтому работаем напрямую с БД
         $data = array('collection' => $this->oMapper->GetInvites($iCount, $iCurrPage, $iPerPage, $aParam), 'count' => $iCount);
         return $data;

@@ -871,7 +871,7 @@ class ModuleTopic extends Module
      */
     public function GetCountTopicsByFilter($aFilter)
     {
-        $s = serialize($aFilter);
+        $s = 'filter=' . Cache::keyPart($aFilter);
         if (false === ($data = Cache::Get("topic_count_{$s}"))) {
             $data = $this->oMapperTopic->GetCountTopics($aFilter);
             Cache::Set($data, "topic_count_{$s}", array('topic_update', 'topic_new'), 60 * 60 * 24 * 1);
@@ -929,7 +929,7 @@ class ModuleTopic extends Module
         if (!is_numeric($iPage) or $iPage <= 0) {
             $iPage = 1;
         }
-        $s = serialize($aFilter);
+        $s = Cache::keyPart($aFilter);
         if (false === ($data = Cache::Get("topic_filter_{$s}_{$iPage}_{$iPerPage}"))) {
             $data = array(
                 'collection' => $this->oMapperTopic->GetTopics($aFilter, $iCount, $iPage, $iPerPage),
@@ -1259,7 +1259,7 @@ class ModuleTopic extends Module
         if ($this->oUserCurrent && $this->oUserCurrent->getId() == $sUserId) {
             $aFilter['blog_type'][] = 'close';
         }
-        $s = serialize($aFilter);
+        $s = 'filter=' . Cache::keyPart($aFilter);
         if (false === ($data = Cache::Get("topic_count_user_{$s}"))) {
             $data = $this->oMapperTopic->GetCountTopics($aFilter);
             Cache::Set($data, "topic_count_user_{$s}", array("topic_update_user_{$sUserId}"), 60 * 60 * 24);
@@ -1395,7 +1395,7 @@ class ModuleTopic extends Module
             ? $this->Blog()->GetInaccessibleBlogsByUser($this->oUserCurrent)
             : $this->Blog()->GetInaccessibleBlogsByUser();
 
-        $s = serialize($aCloseBlogs);
+        $s = 'close=' . Cache::keyPart($aCloseBlogs);
 
         if (false === ($data = Cache::Get("topic_rating_{$sDate}_{$iLimit}_{$s}"))) {
             $data = $this->oMapperTopic->GetTopicsRatingByDate($sDate, $iLimit, $aCloseBlogs);
@@ -1494,7 +1494,7 @@ class ModuleTopic extends Module
             ? $this->Blog()->GetInaccessibleBlogsByUser($this->oUserCurrent)
             : $this->Blog()->GetInaccessibleBlogsByUser();
 
-        $s = serialize($aCloseBlogs);
+        $s = 'close=' . Cache::keyPart($aCloseBlogs);
         if (false === ($data = Cache::Get("topic_tag_{$sTag}_{$iPage}_{$iPerPage}_{$s}"))) {
             $data = array('collection' => $this->oMapperTopic->GetTopicsByTag($sTag, $aCloseBlogs, $iCount, $iPage, $iPerPage), 'count' => $iCount);
             Cache::Set($data, "topic_tag_{$sTag}_{$iPage}_{$iPerPage}_{$s}", array('topic_update', 'topic_new'), 60 * 60 * 24 * 2);
@@ -1512,7 +1512,7 @@ class ModuleTopic extends Module
      */
     public function GetTopicTags($iLimit, $aExcludeTopic = array())
     {
-        $s = serialize($aExcludeTopic);
+        $s = 'exclude=' . Cache::keyPart($aExcludeTopic);
         if (false === ($data = Cache::Get("tag_{$iLimit}_{$s}"))) {
             $data = $this->oMapperTopic->GetTopicTags($iLimit, $aExcludeTopic);
             Cache::Set($data, "tag_{$iLimit}_{$s}", array('topic_update', 'topic_new'), 60 * 60 * 24 * 3);

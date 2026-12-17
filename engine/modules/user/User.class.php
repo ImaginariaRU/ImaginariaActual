@@ -864,7 +864,7 @@ class ModuleUser extends Module
      */
     public function GetUsersByFilter($aFilter, $aOrder, $iCurrPage, $iPerPage, $aAllowData = null)
     {
-        $sKey = "user_filter_" . serialize($aFilter) . serialize($aOrder) . "_{$iCurrPage}_{$iPerPage}";
+        $sKey = "user_filter_" . Cache::keyPart($aFilter) . "_order_" . Cache::keyPart($aOrder) . "_{$iCurrPage}_{$iPerPage}";
         if (false === ($data = Cache::Get($sKey))) {
             $data = array('collection' => $this->oMapper->GetUsersByFilter($aFilter, $aOrder, $iCount, $iCurrPage, $iPerPage), 'count' => $iCount);
             Cache::Set($data, $sKey, array("user_update", "user_new"), 60 * 60 * 24 * 2);

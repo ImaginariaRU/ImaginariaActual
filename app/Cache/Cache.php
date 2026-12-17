@@ -363,6 +363,57 @@ final class Cache
     }
 
     /**
+     * Каноническое читаемое представление значения для имени ключа кэша.
+     * Заменяет serialize() в именах ключей: списки -> "1,2,3",
+     * ассоциативные массивы -> "key=value;key2=value2" (ключи отсортированы).
+     *
+     * @param mixed $value
+     * @return string
+     */
+    public static function keyPart($value): string
+    {
+        if (is_array($value)) {
+            if (empty($value)) {
+                return 'empty';
+            }
+            if (array_is_list($value)) {
+                $aParts = array();
+                foreach ($value as $v) {
+                    $aParts[] = is_array($v) ? self::keyPart($v) : self::scalarKeyPart($v);
+                }
+                return implode(',', $aParts);
+            }
+            ksort($value);
+            $aParts = array();
+            foreach ($value as $k => $v) {
+                $aParts[] = self::escapeKeyPart((string)$k) . '=' . (is_array($v) ? self::keyPart($v) : self::scalarKeyPart($v));
+            }
+            return implode(';', $aParts);
+        }
+        return self::scalarKeyPart($value);
+    }
+
+    private static function scalarKeyPart($value): string
+    {
+        if (is_bool($value)) {
+            return $value ? 'true' : 'false';
+        }
+        if ($value === null) {
+            return 'null';
+        }
+        if (is_scalar($value)) {
+            $sValue = preg_replace('/\s+/', ' ', trim((string)$value));
+            return self::escapeKeyPart((string)$sValue);
+        }
+        return md5(serialize($value));
+    }
+
+    private static function escapeKeyPart(string $s): string
+    {
+        return str_replace(array('%', ';'), array('%25', '%3B'), $s);
+    }
+
+    /**
      * Ключ значения в бэкенде
      *
      * @param string $sName
@@ -370,8 +421,61 @@ final class Cache
      */
     private static function valueKey($sName): string
     {
-        return (string)$sName;
+        $sKey = (string)$sName;
+
+        // Уже с явной группой (например, из плагина): Group:rest
+        if (preg_match('/^[A-Z][A-Za-z0-9]*:/', $sKey)) {
+            return $sKey;
+        }
+
+        // Служебный ключ "умного" кэша хранит группу исходного значения
+        if (strpos($sKey, self::SMART_PREFIX) === 0) {
+            return 'Smart:' . self::valueKey(substr($sKey, strlen(self::SMART_PREFIX)));
+        }
+
+        foreach (self::KEY_GROUP_RULES as $sPattern => $sReplacement) {
+            if (preg_match($sPattern, $sKey)) {
+                return preg_replace($sPattern, $sReplacement, $sKey);
+            }
+        }
+
+        return 'Misc:' . $sKey;
     }
+
+    /**
+     * Правила группировки ключей кэша: имя группы + остаток ключа без префикса модуля/сущности.
+     * Порядок важен: специфичные правила (favourite) идут раньше общих (topic_/comment_).
+     */
+    private const KEY_GROUP_RULES = array(
+        '/^([a-z]+)_count_favourite_(.*)$/' => 'Favourite:$1_count_$2',
+        '/^([a-z]+)_favourite_(.*)$/' => 'Favourite:$1_$2',
+        '/^users_invite_(.*)$/' => 'User:invite_$1',
+        '/^user_(.*)$/' => 'User:$1',
+        '/^blog_(.*)$/' => 'Blog:$1',
+        '/^comment_(.*)$/' => 'Comment:$1',
+        '/^topic_(.*)$/' => 'Topic:$1',
+        '/^talk_(.*)$/' => 'Talk:$1',
+        '/^vote_(.*)$/' => 'Vote:$1',
+        '/^tag_(.*)$/' => 'Tags:$1',
+        '/^favourite_(.*)$/' => 'Favourite:$1',
+        '/^complaint_(.*)$/' => 'Complaint:$1',
+        '/^page_(.*)$/' => 'Page:$1',
+        '/^photoset_(.*)$/' => 'Photoset:$1',
+        '/^files_(.*)$/' => 'Files:$1',
+        '/^file_exists_(.*)$/' => 'Files:exists_$1',
+        '/^adm_(.*)$/' => 'Admin:$1',
+        '/^GetConfig_(.*)$/' => 'Config:$1',
+        '/^ce_(.*)$/' => 'Config:$1',
+        '/^plugin_(.*)$/' => 'Plugin:$1',
+        '/^searchResult_(.*)$/' => 'Search:$1',
+        '/^search_(.*)$/' => 'Search:$1',
+        '/^sitemap_(.*)$/' => 'Sitemap:$1',
+        '/^session_(.*)$/' => 'Session:$1',
+        '/^count_user_friend_(.*)$/' => 'User:friend_count_$1',
+        '/^group_prefix_user_(.*)$/' => 'User:group_prefix_$1',
+        '/^Plugin([A-Za-z0-9]+)_Module([A-Za-z0-9]+)_Entity([A-Za-z0-9]+)_(.*)$/' => 'Plugin$1:$3_$4',
+        '/^Module([A-Za-z0-9]+)_Entity([A-Za-z0-9]+)_(.*)$/' => '$1:$2_$3',
+    );
 
     /**
      * Ключ версии группы инвалидации (ранее tag) в бэкенде

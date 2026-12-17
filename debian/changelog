@@ -1,3 +1,14 @@
+imaginaria (2.34.2) stable; urgency=medium
+
+  * [+] Cache::keyPart() — каноническое читаемое представление массивов для имён ключей (списки: 922,3904; ассоциативные: key=value;key2=value2, ключи отсортированы, пробелы схлопнуты)
+  * [*] serialize() убран из имён ключей кэша в Comment, Favourite, Blog, Topic, User, Sphinx, ModuleORM, Simplesearch, Configengine, Complaint, delayedpost, aceadminpanel Admin
+  * [*] ключи вида blog_filter_exclude_type=personal_order_blog_count_user=desc_1_10, comment_online_topic_close=922,3904,9222_10, blog_relation_user_by_filter_blog_id=591;user_role=1_1_20
+  * [-] Comment::GetCountCommentsByUserId: ключ Cache::Set приведён в соответствие с Cache::Get (добавлен суффикс close=...)
+  * [*] группировка ключей кэша через Group:rest — Blog:, Comment:, Config:, Tags:, Topic:, User:, Vote:, Talk:, Files:, Favourite:, Complaint:, Page:, Photoset:, Admin:, Search:, Sitemap:, Session:, Plugin:; неизвестные ключи попадают в Misc:, явные Group:rest из плагинов сохраняются
+  * [*] Session (нестандартный режим): ключ session_<id> → Session:<id>; Simplesearch: ключи search_<Func>... → Search:<Func>...
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 15:07:34 +0300
+
 imaginaria (2.34.1) stable; urgency=medium
 
   * [*] Cache: читаемые ключи Redis вместо md5 — значения хранятся под исходными именами (user_123, blog_12, topic_42, ...)

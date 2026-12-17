@@ -46,10 +46,11 @@ class PluginSimplesearch_ModuleSimplesearch extends Module
     {
         $Params = array_slice(func_get_args(), 3);
 
-        $QueryHash = '';
+        $aQueryParts = array();
         foreach ($Params as $Item) {
-            $QueryHash .= serialize($Item);
+            $aQueryParts[] = Cache::keyPart($Item);
         }
+        $QueryHash = implode('_', $aQueryParts);
 
         if ((is_array($FunctionToCall)) and (isset ($FunctionToCall [1])) and (is_string($FunctionToCall [1]))) {
             $FuncName = $FunctionToCall [1];
@@ -62,7 +63,7 @@ class PluginSimplesearch_ModuleSimplesearch extends Module
         }
         $Time = (int)$iTime;
 
-        $Cache_Key = $FuncName . '_' . $QueryHash;
+        $Cache_Key = 'search_' . $FuncName . '_' . $QueryHash;
         if (false === ($Data = Cache::Get($Cache_Key))) {
             $Data = call_user_func_array($FunctionToCall, $Params);
             if ($Data !== false) {

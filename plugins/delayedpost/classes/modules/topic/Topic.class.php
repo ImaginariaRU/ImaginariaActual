@@ -50,7 +50,7 @@ class PluginDelayedpost_ModuleTopic extends PluginDelayedpost_Inherit_ModuleTopi
         //@todo: грязная магия: iCount возвращается по ссылке, используется дальше, но не объявляется нигде прежде
         $iCount = null;
 
-        $s = serialize($aFilter);
+        $s = Cache::keyPart($aFilter);
         $iSecondsToNextDelayedTopicDatetime = $this->GetSecondsToNextDelayedTopic();
 
         if (false === ($data = Cache::Get("topic_filter_{$s}_{$iPage}_{$iPerPage}"))) {
@@ -93,7 +93,7 @@ class PluginDelayedpost_ModuleTopic extends PluginDelayedpost_Inherit_ModuleTopi
     public function GetCountTopicsByFilter($aFilter)
     {
         $iSecondsToNextDelayedTopicDatetime = $this->GetSecondsToNextDelayedTopic();
-        $s = serialize($aFilter);
+        $s = 'filter=' . Cache::keyPart($aFilter);
         if (false === ($data = Cache::Get("topic_count_{$s}"))) {
             $data = $this->oMapperTopic->GetCountTopics($aFilter);
             Cache::Set($data, "topic_count_{$s}", array('topic_update', 'topic_new'), $iSecondsToNextDelayedTopicDatetime);

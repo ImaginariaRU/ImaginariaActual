@@ -499,7 +499,7 @@ class ModuleBlog extends Module
         if ($iRole !== null) {
             $aFilter['user_role'] = $iRole;
         }
-        $s = serialize($aFilter);
+        $s = Cache::keyPart($aFilter);
         if (false === ($data = Cache::Get("blog_relation_user_by_filter_{$s}_{$iPage}_{$iPerPage}"))) {
             $data = array('collection' => $this->oMapperBlog->GetBlogUsers($aFilter, $iCount, $iPage, $iPerPage), 'count' => $iCount);
             Cache::Set($data, "blog_relation_user_by_filter_{$s}_{$iPage}_{$iPerPage}", array("blog_relation_change_blog_{$sBlogId}"), 60 * 60 * 24 * 3);
@@ -591,7 +591,7 @@ class ModuleBlog extends Module
         if (is_null($aAllowData)) {
             $aAllowData = array('owner' => array(), 'relation_user');
         }
-        $sKey = "blog_filter_" . serialize($aFilter) . serialize($aOrder) . "_{$iCurrPage}_{$iPerPage}";
+        $sKey = "blog_filter_" . Cache::keyPart($aFilter) . "_order_" . Cache::keyPart($aOrder) . "_{$iCurrPage}_{$iPerPage}";
         if (false === ($data = Cache::Get($sKey))) {
             $data = array('collection' => $this->oMapperBlog->GetBlogsByFilter($aFilter, $aOrder, $iCount, $iCurrPage, $iPerPage), 'count' => $iCount);
             Cache::Set($data, $sKey, array("blog_update", "blog_new"), 60 * 60 * 24 * 2);
@@ -705,7 +705,7 @@ class ModuleBlog extends Module
         if ($iRole !== null) {
             $aFilter['user_role'] = $iRole;
         }
-        $s = serialize($aFilter);
+        $s = Cache::keyPart($aFilter);
         if (false === ($data = Cache::Get("blog_relation_user_by_filter_$s"))) {
             $data = $this->oMapperBlog->GetBlogUsers($aFilter);
             Cache::Set($data, "blog_relation_user_by_filter_$s", array("blog_update", "blog_relation_change_{$sUserId}"), 60 * 60 * 24 * 3);

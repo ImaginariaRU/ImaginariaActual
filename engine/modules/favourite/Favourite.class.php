@@ -168,7 +168,7 @@ class ModuleFavourite extends Module
      */
     public function GetFavouritesByUserId($sUserId, $sTargetType, $iCurrPage, $iPerPage, $aExcludeTarget = array())
     {
-        $s = serialize($aExcludeTarget);
+        $s = 'exclude=' . Cache::keyPart($aExcludeTarget);
         if (false === ($data = Cache::Get("{$sTargetType}_favourite_user_{$sUserId}_{$iCurrPage}_{$iPerPage}_{$s}"))) {
             $data = array(
                 'collection' => $this->oMapper->GetFavouritesByUserId($sUserId, $sTargetType, $iCount, $iCurrPage, $iPerPage, $aExcludeTarget),
@@ -197,7 +197,7 @@ class ModuleFavourite extends Module
      */
     public function GetCountFavouritesByUserId($sUserId, $sTargetType, $aExcludeTarget = array())
     {
-        $s = serialize($aExcludeTarget);
+        $s = 'exclude=' . Cache::keyPart($aExcludeTarget);
         if (false === ($data = Cache::Get("{$sTargetType}_count_favourite_user_{$sUserId}_{$s}"))) {
             $data = $this->oMapper->GetCountFavouritesByUserId($sUserId, $sTargetType, $aExcludeTarget);
             Cache::Set(

@@ -264,7 +264,7 @@ class ModuleComment extends Module
      */
     public function GetCommentsAll($sTargetType, $iPage, $iPerPage, $aExcludeTarget = array(), $aExcludeParentTarget = array())
     {
-        $s = serialize($aExcludeTarget) . serialize($aExcludeParentTarget);
+        $s = Cache::keyPart(array('exclude_target' => $aExcludeTarget, 'exclude_parent' => $aExcludeParentTarget));
         if (false === ($data = Cache::Get("comment_all_{$sTargetType}_{$iPage}_{$iPerPage}_{$s}"))) {
             $data = array('collection' => $this->oMapper->GetCommentsAll($sTargetType, $iCount, $iPage, $iPerPage, $aExcludeTarget, $aExcludeParentTarget), 'count' => $iCount);
             Cache::Set($data, "comment_all_{$sTargetType}_{$iPage}_{$iPerPage}_{$s}", array("comment_new_{$sTargetType}", "comment_update_status_{$sTargetType}"), 60 * 60 * 24 * 1);
@@ -289,7 +289,7 @@ class ModuleComment extends Module
             ? $this->Blog()->GetInaccessibleBlogsByUser($this->oUserCurrent)
             : $this->Blog()->GetInaccessibleBlogsByUser();
 
-        $s = serialize($aCloseBlogs);
+        $s = 'close=' . Cache::keyPart($aCloseBlogs);
 
         if (false === ($data = Cache::Get("comment_online_{$sTargetType}_{$s}_{$iLimit}"))) {
             $data = $this->oMapper->GetCommentsOnline($sTargetType, $aCloseBlogs, $iLimit);
@@ -316,7 +316,7 @@ class ModuleComment extends Module
         $aCloseBlogs = ($this->oUserCurrent && $sId == $this->oUserCurrent->getId())
             ? array()
             : $this->Blog()->GetInaccessibleBlogsByUser();
-        $s = serialize($aCloseBlogs);
+        $s = 'close=' . Cache::keyPart($aCloseBlogs);
 
         if (false === ($data = Cache::Get("comment_user_{$sId}_{$sTargetType}_{$iPage}_{$iPerPage}_{$s}"))) {
             $data = array('collection' => $this->oMapper->GetCommentsByUserId($sId, $sTargetType, $iCount, $iPage, $iPerPage, array(), $aCloseBlogs), 'count' => $iCount);
@@ -341,11 +341,11 @@ class ModuleComment extends Module
         $aCloseBlogs = ($this->oUserCurrent && $sId == $this->oUserCurrent->getId())
             ? array()
             : $this->Blog()->GetInaccessibleBlogsByUser();
-        $s = serialize($aCloseBlogs);
+        $s = 'close=' . Cache::keyPart($aCloseBlogs);
 
         if (false === ($data = Cache::Get("comment_count_user_{$sId}_{$sTargetType}_{$s}"))) {
             $data = $this->oMapper->GetCountCommentsByUserId($sId, $sTargetType, array(), $aCloseBlogs);
-            Cache::Set($data, "comment_count_user_{$sId}_{$sTargetType}", array("comment_new_user_{$sId}_{$sTargetType}", "comment_update_status_{$sTargetType}"), 60 * 60 * 24 * 2);
+            Cache::Set($data, "comment_count_user_{$sId}_{$sTargetType}_{$s}", array("comment_new_user_{$sId}_{$sTargetType}", "comment_update_status_{$sTargetType}"), 60 * 60 * 24 * 2);
         }
         return $data;
     }
@@ -366,7 +366,7 @@ class ModuleComment extends Module
         $aCloseBlogs = ($this->oUserCurrent)
             ? $this->Blog()->GetInaccessibleBlogsByUser($this->oUserCurrent)
             : $this->Blog()->GetInaccessibleBlogsByUser();
-        $s = serialize($aCloseBlogs);
+        $s = 'close=' . Cache::keyPart($aCloseBlogs);
         /**
          * Т.к. время передаётся с точностью 1 час то можно по нему замутить кеширование
          */

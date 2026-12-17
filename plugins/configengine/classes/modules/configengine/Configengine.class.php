@@ -36,10 +36,11 @@ class PluginConfigengine_ModuleConfigengine extends Module
     {
         $Params = array_slice(func_get_args(), 3);
 
-        $QueryHash = '';
+        $aQueryParts = array();
         foreach ($Params as $Item) {
-            $QueryHash .= serialize($Item);
+            $aQueryParts[] = Cache::keyPart($Item);
         }
+        $QueryHash = implode('_', $aQueryParts);
 
         if ((is_array($FunctionToCall)) and (isset ($FunctionToCall [1])) and (is_string($FunctionToCall [1]))) {
             $FuncName = $FunctionToCall [1];

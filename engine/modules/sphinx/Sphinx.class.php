@@ -187,7 +187,7 @@ class ModuleSphinx extends Module
         /**
          * используем кеширование при поиске
          */
-        $sExtraFilters = serialize($aExtraFilters);
+        $sExtraFilters = 'filters=' . Cache::keyPart($aExtraFilters);
         $cacheKey = Config::Get('module.search.entity_prefix') . "searchResult_{$sObjType}_{$sTerms}_{$iOffset}_{$iLimit}_{$sExtraFilters}";
         if (false === ($data = Cache::Get($cacheKey))) {
             /**
