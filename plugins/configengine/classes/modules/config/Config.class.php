@@ -104,7 +104,7 @@ class PluginConfigengine_ModuleConfig extends Module
 
     protected function MergeSettingsAndApply($aResult)
     {
-        $aActivePlugins = $this->Plugin_GetActivePlugins();
+        $aActivePlugins = $this->Plugin()->GetActivePlugins();
         foreach ($aResult as $Res) {
             $sPluginName = $Res ['pluginname'];
             $sSerialized = $Res ['serialized'];

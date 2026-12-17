@@ -233,11 +233,11 @@ abstract class Action extends LsObject
      */
     protected function SetTemplateAction($sTemplate)
     {
-        $aDelegates = $this->Plugin_GetDelegationChain('action', $this->GetActionClass());
+        $aDelegates = $this->Plugin()->GetDelegationChain('action', $this->GetActionClass());
         $sActionTemplatePath = $sTemplate . '.tpl';
         foreach ($aDelegates as $sAction) {
             if (preg_match('/^(Plugin([\w]+)_)?Action([\w]+)$/i', $sAction, $aMatches)) {
-                $sTemplatePath = $this->Plugin_GetDelegate('template', 'actions/Action' . ucfirst($aMatches[3]) . '/' . $sTemplate . '.tpl');
+                $sTemplatePath = $this->Plugin()->GetDelegate('template', 'actions/Action' . ucfirst($aMatches[3]) . '/' . $sTemplate . '.tpl');
                 if (empty($aMatches[1])) {
                     $sActionTemplatePath = $sTemplatePath;
                 } else {

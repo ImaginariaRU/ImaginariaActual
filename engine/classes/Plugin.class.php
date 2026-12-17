@@ -145,14 +145,14 @@ abstract class Plugin extends LsObject
         $aDelegates = $this->GetDelegates();
         foreach ($aDelegates as $sObjectName => $aParams) {
             foreach ($aParams as $sFrom => $sTo) {
-                $this->Plugin_Delegate($sObjectName, $sFrom, $sTo, get_class($this));
+                $this->Plugin()->Delegate($sObjectName, $sFrom, $sTo, get_class($this));
             }
         }
 
         $aInherits = $this->GetInherits();
         foreach ($aInherits as $sObjectName => $aParams) {
             foreach ($aParams as $sFrom => $sTo) {
-                $this->Plugin_Inherit($sFrom, $sTo, get_class($this));
+                $this->Plugin()->Inherit($sFrom, $sTo, get_class($this));
             }
         }
     }

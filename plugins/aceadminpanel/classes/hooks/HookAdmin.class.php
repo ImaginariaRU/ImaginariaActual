@@ -165,7 +165,7 @@ class PluginAceadminpanel_HookAdmin extends Hook
                     $aPlugins[] = $sPlugin;
                 }
             }
-            $this->Plugin_SetActivePlugins($aPlugins);
+            $this->Plugin()->SetActivePlugins($aPlugins);
             $this->Session()->Drop($this->sPlugin . '_activate');
             ACE::ClearAllCache();
         }

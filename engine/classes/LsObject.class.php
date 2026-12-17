@@ -276,4 +276,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Validate');
     }
+
+    /**
+     * Явный аксессор модуля Plugin.
+     * Замена магическому вызову $this->Plugin()->Method().
+     *
+     * @return ModulePlugin
+     */
+    protected function Plugin(): ModulePlugin
+    {
+        return Engine::getInstance()->GetModuleObject('Plugin');
+    }
 }

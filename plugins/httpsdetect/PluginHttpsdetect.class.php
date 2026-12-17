@@ -89,7 +89,7 @@ class PluginHttpsdetect extends Plugin
     {
         $bStaticDomain = false;
         if (class_exists('PluginStaticdomain')) {
-            $plugins = $this->Plugin_GetActivePlugins();
+            $plugins = $this->Plugin()->GetActivePlugins();
             if (in_array('staticdomain', $plugins)) {
                 $bStaticDomain = true;
             }

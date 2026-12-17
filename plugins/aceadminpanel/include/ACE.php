@@ -39,7 +39,7 @@ class ACE extends ACE_Func
 
     public static function GetParentInherit($sInheritClass)
     {
-        $sParentClass = Engine::getInstance()->Plugin_GetParentInherit($sInheritClass);
+        $sParentClass = Engine::getInstance()->GetModuleObject('Plugin')->GetParentInherit($sInheritClass);
         /*
         if (strpos($sInheritClass, 'Plugin') !== 0 AND strpos($sParentClass, 'Plugin') === 0) {
             // движок ошибочно выдает имя класса плагина

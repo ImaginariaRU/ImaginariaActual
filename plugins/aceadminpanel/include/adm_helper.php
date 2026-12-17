@@ -51,7 +51,7 @@ class HelperPlugin
                     }
                     if ($sType == 'module' AND (strpos($sFrom, '_') === false) AND strpos($sFrom, 'Module') === false)
                         $sFrom = 'Module' . $sFrom;
-                    $sReloadedObject = $oPlugin->Plugin_GetDelegate($sType, $sFrom);
+                    $sReloadedObject = Engine::getInstance()->GetModuleObject('Plugin')->GetDelegate($sType, $sFrom);
 
                     // Если переделегирование, то создаем родительский класс для переделегата
                     // Т.е. создаем цепочку наследников от исходного родителя
@@ -197,8 +197,8 @@ class HelperPlugin
 
     static public function GetDelegate($sType, $sFrom, $bAction = false)
     {
-        $sResult = Engine::getInstance()->Plugin_GetDelegate($sType, $sFrom);
-        if ($sType == 'template' AND ($sResult == $sFrom) AND ($sPlugin = Engine::getInstance()->Plugin_GetDelegateSign('template', $sFrom))) {
+        $sResult = Engine::getInstance()->GetModuleObject('Plugin')->GetDelegate($sType, $sFrom);
+        if ($sType == 'template' AND ($sResult == $sFrom) AND ($sPlugin = Engine::getInstance()->GetModuleObject('Plugin')->GetDelegateSign('template', $sFrom))) {
             if ($bAction)
                 $sResult = HelperPlugin::GetTemplateActionPath($sFrom, $sPlugin);
             else
@@ -601,11 +601,11 @@ class HelperPluginLoader
             if (preg_match("/^Module(\w+)\_Entity(\w+)$/i", $aMatch[2])) {
                 $sPlugin = $aMatch[1];
                 $sInheritClass = $aMatch[2];
-                $sParentClass = Engine::getInstance()->Plugin_GetParentInherit($sInheritClass);
+                $sParentClass = Engine::getInstance()->GetModuleObject('Plugin')->GetParentInherit($sInheritClass);
 
                 // опять приходится через ж..., исправляем ядро движка
                 if (strtolower($sParentClass) == strtolower('Plugin' . $sPlugin . '_' . $sInheritClass)) {
-                    $sParentClass = Engine::getInstance()->Plugin_GetParentInherit($sInheritClass);
+                    $sParentClass = Engine::getInstance()->GetModuleObject('Plugin')->GetParentInherit($sInheritClass);
                 }
             } else {
                 $sParentClass = str_replace('_Inherits_', '_Inherit_', $sClassName);
@@ -620,7 +620,7 @@ class HelperPluginLoader
         $aClassElements = HelperPlugin::ClassNameExplode($sClassName);
 
         if (isset($aClassElements['Module'])) {
-            $sClassDelegate = Engine::getInstance()->Plugin_GetDelegate('module', $aClassElements['Module']);
+            $sClassDelegate = Engine::getInstance()->GetModuleObject('Plugin')->GetDelegate('module', $aClassElements['Module']);
 
             //if ($sClassDelegate != $sClassName) {
             if ($sClassDelegate != $sClassName AND $sClassDelegate != $aClassElements['Module']) {
@@ -643,7 +643,7 @@ class HelperPluginLoader
             } else {
                 $sInherits = $aClassElements['Inherits'];
             }
-            $sParentClass = Engine::getInstance()->Plugin_GetParentInherit($sInherits);
+            $sParentClass = Engine::getInstance()->GetModuleObject('Plugin')->GetParentInherit($sInherits);
 
             // Формируем имя родительского класса
             if (isset($aClassElements['Module']) AND !strpos($sParentClass, '_')) {

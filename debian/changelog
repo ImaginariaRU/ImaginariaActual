@@ -1,3 +1,12 @@
+imaginaria (2.30.0) stable; urgency=medium
+
+  * [+] LsObject::Plugin() — явный аксессор модуля Plugin (ModulePlugin)
+  * [*] 37 магических вызовов $this->Plugin_Method() заменены на $this->Plugin()->Method() в 21 файлах
+  * [*] 17 вызовов Plugin_* в Engine, Smarty-плагинах, MapperORM и aceadminpanel переведены на GetModuleObject('Plugin')
+  * [*] модуль Plugin остаётся в engine/modules/plugin: Engine исключает имя Plugin из делегатов/наследования, наследует aceadminpanel
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 08:50:57 +0300
+
 imaginaria (2.29.0) stable; urgency=medium
 
   * [+] LsObject::Validator() — явный аксессор модуля Validate (ModuleValidate)

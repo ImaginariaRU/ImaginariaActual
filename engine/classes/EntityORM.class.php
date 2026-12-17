@@ -170,7 +170,7 @@ abstract class EntityORM extends Entity
          * If Module not exists, try to find its root Delegater
          */
         $aClassInfo = Engine::GetClassInfo($sPluginPrefix . 'Module_' . $sModuleName, Engine::CI_MODULE);
-        if (empty($aClassInfo[Engine::CI_MODULE]) && $sRootDelegater = $this->Plugin_GetRootDelegater('entity', get_class($this))) {
+        if (empty($aClassInfo[Engine::CI_MODULE]) && $sRootDelegater = $this->Plugin()->GetRootDelegater('entity', get_class($this))) {
             $sModuleName = Engine::GetModuleName($sRootDelegater);
             $sPluginPrefix = Engine::GetPluginPrefix($sRootDelegater);
         }

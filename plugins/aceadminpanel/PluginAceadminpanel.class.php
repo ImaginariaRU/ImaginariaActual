@@ -179,7 +179,7 @@ class PluginAceadminpanel extends Plugin
         asort($aFiles);
         foreach ($aFiles as $sFile) {
             $sTo = 'PluginAceadminpanel_' . basename($sFile, '.class.php');
-            Engine::getInstance()->Plugin_Inherit($sFrom, $sTo, get_class($this));
+            Engine::getInstance()->GetModuleObject('Plugin')->Inherit($sFrom, $sTo, get_class($this));
             include_once($sFile);
         }
         include_once(Plugin::GetPath($this->sPlugin) . '/classes/actions/ActionAdminPlugin.class.php');

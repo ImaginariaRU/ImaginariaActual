@@ -448,7 +448,7 @@ class Router extends LsObject
         /**
          * Определяем наличие делегата экшена
          */
-        if ($aChain = $this->Plugin_GetDelegationChain('action', $sActionClass)) {
+        if ($aChain = $this->Plugin()->GetDelegationChain('action', $sActionClass)) {
             if (!empty($aChain)) {
                 $sActionClass = $aChain[0];
             }

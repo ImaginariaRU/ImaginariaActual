@@ -119,8 +119,8 @@ class PluginAceadminpanel_ActionAdmin_EventInfo extends PluginAceadminpanel_Inhe
 
     protected function _getInfoData()
     {
-        $aPlugins = $this->Plugin_GetList();
-        $aActivePlugins = $this->Plugin_GetActivePlugins();
+        $aPlugins = $this->Plugin()->GetList();
+        $aActivePlugins = $this->Plugin()->GetActivePlugins();
         $aPluginList = array();
         foreach ($aActivePlugins as $sPlugin) {
             if (isset($aPlugins[$sPlugin])) {

@@ -37,11 +37,11 @@ function smarty_insert_block($aParams, &$oSmarty)
         $sBlockTemplate = Plugin::GetTemplatePath($aParams['params']['plugin']) . '/blocks/block.' . $aParams['block'] . '.tpl';
         $sBlock = 'Plugin' . ucfirst($aParams['params']['plugin']) . '_Block' . $sBlock;
     } else {
-        $sBlockTemplate = Engine::getInstance()->Plugin_GetDelegate('template', 'blocks/block.' . $aParams['block'] . '.tpl');
+        $sBlockTemplate = Engine::getInstance()->GetModuleObject('Plugin')->GetDelegate('template', 'blocks/block.' . $aParams['block'] . '.tpl');
         $sBlock = 'Block' . $sBlock;
     }
 
-    $sBlock = Engine::getInstance()->Plugin_GetDelegate('block', $sBlock);
+    $sBlock = Engine::getInstance()->GetModuleObject('Plugin')->GetDelegate('block', $sBlock);
 
     if (!isset($aParams['block']) or !$oSmarty->templateExists($sBlockTemplate)) {
         trigger_error("Not found template for block: " . $sBlockTemplate, E_USER_WARNING);

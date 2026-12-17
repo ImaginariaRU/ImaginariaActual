@@ -55,7 +55,7 @@ class MapperORM extends Mapper
          *    prefix_pluginname_user
          *    prefix_pluginname_user_invite
          */
-        $sClass = Engine::getInstance()->Plugin_GetDelegater('entity', is_object($oEntity) ? get_class($oEntity) : $oEntity);
+        $sClass = Engine::getInstance()->GetModuleObject('Plugin')->GetDelegater('entity', is_object($oEntity) ? get_class($oEntity) : $oEntity);
         $sPluginName = func_underscore(Engine::GetPluginName($sClass));
         $sModuleName = func_underscore(Engine::GetModuleName($sClass));
         $sEntityName = func_underscore(Engine::GetEntityName($sClass));

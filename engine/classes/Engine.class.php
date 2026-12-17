@@ -236,7 +236,7 @@ class Engine extends LsObject
             if (!$oConnect) {
                 $oConnect = Engine::getInstance()->Database_GetConnect();
             }
-            $sClass = self::getInstance()->Plugin_GetDelegate('mapper', $sClass);
+            $sClass = self::getInstance()->GetModuleObject('Plugin')->GetDelegate('mapper', $sClass);
             return new $sClass($oConnect);
         }
         return null;
@@ -347,7 +347,7 @@ class Engine extends LsObject
          * If Plugin Entity doesn't exist, search among it's Module delegates
          */
         if (isset($sPlugin) && !self::GetClassPath($sClass)) {
-            $aModulesChain = Engine::GetInstance()->Plugin_GetDelegationChain('module', 'Plugin' . $sPlugin . '_Module' . $sModule);
+            $aModulesChain = Engine::GetInstance()->GetModuleObject('Plugin')->GetDelegationChain('module', 'Plugin' . $sPlugin . '_Module' . $sModule);
             foreach ($aModulesChain as $sModuleName) {
                 $sClassTest = $sModuleName . '_Entity' . $sEntity;
                 if (self::GetClassPath($sClassTest)) {
@@ -364,7 +364,7 @@ class Engine extends LsObject
          * Определяем наличие делегата сущности
          * Делегирование указывается только в полной форме!
          */
-        $sClass = self::getInstance()->Plugin_GetDelegate('entity', $sClass);
+        $sClass = self::getInstance()->GetModuleObject('Plugin')->GetDelegate('entity', $sClass);
 
         $oEntity = new $sClass($aParams);
         return $oEntity;
@@ -408,7 +408,7 @@ class Engine extends LsObject
         );
         if ($aInfo[Engine::CI_INHERIT]) {
             $sInheritClass = $aInfo[Engine::CI_INHERIT];
-            $sParentClass = Engine::getInstance()->Plugin_GetParentInherit($sInheritClass);
+            $sParentClass = Engine::getInstance()->GetModuleObject('Plugin')->GetParentInherit($sInheritClass);
             if (!class_alias($sParentClass, $sClassName)) {
                 hack_dump("(autoload $sParentClass) Can not load CLASS-file");
             } else {
@@ -544,7 +544,7 @@ class Engine extends LsObject
         $this->LoadConfig();
         foreach ($this->aConfigModule['autoLoad'] as $sModuleName) {
             $sModuleClass = 'Module' . $sModuleName;
-            if (!in_array($sModuleName, array('Plugin', 'Hook'))) $sModuleClass = $this->Plugin_GetDelegate('module', $sModuleClass);
+            if (!in_array($sModuleName, array('Plugin', 'Hook'))) $sModuleClass = $this->Plugin()->GetDelegate('module', $sModuleClass);
 
             if (!isset($this->aModules[$sModuleClass])) {
                 $this->LoadModule($sModuleClass);
@@ -641,7 +641,7 @@ class Engine extends LsObject
     public function isInitModule($sModuleClass)
     {
         if (!in_array($sModuleClass, array('ModulePlugin', 'ModuleHook'))) {
-            $sModuleClass = $this->Plugin_GetDelegate('module', $sModuleClass);
+            $sModuleClass = $this->Plugin()->GetDelegate('module', $sModuleClass);
         }
         if (isset($this->aModules[$sModuleClass]) and $this->aModules[$sModuleClass]->isInit()) {
             return true;
@@ -1089,7 +1089,7 @@ class Engine extends LsObject
          * Подхватываем делегат модуля (в случае наличия такового)
          */
         if (!in_array($sModuleName, array('Plugin', 'Hook'))) {
-            $sModuleClass = $this->Plugin_GetDelegate('module', $sModuleClass);
+            $sModuleClass = $this->Plugin()->GetDelegate('module', $sModuleClass);
         }
 
         return array($sModuleName, $sModuleClass, $sMethod);

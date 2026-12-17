@@ -228,7 +228,7 @@ abstract class ModuleORM extends Module
         $res = $this->oMapperORM->AddEntity($oEntity);
         // сбрасываем кеш
         if ($res === 0 or $res) {
-            $sEntity = $this->Plugin_GetRootDelegater('entity', get_class($oEntity));
+            $sEntity = $this->Plugin()->GetRootDelegater('entity', get_class($oEntity));
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array($sEntity . '_save'));
         }
         if ($res === 0) {
@@ -314,7 +314,7 @@ abstract class ModuleORM extends Module
                 }
             }
             // сбрасываем кеш
-            $sEntity = $this->Plugin_GetRootDelegater('entity', get_class($oEntity));
+            $sEntity = $this->Plugin()->GetRootDelegater('entity', get_class($oEntity));
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array($sEntity . '_save'));
             return $oEntity;
         }
@@ -347,7 +347,7 @@ abstract class ModuleORM extends Module
         $res = $this->oMapperORM->DeleteEntity($oEntity);
         if ($res) {
             // сбрасываем кеш
-            $sEntity = $this->Plugin_GetRootDelegater('entity', get_class($oEntity));
+            $sEntity = $this->Plugin()->GetRootDelegater('entity', get_class($oEntity));
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array($sEntity . '_delete'));
 
             // Обновление связей many_to_many
@@ -484,7 +484,7 @@ abstract class ModuleORM extends Module
         if (array_key_exists('#cache', $aFilter) && !$aFilter['#cache']) {
             $aEntities = $this->oMapperORM->GetItemsByFilter($aFilter, $sEntityFull);
         } else {
-            $sEntityFullRoot = $this->Plugin_GetRootDelegater('entity', $sEntityFull);
+            $sEntityFullRoot = $this->Plugin()->GetRootDelegater('entity', $sEntityFull);
             $sCacheKey = $sEntityFullRoot . '_items_by_filter_' . serialize($aFilter);
             $aCacheTags = array($sEntityFullRoot . '_save', $sEntityFullRoot . '_delete');
             $iCacheTime = 60 * 60 * 24; // скорее лучше хранить в свойстве сущности, для возможности выборочного переопределения
@@ -510,7 +510,7 @@ abstract class ModuleORM extends Module
             $aEntityKeys = array();
             foreach ($aFilter['#with'] as $sRelationName) {
                 $sRelType = $aRelations[$sRelationName][0];
-                $sRelEntity = $this->Plugin_GetRootDelegater('entity', $aRelations[$sRelationName][1]); // получаем корневую сущность, без учета наследников
+                $sRelEntity = $this->Plugin()->GetRootDelegater('entity', $aRelations[$sRelationName][1]); // получаем корневую сущность, без учета наследников
                 $sRelKey = $aRelations[$sRelationName][2];
 
                 if (!array_key_exists($sRelationName, $aRelations) or !in_array($sRelType, array(EntityORM::RELATION_TYPE_BELONGS_TO, EntityORM::RELATION_TYPE_HAS_ONE))) {
@@ -598,7 +598,7 @@ abstract class ModuleORM extends Module
         if (array_key_exists('#cache', $aFilter) && !$aFilter['#cache']) {
             $iCount = $this->oMapperORM->GetCountItemsByFilter($aFilter, $sEntityFull);
         } else {
-            $sEntityFullRoot = $this->Plugin_GetRootDelegater('entity', $sEntityFull);
+            $sEntityFullRoot = $this->Plugin()->GetRootDelegater('entity', $sEntityFull);
             $sCacheKey = $sEntityFullRoot . '_count_items_by_filter_' . serialize($aFilter);
             $aCacheTags = array($sEntityFullRoot . '_save', $sEntityFullRoot . '_delete');
             $iCacheTime = 60 * 60 * 24; // скорее лучше хранить в свойстве сущности, для возможности выборочного переопределения
@@ -808,7 +808,7 @@ abstract class ModuleORM extends Module
         if (array_key_exists('#cache', $aJoinData) && !$aJoinData['#cache']) {
             $aEntities = $this->oMapperORM->GetItemsByJoinTable($aJoinData, $sEntityFull);
         } else {
-            $sEntityFullRoot = $this->Plugin_GetRootDelegater('entity', $sEntityFull);
+            $sEntityFullRoot = $this->Plugin()->GetRootDelegater('entity', $sEntityFull);
             $sCacheKey = $sEntityFullRoot . '_items_by_join_table_' . serialize($aJoinData);
             $aCacheTags = array($sEntityFullRoot . '_save', $sEntityFullRoot . '_delete');
             $iCacheTime = 60 * 60 * 24; // скорее лучше хранить в свойстве сущности, для возможности выборочного переопределения
@@ -855,7 +855,7 @@ abstract class ModuleORM extends Module
         if (array_key_exists('#cache', $aJoinData) && !$aJoinData['#cache']) {
             $iCount = $this->oMapperORM->GetCountItemsByJoinTable($aJoinData, $sEntityFull);
         } else {
-            $sEntityFullRoot = $this->Plugin_GetRootDelegater('entity', $sEntityFull);
+            $sEntityFullRoot = $this->Plugin()->GetRootDelegater('entity', $sEntityFull);
             $sCacheKey = $sEntityFullRoot . '_count_items_by_join_table_' . serialize($aJoinData);
             $aCacheTags = array();
             $iCacheTime = 60 * 60 * 24; // скорее лучше хранить в свойстве сущности, для возможности выборочного переопределения

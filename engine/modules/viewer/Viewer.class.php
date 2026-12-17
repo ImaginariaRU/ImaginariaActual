@@ -299,7 +299,7 @@ class ModuleViewer extends Module
      */
     public function GetLocalViewer()
     {
-        $sClass = $this->Plugin_GetDelegate('module', __CLASS__);
+        $sClass = $this->Plugin()->GetDelegate('module', __CLASS__);
 
         $oViewerLocal = new $sClass(Engine::getInstance());
         $oViewerLocal->Init(true);
@@ -323,7 +323,7 @@ class ModuleViewer extends Module
          * Предварительно проверяем наличие делегата
          */
         if ($sTemplate) {
-            $sTemplate = $this->Plugin_GetDelegate('template', $sTemplate);
+            $sTemplate = $this->Plugin()->GetDelegate('template', $sTemplate);
             if ($this->TemplateExists($sTemplate)) {
                 $this->oSmarty->display($sTemplate); // сразу выводит
                 // $this->oSmarty->fetch($sTemplate); // генерит файл
@@ -1620,7 +1620,7 @@ class ModuleViewer extends Module
         /**
          * Проверяем наличие делегата
          */
-        $sTemplate = $this->Plugin_GetDelegate('template', $sTemplate);
+        $sTemplate = $this->Plugin()->GetDelegate('template', $sTemplate);
         return $this->oSmarty->fetch($sTemplate);
     }
 

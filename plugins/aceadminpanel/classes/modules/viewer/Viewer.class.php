@@ -102,7 +102,7 @@ class PluginAceadminpanel_ModuleViewer extends PluginAceadminpanel_Inherit_Modul
      */
     public function InitHooks()
     {
-        $aActivePlugins = $this->Plugin_GetActivePlugins();
+        $aActivePlugins = $this->Plugin()->GetActivePlugins();
         foreach ($aActivePlugins as $sPlugin) {
             $aConfig = ACE::FileIncludeIfExists(Plugin::GetTemplatePath($sPlugin) . '/settings/config/config.php');
             Config::Load($aConfig, false);
@@ -286,7 +286,7 @@ class PluginAceadminpanel_ModuleViewer extends PluginAceadminpanel_Inherit_Modul
         $this->_extSortBlocks();
         parent::VarAssign();
 
-        $aPlugins = $this->Plugin_GetActivePlugins();
+        $aPlugins = $this->Plugin()->GetActivePlugins();
         $plugins = array();
         foreach ($aPlugins as $sPlugin) {
             $plugins[$sPlugin] = array(
@@ -361,7 +361,7 @@ class PluginAceadminpanel_ModuleViewer extends PluginAceadminpanel_Inherit_Modul
         // ajax-запросы нас не интересуют ?
         if (!$this->sResponseAjax) {
             if ($sTemplate) {
-                $sTemplate = ACE::FilePath($this->Plugin_GetDelegate('template', $sTemplate), '/');
+                $sTemplate = ACE::FilePath($this->Plugin()->GetDelegate('template', $sTemplate), '/');
                 if (!$this->TemplateExists($sTemplate)) {
                     if (dirname($sTemplate) == '.') {
                         if (strpos($sClass = Router::GetActionClass(), 'Plugin') === 0) {

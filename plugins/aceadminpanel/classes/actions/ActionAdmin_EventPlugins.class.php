@@ -35,7 +35,7 @@ class PluginAceadminpanel_ActionAdmin_EventPlugins extends PluginAceadminpanel_I
             //$this->sMenuSubItemSelect = 'list';
             $sParam = $this->GetParam(0);
             if ($sParam AND $sParam != 'list') {
-                $aPlugins = $this->Plugin_GetActivePlugins();
+                $aPlugins = $this->Plugin()->GetActivePlugins();
                 if (in_array($sParam, $aPlugins)) {
                     return $this->_EventPluginsExternalAdmin(0);
                 }
@@ -47,10 +47,10 @@ class PluginAceadminpanel_ActionAdmin_EventPlugins extends PluginAceadminpanel_I
     protected function _EventPluginsExternalAdmin($nOffset)
     {
         $sActionClass = 'Plugin' . ucfirst($this->GetParam($nOffset)) . '_ActionAdminPlugin';
-        $sActionClass = $this->Plugin_GetDelegate('action', $sActionClass);
+        $sActionClass = $this->Plugin()->GetDelegate('action', $sActionClass);
 
-        if ($this->Plugin_GetDelegationChain('action', $sActionClass)) {
-            $sActionClass = $this->Plugin_GetDelegate('action', $sActionClass);
+        if ($this->Plugin()->GetDelegationChain('action', $sActionClass)) {
+            $sActionClass = $this->Plugin()->GetDelegate('action', $sActionClass);
         }
         $sFile = HelperPluginLoader::getInstance()->Class2Dir($sActionClass);
         if (ACE::FileExists($sFile)) {
@@ -131,7 +131,7 @@ class PluginAceadminpanel_ActionAdmin_EventPlugins extends PluginAceadminpanel_I
 
         $aPluginsDelete = getRequest('plugin_del');
         if (is_array($aPluginsDelete)) {
-            $this->Plugin_Delete(array_keys($aPluginsDelete));
+            $this->Plugin()->Delete(array_keys($aPluginsDelete));
         }
     }
 

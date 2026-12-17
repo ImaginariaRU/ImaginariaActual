@@ -173,7 +173,7 @@ class ActionAdmin extends Action
 
             $aPluginsDelete = getRequest('plugin_del');
             if (is_array($aPluginsDelete)) {
-                $this->Plugin_Delete(array_keys($aPluginsDelete));
+                $this->Plugin()->Delete(array_keys($aPluginsDelete));
             }
         }
         /**
@@ -185,7 +185,7 @@ class ActionAdmin extends Action
         /**
          * Получаем список блогов
          */
-        $aPlugins = $this->Plugin_GetList(array('order' => 'name'));
+        $aPlugins = $this->Plugin()->GetList(array('order' => 'name'));
         /**
          * Загружаем переменные в шаблон
          */
@@ -213,7 +213,7 @@ class ActionAdmin extends Action
         /**
          * Активируем\деактивируем плагин
          */
-        if ($bResult = $this->Plugin_Toggle($sPlugin, $sAction)) {
+        if ($bResult = $this->Plugin()->Toggle($sPlugin, $sAction)) {
             Message::AddNotice(Lang::get('plugins_action_ok'), Lang::get('attention'), true);
         } else {
             if (!($aMessages = Message::GetErrorSession()) or !count($aMessages)) Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'), true);
