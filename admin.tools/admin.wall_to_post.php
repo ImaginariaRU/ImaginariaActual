@@ -383,7 +383,7 @@ final class WallToPost
 
     private function db(): ModuleDatabase_DbSimpleWrapper
     {
-        return $this->oEngine->Database_GetConnect();
+        return $this->oEngine->GetModuleObject('Database')->GetConnect();
     }
 
     private function ensureTables(): void

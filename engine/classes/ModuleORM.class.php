@@ -52,7 +52,7 @@ abstract class ModuleORM extends Module
      */
     protected function _LoadMapperORM()
     {
-        $this->oMapperORM = new MapperORM($this->oEngine->Database_GetConnect());
+        $this->oMapperORM = new MapperORM($this->oEngine->GetModuleObject('Database')->GetConnect());
     }
 
     /**

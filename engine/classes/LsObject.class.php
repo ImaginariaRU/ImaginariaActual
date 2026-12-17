@@ -287,4 +287,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Plugin');
     }
+
+    /**
+     * Явный аксессор модуля Database.
+     * Замена магическому вызову $this->Database()->Method().
+     *
+     * @return ModuleDatabase
+     */
+    protected function Database(): ModuleDatabase
+    {
+        return Engine::getInstance()->GetModuleObject('Database');
+    }
 }

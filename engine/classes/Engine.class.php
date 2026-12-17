@@ -217,7 +217,7 @@ class Engine extends LsObject
      * @param \DbSimple\Adapter\Mysqli|array $oConnect Объект коннекта к БД
      * Можно получить так:
      * <pre>
-     * Engine::getInstance()->Database_GetConnect($aConfig);
+     * Engine::getInstance()->GetModuleObject('Database')->GetConnect($aConfig);
      * </pre>
      * @return mixed
      */
@@ -234,7 +234,7 @@ class Engine extends LsObject
             }
             $sClass = $sClassName . '_Mapper' . $sName;
             if (!$oConnect) {
-                $oConnect = Engine::getInstance()->Database_GetConnect();
+                $oConnect = Engine::getInstance()->GetModuleObject('Database')->GetConnect();
             }
             $sClass = self::getInstance()->GetModuleObject('Plugin')->GetDelegate('mapper', $sClass);
             return new $sClass($oConnect);
@@ -1102,7 +1102,7 @@ class Engine extends LsObject
      */
     public function getStats()
     {
-        return array('sql' => $this->Database_GetStats(), 'cache' => Cache::GetStats(), 'engine' => array('time_load_module' => round($this->iTimeLoadModule, 3)));
+        return array('sql' => $this->Database()->GetStats(), 'cache' => Cache::GetStats(), 'engine' => array('time_load_module' => round($this->iTimeLoadModule, 3)));
     }
 
     /**

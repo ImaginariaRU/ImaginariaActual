@@ -52,20 +52,20 @@ class ModuleDatabase_DbSimpleWrapper
         /**
          * Смотрим на необходимость мастера для таблицы
          */
-        $aReplicaMasterByTable = Engine::getInstance()->Database_GetReplicaMasterByTable();
+        $aReplicaMasterByTable = Engine::getInstance()->GetModuleObject('Database')->GetReplicaMasterByTable();
         foreach ($aTables as $sTable) {
             if (isset($aReplicaMasterByTable[$sHash][$sTable])) {
                 return null;
             }
         }
 
-        if ($oSlave = Engine::getInstance()->Database_GetReplicaInstanceSlaveByHash($sHash)) {
+        if ($oSlave = Engine::getInstance()->GetModuleObject('Database')->GetReplicaInstanceSlaveByHash($sHash)) {
             return $oSlave;
         }
         $iKey = array_rand($aDsn['replication']['slave']);
-        $oSlave = Engine::getInstance()->Database_GetConnect($aDsn['replication']['slave'][$iKey]);
+        $oSlave = Engine::getInstance()->GetModuleObject('Database')->GetConnect($aDsn['replication']['slave'][$iKey]);
         $oSlave = $oSlave->__getDbSimple();
-        Engine::getInstance()->Database_SetReplicaInstanceSlave($sHash, $oSlave);
+        Engine::getInstance()->GetModuleObject('Database')->SetReplicaInstanceSlave($sHash, $oSlave);
         return $oSlave;
     }
 
@@ -91,13 +91,13 @@ class ModuleDatabase_DbSimpleWrapper
         if (isset($aDsn['replication']['slave']) and count($aDsn['replication']['slave'])) {
             $aTables = $this->__getTables(isset($args[0]) ? $args[0] : '');
             $sHash = md5(serialize($aDsn));
-            $aReplicaMasterByTable = Engine::getInstance()->Database_GetReplicaMasterByTable();
+            $aReplicaMasterByTable = Engine::getInstance()->GetModuleObject('Database')->GetReplicaMasterByTable();
             foreach ($aTables as $sTable) {
                 if (!isset($aReplicaMasterByTable[$sHash][$sTable])) {
                     $aReplicaMasterByTable[$sHash][$sTable] = true;
                 }
             }
-            Engine::getInstance()->Database_SetReplicaMasterByTable($aReplicaMasterByTable);
+            Engine::getInstance()->GetModuleObject('Database')->SetReplicaMasterByTable($aReplicaMasterByTable);
         }
 
         return call_user_func_array(array($this->oDbSimple, 'query'), $args);

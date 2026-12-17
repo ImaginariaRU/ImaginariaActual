@@ -1,3 +1,12 @@
+imaginaria (2.31.0) stable; urgency=medium
+
+  * [+] LsObject::Database() — явный аксессор модуля Database (ModuleDatabase)
+  * [*] 4 магических вызовов $this->Database_Method() заменены на $this->Database()->Method() в 6 файлах
+  * [*] 10 вызовов через Engine/oEngine переведены на GetModuleObject('Database')
+  * [*] модуль Database остаётся в engine/modules/database
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 08:59:54 +0300
+
 imaginaria (2.30.0) stable; urgency=medium
 
   * [+] LsObject::Plugin() — явный аксессор модуля Plugin (ModulePlugin)

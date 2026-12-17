@@ -319,7 +319,7 @@ abstract class Plugin extends LsObject
      */
     protected function ExportSQL($sFilePath)
     {
-        return $this->Database_ExportSQL($sFilePath);
+        return $this->Database()->ExportSQL($sFilePath);
     }
 
     /**
@@ -331,7 +331,7 @@ abstract class Plugin extends LsObject
      */
     protected function ExportSQLQuery($sSql)
     {
-        return $this->Database_ExportSQLQuery($sSql);
+        return $this->Database()->ExportSQLQuery($sSql);
     }
 
     /**

@@ -88,7 +88,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
         $aUpgrades[] = array('version' => '1.2', 'file' => 'upgrade/AdminUpgrade110x120.php');
 
         $result = true;
-        $db = $this->Database_GetConnect();
+        $db = $this->Database()->GetConnect();
         foreach ($aUpgrades as $aData) {
             if ($result AND $this->sVersionDB < $aData['version']) $result = include $aData['file'];
         }
