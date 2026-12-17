@@ -185,12 +185,12 @@ class PluginAceadminpanel_ActionAdmin_EventBanlist extends PluginAceadminpanel_I
 
     protected function _banlistUsers()
     {
-        if (($sData = $this->Session_Get('adm_userlist_filter'))) {
+        if (($sData = $this->Session()->Get('adm_userlist_filter'))) {
             $aFilter = unserialize($sData);
         } else {
             $aFilter = array();
         }
-        if (($sData = $this->Session_Get('adm_userlist_sort'))) {
+        if (($sData = $this->Session()->Get('adm_userlist_sort'))) {
             $aSort = unserialize($sData);
         } else {
             $aSort = array();

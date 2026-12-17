@@ -207,7 +207,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
             $nUnlim = 0;
             $dDate = date('Y-m-d H:i:s', time() + 3600 * 24 * $nDays);
         }
-        $this->Session_Drop($nUserId);
+        $this->Session()->Drop($nUserId);
         $bOk = $this->oMapper->SetBanUser($nUserId, $dDate, $nUnlim, $sComment);
         if (($oUser = $this->GetUserById($nUserId))) {
             $this->User()->Update($oUser); // для сброса кеша

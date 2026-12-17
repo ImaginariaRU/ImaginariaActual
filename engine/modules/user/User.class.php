@@ -72,7 +72,7 @@ class ModuleUser extends Module
         /**
          * Проверяем есть ли у юзера сессия, т.е. залогинен или нет
          */
-        $sUserId = $this->Session_Get('user_id');
+        $sUserId = $this->Session()->Get('user_id');
         if ($sUserId and $oUser = $this->GetUserById($sUserId) and $oUser->getActivate()) {
             if ($this->oSession = $oUser->getSession()) {
                 /**
@@ -566,7 +566,7 @@ class ModuleUser extends Module
         /**
          * Запоминаем в сесси юзера
          */
-        $this->Session_Set('user_id', $oUser->getId());
+        $this->Session()->Set('user_id', $oUser->getId());
         $this->oUserCurrent = $oUser;
         /**
          * Ставим куку
@@ -620,7 +620,7 @@ class ModuleUser extends Module
         /**
          * Дропаем из сессии
          */
-        $this->Session_Drop('user_id');
+        $this->Session()->Drop('user_id');
         /**
          * Дропаем куку
          */

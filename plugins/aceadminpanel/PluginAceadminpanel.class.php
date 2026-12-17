@@ -98,7 +98,7 @@ class PluginAceadminpanel extends Plugin
 
             if ($result) {
                 $this->ClearCache();
-                $this->Session_Set($this->sPlugin . '_activate', 1);
+                $this->Session()->Set($this->sPlugin . '_activate', 1);
             } else {
                 Message::AddErrorSingle('Cannot update database for this plugin', Lang::get('error'), true);
             }

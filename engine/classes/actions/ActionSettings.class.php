@@ -154,8 +154,8 @@ class ActionSettings extends Action
                 /**
                  * Сохраняем в сессии временный файл с изображением
                  */
-                $this->Session_Set('sFotoFileTmp', $sFile);
-                $this->Session_Set('sFotoFilePreviewTmp', $sFilePreview);
+                $this->Session()->Set('sFotoFileTmp', $sFile);
+                $this->Session()->Set('sFotoFilePreviewTmp', $sFilePreview);
                 $this->Viewer()->AssignAjax('sTmpFile', $this->Image()->GetWebPath($sFilePreview));
                 unlink($sFileTmp);
                 return;
@@ -177,8 +177,8 @@ class ActionSettings extends Action
         /**
          * Достаем из сессии временный файл
          */
-        $sFile = $this->Session_Get('sFotoFileTmp');
-        $sFilePreview = $this->Session_Get('sFotoFilePreviewTmp');
+        $sFile = $this->Session()->Get('sFotoFileTmp');
+        $sFilePreview = $this->Session()->Get('sFotoFilePreviewTmp');
         if (!file_exists($sFile)) {
             Message::AddErrorSingle(Lang::get('system_error'));
             return;
@@ -218,8 +218,8 @@ class ActionSettings extends Action
             /**
              * Удаляем из сессии
              */
-            $this->Session_Drop('sFotoFileTmp');
-            $this->Session_Drop('sFotoFilePreviewTmp');
+            $this->Session()->Drop('sFotoFileTmp');
+            $this->Session()->Drop('sFotoFilePreviewTmp');
             $this->Viewer()->AssignAjax('sFile', $this->oUserCurrent->getProfileFoto());
             $this->Viewer()->AssignAjax('sTitleUpload', Lang::get('settings_profile_photo_change'));
         } else {
@@ -261,16 +261,16 @@ class ActionSettings extends Action
         /**
          * Достаем из сессии файл и удаляем
          */
-        $sFile = $this->Session_Get('sFotoFileTmp');
+        $sFile = $this->Session()->Get('sFotoFileTmp');
         $this->Image()->RemoveFile($sFile);
 
-        $sFile = $this->Session_Get('sFotoFilePreviewTmp');
+        $sFile = $this->Session()->Get('sFotoFilePreviewTmp');
         $this->Image()->RemoveFile($sFile);
         /**
          * Удаляем из сессии
          */
-        $this->Session_Drop('sFotoFileTmp');
-        $this->Session_Drop('sFotoFilePreviewTmp');
+        $this->Session()->Drop('sFotoFileTmp');
+        $this->Session()->Drop('sFotoFilePreviewTmp');
     }
 
     /**
@@ -301,7 +301,7 @@ class ActionSettings extends Action
             /**
              * Зписываем в сессию
              */
-            $this->Session_Set('sAvatarFileTmp', $sFileAvatar);
+            $this->Session()->Set('sAvatarFileTmp', $sFileAvatar);
             $this->Viewer()->AssignAjax('sTmpFile', $this->Image()->GetWebPath($sFileAvatar));
         } else {
             Message::AddError($this->Image()->GetLastError(), Lang::get('error'));
@@ -321,7 +321,7 @@ class ActionSettings extends Action
         /**
          * Получаем файл из сессии
          */
-        $sFileAvatar = $this->Session_Get('sAvatarFileTmp');
+        $sFileAvatar = $this->Session()->Get('sAvatarFileTmp');
         if (!file_exists($sFileAvatar)) {
             Message::AddErrorSingle(Lang::get('system_error'));
             return;
@@ -350,7 +350,7 @@ class ActionSettings extends Action
             $this->oUserCurrent->setProfileAvatar($sFileWeb);
 
             $this->User()->Update($this->oUserCurrent);
-            $this->Session_Drop('sAvatarFileTmp');
+            $this->Session()->Drop('sAvatarFileTmp');
             $this->Viewer()->AssignAjax('sFile', $this->oUserCurrent->getProfileAvatarPath(100));
             $this->Viewer()->AssignAjax('sTitleUpload', Lang::get('settings_profile_avatar_change'));
         } else {
@@ -392,9 +392,9 @@ class ActionSettings extends Action
         /**
          * Достаем из сессии файл и удаляем
          */
-        $sFileAvatar = $this->Session_Get('sAvatarFileTmp');
+        $sFileAvatar = $this->Session()->Get('sAvatarFileTmp');
         $this->Image()->RemoveFile($sFileAvatar);
-        $this->Session_Drop('sAvatarFileTmp');
+        $this->Session()->Drop('sAvatarFileTmp');
     }
 
     /**

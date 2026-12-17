@@ -144,4 +144,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Security');
     }
+
+    /**
+     * Явный аксессор модуля Session.
+     * Замена магическому вызову $this->Session()->Method().
+     *
+     * @return ModuleSession
+     */
+    protected function Session(): ModuleSession
+    {
+        return Engine::getInstance()->GetModuleObject('Session');
+    }
 }

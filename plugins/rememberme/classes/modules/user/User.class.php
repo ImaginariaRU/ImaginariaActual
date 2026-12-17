@@ -32,7 +32,7 @@ class PluginRememberme_ModuleUser extends PluginRememberme_Inherit_ModuleUser
         /**
          * Проверяем есть ли у юзера сессия, т.е. залогинен или нет
          */
-        $sUserId = $this->Session_Get('user_id');
+        $sUserId = $this->Session()->Get('user_id');
         if ($sUserId and $oUser = $this->GetUserById($sUserId) and $oUser->getActivate()) {
             /**
              * There is no sense to get user session by module method twice.

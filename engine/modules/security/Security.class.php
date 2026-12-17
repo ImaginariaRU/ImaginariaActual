@@ -101,7 +101,7 @@ class ModuleSecurity extends Module
      */
     protected function GenerateSessionKey()
     {
-        return md5($this->Session_GetId() . Config::Get('module.security.hash'));
+        return md5($this->Session()->GetId() . Config::Get('module.security.hash'));
     }
 
     /**

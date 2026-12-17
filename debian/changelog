@@ -1,3 +1,11 @@
+imaginaria (2.18.0) stable; urgency=medium
+
+  * [+] LsObject::Session() — явный аксессор модуля Session (ModuleSession)
+  * [*] 37 магических вызовов $this->Session_Method() заменены на $this->Session()->Method() в 10 файлах
+  * [*] модуль Session остаётся в engine/modules/session (autoLoad, инициализация ядра)
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 08:44:40 +0300
+
 imaginaria (2.17.0) stable; urgency=medium
 
   * [+] LsObject::Security() — явный аксессор модуля Security (ModuleSecurity)

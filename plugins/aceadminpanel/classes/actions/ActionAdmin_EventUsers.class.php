@@ -576,13 +576,13 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
     protected function EventUsersList()
     {
         $nParam = 0;
-        if (($sData = $this->Session_Get('adm_userlist_filter'))) {
+        if (($sData = $this->Session()->Get('adm_userlist_filter'))) {
             $aFilter = unserialize($sData);
         } else {
             $aFilter = array();
         }
 
-        if (($sData = $this->Session_Get('adm_userlist_sort'))) {
+        if (($sData = $this->Session()->Get('adm_userlist_sort'))) {
             $aSort = unserialize($sData);
         } else {
             $aSort = array();
@@ -699,8 +699,8 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
                 $sUserListOrder = $val;
             }
         }
-        $this->Session_Set('adm_userlist_filter', serialize($aFilter));
-        $this->Session_Set('adm_userlist_sort', serialize($aSort));
+        $this->Session()->Set('adm_userlist_filter', serialize($aFilter));
+        $this->Session()->Set('adm_userlist_sort', serialize($aSort));
         // Получаем список юзеров
         $iCount = 0;
         $aResult = $this->PluginAceadminpanel_Admin_GetUserList($iCount, $iPage, $this->aConfig['items_per_page'], $aFilter, $aSort);

@@ -69,7 +69,7 @@ class ActionRegistration extends Action
      */
     protected function CheckInviteRegister()
     {
-        if ($this->Session_Get('invite_code')) {
+        if ($this->Session()->Get('invite_code')) {
             return true;
         }
         return false;
@@ -271,7 +271,7 @@ class ActionRegistration extends Action
      */
     protected function GetInviteRegister()
     {
-        return $this->Session_Get('invite_code');
+        return $this->Session()->Get('invite_code');
     }
 
     /**
@@ -280,7 +280,7 @@ class ActionRegistration extends Action
     protected function DropInviteRegister()
     {
         if (Config::Get('general.reg.invite')) {
-            $this->Session_Drop('invite_code');
+            $this->Session()->Drop('invite_code');
         }
     }
 
@@ -369,7 +369,7 @@ class ActionRegistration extends Action
             $oInvate = $this->User()->GetInviteByCode($sInviteId);
             if ($oInvate) {
                 if (!$this->CheckInviteRegister()) {
-                    $this->Session_Set('invite_code', $oInvate->getCode());
+                    $this->Session()->Set('invite_code', $oInvate->getCode());
                 }
                 return Router::Action('registration');
             } else {

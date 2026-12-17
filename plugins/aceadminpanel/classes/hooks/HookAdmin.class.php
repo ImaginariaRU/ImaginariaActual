@@ -92,7 +92,7 @@ class PluginAceadminpanel_HookAdmin extends Hook
             return $this->oUser->isAdministrator();
         } else {
             if (is_null($this->bIsAdministrator)) {
-                if (($nUserId = intval($this->Session_Get('user_id'))) AND $nUserId) {
+                if (($nUserId = intval($this->Session()->Get('user_id'))) AND $nUserId) {
                     $this->bIsAdministrator = $this->PluginAceadminpanel_Admin_CheckUserAdminById($nUserId);
                 } elseif (isset($_REQUEST['submit_login']) AND isset($_REQUEST['login'])) {
                     $this->bIsAdministrator = $this->PluginAceadminpanel_Admin_CheckUserAdminByLogin($_REQUEST['login']);
@@ -157,7 +157,7 @@ class PluginAceadminpanel_HookAdmin extends Hook
 
     protected function _checkPluginActivation()
     {
-        if ($this->Session_Get($this->sPlugin . '_activate')) {
+        if ($this->Session()->Get($this->sPlugin . '_activate')) {
             $aPluginList = $this->PluginAceadminpanel_Plugin_GetPluginList();
             $aPlugins = array();
             foreach ($aPluginList as $sPlugin => $oPlugin) {
@@ -166,7 +166,7 @@ class PluginAceadminpanel_HookAdmin extends Hook
                 }
             }
             $this->Plugin_SetActivePlugins($aPlugins);
-            $this->Session_Drop($this->sPlugin . '_activate');
+            $this->Session()->Drop($this->sPlugin . '_activate');
             ACE::ClearAllCache();
         }
     }
@@ -174,7 +174,7 @@ class PluginAceadminpanel_HookAdmin extends Hook
     protected function _getUser()
     {
         if (is_null($this->oUser) AND $this->User()->IsAuthorization()) {
-            if (($sUserId = $this->Session_Get('user_id'))) {
+            if (($sUserId = $this->Session()->Get('user_id'))) {
                 $this->oUser = $this->PluginAceadminpanel_Admin_GetUserById($sUserId);
             } elseif (isset($_REQUEST['submit_login']) AND isset($_REQUEST['login'])) {
                 $this->oUser = $this->PluginAceadminpanel_Admin_GetUserByLogin($_REQUEST['login']);
@@ -197,7 +197,7 @@ class PluginAceadminpanel_HookAdmin extends Hook
 
             $this->User()->Logout();
         }
-        $this->Session_DropSession();
+        $this->Session()->DropSession();
         return Router::Action('error');
     }
 
