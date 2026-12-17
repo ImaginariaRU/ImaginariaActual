@@ -466,10 +466,10 @@ class ActionPhotoset extends Action
         /**
          * Получаемый и устанавливаем разрезанный текст по тегу <cut>
          */
-        list($sTextShort, $sTextNew, $sTextCut) = $this->Text_Cut($oTopic->getTextSource());
+        list($sTextShort, $sTextNew, $sTextCut) = $this->Text()->Cut($oTopic->getTextSource());
         $oTopic->setCutText($sTextCut);
-        $oTopic->setText($this->Text_Parser($sTextNew));
-        $oTopic->setTextShort($this->Text_Parser($sTextShort));
+        $oTopic->setText($this->Text()->Parser($sTextNew));
+        $oTopic->setTextShort($this->Text()->Parser($sTextShort));
 
         $aPhotos = $oTopic->getPhotosetPhotos();
         if (!($oPhotoMain = $this->Topic_getTopicPhotoById(getRequestStr('topic_main_photo')) and $oPhotoMain->getTopicId() == $oTopic->getId())) {
@@ -711,10 +711,10 @@ class ActionPhotoset extends Action
         /**
          * Получаемый и устанавливаем разрезанный текст по тегу <cut>
          */
-        list($sTextShort, $sTextNew, $sTextCut) = $this->Text_Cut($oTopic->getTextSource());
+        list($sTextShort, $sTextNew, $sTextCut) = $this->Text()->Cut($oTopic->getTextSource());
         $oTopic->setCutText($sTextCut);
-        $oTopic->setText($this->Text_Parser($sTextNew));
-        $oTopic->setTextShort($this->Text_Parser($sTextShort));
+        $oTopic->setText($this->Text()->Parser($sTextNew));
+        $oTopic->setTextShort($this->Text()->Parser($sTextShort));
 
         $sTargetTmp = $_COOKIE['ls_photoset_target_tmp'];
         $aPhotos = $this->Topic_getPhotosByTargetTmp($sTargetTmp);

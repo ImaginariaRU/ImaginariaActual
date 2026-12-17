@@ -104,7 +104,7 @@ class ModulePlugin extends Module
                     $this->Xlang($oXml, 'name', $sLang);
                     $this->Xlang($oXml, 'author', $sLang);
                     $this->Xlang($oXml, 'description', $sLang);
-                    $oXml->homepage = $this->Text_Parser((string)$oXml->homepage);
+                    $oXml->homepage = $this->Text()->Parser((string)$oXml->homepage);
                     $oXml->settings = preg_replace('/{([^}]+)}/', Router::GetPath('$1'), $oXml->settings);
 
                     $this->aPluginsList[$sPlugin]['property'] = $oXml;
@@ -151,7 +151,7 @@ class ModulePlugin extends Module
         if (!count($data = $oXml->xpath("{$sProperty}/lang[@name='{$sLang}']"))) {
             $data = $oXml->xpath("{$sProperty}/lang[@name='default']");
         }
-        $oXml->$sProperty->data = $this->Text_Parser(trim((string)array_shift($data)));
+        $oXml->$sProperty->data = $this->Text()->Parser(trim((string)array_shift($data)));
     }
 
     /**

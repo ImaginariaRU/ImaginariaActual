@@ -125,7 +125,7 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
         if (Config::Get('plugin.simplesearch.Strip_All_Tags')) {
             $OriginalSearchString = strip_tags($OriginalSearchString);
         } else {
-            $OriginalSearchString = $this->Text_JevixParser($OriginalSearchString);
+            $OriginalSearchString = $this->Text()->JevixParser($OriginalSearchString);
         }
 
         // remove not allowed symbols with spaces

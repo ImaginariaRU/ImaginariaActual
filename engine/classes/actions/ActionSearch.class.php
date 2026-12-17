@@ -102,13 +102,13 @@ class ActionSearch extends Action
                 /**
                  * Конфигурируем парсер jevix
                  */
-                $this->Text_LoadJevixConfig('search');
+                $this->Text()->LoadJevixConfig('search');
                 /**
                  *  Делаем сниппеты
                  */
                 foreach ($aTopics AS $oTopic) {
                     // Т.к. текст в сниппетах небольшой, то можно прогнать через парсер
-                    $oTopic->setTextShort($this->Text_JevixParser($this->Sphinx_GetSnippet(
+                    $oTopic->setTextShort($this->Text()->JevixParser($this->Sphinx_GetSnippet(
                         $oTopic->getText(),
                         'topics',
                         $aReq['q'],
@@ -254,12 +254,12 @@ class ActionSearch extends Action
                 /**
                  * Конфигурируем парсер jevix
                  */
-                $this->Text_LoadJevixConfig('search');
+                $this->Text()->LoadJevixConfig('search');
                 /**
                  * Делаем сниппеты
                  */
                 foreach ($aComments AS $oComment) {
-                    $oComment->setText($this->Text_JevixParser($this->Sphinx_GetSnippet(
+                    $oComment->setText($this->Text()->JevixParser($this->Sphinx_GetSnippet(
                         htmlspecialchars($oComment->getText()),
                         'comments',
                         $aReq['q'],

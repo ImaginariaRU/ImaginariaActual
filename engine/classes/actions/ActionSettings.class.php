@@ -652,7 +652,7 @@ class ActionSettings extends Action
              * Проверяем информацию о себе
              */
             if (func_check(getRequestStr('profile_about'), 'text', 1, 3000)) {
-                $this->oUserCurrent->setProfileAbout($this->Text_Parser(getRequestStr('profile_about')));
+                $this->oUserCurrent->setProfileAbout($this->Text()->Parser(getRequestStr('profile_about')));
             } else {
                 $this->oUserCurrent->setProfileAbout(null);
             }

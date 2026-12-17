@@ -57,11 +57,11 @@ class PluginAutocut_HookAutocut extends Hook
         /**
          * Получаем и устанавливаем разрезанный текст по тегу <cut>
          */
-        list($sTextShort, $sTextNew, $sTextCut) = $this->Text_Cut($this->PluginAutocut_Autocut_CutAdd($oTopic->getTextSource()));
+        list($sTextShort, $sTextNew, $sTextCut) = $this->Text()->Cut($this->PluginAutocut_Autocut_CutAdd($oTopic->getTextSource()));
 
         $oTopic->setCutText($sTextCut);
-        $oTopic->setText($this->Text_Parser($sTextNew));
-        $oTopic->setTextShort($this->Text_Parser($sTextShort));
+        $oTopic->setText($this->Text()->Parser($sTextNew));
+        $oTopic->setTextShort($this->Text()->Parser($sTextShort));
         $var['oTopic'] = $oTopic;
         return $var;
     }

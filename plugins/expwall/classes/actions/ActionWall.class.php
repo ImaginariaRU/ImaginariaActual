@@ -70,7 +70,7 @@ class PluginExpwall_ActionWall extends ActionPlugin
             /**
              * Экранируем текст и добавляем запись в БД
              */
-            $oWall->setText($this->Text_Parser($oWall->getText()));
+            $oWall->setText($this->Text()->Parser($oWall->getText()));
             $this->Hook()->Run('wall_add_before', array('oWall' => $oWall));
             if ($this->Wall_AddWall($oWall)) {
                 $this->Hook()->Run('wall_add_after', array('oWall' => $oWall));

@@ -167,7 +167,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
         $bOk = true;
 
         $sTitle = getRequest('talk_title');
-        $sText = $this->Text_Parser(getRequest('talk_text'));
+        $sText = $this->Text()->Parser(getRequest('talk_text'));
         $sDate = date('Y-m-d H:i:s');
         $sIp = func_getIp();
 
@@ -227,7 +227,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
 
         $sTitle = getRequest('talk_title');
         // if (substr($sTitle, 0, 1)!='*') $sTitle='*'.$sTitle;
-        $sText = $this->Text_Parser(getRequest('talk_text'));
+        $sText = $this->Text()->Parser(getRequest('talk_text'));
         $sDate = date('Y-m-d H:i:s');
         $sIp = func_getIp();
 
@@ -244,7 +244,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
                 $oSelfTalk->setUserId($this->oUserCurrent->getId());
                 $oSelfTalk->setUserIdLast($this->oUserCurrent->getId());
                 $oSelfTalk->setTitle($sTitle);
-                $oSelfTalk->setText($this->Text_Parser('To: <i>' . $sUsers . '</i>' . "\n\n" . 'Msg: ' . getRequest('talk_text')));
+                $oSelfTalk->setText($this->Text()->Parser('To: <i>' . $sUsers . '</i>' . "\n\n" . 'Msg: ' . getRequest('talk_text')));
                 $oSelfTalk->setDate($sDate);
                 $oSelfTalk->setDateLast($sDate);
                 $oSelfTalk->setUserIp($sIp);

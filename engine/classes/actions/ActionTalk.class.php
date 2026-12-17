@@ -885,7 +885,7 @@ class ActionTalk extends Action
         /**
          * Отправляем письмо
          */
-        if ($oTalk = $this->Talk()->SendTalk($this->Text_Parser(strip_tags(getRequestStr('talk_title'))), $this->Text_Parser(getRequestStr('talk_text')), $this->oUserCurrent, $this->aUsersId)) {
+        if ($oTalk = $this->Talk()->SendTalk($this->Text()->Parser(strip_tags(getRequestStr('talk_title'))), $this->Text()->Parser(getRequestStr('talk_text')), $this->oUserCurrent, $this->aUsersId)) {
             Router::Location(Router::GetPath('talk') . 'read/' . $oTalk->getId() . '/');
         } else {
             Message::AddErrorSingle(Lang::get('system_error'));
@@ -1075,7 +1075,7 @@ class ActionTalk extends Action
         /**
          * Проверяем текст комментария
          */
-        $sText = $this->Text_Parser(getRequestStr('comment_text'));
+        $sText = $this->Text()->Parser(getRequestStr('comment_text'));
         if (!func_check($sText, 'text', 2, 3000)) {
             Message::AddErrorSingle(Lang::get('talk_comment_add_text_error'), Lang::get('error'));
             return;

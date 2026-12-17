@@ -122,4 +122,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('ACL');
     }
+
+    /**
+     * Явный аксессор модуля Text.
+     * Замена магическому вызову $this->Text()->Method().
+     *
+     * @return ModuleText
+     */
+    protected function Text(): ModuleText
+    {
+        return Engine::getInstance()->GetModuleObject('Text');
+    }
 }

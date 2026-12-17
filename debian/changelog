@@ -1,3 +1,11 @@
+imaginaria (2.16.0) stable; urgency=medium
+
+  * [+] LsObject::Text() — явный аксессор модуля Text (ModuleText)
+  * [*] 46 магических вызовов $this->Text_Method() заменены на $this->Text()->Method() в 17 файлах
+  * [*] модуль Text остаётся в engine/modules/text: его наследуют плагины urlredirect, bspoiler
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 08:44:08 +0300
+
 imaginaria (2.15.0) stable; urgency=medium
 
   * [+] LsObject::ACL() — явный аксессор модуля ACL (ModuleACL)

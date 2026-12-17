@@ -1037,10 +1037,10 @@ class ActionAjax extends Action
         /**
          * Формируем текст топика
          */
-        list($sTextShort, $sTextNew, $sTextCut) = $this->Text_Cut($oTopic->getTextSource());
+        list($sTextShort, $sTextNew, $sTextCut) = $this->Text()->Cut($oTopic->getTextSource());
         $oTopic->setCutText($sTextCut);
-        $oTopic->setText($this->Text_Parser($sTextNew));
-        $oTopic->setTextShort($this->Text_Parser($sTextShort));
+        $oTopic->setText($this->Text()->Parser($sTextNew));
+        $oTopic->setTextShort($this->Text()->Parser($sTextShort));
         /**
          * Рендерим шаблон для предпросмотра топика
          */
@@ -1072,7 +1072,7 @@ class ActionAjax extends Action
         if ($bSave) {
             $sTextResult = htmlspecialchars($sText);
         } else {
-            $sTextResult = $this->Text_Parser($sText);
+            $sTextResult = $this->Text()->Parser($sText);
         }
         /**
          * Передаем результат в ajax ответ

@@ -12,7 +12,7 @@ use Imaginaria\Jevix\Jevix;
  * Модуль обработки текста на основе типографа Jevix
  * Позволяет вырезать из текста лишние HTML теги и предотвращает различные попытки внедрить в текст JavaScript
  * <pre>
- * $sText=$this->Text_Parser($sTestSource);
+ * $sText=$this->Text()->Parser($sTestSource);
  * </pre>
  * Настройки парсинга находятся в конфиге /config/jevix.php
  *

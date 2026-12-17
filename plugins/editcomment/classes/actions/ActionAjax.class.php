@@ -54,7 +54,7 @@ class PluginEditcomment_ActionAjax extends PluginEditcomment_Inherit_ActionAjax
         $aData = $this->PluginEditcomment_Editcomment_GetDataItemsByCommentId($oComment->getId(), array('#order' => array('date_add' => 'desc')));
 
         foreach ($aData as $oData)
-            $oData->setText($this->Text_Parser($oData->getCommentTextSource()));
+            $oData->setText($this->Text()->Parser($oData->getCommentTextSource()));
 
         $oViewerLocal = $this->Viewer()->GetLocalViewer();
         $oViewerLocal->Assign('aHistory', $aData);
@@ -125,7 +125,7 @@ class PluginEditcomment_ActionAjax extends PluginEditcomment_Inherit_ActionAjax
             return;
         }
 
-        $sText = $this->Text_Parser(getRequest('comment_text'));
+        $sText = $this->Text()->Parser(getRequest('comment_text'));
 
         if (mb_strlen($sText, 'utf-8') > Config::Get('plugin.editcomment.max_comment_length')) {
             Message::AddErrorSingle(Lang::get('plugin.editcomment.err_max_comment_length', array('maxlength' => Config::Get('plugin.editcomment.max_comment_length'))));

@@ -238,7 +238,7 @@ class ActionBlog extends Action
         /**
          * Парсим текст на предмет разных ХТМЛ тегов
          */
-        $sText = $this->Text_Parser(getRequestStr('blog_description'));
+        $sText = $this->Text()->Parser(getRequestStr('blog_description'));
         $oBlog->setDescription($sText);
         $oBlog->setType(getRequestStr('blog_type'));
         $oBlog->setDateAdd(date("Y-m-d H:i:s"));
@@ -432,7 +432,7 @@ class ActionBlog extends Action
             /**
              * Парсим описание блога на предмет ХТМЛ тегов
              */
-            $sText = $this->Text_Parser(getRequestStr('blog_description'));
+            $sText = $this->Text()->Parser(getRequestStr('blog_description'));
             $oBlog->setDescription($sText);
             /**
              * Сбрасываем кеш, если поменяли тип блога
@@ -859,7 +859,7 @@ class ActionBlog extends Action
         /**
          * Проверяем текст комментария
          */
-        $sText = $this->Text_Parser(getRequestStr('comment_text'));
+        $sText = $this->Text()->Parser(getRequestStr('comment_text'));
         if (!func_check($sText, 'text', 2, 10000)) {
             Message::AddErrorSingle(Lang::get('topic_comment_add_text_error'), Lang::get('error'));
             return;

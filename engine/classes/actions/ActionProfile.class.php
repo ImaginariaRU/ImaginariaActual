@@ -131,7 +131,7 @@ class ActionProfile extends Action
             /**
              * Экранируем текст и добавляем запись в БД
              */
-            $oWall->setText($this->Text_Parser($oWall->getText()));
+            $oWall->setText($this->Text()->Parser($oWall->getText()));
             $this->Hook()->Run('wall_add_before', array('oWall' => $oWall));
             if ($this->Wall_AddWall($oWall)) {
                 $this->Hook()->Run('wall_add_after', array('oWall' => $oWall));
@@ -740,7 +740,7 @@ class ActionProfile extends Action
         /**
          * Обрабатываем текст заявки
          */
-        $sUserText = $this->Text_Parser($sUserText);
+        $sUserText = $this->Text()->Parser($sUserText);
         /**
          * Создаем связь с другом
          */
