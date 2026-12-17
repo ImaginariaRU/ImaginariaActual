@@ -288,7 +288,7 @@ class ModuleSubscribe extends Module
              * Отписываться разрешаем с любого топика
              */
             if ($iStatus == 1 and $oTopic->getBlog()->getType() == 'close') {
-                if (!$this->oUserCurrent or !($oTopic->getBlog()->getOwnerId() == $this->oUserCurrent->getId() or $this->Blog_GetBlogUserByBlogIdAndUserId($oTopic->getBlogId(), $this->oUserCurrent->getId()))) {
+                if (!$this->oUserCurrent or !($oTopic->getBlog()->getOwnerId() == $this->oUserCurrent->getId() or $this->Blog()->GetBlogUserByBlogIdAndUserId($oTopic->getBlogId(), $this->oUserCurrent->getId()))) {
                     return false;
                 }
             }

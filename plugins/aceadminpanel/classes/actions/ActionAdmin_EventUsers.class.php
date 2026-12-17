@@ -439,12 +439,12 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
             $this->Viewer()->Assign('oUserInviteFrom', $oUserInviteFrom);
         }
         // * Получаем список блогов в которых состоит юзер
-        $aBlogUsers = $this->Blog_GetBlogUsersByUserId($oUserProfile->getId(), ModuleBlog::BLOG_USER_ROLE_USER);
-        $aBlogModerators = $this->Blog_GetBlogUsersByUserId($oUserProfile->getId(), ModuleBlog::BLOG_USER_ROLE_MODERATOR);
-        $aBlogAdministrators = $this->Blog_GetBlogUsersByUserId($oUserProfile->getId(), ModuleBlog::BLOG_USER_ROLE_ADMINISTRATOR);
+        $aBlogUsers = $this->Blog()->GetBlogUsersByUserId($oUserProfile->getId(), ModuleBlog::BLOG_USER_ROLE_USER);
+        $aBlogModerators = $this->Blog()->GetBlogUsersByUserId($oUserProfile->getId(), ModuleBlog::BLOG_USER_ROLE_MODERATOR);
+        $aBlogAdministrators = $this->Blog()->GetBlogUsersByUserId($oUserProfile->getId(), ModuleBlog::BLOG_USER_ROLE_ADMINISTRATOR);
 
         // * Получаем список блогов которые создал юзер
-        $aBlogsOwner = $this->Blog_GetBlogsByOwnerId($oUserProfile->getId());
+        $aBlogsOwner = $this->Blog()->GetBlogsByOwnerId($oUserProfile->getId());
 
         $nUserTopicCount = 0;
         $aLastTopics = $this->Topic_GetTopicsPersonalByUser($oUserProfile->getId(), 1, $nUserTopicCount, 1, 5);

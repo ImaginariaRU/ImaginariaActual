@@ -563,7 +563,7 @@ class ModuleStream extends Module
      */
     protected function loadRelatedBlog($aIds)
     {
-        return $this->Blog_GetBlogsAdditionalData($aIds);
+        return $this->Blog()->GetBlogsAdditionalData($aIds);
     }
 
     /**

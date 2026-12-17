@@ -31,7 +31,7 @@ class BlockBlogs extends Block
         /**
          * Получаем список блогов
          */
-        if ($aResult = $this->Blog_GetBlogsRating(1, Config::Get('block.blogs.row'))) {
+        if ($aResult = $this->Blog()->GetBlogsRating(1, Config::Get('block.blogs.row'))) {
             $aBlogs = $aResult['collection'];
             $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('aBlogs', $aBlogs);

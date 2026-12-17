@@ -357,11 +357,11 @@ class PluginAceadminpanel_ModuleAdmin extends Module
          */
 
         // Удаляем блоги
-        $aBlogsId = $this->Blog_GetBlogsByOwnerId($nUserId, true);
+        $aBlogsId = $this->Blog()->GetBlogsByOwnerId($nUserId, true);
         if ($aBlogsId) {
             foreach ($aBlogsId as $nBlogId) $this->DelBlog($nBlogId, false);
         }
-        $oBlog = $this->Blog_GetPersonalBlogByUserId($nUserId);
+        $oBlog = $this->Blog()->GetPersonalBlogByUserId($nUserId);
         if ($oBlog)
             $this->DelBlog($oBlog->GetId(), false);
 
@@ -401,7 +401,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
         else $nBlogId = intval($oBlogId);
 
         $aTopicsId = $this->Topic_GetTopicsByBlogId($nBlogId);
-        $bOk = $this->Blog_DeleteBlog($nBlogId);
+        $bOk = $this->Blog()->DeleteBlog($nBlogId);
         if ($bOk) {
             $this->ClearStreamByBlog($nBlogId);
             if ($aTopicsId) {

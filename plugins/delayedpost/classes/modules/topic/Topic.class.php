@@ -23,7 +23,7 @@ class PluginDelayedpost_ModuleTopic extends PluginDelayedpost_Inherit_ModuleTopi
 
         if (strtotime($sTopicAddDate) > strtotime($sDateNow)) return false;
 
-        $aBlogUsersResult = $this->Blog_GetBlogUsersByBlogId($oBlog->getId(), null, null); // нужно постранично пробегаться по всем
+        $aBlogUsersResult = $this->Blog()->GetBlogUsersByBlogId($oBlog->getId(), null, null); // нужно постранично пробегаться по всем
         $aBlogUsers = $aBlogUsersResult['collection'];
         foreach ($aBlogUsers as $oBlogUser) {
             if ($oBlogUser->getUserId() == $oUserTopic->getId()) {

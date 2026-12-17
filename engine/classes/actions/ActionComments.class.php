@@ -87,8 +87,8 @@ class ActionComments extends Action
          * Исключаем из выборки идентификаторы закрытых блогов (target_parent_id)
          */
         $aCloseBlogs = ($this->oUserCurrent)
-            ? $this->Blog_GetInaccessibleBlogsByUser($this->oUserCurrent)
-            : $this->Blog_GetInaccessibleBlogsByUser();
+            ? $this->Blog()->GetInaccessibleBlogsByUser($this->oUserCurrent)
+            : $this->Blog()->GetInaccessibleBlogsByUser();
         /**
          * Получаем список комментов
          */

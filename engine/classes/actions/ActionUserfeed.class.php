@@ -176,7 +176,7 @@ class ActionUserfeed extends Action
                 /**
                  * Проверяем существование блога
                  */
-                if (!$this->Blog_GetBlogById(getRequestStr('id'))) {
+                if (!$this->Blog()->GetBlogById(getRequestStr('id'))) {
                     Message::AddError(Lang::get('system_error'), Lang::get('error'));
                     return;
                 }

@@ -151,7 +151,7 @@ class ActionAdmin extends Action
     {
         $this->Security_ValidateSendForm();
         set_time_limit(0);
-        $this->Blog_RecalculateCountTopic();
+        $this->Blog()->RecalculateCountTopic();
         Cache::Clean();
 
         Message::AddNotice(Lang::get('admin_topics_recalculated'), Lang::get('attention'));

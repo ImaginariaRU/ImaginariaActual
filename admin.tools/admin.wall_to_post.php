@@ -138,7 +138,7 @@ final class WallToPost
             throw $e;
         }
 
-        $this->oEngine->Blog_RecalculateCountTopicByBlogId($oBlog->getId());
+        $this->oEngine->GetModuleObject('Blog')->RecalculateCountTopicByBlogId($oBlog->getId());
         Cache::Clean();
 
         $oTopicFull = $this->oEngine->Topic_GetTopicById((int)$oTopic->getId());
@@ -181,7 +181,7 @@ final class WallToPost
             : 0;
 
         if ($iBlogId > 0) {
-            $oBlog = $this->oEngine->Blog_GetBlogById($iBlogId);
+            $oBlog = $this->oEngine->GetModuleObject('Blog')->GetBlogById($iBlogId);
             if (!$oBlog) {
                 throw new RuntimeException("Блог #{$iBlogId} не найден.");
             }
@@ -197,7 +197,7 @@ final class WallToPost
             ? (int)$oWall->getUserId()
             : (int)$oWall->getWallUserId();
 
-        $oBlog = $this->oEngine->Blog_GetPersonalBlogByUserId($iOwnerId);
+        $oBlog = $this->oEngine->GetModuleObject('Blog')->GetPersonalBlogByUserId($iOwnerId);
         if (!$oBlog) {
             throw new RuntimeException(
                 "У пользователя #{$iOwnerId} нет личного блога. Укажите --blog-id."

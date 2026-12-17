@@ -6,7 +6,7 @@ class PluginSimplerating_BlockBlogs extends PluginSimplerating_Inherit_BlockBlog
     {
         $sOrderBlogsBy = Config::Get('plugin.simplerating.sort_blogs_by_count_user') ? 'blog_count_user' : 'blog_count_topic';
 
-        if ($aResult = $this->Blog_GetBlogsByFilter(array('exclude_type' => 'personal'), array($sOrderBlogsBy => 'desc'), 1, Config::Get('block.blogs.row'))) {
+        if ($aResult = $this->Blog()->GetBlogsByFilter(array('exclude_type' => 'personal'), array($sOrderBlogsBy => 'desc'), 1, Config::Get('block.blogs.row'))) {
             $aBlogs = $aResult['collection'];
             $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('aBlogs', $aBlogs);

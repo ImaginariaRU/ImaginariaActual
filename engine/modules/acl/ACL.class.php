@@ -239,7 +239,7 @@ class ModuleACL extends Module
          * Если блог закрытый, проверяем является ли пользователь его читателем
          */
         if ($oBlog->getType() == 'close') {
-            $oBlogUser = $this->Blog_GetBlogUserByBlogIdAndUserId($oBlog->getId(), $oUser->getId());
+            $oBlogUser = $this->Blog()->GetBlogUserByBlogIdAndUserId($oBlog->getId(), $oUser->getId());
             if (!$oBlogUser || $oBlogUser->getUserRole() < ModuleBlog::BLOG_USER_ROLE_GUEST) {
                 return self::CAN_VOTE_BLOG_ERROR_CLOSE;
             }
@@ -311,7 +311,7 @@ class ModuleACL extends Module
         if ($oBlog->getOwnerId() == $oUser->getId()) {
             return true;
         }
-        if ($oBlogUser = $this->Blog_GetBlogUserByBlogIdAndUserId($oBlog->getId(), $oUser->getId())) {
+        if ($oBlogUser = $this->Blog()->GetBlogUserByBlogIdAndUserId($oBlog->getId(), $oUser->getId())) {
             if ($this->ACL_CanAddTopic($oUser, $oBlog) or $oBlogUser->getIsAdministrator() or $oBlogUser->getIsModerator()) {
                 return true;
             }
@@ -351,7 +351,7 @@ class ModuleACL extends Module
                 return true;
             }
         } else {
-            $oBlogUser = $this->Blog_GetBlogUserByBlogIdAndUserId($oTopic->getBlogId(), $oUser->getId());
+            $oBlogUser = $this->Blog()->GetBlogUserByBlogIdAndUserId($oTopic->getBlogId(), $oUser->getId());
             if ($oBlogUser and ($oBlogUser->getIsModerator() or $oBlogUser->getIsAdministrator())) {
                 return true;
             }
@@ -392,7 +392,7 @@ class ModuleACL extends Module
                 return true;
             }
         } else {
-            $oBlogUser = $this->Blog_GetBlogUserByBlogIdAndUserId($oTopic->getBlogId(), $oUser->getId());
+            $oBlogUser = $this->Blog()->GetBlogUserByBlogIdAndUserId($oTopic->getBlogId(), $oUser->getId());
             if ($oBlogUser and ($oBlogUser->getIsModerator() or $oBlogUser->getIsAdministrator())) {
                 return true;
             }
@@ -422,7 +422,7 @@ class ModuleACL extends Module
             return self::CAN_DELETE_BLOG_EMPTY_ONLY;
         }
 
-        $oBlogUser = $this->Blog_GetBlogUserByBlogIdAndUserId($oBlog->getId(), $oUser->getId());
+        $oBlogUser = $this->Blog()->GetBlogUserByBlogIdAndUserId($oBlog->getId(), $oUser->getId());
         if ($oBlogUser and $oBlogUser->getIsAdministrator()) {
             return self::CAN_DELETE_BLOG_EMPTY_ONLY;
         }
@@ -478,7 +478,7 @@ class ModuleACL extends Module
         /**
          * Явлется ли авторизованный пользователь администратором блога
          */
-        $oBlogUser = $this->Blog_GetBlogUserByBlogIdAndUserId($oBlog->getId(), $oUser->getId());
+        $oBlogUser = $this->Blog()->GetBlogUserByBlogIdAndUserId($oBlog->getId(), $oUser->getId());
 
         if ($oBlogUser && $oBlogUser->getIsAdministrator()) {
             return true;
@@ -507,7 +507,7 @@ class ModuleACL extends Module
         /**
          * Явлется ли авторизованный пользователь администратором блога
          */
-        $oBlogUser = $this->Blog_GetBlogUserByBlogIdAndUserId($oBlog->getId(), $oUser->getId());
+        $oBlogUser = $this->Blog()->GetBlogUserByBlogIdAndUserId($oBlog->getId(), $oUser->getId());
         if ($oBlogUser && $oBlogUser->getIsAdministrator()) {
             return true;
         }

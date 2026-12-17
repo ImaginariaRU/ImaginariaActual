@@ -161,7 +161,7 @@ class PluginSimplesearch_ModuleSimplesearch extends Module
         //
         $aOpenBlogsIds = array();
         if (in_array('open', $aTypes)) {
-            $aOpenBlogs = $this->Blog_GetBlogsByFilter(array('type' => 'open'), array(), 1, PHP_INT_MAX, array());
+            $aOpenBlogs = $this->Blog()->GetBlogsByFilter(array('type' => 'open'), array(), 1, PHP_INT_MAX, array());
             // get blog ids only from objects
             foreach ($aOpenBlogs ['collection'] as $oBlog) $aOpenBlogsIds [] = $oBlog->getId();
         }
@@ -171,7 +171,7 @@ class PluginSimplesearch_ModuleSimplesearch extends Module
         //
         $aPersonalBlogsIds = array();
         if (in_array('personal', $aTypes)) {
-            $aPersonalBlogs = $this->Blog_GetBlogsByFilter(array('type' => 'personal'), array(), 1, PHP_INT_MAX, array());
+            $aPersonalBlogs = $this->Blog()->GetBlogsByFilter(array('type' => 'personal'), array(), 1, PHP_INT_MAX, array());
             // get blog ids only from objects
             foreach ($aPersonalBlogs ['collection'] as $oBlog) $aPersonalBlogsIds [] = $oBlog->getId();
         }
@@ -181,7 +181,7 @@ class PluginSimplesearch_ModuleSimplesearch extends Module
         //
         $aClosedBlogsIds = array();
         if (in_array('close', $aTypes)) {
-            $aClosedBlogsIds = array_diff(($oUser ? $this->Blog_GetAccessibleBlogsByUser($oUser) : array()), $aOpenBlogsIds);
+            $aClosedBlogsIds = array_diff(($oUser ? $this->Blog()->GetAccessibleBlogsByUser($oUser) : array()), $aOpenBlogsIds);
         }
 
         //

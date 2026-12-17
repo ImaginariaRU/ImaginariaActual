@@ -63,7 +63,7 @@ class PluginAceadminpanel_ActionAdmin_EventBlogs extends PluginAceadminpanel_Inh
     {
         $bOk = false;
         $nBlogId = $this->_GetRequestCheck('blog_id');
-        if ($nBlogId AND ($oBlog = $this->Blog_GetBlogById($nBlogId))) {
+        if ($nBlogId AND ($oBlog = $this->Blog()->GetBlogById($nBlogId))) {
             $bOk = $this->PluginAceadminpanel_Admin_DelBlog($nBlogId);
         }
         if ($bOk) {

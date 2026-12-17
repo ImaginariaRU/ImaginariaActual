@@ -1,3 +1,12 @@
+imaginaria (2.9.0) stable; urgency=medium
+
+  * [+] LsObject::Blog() — явный аксессор модуля Blog (ModuleBlog)
+  * [*] 163 магических вызова $this->Blog_Method() заменены на $this->Blog()->Method() в 33 файлах
+  * [*] ActionBlog и admin.wall_to_post переведены на GetModuleObject('Blog')
+  * [*] модуль Blog остаётся в engine/modules/blog: его наследует плагин simplerating
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 08:22:02 +0300
+
 imaginaria (2.8.0) stable; urgency=medium
 
   * [+] LsObject::User() — явный аксессор модуля User (ModuleUser)

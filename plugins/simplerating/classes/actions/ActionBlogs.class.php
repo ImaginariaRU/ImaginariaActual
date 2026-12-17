@@ -42,7 +42,7 @@ class PluginSimplerating_ActionBlogs extends PluginSimplerating_Inherit_ActionBl
         /**
          * Получаем список блогов
          */
-        $aResult = $this->Blog_GetBlogsByFilter($aFilter, array($sOrder => $sOrderWay), $iPage, Config::Get('module.blog.per_page'));
+        $aResult = $this->Blog()->GetBlogsByFilter($aFilter, array($sOrder => $sOrderWay), $iPage, Config::Get('module.blog.per_page'));
         $aBlogs = $aResult['collection'];
         /**
          * Формируем постраничность

@@ -29,7 +29,7 @@ class PluginCastuser_HookCastuser extends Hook
     {        
     	$oTopic = $aParams['oTopic'];
     	if ($oTopic->getPublish()==1 ){    		
-    		$oTopic->setBlog($this->Blog_GetBlogById($oTopic->getBlogId()));
+    		$oTopic->setBlog($this->Blog()->GetBlogById($oTopic->getBlogId()));
     		$this->PluginCastuser_Cast_sendCastNotify('topic',$oTopic,null,$oTopic->getTextSource());
     	}
     }

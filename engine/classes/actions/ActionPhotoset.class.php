@@ -367,7 +367,7 @@ class ActionPhotoset extends Action
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer()->Assign('aBlogsAllow', $this->Blog_GetBlogsAllowByUser($this->oUserCurrent));
+        $this->Viewer()->Assign('aBlogsAllow', $this->Blog()->GetBlogsAllowByUser($this->oUserCurrent));
         $this->Viewer()->AddHtmlTitle(Lang::get('topic_photoset_title_edit'));
         /**
          * Устанавливаем шаблон вывода
@@ -434,9 +434,9 @@ class ActionPhotoset extends Action
          */
         $iBlogId = $oTopic->getBlogId();
         if ($iBlogId == 0) {
-            $oBlog = $this->Blog_GetPersonalBlogByUserId($oTopic->getUserId());
+            $oBlog = $this->Blog()->GetPersonalBlogByUserId($oTopic->getUserId());
         } else {
-            $oBlog = $this->Blog_GetBlogById($iBlogId);
+            $oBlog = $this->Blog()->GetBlogById($iBlogId);
         }
         /**
          * Если блог не определен выдаем предупреждение
@@ -525,9 +525,9 @@ class ActionPhotoset extends Action
              * Обновляем количество топиков в блоге
              */
             if ($sBlogIdOld != $oTopic->getBlogId()) {
-                $this->Blog_RecalculateCountTopicByBlogId($sBlogIdOld);
+                $this->Blog()->RecalculateCountTopicByBlogId($sBlogIdOld);
             }
-            $this->Blog_RecalculateCountTopicByBlogId($oTopic->getBlogId());
+            $this->Blog()->RecalculateCountTopicByBlogId($oTopic->getBlogId());
             /**
              * Добавляем событие в ленту
              */
@@ -607,7 +607,7 @@ class ActionPhotoset extends Action
         /**
          * Загружаем переменные в шаблон
          */
-        $this->Viewer()->Assign('aBlogsAllow', $this->Blog_GetBlogsAllowByUser($this->oUserCurrent));
+        $this->Viewer()->Assign('aBlogsAllow', $this->Blog()->GetBlogsAllowByUser($this->oUserCurrent));
         $this->Viewer()->AddHtmlTitle(Lang::get('topic_photoset_title_create'));
 
         if (!is_numeric(getRequest('topic_id'))) {
@@ -679,9 +679,9 @@ class ActionPhotoset extends Action
          */
         $iBlogId = $oTopic->getBlogId();
         if ($iBlogId == 0) {
-            $oBlog = $this->Blog_GetPersonalBlogByUserId($this->oUserCurrent->getId());
+            $oBlog = $this->Blog()->GetPersonalBlogByUserId($this->oUserCurrent->getId());
         } else {
-            $oBlog = $this->Blog_GetBlogById($iBlogId);
+            $oBlog = $this->Blog()->GetBlogById($iBlogId);
         }
         /**
          * Если блог не определен выдаем предупреждение
@@ -765,7 +765,7 @@ class ActionPhotoset extends Action
             /**
              * Обновляем количество топиков в блоге
              */
-            $this->Blog_RecalculateCountTopicByBlogId($oTopic->getBlogId());
+            $this->Blog()->RecalculateCountTopicByBlogId($oTopic->getBlogId());
             /**
              * Добавляем автора топика в подписчики на новые комментарии к этому топику
              */

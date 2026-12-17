@@ -249,7 +249,7 @@ class ActionBlog extends Action
          * Загрузка аватара, делаем ресайзы
          */
         if (isset($_FILES['avatar']) and is_uploaded_file($_FILES['avatar']['tmp_name'])) {
-            if ($sPath = $this->Blog_UploadBlogAvatar($_FILES['avatar'], $oBlog)) {
+            if ($sPath = $this->Blog()->UploadBlogAvatar($_FILES['avatar'], $oBlog)) {
                 $oBlog->setAvatar($sPath);
             } else {
                 Message::AddError(Lang::get('blog_create_avatar_error'), Lang::get('error'));
@@ -260,12 +260,12 @@ class ActionBlog extends Action
          * Создаём блог
          */
         $this->Hook_Run('blog_add_before', array('oBlog' => $oBlog));
-        if ($this->Blog_AddBlog($oBlog)) {
+        if ($this->Blog()->AddBlog($oBlog)) {
             $this->Hook_Run('blog_add_after', array('oBlog' => $oBlog));
             /**
              * Получаем блог, это для получение полного пути блога, если он в будущем будет зависит от других сущностей(компании, юзер и т.п.)
              */
-            $oBlog->Blog_GetBlogById($oBlog->getId());
+            $this->Blog()->GetBlogById($oBlog->getId());
 
             /**
              * Добавляем событие в ленту
@@ -305,7 +305,7 @@ class ActionBlog extends Action
             /**
              * Проверяем есть ли уже блог с таким названием
              */
-            if ($oBlogExists = $this->Blog_GetBlogByTitle(getRequestStr('blog_title'))) {
+            if ($oBlogExists = $this->Blog()->GetBlogByTitle(getRequestStr('blog_title'))) {
                 if (!$oBlog or $oBlog->getId() != $oBlogExists->getId()) {
                     Message::AddError(Lang::get('blog_create_title_error_unique'), Lang::get('error'));
                     $bOk = false;
@@ -334,7 +334,7 @@ class ActionBlog extends Action
         /**
          * Проверяем есть ли уже блог с таким URL
          */
-        if ($oBlogExists = $this->Blog_GetBlogByUrl(getRequestStr('blog_url'))) {
+        if ($oBlogExists = $this->Blog()->GetBlogByUrl(getRequestStr('blog_url'))) {
             if (!$oBlog or $oBlog->getId() != $oBlogExists->getId()) {
                 Message::AddError(Lang::get('blog_create_url_error_unique'), Lang::get('error'));
                 $bOk = false;
@@ -383,7 +383,7 @@ class ActionBlog extends Action
          * Проверяем передан ли в УРЛе номер блога
          */
         $sBlogId = $this->GetParam(0);
-        if (!$oBlog = $this->Blog_GetBlogById($sBlogId)) {
+        if (!$oBlog = $this->Blog()->GetBlogById($sBlogId)) {
             return parent::EventNotFound();
         }
         /**
@@ -450,7 +450,7 @@ class ActionBlog extends Action
              * Загрузка аватара, делаем ресайзы
              */
             if (isset($_FILES['avatar']) and is_uploaded_file($_FILES['avatar']['tmp_name'])) {
-                if ($sPath = $this->Blog_UploadBlogAvatar($_FILES['avatar'], $oBlog)) {
+                if ($sPath = $this->Blog()->UploadBlogAvatar($_FILES['avatar'], $oBlog)) {
                     $oBlog->setAvatar($sPath);
                 } else {
                     Message::AddError(Lang::get('blog_create_avatar_error'), Lang::get('error'));
@@ -461,14 +461,14 @@ class ActionBlog extends Action
              * Удалить аватар
              */
             if (isset($_REQUEST['avatar_delete'])) {
-                $this->Blog_DeleteBlogAvatar($oBlog);
+                $this->Blog()->DeleteBlogAvatar($oBlog);
                 $oBlog->setAvatar(null);
             }
             /**
              * Обновляем блог
              */
             $this->Hook_Run('blog_edit_before', array('oBlog' => $oBlog));
-            if ($this->Blog_UpdateBlog($oBlog)) {
+            if ($this->Blog()->UpdateBlog($oBlog)) {
                 $this->Hook_Run('blog_edit_after', array('oBlog' => $oBlog));
                 Router::Location($oBlog->getUrlFull());
             } else {
@@ -503,7 +503,7 @@ class ActionBlog extends Action
          * Проверяем передан ли в УРЛе номер блога
          */
         $sBlogId = $this->GetParam(0);
-        if (!$oBlog = $this->Blog_GetBlogById($sBlogId)) {
+        if (!$oBlog = $this->Blog()->GetBlogById($sBlogId)) {
             return parent::EventNotFound();
         }
         /**
@@ -531,7 +531,7 @@ class ActionBlog extends Action
             }
             foreach ($aUserRank as $sUserId => $sRank) {
                 $sRank = (string)$sRank;
-                if (!($oBlogUser = $this->Blog_GetBlogUserByBlogIdAndUserId($oBlog->getId(), $sUserId))) {
+                if (!($oBlogUser = $this->Blog()->GetBlogUserByBlogIdAndUserId($oBlog->getId(), $sUserId))) {
                     Message::AddError(Lang::get('system_error'), Lang::get('error'));
                     break;
                 }
@@ -561,10 +561,10 @@ class ActionBlog extends Action
                     default:
                         $oBlogUser->setUserRole(ModuleBlog::BLOG_USER_ROLE_GUEST);
                 }
-                $this->Blog_UpdateRelationBlogUser($oBlogUser);
+                $this->Blog()->UpdateRelationBlogUser($oBlogUser);
                 Message::AddNoticeSingle(Lang::get('blog_admin_users_submit_ok'));
             }
-            $this->Blog_UpdateBlog($oBlog);
+            $this->Blog()->UpdateBlog($oBlog);
         }
         /**
          * Текущая страница
@@ -573,7 +573,7 @@ class ActionBlog extends Action
         /**
          * Получаем список подписчиков блога
          */
-        $aResult = $this->Blog_GetBlogUsersByBlogId(
+        $aResult = $this->Blog()->GetBlogUsersByBlogId(
             $oBlog->getId(),
             array(
                 ModuleBlog::BLOG_USER_ROLE_BAN,
@@ -605,7 +605,7 @@ class ActionBlog extends Action
          * и добавляем блок-форму для приглашения
          */
         if ($oBlog->getType() == 'close') {
-            $aBlogUsersInvited = $this->Blog_GetBlogUsersByBlogId($oBlog->getId(), ModuleBlog::BLOG_USER_ROLE_INVITE, null);
+            $aBlogUsersInvited = $this->Blog()->GetBlogUsersByBlogId($oBlog->getId(), ModuleBlog::BLOG_USER_ROLE_INVITE, null);
             $this->Viewer()->Assign('aBlogUsersInvited', $aBlogUsersInvited['collection']);
             $this->Viewer()->AddBlock('right', 'actions/ActionBlog/invited.tpl');
         }
@@ -712,7 +712,7 @@ class ActionBlog extends Action
             and (!$this->oUserCurrent
                 || !in_array(
                     $oTopic->getBlog()->getId(),
-                    $this->Blog_GetAccessibleBlogsByUser($this->oUserCurrent)
+                    $this->Blog()->GetAccessibleBlogsByUser($this->oUserCurrent)
                 )
             )
         ) {
@@ -980,7 +980,7 @@ class ActionBlog extends Action
         /**
          * Проверяем есть ли блог с таким УРЛ
          */
-        if (!($oBlog = $this->Blog_GetBlogByUrl($sBlogUrl))) {
+        if (!($oBlog = $this->Blog()->GetBlogByUrl($sBlogUrl))) {
             return parent::EventNotFound();
         }
         /**
@@ -992,7 +992,7 @@ class ActionBlog extends Action
          * Текущая страница
          */
         $iPage = $this->GetParamEventMatch(1, 2) ? $this->GetParamEventMatch(1, 2) : 1;
-        $aBlogUsersResult = $this->Blog_GetBlogUsersByBlogId($oBlog->getId(), ModuleBlog::BLOG_USER_ROLE_USER, $iPage, Config::Get('module.blog.users_per_page'));
+        $aBlogUsersResult = $this->Blog()->GetBlogUsersByBlogId($oBlog->getId(), ModuleBlog::BLOG_USER_ROLE_USER, $iPage, Config::Get('module.blog.users_per_page'));
         $aBlogUsers = $aBlogUsersResult['collection'];
         /**
          * Формируем постраничность
@@ -1037,7 +1037,7 @@ class ActionBlog extends Action
         /**
          * Проверяем есть ли блог с таким УРЛ
          */
-        if (!($oBlog = $this->Blog_GetBlogByUrl($sBlogUrl))) {
+        if (!($oBlog = $this->Blog()->GetBlogByUrl($sBlogUrl))) {
             return parent::EventNotFound();
         }
         /**
@@ -1047,7 +1047,7 @@ class ActionBlog extends Action
             and (!$this->oUserCurrent
                 or !in_array(
                     $oBlog->getId(),
-                    $this->Blog_GetAccessibleBlogsByUser($this->oUserCurrent)
+                    $this->Blog()->GetAccessibleBlogsByUser($this->oUserCurrent)
                 )
             )
         ) {
@@ -1107,17 +1107,17 @@ class ActionBlog extends Action
         /**
          * Получаем список юзеров блога
          */
-        $aBlogUsersResult = $this->Blog_GetBlogUsersByBlogId($oBlog->getId(), ModuleBlog::BLOG_USER_ROLE_USER, 1, Config::Get('module.blog.users_per_page'));
+        $aBlogUsersResult = $this->Blog()->GetBlogUsersByBlogId($oBlog->getId(), ModuleBlog::BLOG_USER_ROLE_USER, 1, Config::Get('module.blog.users_per_page'));
         $aBlogUsers = $aBlogUsersResult['collection'];
-        $aBlogModeratorsResult = $this->Blog_GetBlogUsersByBlogId($oBlog->getId(), ModuleBlog::BLOG_USER_ROLE_MODERATOR);
+        $aBlogModeratorsResult = $this->Blog()->GetBlogUsersByBlogId($oBlog->getId(), ModuleBlog::BLOG_USER_ROLE_MODERATOR);
         $aBlogModerators = $aBlogModeratorsResult['collection'];
-        $aBlogAdministratorsResult = $this->Blog_GetBlogUsersByBlogId($oBlog->getId(), ModuleBlog::BLOG_USER_ROLE_ADMINISTRATOR);
+        $aBlogAdministratorsResult = $this->Blog()->GetBlogUsersByBlogId($oBlog->getId(), ModuleBlog::BLOG_USER_ROLE_ADMINISTRATOR);
         $aBlogAdministrators = $aBlogAdministratorsResult['collection'];
         /**
          * Для админов проекта получаем список блогов и передаем их во вьювер
          */
         if ($this->oUserCurrent and $this->oUserCurrent->isAdministrator()) {
-            $aBlogs = $this->Blog_GetBlogs();
+            $aBlogs = $this->Blog()->GetBlogs();
             unset($aBlogs[$oBlog->getId()]);
 
             $this->Viewer()->Assign('aBlogs', $aBlogs);
@@ -1262,14 +1262,14 @@ class ActionBlog extends Action
         /**
          * Проверяем существование блога
          */
-        if (!$oBlog = $this->Blog_GetBlogById($sBlogId) or !is_string($sUsers)) {
+        if (!$oBlog = $this->Blog()->GetBlogById($sBlogId) or !is_string($sUsers)) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
          * Проверяем, имеет ли право текущий пользователь добавлять invite в blog
          */
-        $oBlogUser = $this->Blog_GetBlogUserByBlogIdAndUserId($oBlog->getId(), $this->oUserCurrent->getId());
+        $oBlogUser = $this->Blog()->GetBlogUserByBlogIdAndUserId($oBlog->getId(), $this->oUserCurrent->getId());
         $bIsAdministratorBlog = $oBlogUser ? $oBlogUser->getIsAdministrator() : false;
         if ($oBlog->getOwnerId() != $this->oUserCurrent->getId() and !$this->oUserCurrent->isAdministrator() and !$bIsAdministratorBlog) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
@@ -1279,7 +1279,7 @@ class ActionBlog extends Action
          * Получаем список пользователей блога (любого статуса)
          * Это полный АХТУНГ - исправить!
          */
-        $aBlogUsersResult = $this->Blog_GetBlogUsersByBlogId(
+        $aBlogUsersResult = $this->Blog()->GetBlogUsersByBlogId(
             $oBlog->getId(),
             array(
                 ModuleBlog::BLOG_USER_ROLE_BAN,
@@ -1337,7 +1337,7 @@ class ActionBlog extends Action
                 $oBlogUserNew->setUserId($oUser->getId());
                 $oBlogUserNew->setUserRole(ModuleBlog::BLOG_USER_ROLE_INVITE);
 
-                if ($this->Blog_AddRelationBlogUser($oBlogUserNew)) {
+                if ($this->Blog()->AddRelationBlogUser($oBlogUserNew)) {
                     $aResult[] = array(
                         'bStateError' => false,
                         'sMsgTitle' => Lang::get('attention'),
@@ -1461,7 +1461,7 @@ class ActionBlog extends Action
         /**
          * Проверяем существование блога
          */
-        if (!$oBlog = $this->Blog_GetBlogById($sBlogId)) {
+        if (!$oBlog = $this->Blog()->GetBlogById($sBlogId)) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
@@ -1475,14 +1475,14 @@ class ActionBlog extends Action
         /**
          * Проверяем, имеет ли право текущий пользователь добавлять invite в blog
          */
-        $oBlogUser = $this->Blog_GetBlogUserByBlogIdAndUserId($oBlog->getId(), $this->oUserCurrent->getId());
+        $oBlogUser = $this->Blog()->GetBlogUserByBlogIdAndUserId($oBlog->getId(), $this->oUserCurrent->getId());
         $bIsAdministratorBlog = $oBlogUser ? $oBlogUser->getIsAdministrator() : false;
         if ($oBlog->getOwnerId() != $this->oUserCurrent->getId() and !$this->oUserCurrent->isAdministrator() and !$bIsAdministratorBlog) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
 
-        $oBlogUser = $this->Blog_GetBlogUserByBlogIdAndUserId($oBlog->getId(), $oUser->getId());
+        $oBlogUser = $this->Blog()->GetBlogUserByBlogIdAndUserId($oBlog->getId(), $oUser->getId());
         if ($oBlogUser->getUserRole() == ModuleBlog::BLOG_USER_ROLE_INVITE) {
             $this->SendBlogInvite($oBlog, $oUser);
             Message::AddNoticeSingle(Lang::get('blog_user_invite_add_ok', array('login' => $oUser->getLogin())), Lang::get('attention'));
@@ -1513,7 +1513,7 @@ class ActionBlog extends Action
         /**
          * Проверяем существование блога
          */
-        if (!$oBlog = $this->Blog_GetBlogById($sBlogId)) {
+        if (!$oBlog = $this->Blog()->GetBlogById($sBlogId)) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
@@ -1527,19 +1527,19 @@ class ActionBlog extends Action
         /**
          * Проверяем, имеет ли право текущий пользователь добавлять invite в blog
          */
-        $oBlogUser = $this->Blog_GetBlogUserByBlogIdAndUserId($oBlog->getId(), $this->oUserCurrent->getId());
+        $oBlogUser = $this->Blog()->GetBlogUserByBlogIdAndUserId($oBlog->getId(), $this->oUserCurrent->getId());
         $bIsAdministratorBlog = $oBlogUser ? $oBlogUser->getIsAdministrator() : false;
         if ($oBlog->getOwnerId() != $this->oUserCurrent->getId() and !$this->oUserCurrent->isAdministrator() and !$bIsAdministratorBlog) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
 
-        $oBlogUser = $this->Blog_GetBlogUserByBlogIdAndUserId($oBlog->getId(), $oUser->getId());
+        $oBlogUser = $this->Blog()->GetBlogUserByBlogIdAndUserId($oBlog->getId(), $oUser->getId());
         if ($oBlogUser->getUserRole() == ModuleBlog::BLOG_USER_ROLE_INVITE) {
             /**
              * Удаляем связь/приглашение
              */
-            $this->Blog_DeleteRelationBlogUser($oBlogUser);
+            $this->Blog()->DeleteRelationBlogUser($oBlogUser);
             Message::AddNoticeSingle(Lang::get('blog_user_invite_remove_ok', array('login' => $oUser->getLogin())), Lang::get('attention'));
         } else {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
@@ -1577,14 +1577,14 @@ class ActionBlog extends Action
         /**
          * Получаем указанный блог
          */
-        if ((!$oBlog = $this->Blog_GetBlogById($sBlogId)) || $oBlog->getType() != 'close') {
+        if ((!$oBlog = $this->Blog()->GetBlogById($sBlogId)) || $oBlog->getType() != 'close') {
             return $this->EventNotFound();
         }
         /**
          * Получаем связь "блог-пользователь" и проверяем,
          * чтобы ее тип был INVITE или REJECT
          */
-        if (!$oBlogUser = $this->Blog_GetBlogUserByBlogIdAndUserId($oBlog->getId(), $this->oUserCurrent->getId())) {
+        if (!$oBlogUser = $this->Blog()->GetBlogUserByBlogIdAndUserId($oBlog->getId(), $this->oUserCurrent->getId())) {
             return $this->EventNotFound();
         }
         if ($oBlogUser->getUserRole() > ModuleBlog::BLOG_USER_ROLE_GUEST) {
@@ -1602,7 +1602,7 @@ class ActionBlog extends Action
          * Обновляем роль пользователя до читателя
          */
         $oBlogUser->setUserRole(($sAction == 'accept') ? ModuleBlog::BLOG_USER_ROLE_USER : ModuleBlog::BLOG_USER_ROLE_REJECT);
-        if (!$this->Blog_UpdateRelationBlogUser($oBlogUser)) {
+        if (!$this->Blog()->UpdateRelationBlogUser($oBlogUser)) {
             Message::AddError(Lang::get('system_error'), Lang::get('error'), true);
             Router::Location(Router::GetPath('talk'));
             return;
@@ -1612,7 +1612,7 @@ class ActionBlog extends Action
              * Увеличиваем число читателей блога
              */
             $oBlog->setCountUser($oBlog->getCountUser() + 1);
-            $this->Blog_UpdateBlog($oBlog);
+            $this->Blog()->UpdateBlog($oBlog);
             $sMessage = Lang::get('blog_user_invite_accept');
             /**
              * Добавляем событие в ленту
@@ -1639,7 +1639,7 @@ class ActionBlog extends Action
          * Проверяем передан ли в УРЛе номер блога
          */
         $sBlogId = $this->GetParam(0);
-        if (!$oBlog = $this->Blog_GetBlogById($sBlogId)) {
+        if (!$oBlog = $this->Blog()->GetBlogById($sBlogId)) {
             return parent::EventNotFound();
         }
         /**
@@ -1671,7 +1671,7 @@ class ActionBlog extends Action
                  * (-1) - выбран пункт меню "удалить топики".
                  */
                 if ($sBlogIdNew = getRequestStr('topic_move_to') and ($sBlogIdNew != -1) and is_array($aTopics) and count($aTopics)) {
-                    if (!$oBlogNew = $this->Blog_GetBlogById($sBlogIdNew)) {
+                    if (!$oBlogNew = $this->Blog()->GetBlogById($sBlogIdNew)) {
                         Message::AddErrorSingle(Lang::get('blog_admin_delete_move_error'), Lang::get('error'), true);
                         Router::Location($oBlog->getUrlFull());
                     }
@@ -1695,7 +1695,7 @@ class ActionBlog extends Action
          * Удаляяем блог и перенаправляем пользователя к списку блогов
          */
         $this->Hook_Run('blog_delete_before', array('sBlogId' => $sBlogId));
-        if ($this->Blog_DeleteBlog($sBlogId)) {
+        if ($this->Blog()->DeleteBlog($sBlogId)) {
             $this->Hook_Run('blog_delete_after', array('sBlogId' => $sBlogId));
             Message::AddNoticeSingle(Lang::get('blog_admin_delete_success'), Lang::get('attention'), true);
             Router::Location(Router::GetPath('blogs'));
@@ -1720,10 +1720,10 @@ class ActionBlog extends Action
          */
         if ($sBlogId == 0) {
             if ($this->oUserCurrent) {
-                $oBlog = $this->Blog_GetPersonalBlogByUserId($this->oUserCurrent->getId());
+                $oBlog = $this->Blog()->GetPersonalBlogByUserId($this->oUserCurrent->getId());
             }
         } else {
-            $oBlog = $this->Blog_GetBlogById($sBlogId);
+            $oBlog = $this->Blog()->GetBlogById($sBlogId);
         }
         /**
          * если блог найден, то возвращаем описание
@@ -1755,7 +1755,7 @@ class ActionBlog extends Action
          * Блог существует?
          */
         $idBlog = getRequestStr('idBlog', null, 'post');
-        if (!($oBlog = $this->Blog_GetBlogById($idBlog))) {
+        if (!($oBlog = $this->Blog()->GetBlogById($idBlog))) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
@@ -1769,7 +1769,7 @@ class ActionBlog extends Action
         /**
          * Получаем текущий статус пользователя в блоге
          */
-        $oBlogUser = $this->Blog_GetBlogUserByBlogIdAndUserId($oBlog->getId(), $this->oUserCurrent->getId());
+        $oBlogUser = $this->Blog()->GetBlogUserByBlogIdAndUserId($oBlog->getId(), $this->oUserCurrent->getId());
         if (!$oBlogUser || ($oBlogUser->getUserRole() < ModuleBlog::BLOG_USER_ROLE_GUEST && $oBlog->getType() == 'close')) {
             if ($oBlog->getOwnerId() != $this->oUserCurrent->getId()) {
                 /**
@@ -1778,13 +1778,13 @@ class ActionBlog extends Action
                 $bResult = false;
                 if ($oBlogUser) {
                     $oBlogUser->setUserRole(ModuleBlog::BLOG_USER_ROLE_USER);
-                    $bResult = $this->Blog_UpdateRelationBlogUser($oBlogUser);
+                    $bResult = $this->Blog()->UpdateRelationBlogUser($oBlogUser);
                 } elseif ($oBlog->getType() == 'open') {
                     $oBlogUserNew = Engine::GetEntity('Blog_BlogUser');
                     $oBlogUserNew->setBlogId($oBlog->getId());
                     $oBlogUserNew->setUserId($this->oUserCurrent->getId());
                     $oBlogUserNew->setUserRole(ModuleBlog::BLOG_USER_ROLE_USER);
-                    $bResult = $this->Blog_AddRelationBlogUser($oBlogUserNew);
+                    $bResult = $this->Blog()->AddRelationBlogUser($oBlogUserNew);
                 }
                 if ($bResult) {
                     Message::AddNoticeSingle(Lang::get('blog_join_ok'), Lang::get('attention'));
@@ -1793,7 +1793,7 @@ class ActionBlog extends Action
                      * Увеличиваем число читателей блога
                      */
                     $oBlog->setCountUser($oBlog->getCountUser() + 1);
-                    $this->Blog_UpdateBlog($oBlog);
+                    $this->Blog()->UpdateBlog($oBlog);
                     $this->Viewer()->AssignAjax('iCountUser', $oBlog->getCountUser());
                     /**
                      * Добавляем событие в ленту
@@ -1819,14 +1819,14 @@ class ActionBlog extends Action
             /**
              * Покидаем блог
              */
-            if ($this->Blog_DeleteRelationBlogUser($oBlogUser)) {
+            if ($this->Blog()->DeleteRelationBlogUser($oBlogUser)) {
                 Message::AddNoticeSingle(Lang::get('blog_leave_ok'), Lang::get('attention'));
                 $this->Viewer()->AssignAjax('bState', false);
                 /**
                  * Уменьшаем число читателей блога
                  */
                 $oBlog->setCountUser($oBlog->getCountUser() - 1);
-                $this->Blog_UpdateBlog($oBlog);
+                $this->Blog()->UpdateBlog($oBlog);
                 $this->Viewer()->AssignAjax('iCountUser', $oBlog->getCountUser());
                 /**
                  * Удаляем подписку на этот блог в ленте пользователя

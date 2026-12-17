@@ -225,7 +225,7 @@ class ActionRss extends Action
         /**
          * Получаем закрытые блоги, чтобы исключить их из выдачи
          */
-        $aCloseBlogs = $this->Blog_GetInaccessibleBlogsByUser();
+        $aCloseBlogs = $this->Blog()->GetInaccessibleBlogsByUser();
         /**
          * Получаем комментарии
          */
@@ -364,7 +364,7 @@ class ActionRss extends Action
         /**
          * Если блог существует, то получаем записи
          */
-        if (!$sBlogUrl or !($oBlog = $this->Blog_GetBlogByUrl($sBlogUrl)) or $oBlog->getType() == "close") {
+        if (!$sBlogUrl or !($oBlog = $this->Blog()->GetBlogByUrl($sBlogUrl)) or $oBlog->getType() == "close") {
             return parent::EventNotFound();
         } else {
             $aResult = $this->Topic_GetTopicsByBlog($oBlog, 1, Config::Get('module.topic.per_page') * 2, 'good');

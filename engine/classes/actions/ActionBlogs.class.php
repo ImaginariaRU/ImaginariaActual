@@ -76,7 +76,7 @@ class ActionBlogs extends Action
         /**
          * Ищем блоги
          */
-        $aResult = $this->Blog_GetBlogsByFilter(array('exclude_type' => 'personal', 'title' => "%{$sTitle}%"), array('blog_title' => 'asc'), 1, 100);
+        $aResult = $this->Blog()->GetBlogsByFilter(array('exclude_type' => 'personal', 'title' => "%{$sTitle}%"), array('blog_title' => 'asc'), 1, 100);
         /**
          * Формируем и возвращает ответ
          */
@@ -119,7 +119,7 @@ class ActionBlogs extends Action
         /**
          * Получаем список блогов
          */
-        $aResult = $this->Blog_GetBlogsByFilter($aFilter, array($sOrder => $sOrderWay), $iPage, Config::Get('module.blog.per_page'));
+        $aResult = $this->Blog()->GetBlogsByFilter($aFilter, array($sOrder => $sOrderWay), $iPage, Config::Get('module.blog.per_page'));
         $aBlogs = $aResult['collection'];
         /**
          * Формируем постраничность

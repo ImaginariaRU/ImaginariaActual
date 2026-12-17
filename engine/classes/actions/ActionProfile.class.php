@@ -1324,13 +1324,13 @@ class ActionProfile extends Action
         /**
          * Получаем список юзеров блога
          */
-        $aBlogUsers = $this->Blog_GetBlogUsersByUserId($this->oUserProfile->getId(), ModuleBlog::BLOG_USER_ROLE_USER);
-        $aBlogModerators = $this->Blog_GetBlogUsersByUserId($this->oUserProfile->getId(), ModuleBlog::BLOG_USER_ROLE_MODERATOR);
-        $aBlogAdministrators = $this->Blog_GetBlogUsersByUserId($this->oUserProfile->getId(), ModuleBlog::BLOG_USER_ROLE_ADMINISTRATOR);
+        $aBlogUsers = $this->Blog()->GetBlogUsersByUserId($this->oUserProfile->getId(), ModuleBlog::BLOG_USER_ROLE_USER);
+        $aBlogModerators = $this->Blog()->GetBlogUsersByUserId($this->oUserProfile->getId(), ModuleBlog::BLOG_USER_ROLE_MODERATOR);
+        $aBlogAdministrators = $this->Blog()->GetBlogUsersByUserId($this->oUserProfile->getId(), ModuleBlog::BLOG_USER_ROLE_ADMINISTRATOR);
         /**
          * Получаем список блогов которые создал юзер
          */
-        $aBlogsOwner = $this->Blog_GetBlogsByOwnerId($this->oUserProfile->getId());
+        $aBlogsOwner = $this->Blog()->GetBlogsByOwnerId($this->oUserProfile->getId());
         /**
          * Получаем список контактов
          */

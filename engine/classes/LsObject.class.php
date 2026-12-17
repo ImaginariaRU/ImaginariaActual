@@ -45,4 +45,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('User');
     }
+
+    /**
+     * Явный аксессор модуля Blog.
+     * Замена магическому вызову $this->Blog()->Method().
+     *
+     * @return ModuleBlog
+     */
+    protected function Blog(): ModuleBlog
+    {
+        return Engine::getInstance()->GetModuleObject('Blog');
+    }
 }

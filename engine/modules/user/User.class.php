@@ -737,7 +737,7 @@ class ModuleUser extends Module
             /**
              * Создаем персональный блог
              */
-            $this->Blog_CreatePersonalBlog($oUser);
+            $this->Blog()->CreatePersonalBlog($oUser);
             return $oUser;
         }
         return false;

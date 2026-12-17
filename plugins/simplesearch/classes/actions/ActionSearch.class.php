@@ -259,7 +259,7 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
         }
 
         // set list of blogs for template
-        $this->aAccessibleOpenCloseBlogsForCurrentUserObj = $this->Blog_GetBlogsAdditionalData($aOpenCloseBlogsIds, array());
+        $this->aAccessibleOpenCloseBlogsForCurrentUserObj = $this->Blog()->GetBlogsAdditionalData($aOpenCloseBlogsIds, array());
 
         //
         // --- Check favorite flag ---
@@ -478,7 +478,7 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
             $this->iSearchInOneBlogSelected
         );
 
-        $aBlogs = $this->Blog_GetBlogsAdditionalData($aResult ['result']);
+        $aBlogs = $this->Blog()->GetBlogsAdditionalData($aResult ['result']);
 
         // highlight searched words in texts
         $RegexpForHighlight = $this->BuildPhpRegExpFromSQLExp();

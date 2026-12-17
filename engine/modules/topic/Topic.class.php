@@ -421,7 +421,7 @@ class ModuleTopic extends Module
         $aTopicsQuestionVote = array();
         $aTopicsRead = array();
         $aUsers = isset($aAllowData['user']) && is_array($aAllowData['user']) ? $this->User()->GetUsersAdditionalData($aUserId, $aAllowData['user']) : $this->User()->GetUsersAdditionalData($aUserId);
-        $aBlogs = isset($aAllowData['blog']) && is_array($aAllowData['blog']) ? $this->Blog_GetBlogsAdditionalData($aBlogId, $aAllowData['blog']) : $this->Blog_GetBlogsAdditionalData($aBlogId);
+        $aBlogs = isset($aAllowData['blog']) && is_array($aAllowData['blog']) ? $this->Blog()->GetBlogsAdditionalData($aBlogId, $aAllowData['blog']) : $this->Blog()->GetBlogsAdditionalData($aBlogId);
         if (isset($aAllowData['vote']) and $this->oUserCurrent) {
             $aTopicsVote = $this->Vote_GetVoteByArray($aTopicId, 'topic', $this->oUserCurrent->getId());
             $aTopicsQuestionVote = $this->GetTopicsQuestionVoteByArray($aTopicIdQuestion, $this->oUserCurrent->getId());
@@ -908,7 +908,7 @@ class ModuleTopic extends Module
          * закрытые блоги в которых он состоит
          */
         if ($this->oUserCurrent && $bAddAccessible) {
-            $aOpenBlogs = $this->Blog_GetAccessibleBlogsByUser($this->oUserCurrent);
+            $aOpenBlogs = $this->Blog()->GetAccessibleBlogsByUser($this->oUserCurrent);
             if (count($aOpenBlogs)) $aFilter['blog_type']['close'] = $aOpenBlogs;
         }
 
@@ -993,7 +993,7 @@ class ModuleTopic extends Module
          * закрытые блоги в которых он состоит
          */
         if ($this->oUserCurrent && $bAddAccessible) {
-            $aOpenBlogs = $this->Blog_GetAccessibleBlogsByUser($this->oUserCurrent);
+            $aOpenBlogs = $this->Blog()->GetAccessibleBlogsByUser($this->oUserCurrent);
             if (count($aOpenBlogs)) $aFilter['blog_type']['close'] = $aOpenBlogs;
         }
         return $this->GetTopicsByFilter($aFilter, $iPage, $iPerPage);
@@ -1023,7 +1023,7 @@ class ModuleTopic extends Module
          * закрытые блоги в которых он состоит
          */
         if ($this->oUserCurrent && $bAddAccessible) {
-            $aOpenBlogs = $this->Blog_GetAccessibleBlogsByUser($this->oUserCurrent);
+            $aOpenBlogs = $this->Blog()->GetAccessibleBlogsByUser($this->oUserCurrent);
             if (count($aOpenBlogs)) $aFilter['blog_type']['close'] = $aOpenBlogs;
         }
         return $this->GetTopicsByFilter($aFilter, $iPage, $iPerPage);
@@ -1063,7 +1063,7 @@ class ModuleTopic extends Module
          * закрытые блоги в которых он состоит
          */
         if ($this->oUserCurrent && $bAddAccessible) {
-            $aOpenBlogs = $this->Blog_GetAccessibleBlogsByUser($this->oUserCurrent);
+            $aOpenBlogs = $this->Blog()->GetAccessibleBlogsByUser($this->oUserCurrent);
             if (count($aOpenBlogs)) $aFilter['blog_type']['close'] = $aOpenBlogs;
         }
         return $this->GetTopicsByFilter($aFilter, $iPage, $iPerPage);
@@ -1103,7 +1103,7 @@ class ModuleTopic extends Module
          * закрытые блоги в которых он состоит
          */
         if ($this->oUserCurrent && $bAddAccessible) {
-            $aOpenBlogs = $this->Blog_GetAccessibleBlogsByUser($this->oUserCurrent);
+            $aOpenBlogs = $this->Blog()->GetAccessibleBlogsByUser($this->oUserCurrent);
             if (count($aOpenBlogs)) $aFilter['blog_type']['close'] = $aOpenBlogs;
         }
         return $this->GetTopicsByFilter($aFilter, $iPage, $iPerPage);
@@ -1129,7 +1129,7 @@ class ModuleTopic extends Module
          * закрытые блоги в которых он состоит
          */
         if ($this->oUserCurrent) {
-            $aOpenBlogs = $this->Blog_GetAccessibleBlogsByUser($this->oUserCurrent);
+            $aOpenBlogs = $this->Blog()->GetAccessibleBlogsByUser($this->oUserCurrent);
             if (count($aOpenBlogs)) $aFilter['blog_type']['close'] = $aOpenBlogs;
         }
         $aReturn = $this->GetTopicsByFilter($aFilter, 1, $iCount);
@@ -1347,7 +1347,7 @@ class ModuleTopic extends Module
          * закрытые блоги в которых он состоит
          */
         if ($this->oUserCurrent) {
-            $aOpenBlogs = $this->Blog_GetAccessibleBlogsByUser($this->oUserCurrent);
+            $aOpenBlogs = $this->Blog()->GetAccessibleBlogsByUser($this->oUserCurrent);
             if (count($aOpenBlogs)) $aFilter['blog_type']['close'] = $aOpenBlogs;
         }
         return $this->GetTopicsByFilter($aFilter, $iPage, $iPerPage);
@@ -1373,7 +1373,7 @@ class ModuleTopic extends Module
          * закрытые блоги в которых он состоит
          */
         if ($this->oUserCurrent) {
-            $aOpenBlogs = $this->Blog_GetAccessibleBlogsByUser($this->oUserCurrent);
+            $aOpenBlogs = $this->Blog()->GetAccessibleBlogsByUser($this->oUserCurrent);
             if (count($aOpenBlogs)) $aFilter['blog_type']['close'] = $aOpenBlogs;
         }
         return $this->GetCountTopicsByFilter($aFilter);
@@ -1392,8 +1392,8 @@ class ModuleTopic extends Module
          * Получаем список блогов, топики которых нужно исключить из выдачи
          */
         $aCloseBlogs = ($this->oUserCurrent)
-            ? $this->Blog_GetInaccessibleBlogsByUser($this->oUserCurrent)
-            : $this->Blog_GetInaccessibleBlogsByUser();
+            ? $this->Blog()->GetInaccessibleBlogsByUser($this->oUserCurrent)
+            : $this->Blog()->GetInaccessibleBlogsByUser();
 
         $s = serialize($aCloseBlogs);
 
@@ -1491,8 +1491,8 @@ class ModuleTopic extends Module
     public function GetTopicsByTag($sTag, $iPage, $iPerPage, $bAddAccessible = true)
     {
         $aCloseBlogs = ($this->oUserCurrent && $bAddAccessible)
-            ? $this->Blog_GetInaccessibleBlogsByUser($this->oUserCurrent)
-            : $this->Blog_GetInaccessibleBlogsByUser();
+            ? $this->Blog()->GetInaccessibleBlogsByUser($this->oUserCurrent)
+            : $this->Blog()->GetInaccessibleBlogsByUser();
 
         $s = serialize($aCloseBlogs);
         if (false === ($data = Cache::Get("topic_tag_{$sTag}_{$iPage}_{$iPerPage}_{$s}"))) {
@@ -1698,7 +1698,7 @@ class ModuleTopic extends Module
      */
     public function SendNotifyTopicNew($oBlog, $oTopic, $oUserTopic)
     {
-        $aBlogUsersResult = $this->Blog_GetBlogUsersByBlogId($oBlog->getId(), null, null); // нужно постранично пробегаться по всем
+        $aBlogUsersResult = $this->Blog()->GetBlogUsersByBlogId($oBlog->getId(), null, null); // нужно постранично пробегаться по всем
         $aBlogUsers = $aBlogUsersResult['collection'];
         foreach ($aBlogUsers as $oBlogUser) {
             if ($oBlogUser->getUserId() == $oUserTopic->getId()) {

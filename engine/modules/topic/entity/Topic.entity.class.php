@@ -160,7 +160,7 @@ class ModuleTopic_EntityTopic extends Entity
         if ($sValue == 0) {
             return true; // персональный блог
         }
-        if ($this->Blog_GetBlogById((string)$sValue)) {
+        if ($this->Blog()->GetBlogById((string)$sValue)) {
             return true;
         }
         return Lang::get('topic_create_blog_error_unknown');

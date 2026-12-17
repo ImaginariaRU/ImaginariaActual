@@ -106,7 +106,7 @@ class ActionAjax extends Action
             Message::AddErrorSingle(Lang::get('system_error'));
             return;
         }
-        if (!($oBlog = $this->Blog_GetBlogById(getRequest('iBlogId'))) or $oBlog->getType() == 'personal') {
+        if (!($oBlog = $this->Blog()->GetBlogById(getRequest('iBlogId'))) or $oBlog->getType() == 'personal') {
             Message::AddErrorSingle(Lang::get('system_error'));
             return;
         }
@@ -391,7 +391,7 @@ class ActionAjax extends Action
         /**
          * Блог существует?
          */
-        if (!($oBlog = $this->Blog_GetBlogById(getRequestStr('idBlog', null, 'post')))) {
+        if (!($oBlog = $this->Blog()->GetBlogById(getRequestStr('idBlog', null, 'post')))) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
@@ -425,7 +425,7 @@ class ActionAjax extends Action
                     $iVal = (float)$this->Rating_VoteBlog($this->oUserCurrent, $oBlog, $iValue);
                     $oBlogVote->setValue($iVal);
                     $oBlog->setCountVote($oBlog->getCountVote() + 1);
-                    if ($this->Vote_AddVote($oBlogVote) and $this->Blog_UpdateBlog($oBlog)) {
+                    if ($this->Vote_AddVote($oBlogVote) and $this->Blog()->UpdateBlog($oBlog)) {
                         $this->Viewer()->AssignAjax('iCountVote', $oBlog->getCountVote());
                         $this->Viewer()->AssignAjax('iRating', $oBlog->getRating());
                         Message::AddNoticeSingle(Lang::get('blog_vote_ok'), Lang::get('attention'));
@@ -921,7 +921,7 @@ class ActionAjax extends Action
         /**
          * Получаем список блогов и формируем ответ
          */
-        if ($aResult = $this->Blog_GetBlogsRating(1, Config::Get('block.blogs.row'))) {
+        if ($aResult = $this->Blog()->GetBlogsRating(1, Config::Get('block.blogs.row'))) {
             $aBlogs = $aResult['collection'];
             $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('aBlogs', $aBlogs);
@@ -950,7 +950,7 @@ class ActionAjax extends Action
         /**
          * Получаем список блогов и формируем ответ
          */
-        if ($aBlogs = $this->Blog_GetBlogsRatingSelf($this->oUserCurrent->getId(), Config::Get('block.blogs.row'))) {
+        if ($aBlogs = $this->Blog()->GetBlogsRatingSelf($this->oUserCurrent->getId(), Config::Get('block.blogs.row'))) {
             $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('aBlogs', $aBlogs);
             $sTextResult = $oViewer->Fetch("blocks/block.blogs_top.tpl");
@@ -978,7 +978,7 @@ class ActionAjax extends Action
         /**
          * Получаем список блогов и формируем ответ
          */
-        if ($aBlogs = $this->Blog_GetBlogsRatingJoin($this->oUserCurrent->getId(), Config::Get('block.blogs.row'))) {
+        if ($aBlogs = $this->Blog()->GetBlogsRatingJoin($this->oUserCurrent->getId(), Config::Get('block.blogs.row'))) {
             $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('aBlogs', $aBlogs);
             $sTextResult = $oViewer->Fetch("blocks/block.blogs_top.tpl");

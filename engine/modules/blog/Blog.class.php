@@ -513,7 +513,7 @@ class ModuleBlog extends Module
                 $aUserId[] = $oBlogUser->getUserId();
             }
             $aUsers = $this->User()->GetUsersAdditionalData($aUserId);
-            $aBlogs = $this->Blog_GetBlogsAdditionalData($sBlogId);
+            $aBlogs = $this->Blog()->GetBlogsAdditionalData($sBlogId);
 
             $aResults = array();
             foreach ($data['collection'] as $oBlogUser) {
@@ -723,7 +723,7 @@ class ModuleBlog extends Module
              */
             if (!$bReturnIdOnly) {
                 $aUsers = $this->User()->GetUsersAdditionalData($sUserId);
-                $aBlogs = $this->Blog_GetBlogsAdditionalData($aBlogId);
+                $aBlogs = $this->Blog()->GetBlogsAdditionalData($aBlogId);
                 foreach ($data as $oBlogUser) {
                     if (isset($aUsers[$oBlogUser->getUserId()])) {
                         $oBlogUser->setUser($aUsers[$oBlogUser->getUserId()]);

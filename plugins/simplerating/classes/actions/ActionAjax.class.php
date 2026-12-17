@@ -25,7 +25,7 @@ class PluginSimplerating_ActionAjax extends PluginSimplerating_Inherit_ActionAja
         /**
          * Получаем список блогов и формируем ответ
          */
-        if ($aResult = $this->Blog_GetBlogsByFilter(array('exclude_type' => 'personal'), array($this->sOrderBlogsBy => 'desc'), 1, Config::Get('block.blogs.row'))) {
+        if ($aResult = $this->Blog()->GetBlogsByFilter(array('exclude_type' => 'personal'), array($this->sOrderBlogsBy => 'desc'), 1, Config::Get('block.blogs.row'))) {
             $aBlogs = $aResult['collection'];
             $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('aBlogs', $aBlogs);
@@ -56,7 +56,7 @@ class PluginSimplerating_ActionAjax extends PluginSimplerating_Inherit_ActionAja
          * Получаем список блогов и формируем ответ
          */
 
-        if ($aBlogs = $this->Blog_GetBlogsByFilter(array('exclude_type' => 'personal', 'user_owner_id' => $this->oUserCurrent->getId()), array($this->sOrderBlogsBy => 'desc'), 1, Config::Get('block.blogs.row'))) {
+        if ($aBlogs = $this->Blog()->GetBlogsByFilter(array('exclude_type' => 'personal', 'user_owner_id' => $this->oUserCurrent->getId()), array($this->sOrderBlogsBy => 'desc'), 1, Config::Get('block.blogs.row'))) {
             $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('aBlogs', $aBlogs['collection']);
             $sTextResult = $oViewer->Fetch("blocks/block.blogs_top.tpl");
@@ -84,7 +84,7 @@ class PluginSimplerating_ActionAjax extends PluginSimplerating_Inherit_ActionAja
         /**
          * Получаем список блогов и формируем ответ
          */
-        if ($aBlogs = $this->Blog_GetBlogsJoin($this->oUserCurrent->getId(), Config::Get('block.blogs.row'), $this->sOrderBlogsBy)) {
+        if ($aBlogs = $this->Blog()->GetBlogsJoin($this->oUserCurrent->getId(), Config::Get('block.blogs.row'), $this->sOrderBlogsBy)) {
             $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('aBlogs', $aBlogs);
             $sTextResult = $oViewer->Fetch("blocks/block.blogs_top.tpl");

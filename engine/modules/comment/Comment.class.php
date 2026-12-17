@@ -286,8 +286,8 @@ class ModuleComment extends Module
          * Исключаем из выборки идентификаторы закрытых блогов (target_parent_id)
          */
         $aCloseBlogs = ($this->oUserCurrent)
-            ? $this->Blog_GetInaccessibleBlogsByUser($this->oUserCurrent)
-            : $this->Blog_GetInaccessibleBlogsByUser();
+            ? $this->Blog()->GetInaccessibleBlogsByUser($this->oUserCurrent)
+            : $this->Blog()->GetInaccessibleBlogsByUser();
 
         $s = serialize($aCloseBlogs);
 
@@ -315,7 +315,7 @@ class ModuleComment extends Module
          */
         $aCloseBlogs = ($this->oUserCurrent && $sId == $this->oUserCurrent->getId())
             ? array()
-            : $this->Blog_GetInaccessibleBlogsByUser();
+            : $this->Blog()->GetInaccessibleBlogsByUser();
         $s = serialize($aCloseBlogs);
 
         if (false === ($data = Cache::Get("comment_user_{$sId}_{$sTargetType}_{$iPage}_{$iPerPage}_{$s}"))) {
@@ -340,7 +340,7 @@ class ModuleComment extends Module
          */
         $aCloseBlogs = ($this->oUserCurrent && $sId == $this->oUserCurrent->getId())
             ? array()
-            : $this->Blog_GetInaccessibleBlogsByUser();
+            : $this->Blog()->GetInaccessibleBlogsByUser();
         $s = serialize($aCloseBlogs);
 
         if (false === ($data = Cache::Get("comment_count_user_{$sId}_{$sTargetType}_{$s}"))) {
@@ -364,8 +364,8 @@ class ModuleComment extends Module
          * Выбираем топики, комметарии к которым являются недоступными для пользователя
          */
         $aCloseBlogs = ($this->oUserCurrent)
-            ? $this->Blog_GetInaccessibleBlogsByUser($this->oUserCurrent)
-            : $this->Blog_GetInaccessibleBlogsByUser();
+            ? $this->Blog()->GetInaccessibleBlogsByUser($this->oUserCurrent)
+            : $this->Blog()->GetInaccessibleBlogsByUser();
         $s = serialize($aCloseBlogs);
         /**
          * Т.к. время передаётся с точностью 1 час то можно по нему замутить кеширование

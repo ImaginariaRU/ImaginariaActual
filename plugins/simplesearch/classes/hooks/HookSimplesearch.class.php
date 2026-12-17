@@ -65,7 +65,7 @@ class PluginSimplesearch_HookSimplesearch extends Hook
             array('open', 'close')
         );
         // set list of blogs for template
-        $this->Viewer()->Assign('aOpenCloseBlogsForCurrentUserObj', $this->Blog_GetBlogsAdditionalData($aBlogsData ['openclose'], array()));
+        $this->Viewer()->Assign('aOpenCloseBlogsForCurrentUserObj', $this->Blog()->GetBlogsAdditionalData($aBlogsData ['openclose'], array()));
 
         return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'search_form_wrapper.tpl');
     }
