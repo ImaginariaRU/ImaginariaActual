@@ -19,8 +19,8 @@
  * Модуль Validate
  * Выполняет валидацию данных по определенным правилам. Поддерживает как обычную валидацию данных:
  * <pre>
- * if (!$this->Validate_Validate('url','http://livestreet.ru')) {
- *    var_dump($this->Validate_GetErrors());
+ * if (!$this->Validator()->Validate('url','http://livestreet.ru')) {
+ *    var_dump($this->Validator()->GetErrors());
  * }
  * </pre>
  * так и валидацию данных сущности:

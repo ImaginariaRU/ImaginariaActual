@@ -265,4 +265,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Rating');
     }
+
+    /**
+     * Явный аксессор модуля Validate.
+     * Замена магическому вызову $this->Validator()->Method().
+     *
+     * @return ModuleValidate
+     */
+    protected function Validator(): ModuleValidate
+    {
+        return Engine::getInstance()->GetModuleObject('Validate');
+    }
 }

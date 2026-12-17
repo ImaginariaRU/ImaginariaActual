@@ -290,7 +290,7 @@ abstract class Entity extends LsObject
         $aValidators = array();
         foreach ($this->aValidateRules as $aRule) {
             if (isset($aRule[0], $aRule[1])) {
-                $aValidators[] = $this->Validate_CreateValidator($aRule[1], $this, $aRule[0], array_slice($aRule, 2));
+                $aValidators[] = $this->Validator()->CreateValidator($aRule[1], $this, $aRule[0], array_slice($aRule, 2));
             } else {
                 throw new Exception(get_class($this) . ' has an invalid validation rule');
             }

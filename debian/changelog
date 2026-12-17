@@ -1,3 +1,11 @@
+imaginaria (2.29.0) stable; urgency=medium
+
+  * [+] LsObject::Validator() — явный аксессор модуля Validate (ModuleValidate)
+  * [*] 3 магических вызовов $this->Validate_Method() заменены на $this->Validator()->Method() в 2 файлах
+  * [*] аксессор назван Validator(): имя Validate() занято методом ModuleValidate::Validate()
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 08:47:49 +0300
+
 imaginaria (2.28.0) stable; urgency=medium
 
   * [+] LsObject::Rating() — явный аксессор модуля Rating (ModuleRating)
