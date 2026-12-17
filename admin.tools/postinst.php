@@ -22,15 +22,15 @@ require_once $sRoot . '/vendor/autoload.php';
 
 $aArgs = array_slice($GLOBALS['argv'] ?? [], 1);
 
-$sUsage = 'Usage: php admin.tools/postinst.php --redis:clear | --reload:config' . PHP_EOL;
+$sUsage = 'Usage: php admin.tools/postinst.php --redis:clear | --reload:config | --smarty:clear' . PHP_EOL;
 
 if (in_array('--help', $aArgs, true) || in_array('-h', $aArgs, true)) {
     echo $sUsage;
     exit(0);
 }
 
-$aActions = array_values(array_intersect($aArgs, ['--redis:clear', '--reload:config']));
-$aUnknownArgs = array_diff($aArgs, ['--redis:clear', '--reload:config']);
+$aActions = array_values(array_intersect($aArgs, ['--redis:clear', '--reload:config', '--smarty:clear']));
+$aUnknownArgs = array_diff($aArgs, ['--redis:clear', '--reload:config', '--smarty:clear']);
 if (!empty($aUnknownArgs)) {
     fwrite(STDERR, 'Unknown argument(s): ' . implode(' ', $aUnknownArgs) . PHP_EOL);
     fwrite(STDERR, $sUsage);
@@ -60,6 +60,70 @@ if ($sAction === '--reload:config') {
         $sStatus
     ) . PHP_EOL);
     exit(1);
+}
+
+if ($sAction === '--smarty:clear') {
+    $aSmartyPaths = array(
+        'Smarty compiled' => (string)Config::Get('path.smarty.compiled'),
+        'Smarty cache' => (string)Config::Get('path.smarty.cache'),
+    );
+
+    $fnRemovePath = static function (string $sPath) use (&$fnRemovePath): void {
+        if (is_link($sPath) || is_file($sPath)) {
+            if (!@unlink($sPath)) {
+                throw new RuntimeException("Unable to delete file: {$sPath}");
+            }
+            return;
+        }
+
+        if (!is_dir($sPath)) {
+            return;
+        }
+
+        foreach (scandir($sPath) ?: array() as $sItem) {
+            if ($sItem === '.' || $sItem === '..') {
+                continue;
+            }
+            $fnRemovePath($sPath . DIRECTORY_SEPARATOR . $sItem);
+        }
+
+        if (!@rmdir($sPath)) {
+            throw new RuntimeException("Unable to delete directory: {$sPath}");
+        }
+    };
+
+    try {
+        $bAny = false;
+        foreach ($aSmartyPaths as $sLabel => $sPath) {
+            if ($sPath === '') {
+                continue;
+            }
+            if (!is_dir($sPath)) {
+                echo sprintf('%s: %s (not found, skipped)', $sLabel, $sPath), PHP_EOL;
+                continue;
+            }
+
+            $bAny = true;
+            $iRemoved = 0;
+            foreach (scandir($sPath) ?: array() as $sItem) {
+                if ($sItem === '.' || $sItem === '..') {
+                    continue;
+                }
+                $fnRemovePath($sPath . DIRECTORY_SEPARATOR . $sItem);
+                $iRemoved++;
+            }
+
+            echo sprintf('%s: %s cleared (%d item(s))', $sLabel, $sPath, $iRemoved), PHP_EOL;
+        }
+
+        if (!$bAny) {
+            echo 'Smarty cache directories not found, nothing to clear.', PHP_EOL;
+        }
+        exit(0);
+    } catch (Throwable $e) {
+        fwrite(STDERR, 'Failed to clear Smarty cache: ' . $e->getMessage() . PHP_EOL);
+        exit(1);
+    }
 }
 
 $aRedisConfig = Config::Get('redis');

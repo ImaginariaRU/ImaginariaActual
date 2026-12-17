@@ -9,7 +9,6 @@ ANSI_RESET='\033[0m'
 
 PATH_PROJECT=/var/www/imaginaria
 PATH_CONFIG=${PATH_PROJECT}/config
-PATH_CACHE=${PATH_PROJECT}/cache
 
 # Каталоги, которые должны существовать и быть записываемыми веб-сервером.
 # PHP-код (engine, plugins, templates/skin, admin.tools) НЕ трогаем.
@@ -53,8 +52,11 @@ case "$1" in
 
         if [ "${FLAG_CONFIG}" = "1" ]; then
             echo "Clearing SMARTY cache..."
-            find "${PATH_CACHE}" -mindepth 1 -delete 2>/dev/null || true
-            echo "${ANSI_GREEN} Ok. ${ANSI_RESET}"
+            if php "${PATH_PROJECT}/admin.tools/postinst.php" --smarty:clear; then
+                echo "${ANSI_GREEN} Ok. ${ANSI_RESET}"
+            else
+                echo "${ANSI_YELLOW} Warning: SMARTY cache was not cleared. ${ANSI_RESET}"
+            fi
             echo
 
             echo "Clearing Redis cache..."
