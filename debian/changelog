@@ -1,3 +1,10 @@
+imaginaria (2.37.3) unstable; urgency=medium
+
+  * [+] TODO_PSR4.md: план перехода ядра на PSR-4 (этапы, совместимость legacy-имён через class_alias, порядок миграции модулей и критерии готовности)
+  * [+] TODO_PSR4.md: карта всех 142 классов ядра (текущий класс и файл → целевой namespace, класс и путь в app/), а также файлы глобальных функций и Smarty-плагинов Viewer
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 21:20:59 +0300
+
 imaginaria (2.37.2) stable; urgency=medium
 
   * [+] admin.tools/admin.recalc.php: тяжёлые задачи «Дополнительно → пересчитать» вынесены в CLI (comments-tree/restorecomment, favourites/recalcfavourite, votes/recalcvote, topics/recalctopic, all) с прогрессом и кодами возврата
