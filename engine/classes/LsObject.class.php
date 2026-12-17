@@ -177,4 +177,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Favourite');
     }
+
+    /**
+     * Явный аксессор модуля Geo.
+     * Замена магическому вызову $this->Geo()->Method().
+     *
+     * @return ModuleGeo
+     */
+    protected function Geo(): ModuleGeo
+    {
+        return Engine::getInstance()->GetModuleObject('Geo');
+    }
 }

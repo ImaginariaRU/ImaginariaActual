@@ -33,7 +33,7 @@ class BlockTagsCountry extends Block
         /**
          * Получаем страны
          */
-        $aCountries = $this->Geo_GetGroupCountriesByTargetType('user', 20);
+        $aCountries = $this->Geo()->GetGroupCountriesByTargetType('user', 20);
         /**
          * Формируем облако тегов
          */

@@ -48,7 +48,7 @@ class ModuleGeo_EntityGeo extends Entity
             return $oCountry;
         }
         if ($this->getCountryId()) {
-            $oCountry = $this->Geo_GetCountryById($this->getCountryId());
+            $oCountry = $this->Geo()->GetCountryById($this->getCountryId());
             return $this->_aData['country'] = $oCountry;
         }
         return null;
@@ -85,7 +85,7 @@ class ModuleGeo_EntityGeo extends Entity
             return $oRegion;
         }
         if ($this->getRegionId()) {
-            $oRegion = $this->Geo_GetRegionById($this->getRegionId());
+            $oRegion = $this->Geo()->GetRegionById($this->getRegionId());
             return $this->_aData['region'] = $oRegion;
         }
         return null;
@@ -105,7 +105,7 @@ class ModuleGeo_EntityGeo extends Entity
             return $oCity;
         }
         if ($this->getCityId()) {
-            $oCity = $this->Geo_GetCityById($this->getCityId());
+            $oCity = $this->Geo()->GetCityById($this->getCityId());
             return $this->_aData['city'] = $oCity;
         }
         return null;

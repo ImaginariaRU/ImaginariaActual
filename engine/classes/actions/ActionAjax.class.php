@@ -143,14 +143,14 @@ class ActionAjax extends Action
         /**
          * Находим страну
          */
-        if (!($oCountry = $this->Geo_GetGeoObject('country', $iCountryId))) {
+        if (!($oCountry = $this->Geo()->GetGeoObject('country', $iCountryId))) {
             Message::AddErrorSingle(Lang::get('system_error'));
             return;
         }
         /**
          * Получаем список регионов
          */
-        $aResult = $this->Geo_GetRegions(array('country_id' => $oCountry->getId()), array('sort' => 'asc'), 1, $iLimit);
+        $aResult = $this->Geo()->GetRegions(array('country_id' => $oCountry->getId()), array('sort' => 'asc'), 1, $iLimit);
         $aRegions = array();
         foreach ($aResult['collection'] as $oObject) {
             $aRegions[] = array(
@@ -177,14 +177,14 @@ class ActionAjax extends Action
         /**
          * Находим регион
          */
-        if (!($oRegion = $this->Geo_GetGeoObject('region', $iRegionId))) {
+        if (!($oRegion = $this->Geo()->GetGeoObject('region', $iRegionId))) {
             Message::AddErrorSingle(Lang::get('system_error'));
             return;
         }
         /**
          * Получаем города
          */
-        $aResult = $this->Geo_GetCities(array('region_id' => $oRegion->getId()), array('sort' => 'asc'), 1, $iLimit);
+        $aResult = $this->Geo()->GetCities(array('region_id' => $oRegion->getId()), array('sort' => 'asc'), 1, $iLimit);
         $aCities = array();
         foreach ($aResult['collection'] as $oObject) {
             $aCities[] = array(

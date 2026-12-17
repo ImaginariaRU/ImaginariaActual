@@ -151,7 +151,7 @@ class ModuleUser extends Module
             $aVote = $this->Vote_GetVoteByArray($aUserId, 'user', $this->oUserCurrent->getId());
         }
         if (isset($aAllowData['geo_target'])) {
-            $aGeoTargets = $this->Geo_GetTargetsByTargetArray('user', $aUserId);
+            $aGeoTargets = $this->Geo()->GetTargetsByTargetArray('user', $aUserId);
         }
         if (isset($aAllowData['note']) and $this->oUserCurrent) {
             $aNotes = $this->GetUserNotesByArray($aUserId, $this->oUserCurrent->getId());

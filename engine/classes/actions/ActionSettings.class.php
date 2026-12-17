@@ -616,11 +616,11 @@ class ActionSettings extends Action
              * Определяем гео-объект
              */
             if (getRequest('geo_city')) {
-                $oGeoObject = $this->Geo_GetGeoObject('city', getRequestStr('geo_city'));
+                $oGeoObject = $this->Geo()->GetGeoObject('city', getRequestStr('geo_city'));
             } elseif (getRequest('geo_region')) {
-                $oGeoObject = $this->Geo_GetGeoObject('region', getRequestStr('geo_region'));
+                $oGeoObject = $this->Geo()->GetGeoObject('region', getRequestStr('geo_region'));
             } elseif (getRequest('geo_country')) {
-                $oGeoObject = $this->Geo_GetGeoObject('country', getRequestStr('geo_country'));
+                $oGeoObject = $this->Geo()->GetGeoObject('country', getRequestStr('geo_country'));
             } else {
                 $oGeoObject = null;
             }
@@ -673,7 +673,7 @@ class ActionSettings extends Action
                      * Создаем связь с гео-объектом
                      */
                     if ($oGeoObject) {
-                        $this->Geo_CreateTarget($oGeoObject, 'user', $this->oUserCurrent->getId());
+                        $this->Geo()->CreateTarget($oGeoObject, 'user', $this->oUserCurrent->getId());
                         if ($oCountry = $oGeoObject->getCountry()) {
                             $this->oUserCurrent->setProfileCountry($oCountry->getName());
                         } else {
@@ -690,7 +690,7 @@ class ActionSettings extends Action
                             $this->oUserCurrent->setProfileCity(null);
                         }
                     } else {
-                        $this->Geo_DeleteTargetsByTarget('user', $this->oUserCurrent->getId());
+                        $this->Geo()->DeleteTargetsByTarget('user', $this->oUserCurrent->getId());
                         $this->oUserCurrent->setProfileCountry(null);
                         $this->oUserCurrent->setProfileRegion(null);
                         $this->oUserCurrent->setProfileCity(null);
@@ -737,20 +737,20 @@ class ActionSettings extends Action
         /**
          * Загружаем гео-объект привязки
          */
-        $oGeoTarget = $this->Geo_GetTargetByTarget('user', $this->oUserCurrent->getId());
+        $oGeoTarget = $this->Geo()->GetTargetByTarget('user', $this->oUserCurrent->getId());
         $this->Viewer()->Assign('oGeoTarget', $oGeoTarget);
         /**
          * Загружаем в шаблон список стран, регионов, городов
          */
-        $aCountries = $this->Geo_GetCountries(array(), array('sort' => 'asc'), 1, 300);
+        $aCountries = $this->Geo()->GetCountries(array(), array('sort' => 'asc'), 1, 300);
         $this->Viewer()->Assign('aGeoCountries', $aCountries['collection']);
         if ($oGeoTarget) {
             if ($oGeoTarget->getCountryId()) {
-                $aRegions = $this->Geo_GetRegions(array('country_id' => $oGeoTarget->getCountryId()), array('sort' => 'asc'), 1, 500);
+                $aRegions = $this->Geo()->GetRegions(array('country_id' => $oGeoTarget->getCountryId()), array('sort' => 'asc'), 1, 500);
                 $this->Viewer()->Assign('aGeoRegions', $aRegions['collection']);
             }
             if ($oGeoTarget->getRegionId()) {
-                $aCities = $this->Geo_GetCities(array('region_id' => $oGeoTarget->getRegionId()), array('sort' => 'asc'), 1, 500);
+                $aCities = $this->Geo()->GetCities(array('region_id' => $oGeoTarget->getRegionId()), array('sort' => 'asc'), 1, 500);
                 $this->Viewer()->Assign('aGeoCities', $aCities['collection']);
             }
         }

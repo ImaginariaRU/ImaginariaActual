@@ -138,7 +138,7 @@ class ActionPeople extends Action
         /**
          * Страна существует?
          */
-        if (!($oCountry = $this->Geo_GetCountryById($this->getParam(0)))) {
+        if (!($oCountry = $this->Geo()->GetCountryById($this->getParam(0)))) {
             return parent::EventNotFound();
         }
         /**
@@ -152,7 +152,7 @@ class ActionPeople extends Action
         /**
          * Получаем список вязей пользователей со страной
          */
-        $aResult = $this->Geo_GetTargets(array('country_id' => $oCountry->getId(), 'target_type' => 'user'), $iPage, Config::Get('module.user.per_page'));
+        $aResult = $this->Geo()->GetTargets(array('country_id' => $oCountry->getId(), 'target_type' => 'user'), $iPage, Config::Get('module.user.per_page'));
         $aUsersId = array();
         foreach ($aResult['collection'] as $oTarget) {
             $aUsersId[] = $oTarget->getTargetId();
@@ -198,7 +198,7 @@ class ActionPeople extends Action
         /**
          * Город существует?
          */
-        if (!($oCity = $this->Geo_GetCityById($this->getParam(0)))) {
+        if (!($oCity = $this->Geo()->GetCityById($this->getParam(0)))) {
             return parent::EventNotFound();
         }
         /**
@@ -212,7 +212,7 @@ class ActionPeople extends Action
         /**
          * Получаем список юзеров
          */
-        $aResult = $this->Geo_GetTargets(array('city_id' => $oCity->getId(), 'target_type' => 'user'), $iPage, Config::Get('module.user.per_page'));
+        $aResult = $this->Geo()->GetTargets(array('city_id' => $oCity->getId(), 'target_type' => 'user'), $iPage, Config::Get('module.user.per_page'));
         $aUsersId = array();
         foreach ($aResult['collection'] as $oTarget) {
             $aUsersId[] = $oTarget->getTargetId();

@@ -33,7 +33,7 @@ class BlockTagsCity extends Block
         /**
          * Получаем города
          */
-        $aCities = $this->Geo_GetGroupCitiesByTargetType('user', 20);
+        $aCities = $this->Geo()->GetGroupCitiesByTargetType('user', 20);
         /**
          * Формируем облако тегов
          */
