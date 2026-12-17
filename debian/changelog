@@ -1,3 +1,14 @@
+imaginaria (2.35.0) stable; urgency=medium
+
+  * [*] Cache: читаемые ключи Redis с явными префиксами модулей (Blog:, Comment:, Topic:, Tags:, Photoset:, User:, Favourite:, Talk:, Vote:, Session:, Search:, Files:, Entity:) и плагинов (Plugins:<plugin_name>:*)
+  * [+] Cache::keyPart(): каноническое читаемое представление массивов в именах ключей (списки 1,2,3; ассоциативные key=value;key2=value2); ':' внутри rest-части кодируется как %3A
+  * [+] admin.tools/postinst.php --redis:clear и вызов из debian/postinst: полная очистка выбранной Redis DB (FLUSHDB) с проверкой getDbNum; ключи версий инвалидации — invalidation:<tag>
+  * [*] config/config.php: Redis-бэкенд по умолчанию отключён (redis.enabled = false)
+  * [*] Smarty 4.6: Config::Get(...) в шаблонах заменён на {cfg name='...'}, в Viewer добавлен Smarty::registerClass('Config', 'Config') — убрано deprecated-предупреждение
+  * [*] формат ключей кэша несовместим с 2.34.x — при обновлении выполняется очистка Redis DB через postinst (--redis:clear) и cache/filecache
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 16:46:53 +0300
+
 imaginaria (2.34.6) unstable; urgency=medium
 
   * [*] шаблоны sktc и aceadminpanel: Config::Get(...) заменён штатным Smarty-плагином {cfg name='...'} — устранено deprecated-предупреждение Smarty 4.6.1
