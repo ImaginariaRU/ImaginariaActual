@@ -1,3 +1,12 @@
+imaginaria (2.34.4) unstable; urgency=medium
+
+  * [+] admin.tools/postinst.php: CLI-скрипт с ключом --redis:clear — загружает цепочку конфигов и очищает выбранную Redis DB целиком (FLUSHDB, все ключи)
+  * [+] debian/postinst: при наличии config.local.php вызывает admin.tools/postinst.php --redis:clear; ошибка очистки Redis не прерывает установку пакета
+  * [*] postinst.php проверяет фактически выбранный номер Redis DB (getDbNum) перед FLUSHDB — защита от несуществующей БД, когда phpredis::select() молча возвращает false
+  * [*] формат ключей кэша 2.34.1–2.34.3 несовместим — после обновления Redis DB очищается postinst-скриптом --redis:clear (плюс очистка cache/filecache)
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 16:35:34 +0300
+
 imaginaria (2.34.3) unstable; urgency=medium
 
   * [*] Cache::valueKey(): удалена центральная таблица KEY_GROUP_RULES — модули и плагины сами задают группу в ключе; ключ без префикса попадает в Misc: как диагностический fallback

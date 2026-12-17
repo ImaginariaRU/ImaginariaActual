@@ -56,6 +56,14 @@ case "$1" in
             find "${PATH_CACHE}" -mindepth 1 -delete 2>/dev/null || true
             echo "${ANSI_GREEN} Ok. ${ANSI_RESET}"
             echo
+
+            echo "Clearing Redis cache..."
+            if php "${PATH_PROJECT}/admin.tools/postinst.php" --redis:clear; then
+                echo "${ANSI_GREEN} Ok. ${ANSI_RESET}"
+            else
+                echo "${ANSI_YELLOW} Warning: Redis cache was not cleared. ${ANSI_RESET}"
+            fi
+            echo
         else
             echo "${ANSI_RED} config/config.local.php not found. ${ANSI_RESET}"
             echo " The site will use defaults from config/config.php:"
