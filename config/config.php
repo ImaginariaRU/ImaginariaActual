@@ -382,12 +382,12 @@ $config['memcache']['compression'] = true;
 /**
  * Настройка Redis (бэкенд кеша)
  */
-$config['redis']['enabled'] = true;
+$config['redis']['enabled'] = false;
 $config['redis']['host'] = '127.0.0.1';
 $config['redis']['port'] = 6379;
-$config['redis']['database'] = 2;                  // отдельная БД под кэш сайта
-$config['redis']['password'] = null;               // если Redis с requirepass
-$config['redis']['key_prefix'] = '';               // пусто: Redis DB 2 выделена под кэш; можно задать namespace при необходимости
+$config['redis']['database'] = 8;
+$config['redis']['password'] = null;
+$config['redis']['key_prefix'] = '';
 
 /**
  * Настройки роутинга
