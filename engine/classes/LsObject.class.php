@@ -34,15 +34,4 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Viewer');
     }
-
-    /**
-     * Явный аксессор модуля Message.
-     * Замена магическому вызову $this->Message()->Method().
-     *
-     * @return ModuleMessage
-     */
-    protected function Message(): ModuleMessage
-    {
-        return Engine::getInstance()->GetModuleObject('Message');
-    }
 }

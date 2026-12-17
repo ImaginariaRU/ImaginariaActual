@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -117,7 +118,7 @@ class ActionPhotoset extends Action
          */
         $oTopic = $this->Topic_getTopicById(getRequestStr('topic_id'));
         if (!$oTopic || !getRequest('last_id')) {
-            $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+            Message::AddError(Lang::get('system_error'), Lang::get('error'));
             return false;
         }
         /**
@@ -151,7 +152,7 @@ class ActionPhotoset extends Action
          * Проверяем авторизован ли юзер
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message()->AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }
         /**
@@ -175,19 +176,19 @@ class ActionPhotoset extends Action
                         }
                         $oTopic->setPhotosetCount($oTopic->getPhotosetCount() - 1);
                         $this->Topic_UpdateTopic($oTopic);
-                        $this->Message()->AddNotice(Lang::get('topic_photoset_photo_deleted'), Lang::get('attention'));
+                        Message::AddNotice(Lang::get('topic_photoset_photo_deleted'), Lang::get('attention'));
                     } else {
-                        $this->Message()->AddError(Lang::get('topic_photoset_photo_deleted_error_last'), Lang::get('error'));
+                        Message::AddError(Lang::get('topic_photoset_photo_deleted_error_last'), Lang::get('error'));
                     }
                     return;
                 }
             } else {
                 $this->Topic_deleteTopicPhoto($oPhoto);
-                $this->Message()->AddNotice(Lang::get('topic_photoset_photo_deleted'), Lang::get('attention'));
+                Message::AddNotice(Lang::get('topic_photoset_photo_deleted'), Lang::get('attention'));
                 return;
             }
         }
-        $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+        Message::AddError(Lang::get('system_error'), Lang::get('error'));
     }
 
     /**
@@ -204,7 +205,7 @@ class ActionPhotoset extends Action
          * Проверяем авторизован ли юзер
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message()->AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }
         /**
@@ -245,14 +246,14 @@ class ActionPhotoset extends Action
          * Проверяем авторизован ли юзер
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message()->AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }
         /**
          * Файл был загружен?
          */
         if (!isset($_FILES['Filedata']['tmp_name'])) {
-            $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+            Message::AddError(Lang::get('system_error'), Lang::get('error'));
             return false;
         }
 
@@ -263,7 +264,7 @@ class ActionPhotoset extends Action
         if (!$iTopicId) {
             $sTargetId = empty($_COOKIE['ls_photoset_target_tmp']) ? getRequestStr('ls_photoset_target_tmp') : $_COOKIE['ls_photoset_target_tmp'];
             if (!$sTargetId) {
-                $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+                Message::AddError(Lang::get('system_error'), Lang::get('error'));
                 return false;
             }
             $iCountPhotos = $this->Topic_getCountPhotosByTargetTmp($sTargetId);
@@ -273,7 +274,7 @@ class ActionPhotoset extends Action
              */
             $oTopic = $this->Topic_getTopicById($iTopicId);
             if (!$oTopic or !$this->ACL_IsAllowEditTopic($oTopic, $this->oUserCurrent)) {
-                $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+                Message::AddError(Lang::get('system_error'), Lang::get('error'));
                 return false;
             }
             $iCountPhotos = $this->Topic_getCountPhotosByTopicId($iTopicId);
@@ -282,14 +283,14 @@ class ActionPhotoset extends Action
          * Максимальное количество фото в топике
          */
         if ($iCountPhotos >= Config::Get('module.topic.photoset.count_photos_max')) {
-            $this->Message()->AddError(Lang::get('topic_photoset_error_too_much_photos', array('MAX' => Config::Get('module.topic.photoset.count_photos_max'))), Lang::get('error'));
+            Message::AddError(Lang::get('topic_photoset_error_too_much_photos', array('MAX' => Config::Get('module.topic.photoset.count_photos_max'))), Lang::get('error'));
             return false;
         }
         /**
          * Максимальный размер фото
          */
         if (filesize($_FILES['Filedata']['tmp_name']) > Config::Get('module.topic.photoset.photo_max_size') * 1024) {
-            $this->Message()->AddError(Lang::get('topic_photoset_error_bad_filesize', array('MAX' => Config::Get('module.topic.photoset.photo_max_size'))), Lang::get('error'));
+            Message::AddError(Lang::get('topic_photoset_error_bad_filesize', array('MAX' => Config::Get('module.topic.photoset.photo_max_size'))), Lang::get('error'));
             return false;
         }
         /**
@@ -318,12 +319,12 @@ class ActionPhotoset extends Action
 
                 $this->Viewer()->AssignAjax('file', $oPhoto->getWebPath('100crop'));
                 $this->Viewer()->AssignAjax('id', $oPhoto->getId());
-                $this->Message()->AddNotice(Lang::get('topic_photoset_photo_added'), Lang::get('attention'));
+                Message::AddNotice(Lang::get('topic_photoset_photo_added'), Lang::get('attention'));
             } else {
-                $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+                Message::AddError(Lang::get('system_error'), Lang::get('error'));
             }
         } else {
-            $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+            Message::AddError(Lang::get('system_error'), Lang::get('error'));
         }
     }
 
@@ -337,7 +338,7 @@ class ActionPhotoset extends Action
          * Проверяем авторизован ли юзер
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message()->AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }
         /**
@@ -441,21 +442,21 @@ class ActionPhotoset extends Action
          * Если блог не определен выдаем предупреждение
          */
         if (!$oBlog) {
-            $this->Message()->AddErrorSingle(Lang::get('topic_create_blog_error_unknown'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('topic_create_blog_error_unknown'), Lang::get('error'));
             return false;
         }
         /**
          * Проверяем права на постинг в блог
          */
         if (!$this->ACL_IsAllowBlog($oBlog, $this->oUserCurrent)) {
-            $this->Message()->AddErrorSingle(Lang::get('topic_create_blog_error_noallow'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('topic_create_blog_error_noallow'), Lang::get('error'));
             return false;
         }
         /**
          * Проверяем разрешено ли постить топик по времени
          */
         if (isPost('submit_topic_publish') and !$oTopic->getPublishDraft() and !$this->ACL_CanPostTopicTime($this->oUserCurrent)) {
-            $this->Message()->AddErrorSingle(Lang::get('topic_time_limit'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('topic_time_limit'), Lang::get('error'));
             return;
         }
         /**
@@ -542,7 +543,7 @@ class ActionPhotoset extends Action
             }
             Router::Location($oTopic->getUrl());
         } else {
-            $this->Message()->AddErrorSingle(Lang::get('system_error'));
+            Message::AddErrorSingle(Lang::get('system_error'));
             return Router::Action('error');
         }
     }
@@ -558,7 +559,7 @@ class ActionPhotoset extends Action
 
         $bOk = true;
         if (!$oTopic->_Validate()) {
-            $this->Message()->AddError($oTopic->_getValidateError(), Lang::get('error'));
+            Message::AddError($oTopic->_getValidateError(), Lang::get('error'));
             $bOk = false;
         }
 
@@ -568,14 +569,14 @@ class ActionPhotoset extends Action
             if (isset($_COOKIE['ls_photoset_target_tmp'])) {
                 $iCountPhotos = $this->Topic_getCountPhotosByTargetTmp($_COOKIE['ls_photoset_target_tmp']);
             } else {
-                $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+                Message::AddError(Lang::get('system_error'), Lang::get('error'));
                 return false;
             }
         } else {
             $iCountPhotos = $this->Topic_getCountPhotosByTopicId($oTopic->getId());
         }
         if ($iCountPhotos < Config::Get('module.topic.photoset.count_photos_min') || $iCountPhotos > Config::Get('module.topic.photoset.count_photos_max')) {
-            $this->Message()->AddError(Lang::get('topic_photoset_error_count_photos', array('MIN' => Config::Get('module.topic.photoset.count_photos_min'), 'MAX' => Config::Get('module.topic.photoset.count_photos_max'))), Lang::get('error'));
+            Message::AddError(Lang::get('topic_photoset_error_count_photos', array('MIN' => Config::Get('module.topic.photoset.count_photos_min'), 'MAX' => Config::Get('module.topic.photoset.count_photos_max'))), Lang::get('error'));
             return false;
         }
         /**
@@ -596,7 +597,7 @@ class ActionPhotoset extends Action
          * Проверяем авторизован ли юзер
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message()->AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }
         /**
@@ -686,21 +687,21 @@ class ActionPhotoset extends Action
          * Если блог не определен выдаем предупреждение
          */
         if (!$oBlog) {
-            $this->Message()->AddErrorSingle(Lang::get('topic_create_blog_error_unknown'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('topic_create_blog_error_unknown'), Lang::get('error'));
             return false;
         }
         /**
          * Проверяем права на постинг в блог
          */
         if (!$this->ACL_IsAllowBlog($oBlog, $this->oUserCurrent)) {
-            $this->Message()->AddErrorSingle(Lang::get('topic_create_blog_error_noallow'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('topic_create_blog_error_noallow'), Lang::get('error'));
             return false;
         }
         /**
          * Проверяем разрешено ли постить топик по времени
          */
         if (isPost('submit_topic_publish') and !$this->ACL_CanPostTopicTime($this->oUserCurrent)) {
-            $this->Message()->AddErrorSingle(Lang::get('topic_time_limit'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('topic_time_limit'), Lang::get('error'));
             return;
         }
         /**
@@ -799,7 +800,7 @@ class ActionPhotoset extends Action
             $this->Stream_write($oTopic->getUserId(), 'add_topic', $oTopic->getId(), $oTopic->getPublish() && $oBlog->getType() != 'close');
             Router::Location($oTopic->getUrl());
         } else {
-            $this->Message()->AddErrorSingle(Lang::get('system_error'));
+            Message::AddErrorSingle(Lang::get('system_error'));
             return Router::Action('error');
         }
     }

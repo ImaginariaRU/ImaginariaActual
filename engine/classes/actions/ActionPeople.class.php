@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -100,7 +101,7 @@ class ActionPeople extends Action
         if (is_string($sTitle) and mb_strlen($sTitle, 'utf-8')) {
             $sTitle = str_replace(array('_', '%'), array('\_', '\%'), $sTitle);
         } else {
-            $this->Message()->AddErrorSingle(Lang::get('system_error'));
+            Message::AddErrorSingle(Lang::get('system_error'));
             return;
         }
         /**

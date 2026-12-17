@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 use Imaginaria\Cache\Cache;
 /*-------------------------------------------------------
 *
@@ -895,7 +896,7 @@ class ModuleBlog extends Module
          */
         if ($sError = $oImage->get_last_error()) {
             // Вывод сообщения об ошибки, произошедшей при создании объекта изображения
-            // $this->Message()->AddError($sError,Lang::get('error'));
+            // Message::AddError($sError,Lang::get('error'));
             @unlink($sFileTmp);
             return false;
         }

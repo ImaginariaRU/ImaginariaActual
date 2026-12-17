@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Message;
 /*
   Delayed post plugin
   (P) Rafrica.net Studio, 2010 - 2012
@@ -73,7 +75,7 @@ class PluginDelayedpost_HookDelayedpost extends Hook
      */
     protected function Error($sMessage = null)
     {
-        if ($sMessage) $this->Message()->AddErrorSingle($sMessage, '', true);
+        if ($sMessage) Message::AddErrorSingle($sMessage, '', true);
         return Router::Location(Router::GetPath('error'));
     }
 

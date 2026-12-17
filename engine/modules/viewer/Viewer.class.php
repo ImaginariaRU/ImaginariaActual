@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -345,8 +346,8 @@ class ModuleViewer extends Module
         $bStateError = false;
         $sMsgTitle = '';
         $sMsg = '';
-        $aMsgError = $this->Message()->GetError();
-        $aMsgNotice = $this->Message()->GetNotice();
+        $aMsgError = Message::GetError();
+        $aMsgNotice = Message::GetNotice();
         if (count($aMsgError) > 0) {
             $bStateError = true;
             $sMsgTitle = $aMsgError[0]['title'];

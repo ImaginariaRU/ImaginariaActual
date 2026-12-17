@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -35,7 +36,7 @@ class ActionRegistration extends Action
          * Проверяем авторизован ли юзер
          */
         if ($this->User_IsAuthorization()) {
-            $this->Message()->AddErrorSingle(Lang::get('registration_is_authorization'), Lang::get('attention'));
+            Message::AddErrorSingle(Lang::get('registration_is_authorization'), Lang::get('attention'));
             return Router::Action('error');
         }
 
@@ -249,10 +250,10 @@ class ActionRegistration extends Action
                         $sUrl = getRequestStr('return-path');
                     }
                     $this->Viewer()->AssignAjax('sUrlRedirect', $sUrl ? $sUrl : Config::Get('path.root.web'));
-                    $this->Message()->AddNoticeSingle(Lang::get('registration_ok'));
+                    Message::AddNoticeSingle(Lang::get('registration_ok'));
                 }
             } else {
-                $this->Message()->AddErrorSingle(Lang::get('system_error'));
+                Message::AddErrorSingle(Lang::get('system_error'));
                 return;
             }
         } else {
@@ -315,14 +316,14 @@ class ActionRegistration extends Action
          *
          */
         if ($oUser and $oUser->getActivate()) {
-            $this->Message()->AddErrorSingle(Lang::get('registration_activate_error_reactivate'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('registration_activate_error_reactivate'), Lang::get('error'));
             return Router::Action('error');
         }
         /**
          * Если что то не то
          */
         if ($bError) {
-            $this->Message()->AddErrorSingle(Lang::get('registration_activate_error_code'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('registration_activate_error_code'), Lang::get('error'));
             return Router::Action('error');
         }
         /**
@@ -339,7 +340,7 @@ class ActionRegistration extends Action
             $this->User_Authorization($oUser, false);
             return;
         } else {
-            $this->Message()->AddErrorSingle(Lang::get('system_error'));
+            Message::AddErrorSingle(Lang::get('system_error'));
             return Router::Action('error');
         }
     }
@@ -372,7 +373,7 @@ class ActionRegistration extends Action
                 }
                 return Router::Action('registration');
             } else {
-                $this->Message()->AddError(Lang::get('registration_invite_code_error'), Lang::get('error'));
+                Message::AddError(Lang::get('registration_invite_code_error'), Lang::get('error'));
             }
         }
     }

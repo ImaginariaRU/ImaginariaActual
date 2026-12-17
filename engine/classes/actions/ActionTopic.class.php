@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -204,21 +205,21 @@ class ActionTopic extends Action
          * Если блог не определен выдаем предупреждение
          */
         if (!$oBlog) {
-            $this->Message()->AddErrorSingle(Lang::get('topic_create_blog_error_unknown'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('topic_create_blog_error_unknown'), Lang::get('error'));
             return false;
         }
         /**
          * Проверяем права на постинг в блог
          */
         if (!$this->ACL_IsAllowBlog($oBlog, $this->oUserCurrent)) {
-            $this->Message()->AddErrorSingle(Lang::get('topic_create_blog_error_noallow'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('topic_create_blog_error_noallow'), Lang::get('error'));
             return false;
         }
         /**
          * Проверяем разрешено ли постить топик по времени
          */
         if (isPost('submit_topic_publish') and !$oTopic->getPublishDraft() and !$this->ACL_CanPostTopicTime($this->oUserCurrent)) {
-            $this->Message()->AddErrorSingle(Lang::get('topic_time_limit'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('topic_time_limit'), Lang::get('error'));
             return;
         }
         $oTopic->setBlogId($oBlog->getId());
@@ -296,7 +297,7 @@ class ActionTopic extends Action
             }
             Router::Location($oTopic->getUrl());
         } else {
-            $this->Message()->AddErrorSingle(Lang::get('system_error'));
+            Message::AddErrorSingle(Lang::get('system_error'));
             return Router::Action('error');
         }
     }
@@ -315,7 +316,7 @@ class ActionTopic extends Action
          * Валидируем топик
          */
         if (!$oTopic->_Validate()) {
-            $this->Message()->AddError($oTopic->_getValidateError(), Lang::get('error'));
+            Message::AddError($oTopic->_getValidateError(), Lang::get('error'));
             $bOk = false;
         }
         /**
@@ -423,21 +424,21 @@ class ActionTopic extends Action
          * Если блог не определен выдаем предупреждение
          */
         if (!$oBlog) {
-            $this->Message()->AddErrorSingle(Lang::get('topic_create_blog_error_unknown'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('topic_create_blog_error_unknown'), Lang::get('error'));
             return false;
         }
         /**
          * Проверяем права на постинг в блог
          */
         if (!$this->ACL_IsAllowBlog($oBlog, $this->oUserCurrent)) {
-            $this->Message()->AddErrorSingle(Lang::get('topic_create_blog_error_noallow'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('topic_create_blog_error_noallow'), Lang::get('error'));
             return false;
         }
         /**
          * Проверяем разрешено ли постить топик по времени
          */
         if (isPost('submit_topic_publish') and !$this->ACL_CanPostTopicTime($this->oUserCurrent)) {
-            $this->Message()->AddErrorSingle(Lang::get('topic_time_limit'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('topic_time_limit'), Lang::get('error'));
             return;
         }
         /**
@@ -514,7 +515,7 @@ class ActionTopic extends Action
             $this->Stream_write($oTopic->getUserId(), 'add_topic', $oTopic->getId(), $oTopic->getPublish() && $oBlog->getType() != 'close');
             Router::Location($oTopic->getUrl());
         } else {
-            $this->Message()->AddErrorSingle(Lang::get('system_error'));
+            Message::AddErrorSingle(Lang::get('system_error'));
             return Router::Action('error');
         }
     }

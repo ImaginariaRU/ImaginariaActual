@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -70,7 +71,7 @@ class ActionLogin extends Action
          * Логин и пароль являются строками?
          */
         if (!is_string(getRequest('login')) or !is_string(getRequest('password'))) {
-            $this->Message()->AddErrorSingle(Lang::get('system_error'));
+            Message::AddErrorSingle(Lang::get('system_error'));
             return;
         }
         /**
@@ -83,7 +84,7 @@ class ActionLogin extends Action
 
             if ($oUser->getPassword() == func_encrypt(getRequest('password'))) {
                 if (!$oUser->getActivate()) {
-                    $this->Message()->AddErrorSingle(Lang::get('user_not_activated', array('reactivation_path' => Router::GetPath('login') . 'reactivation')));
+                    Message::AddErrorSingle(Lang::get('user_not_activated', array('reactivation_path' => Router::GetPath('login') . 'reactivation')));
                     return;
                 }
                 $bRemember = getRequest('remember', false) ? true : false;
@@ -102,7 +103,7 @@ class ActionLogin extends Action
                 return;
             }
         }
-        $this->Message()->AddErrorSingle(Lang::get('user_login_bad'));
+        Message::AddErrorSingle(Lang::get('user_login_bad'));
     }
 
     /**
@@ -126,19 +127,19 @@ class ActionLogin extends Action
 
         if ((func_check(getRequestStr('mail'), 'mail') and $oUser = $this->User_GetUserByMail(getRequestStr('mail')))) {
             if ($oUser->getActivate()) {
-                $this->Message()->AddErrorSingle(Lang::get('registration_activate_error_reactivate'));
+                Message::AddErrorSingle(Lang::get('registration_activate_error_reactivate'));
                 return;
             } else {
                 $oUser->setActivateKey(md5(generateRandomString() . time()));
                 if ($this->User_Update($oUser)) {
-                    $this->Message()->AddNotice(Lang::get('reactivation_send_link'));
+                    Message::AddNotice(Lang::get('reactivation_send_link'));
                     $this->Notify_SendReactivationCode($oUser);
                     return;
                 }
             }
         }
 
-        $this->Message()->AddErrorSingle(Lang::get('password_reminder_bad_email'));
+        Message::AddErrorSingle(Lang::get('password_reminder_bad_email'));
     }
 
     /**
@@ -192,12 +193,12 @@ class ActionLogin extends Action
             $oReminder->setIsUsed(0);
             $oReminder->setUserId($oUser->getId());
             if ($this->User_AddReminder($oReminder)) {
-                $this->Message()->AddNotice(Lang::get('password_reminder_send_link'));
+                Message::AddNotice(Lang::get('password_reminder_send_link'));
                 $this->Notify_SendReminderCode($oUser, $oReminder);
                 return;
             }
         }
-        $this->Message()->AddError(Lang::get('password_reminder_bad_email'), Lang::get('error'));
+        Message::AddError(Lang::get('password_reminder_bad_email'), Lang::get('error'));
     }
 
     /**
@@ -231,7 +232,7 @@ class ActionLogin extends Action
                     }
                 }
             }
-            $this->Message()->AddErrorSingle(Lang::get('password_reminder_bad_code'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('password_reminder_bad_code'), Lang::get('error'));
             return Router::Action('error');
         }
     }

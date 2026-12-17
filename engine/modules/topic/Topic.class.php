@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 use Imaginaria\Cache\Cache;
 /*-------------------------------------------------------
 *
@@ -1975,7 +1976,7 @@ class ModuleTopic extends Module
          */
         if ($sError = $oImage->get_last_error()) {
             // Вывод сообщения об ошибки, произошедшей при создании объекта изображения
-            $this->Message()->AddError($sError, Lang::get('error'));
+            Message::AddError($sError, Lang::get('error'));
             @unlink($sFileTmp);
             return false;
         }
@@ -1983,7 +1984,7 @@ class ModuleTopic extends Module
          * Превышает максимальные размеры из конфига
          */
         if (($oImage->get_image_params('width') > Config::Get('view.img_max_width')) or ($oImage->get_image_params('height') > Config::Get('view.img_max_height'))) {
-            $this->Message()->AddError(Lang::get('topic_photoset_error_size'), Lang::get('error'));
+            Message::AddError(Lang::get('topic_photoset_error_size'), Lang::get('error'));
             @unlink($sFileTmp);
             return false;
         }

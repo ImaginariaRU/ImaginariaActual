@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -54,7 +55,7 @@ class ActionTalk extends Action
          * Проверяем авторизован ли юзер
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message()->AddErrorSingle(Lang::get('not_access'));
+            Message::AddErrorSingle(Lang::get('not_access'));
             return Router::Action('error');
         }
         /**
@@ -87,7 +88,7 @@ class ActionTalk extends Action
          * Если пользователь не авторизирован, возвращаем ошибку
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message()->AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         $aUsers = explode(',', $sUsers);
@@ -188,7 +189,7 @@ class ActionTalk extends Action
          * Если пользователь не авторизирован, возвращаем ошибку
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message()->AddErrorSingle(
+            Message::AddErrorSingle(
                 Lang::get('need_authorization'),
                 Lang::get('error')
             );
@@ -198,7 +199,7 @@ class ActionTalk extends Action
          * Если пользователь не существуем, возращаем ошибку
          */
         if (!$oUserTarget = $this->User_GetUserById($idTarget)) {
-            $this->Message()->AddErrorSingle(
+            Message::AddErrorSingle(
                 Lang::get('user_not_found_by_id', array('id' => htmlspecialchars($idTarget))),
                 Lang::get('error')
             );
@@ -212,7 +213,7 @@ class ActionTalk extends Action
          * Если указанный пользователь не найден в блекслисте, возвращаем ошибку
          */
         if (!isset($aBlacklist[$oUserTarget->getId()])) {
-            $this->Message()->AddErrorSingle(
+            Message::AddErrorSingle(
                 Lang::get(
                     'talk_blacklist_user_not_found',
                     array('login' => $oUserTarget->getLogin())
@@ -225,13 +226,13 @@ class ActionTalk extends Action
          * Производим удаление пользователя из блекслиста
          */
         if (!$this->Talk_DeleteUserFromBlacklist($idTarget, $this->oUserCurrent->getId())) {
-            $this->Message()->AddErrorSingle(
+            Message::AddErrorSingle(
                 Lang::get('system_error'),
                 Lang::get('error')
             );
             return;
         }
-        $this->Message()->AddNoticeSingle(
+        Message::AddNoticeSingle(
             Lang::get(
                 'talk_blacklist_delete_ok',
                 array('login' => $oUserTarget->getLogin())
@@ -256,7 +257,7 @@ class ActionTalk extends Action
          * Если пользователь не авторизирован, возвращаем ошибку
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message()->AddErrorSingle(
+            Message::AddErrorSingle(
                 Lang::get('need_authorization'),
                 Lang::get('error')
             );
@@ -266,7 +267,7 @@ class ActionTalk extends Action
          * Если удаляемый участник не существует в базе данных, возвращаем ошибку
          */
         if (!$oUserTarget = $this->User_GetUserById($idTarget)) {
-            $this->Message()->AddErrorSingle(
+            Message::AddErrorSingle(
                 Lang::get('user_not_found_by_id', array('id' => htmlspecialchars($idTarget))),
                 Lang::get('error')
             );
@@ -277,7 +278,7 @@ class ActionTalk extends Action
          */
         if ((!$oTalk = $this->Talk_GetTalkById($idTalk))
             || (($oTalk->getUserId() != $this->oUserCurrent->getId()) && !$this->oUserCurrent->isAdministrator())) {
-            $this->Message()->AddErrorSingle(
+            Message::AddErrorSingle(
                 Lang::get('talk_not_found'),
                 Lang::get('error')
             );
@@ -292,7 +293,7 @@ class ActionTalk extends Action
          */
         if (!isset($aTalkUsers[$idTarget])
             || $aTalkUsers[$idTarget]->getUserActive() == ModuleTalk::TALK_USER_DELETE_BY_SELF) {
-            $this->Message()->AddErrorSingle(
+            Message::AddErrorSingle(
                 Lang::get(
                     'talk_speaker_user_not_found',
                     array('login' => $oUserTarget->getLogin())
@@ -305,13 +306,13 @@ class ActionTalk extends Action
          * Удаляем пользователя из разговора,  если удаление прошло неудачно - возвращаем системную ошибку
          */
         if (!$this->Talk_DeleteTalkUserByArray($idTalk, $idTarget, ModuleTalk::TALK_USER_DELETE_BY_AUTHOR)) {
-            $this->Message()->AddErrorSingle(
+            Message::AddErrorSingle(
                 Lang::get('system_error'),
                 Lang::get('error')
             );
             return;
         }
-        $this->Message()->AddNoticeSingle(
+        Message::AddNoticeSingle(
             Lang::get(
                 'talk_speaker_delete_ok',
                 array('login' => $oUserTarget->getLogin())
@@ -336,7 +337,7 @@ class ActionTalk extends Action
          * Если пользователь не авторизирован, возвращаем ошибку
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message()->AddErrorSingle(
+            Message::AddErrorSingle(
                 Lang::get('need_authorization'),
                 Lang::get('error')
             );
@@ -347,7 +348,7 @@ class ActionTalk extends Action
          */
         if ((!$oTalk = $this->Talk_GetTalkById($idTalk))
             || (($oTalk->getUserId() != $this->oUserCurrent->getId()) && !$this->oUserCurrent->isAdministrator())) {
-            $this->Message()->AddErrorSingle(
+            Message::AddErrorSingle(
                 Lang::get('talk_not_found'),
                 Lang::get('error')
             );
@@ -366,7 +367,7 @@ class ActionTalk extends Action
          * Ограничения на максимальное число участников разговора
          */
         if (count($aTalkUsers) >= Config::Get('module.talk.max_users') and !$this->oUserCurrent->isAdministrator()) {
-            $this->Message()->AddError(Lang::get('talk_create_users_error_many'), Lang::get('error'));
+            Message::AddError(Lang::get('talk_create_users_error_many'), Lang::get('error'));
             return;
         }
         /**
@@ -526,7 +527,7 @@ class ActionTalk extends Action
         $this->Viewer()->SetResponseAjax('json');
 
         if (!$this->oUserCurrent) {
-            $this->Message()->AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         $iCountTalkNew = $this->Talk_GetCountTalkNew($this->oUserCurrent->getId());
@@ -688,7 +689,7 @@ class ActionTalk extends Action
          * Показываем сообщение, если происходит поиск по фильтру
          */
         if (getRequest('submit_talk_filter')) {
-            $this->Message()->AddNotice(
+            Message::AddNotice(
                 ($aResult['count'])
                     ? Lang::get('talk_filter_result_count', array('count' => $aResult['count']))
                     : Lang::get('talk_filter_result_empty')
@@ -723,14 +724,14 @@ class ActionTalk extends Action
                 if (@checkdate($m, $d, $y)) {
                     $aFilter['date_min'] = "{$y}-{$m}-{$d}";
                 } else {
-                    $this->Message()->AddError(
+                    Message::AddError(
                         Lang::get('talk_filter_error_date_format'),
                         Lang::get('talk_filter_error')
                     );
                     unset($_REQUEST['start']);
                 }
             } else {
-                $this->Message()->AddError(
+                Message::AddError(
                     Lang::get('talk_filter_error_date_format'),
                     Lang::get('talk_filter_error')
                 );
@@ -746,14 +747,14 @@ class ActionTalk extends Action
                 if (@checkdate($m, $d, $y)) {
                     $aFilter['date_max'] = "{$y}-{$m}-{$d} 23:59:59";
                 } else {
-                    $this->Message()->AddError(
+                    Message::AddError(
                         Lang::get('talk_filter_error_date_format'),
                         Lang::get('talk_filter_error')
                     );
                     unset($_REQUEST['end']);
                 }
             } else {
-                $this->Message()->AddError(
+                Message::AddError(
                     Lang::get('talk_filter_error_date_format'),
                     Lang::get('talk_filter_error')
                 );
@@ -878,7 +879,7 @@ class ActionTalk extends Action
          * Проверяем разрешено ли отправлять инбокс по времени
          */
         if (!$this->ACL_CanSendTalkTime($this->oUserCurrent)) {
-            $this->Message()->AddErrorSingle(Lang::get('talk_time_limit'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('talk_time_limit'), Lang::get('error'));
             return false;
         }
         /**
@@ -887,7 +888,7 @@ class ActionTalk extends Action
         if ($oTalk = $this->Talk_SendTalk($this->Text_Parser(strip_tags(getRequestStr('talk_title'))), $this->Text_Parser(getRequestStr('talk_text')), $this->oUserCurrent, $this->aUsersId)) {
             Router::Location(Router::GetPath('talk') . 'read/' . $oTalk->getId() . '/');
         } else {
-            $this->Message()->AddErrorSingle(Lang::get('system_error'));
+            Message::AddErrorSingle(Lang::get('system_error'));
             return Router::Action('error');
         }
     }
@@ -906,14 +907,14 @@ class ActionTalk extends Action
          * Проверяем есть ли заголовок
          */
         if (!func_check(getRequestStr('talk_title'), 'text', 2, 200)) {
-            $this->Message()->AddError(Lang::get('talk_create_title_error'), Lang::get('error'));
+            Message::AddError(Lang::get('talk_create_title_error'), Lang::get('error'));
             $bOk = false;
         }
         /**
          * Проверяем есть ли содержание топика
          */
         if (!func_check(getRequestStr('talk_text'), 'text', 2, 3000)) {
-            $this->Message()->AddError(Lang::get('talk_create_text_error'), Lang::get('error'));
+            Message::AddError(Lang::get('talk_create_text_error'), Lang::get('error'));
             $bOk = false;
         }
         /**
@@ -935,7 +936,7 @@ class ActionTalk extends Action
                 if (!in_array($oUser->getId(), $aUserInBlacklist)) {
                     $this->aUsersId[] = $oUser->getId();
                 } else {
-                    $this->Message()->AddError(
+                    Message::AddError(
                         str_replace(
                             'login',
                             $oUser->getLogin(),
@@ -947,18 +948,18 @@ class ActionTalk extends Action
                     continue;
                 }
             } else {
-                $this->Message()->AddError(Lang::get('talk_create_users_error_not_found') . ' «' . htmlspecialchars($sUser) . '»', Lang::get('error'));
+                Message::AddError(Lang::get('talk_create_users_error_not_found') . ' «' . htmlspecialchars($sUser) . '»', Lang::get('error'));
                 $bOk = false;
             }
             $aUsersNew[] = $sUser;
         }
         if (!count($aUsersNew)) {
-            $this->Message()->AddError(Lang::get('talk_create_users_error'), Lang::get('error'));
+            Message::AddError(Lang::get('talk_create_users_error'), Lang::get('error'));
             $_REQUEST['talk_users'] = '';
             $bOk = false;
         } else {
             if (count($aUsersNew) > Config::Get('module.talk.max_users') and !$this->oUserCurrent->isAdministrator()) {
-                $this->Message()->AddError(Lang::get('talk_create_users_error_many'), Lang::get('error'));
+                Message::AddError(Lang::get('talk_create_users_error_many'), Lang::get('error'));
                 $bOk = false;
             }
             $_REQUEST['talk_users'] = join(',', $aUsersNew);
@@ -1050,25 +1051,25 @@ class ActionTalk extends Action
          * Проверям авторизован ли пользователь
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message()->AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
          * Проверяем разговор
          */
         if (!($oTalk = $this->Talk_GetTalkById(getRequestStr('cmt_target_id')))) {
-            $this->Message()->AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         if (!($oTalkUser = $this->Talk_GetTalkUser($oTalk->getId(), $this->oUserCurrent->getId()))) {
-            $this->Message()->AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
          * Проверяем разрешено ли отправлять инбокс по времени
          */
         if (!$this->ACL_CanPostTalkCommentTime($this->oUserCurrent)) {
-            $this->Message()->AddErrorSingle(Lang::get('talk_time_limit'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('talk_time_limit'), Lang::get('error'));
             return false;
         }
         /**
@@ -1076,7 +1077,7 @@ class ActionTalk extends Action
          */
         $sText = $this->Text_Parser(getRequestStr('comment_text'));
         if (!func_check($sText, 'text', 2, 3000)) {
-            $this->Message()->AddErrorSingle(Lang::get('talk_comment_add_text_error'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('talk_comment_add_text_error'), Lang::get('error'));
             return;
         }
         /**
@@ -1084,7 +1085,7 @@ class ActionTalk extends Action
          */
         $sParentId = (int)getRequest('reply');
         if (!func_check($sParentId, 'id')) {
-            $this->Message()->AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         $oCommentParent = null;
@@ -1093,14 +1094,14 @@ class ActionTalk extends Action
              * Проверяем существует ли комментарий на который отвечаем
              */
             if (!($oCommentParent = $this->Comment_GetCommentById($sParentId))) {
-                $this->Message()->AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
+                Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
             }
             /**
              * Проверяем из одного топика ли новый коммент и тот на который отвечаем
              */
             if ($oCommentParent->getTargetId() != $oTalk->getId()) {
-                $this->Message()->AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
+                Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
             }
         } else {
@@ -1113,7 +1114,7 @@ class ActionTalk extends Action
          * Проверка на дублирующий коммент
          */
         if ($this->Comment_GetCommentUnique($oTalk->getId(), 'talk', $this->oUserCurrent->getId(), $sParentId, md5($sText))) {
-            $this->Message()->AddErrorSingle(Lang::get('topic_comment_spam'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('topic_comment_spam'), Lang::get('error'));
             return;
         }
         /**
@@ -1157,7 +1158,7 @@ class ActionTalk extends Action
              */
             $this->Talk_increaseCountCommentNew($oTalk->getId(), $oCommentNew->getUserId());
         } else {
-            $this->Message()->AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
         }
     }
 
@@ -1176,18 +1177,18 @@ class ActionTalk extends Action
          * Проверям авторизован ли пользователь
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message()->AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
          * Проверяем разговор
          */
         if (!($oTalk = $this->Talk_GetTalkById(getRequestStr('idTarget')))) {
-            $this->Message()->AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         if (!($oTalkUser = $this->Talk_GetTalkUser($oTalk->getId(), $this->oUserCurrent->getId()))) {
-            $this->Message()->AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**

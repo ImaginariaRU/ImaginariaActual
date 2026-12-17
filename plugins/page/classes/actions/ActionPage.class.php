@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -136,7 +137,7 @@ class PluginPage_ActionPage extends ActionPlugin
                 }
                 $this->Viewer()->Assign('oPageEdit', $oPageEdit);
             } else {
-                $this->Message()->AddError(Lang::get('plugin.page.edit_notfound'), Lang::get('error'));
+                Message::AddError(Lang::get('plugin.page.edit_notfound'), Lang::get('error'));
                 $this->SetParam(0, null);
             }
         }
@@ -147,9 +148,9 @@ class PluginPage_ActionPage extends ActionPlugin
         if ($this->GetParam(0) == 'delete') {
             $this->Security_ValidateSendForm();
             if ($this->PluginPage_Page_deletePageById($this->GetParam(1))) {
-                $this->Message()->AddNotice(Lang::get('plugin.page.admin_action_delete_ok'));
+                Message::AddNotice(Lang::get('plugin.page.admin_action_delete_ok'));
             } else {
-                $this->Message()->AddError(Lang::get('plugin.page.admin_action_delete_error'), Lang::get('error'));
+                Message::AddError(Lang::get('plugin.page.admin_action_delete_error'), Lang::get('error'));
             }
         }
         /**
@@ -229,10 +230,10 @@ class PluginPage_ActionPage extends ActionPlugin
          * Добавляем страницу
          */
         if ($this->PluginPage_Page_AddPage($oPage)) {
-            $this->Message()->AddNotice(Lang::get('plugin.page.create_submit_save_ok'));
+            Message::AddNotice(Lang::get('plugin.page.create_submit_save_ok'));
             $this->SetParam(0, null);
         } else {
-            $this->Message()->AddError(Lang::get('system_error'));
+            Message::AddError(Lang::get('system_error'));
         }
     }
 
@@ -250,7 +251,7 @@ class PluginPage_ActionPage extends ActionPlugin
          * Проверяем есть ли заголовок топика
          */
         if (!func_check(getRequest('page_title', null, 'post'), 'text', 2, 200)) {
-            $this->Message()->AddError(Lang::get('plugin.page.create_title_error'), Lang::get('error'));
+            Message::AddError(Lang::get('plugin.page.create_title_error'), Lang::get('error'));
             $bOk = false;
         }
         /**
@@ -259,35 +260,35 @@ class PluginPage_ActionPage extends ActionPlugin
         $pageUrl = preg_replace("/\s+/", '_', (string)getRequest('page_url', null, 'post'));
         $_REQUEST['page_url'] = $pageUrl;
         if (!func_check(getRequest('page_url', null, 'post'), 'login', 1, 50)) {
-            $this->Message()->AddError(Lang::get('plugin.page.create_url_error'), Lang::get('error'));
+            Message::AddError(Lang::get('plugin.page.create_url_error'), Lang::get('error'));
             $bOk = false;
         }
         /**
          * Проверяем на счет плохих УРЛов
          */
         if (in_array(getRequest('page_url', null, 'post'), $this->aBadPageUrl)) {
-            $this->Message()->AddError(Lang::get('plugin.page.create_url_error_bad') . ' ' . join(',', $this->aBadPageUrl), Lang::get('error'));
+            Message::AddError(Lang::get('plugin.page.create_url_error_bad') . ' ' . join(',', $this->aBadPageUrl), Lang::get('error'));
             $bOk = false;
         }
         /**
          * Проверяем есть ли содержание страницы
          */
         if (!func_check(getRequest('page_text', null, 'post'), 'text', 1, 50000)) {
-            $this->Message()->AddError(Lang::get('plugin.page.create_text_error'), Lang::get('error'));
+            Message::AddError(Lang::get('plugin.page.create_text_error'), Lang::get('error'));
             $bOk = false;
         }
         /**
          * Проверяем страницу в которую хотим вложить
          */
         if (getRequest('page_pid') != 0 and !($oPageParent = $this->PluginPage_Page_GetPageById(getRequest('page_pid')))) {
-            $this->Message()->AddError(Lang::get('plugin.page.create_parent_page_error'), Lang::get('error'));
+            Message::AddError(Lang::get('plugin.page.create_parent_page_error'), Lang::get('error'));
             $bOk = false;
         }
         /**
          * Проверяем сортировку
          */
         if (getRequest('page_sort') and !is_numeric(getRequest('page_sort'))) {
-            $this->Message()->AddError(Lang::get('plugin.page.create_sort_error'), Lang::get('error'));
+            Message::AddError(Lang::get('plugin.page.create_sort_error'), Lang::get('error'));
             $bOk = false;
         }
         /**
@@ -312,7 +313,7 @@ class PluginPage_ActionPage extends ActionPlugin
             return;
         }
         if ($oPageEdit->getId() == getRequest('page_pid')) {
-            $this->Message()->AddError(Lang::get('system_error'));
+            Message::AddError(Lang::get('system_error'));
             return;
         }
 
@@ -342,11 +343,11 @@ class PluginPage_ActionPage extends ActionPlugin
          */
         if ($this->PluginPage_Page_UpdatePage($oPageEdit)) {
             $this->PluginPage_Page_RebuildUrlFull($oPageEdit);
-            $this->Message()->AddNotice(Lang::get('plugin.page.edit_submit_save_ok'));
+            Message::AddNotice(Lang::get('plugin.page.edit_submit_save_ok'));
             $this->SetParam(0, null);
             $this->SetParam(1, null);
         } else {
-            $this->Message()->AddError(Lang::get('system_error'));
+            Message::AddError(Lang::get('system_error'));
         }
     }
 }

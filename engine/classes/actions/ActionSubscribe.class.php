@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -74,7 +75,7 @@ class ActionSubscribe extends Action
             $oSubscribe->setDateRemove(date("Y-m-d H:i:s"));
             $this->Subscribe_UpdateSubscribe($oSubscribe);
 
-            $this->Message()->AddNotice(Lang::get('subscribe_change_ok'), null, true);
+            Message::AddNotice(Lang::get('subscribe_change_ok'), null, true);
         }
         /**
          * Получаем URL для редиректа
@@ -102,7 +103,7 @@ class ActionSubscribe extends Action
             $sMail = $this->oUserCurrent->getMail();
         }
         if (!func_check($sMail, 'mail')) {
-            $this->Message()->AddError(Lang::get('registration_mail_error'), Lang::get('error'));
+            Message::AddError(Lang::get('registration_mail_error'), Lang::get('error'));
             return;
         }
         /**
@@ -110,7 +111,7 @@ class ActionSubscribe extends Action
          */
         $sTargetType = getRequestStr('target_type');
         if (!$this->Subscribe_IsAllowTargetType($sTargetType)) {
-            $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+            Message::AddError(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         $sTargetId = getRequestStr('target_id') ? getRequestStr('target_id') : null;
@@ -121,14 +122,14 @@ class ActionSubscribe extends Action
          * Есть ли доступ к подписке гостям?
          */
         if (!$this->oUserCurrent and !$this->Subscribe_IsAllowTargetForGuest($sTargetType)) {
-            $this->Message()->AddError(Lang::get('need_authorization'), Lang::get('error'));
+            Message::AddError(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
          * Проверка объекта подписки
          */
         if (!$this->Subscribe_CheckTarget($sTargetType, $sTargetId, $iValue)) {
-            $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+            Message::AddError(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
@@ -137,10 +138,10 @@ class ActionSubscribe extends Action
         if ($oSubscribe = $this->Subscribe_AddSubscribeSimple($sTargetType, $sTargetId, $sMail)) {
             $oSubscribe->setStatus($iValue);
             $this->Subscribe_UpdateSubscribe($oSubscribe);
-            $this->Message()->AddNotice(Lang::get('subscribe_change_ok'), Lang::get('attention'));
+            Message::AddNotice(Lang::get('subscribe_change_ok'), Lang::get('attention'));
             return;
         }
-        $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+        Message::AddError(Lang::get('system_error'), Lang::get('error'));
         return;
     }
 }

@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 /*---------------------------------------------------------------------------
  * @Plugin Name: aceAdminPanel
  * @Plugin Id: aceadminpanel
@@ -83,7 +84,7 @@ class PluginAceadminpanel extends Plugin
         $oXml = $this->GetXml();
         $sPhpNeed = (string)$oXml->requires->system->php;
         if (version_compare(PHP_VERSION, $sPhpNeed) < 0) {
-            $this->Message()->AddErrorSingle('You need PHP version ' . $sPhpNeed . ' or more', Lang::get('error'), true);
+            Message::AddErrorSingle('You need PHP version ' . $sPhpNeed . ' or more', Lang::get('error'), true);
             $result = false;
         } else {
             // Создание таблиц в базе данных при их отсутствии.
@@ -99,7 +100,7 @@ class PluginAceadminpanel extends Plugin
                 $this->ClearCache();
                 $this->Session_Set($this->sPlugin . '_activate', 1);
             } else {
-                $this->Message()->AddErrorSingle('Cannot update database for this plugin', Lang::get('error'), true);
+                Message::AddErrorSingle('Cannot update database for this plugin', Lang::get('error'), true);
             }
         }
         return $result;
@@ -118,13 +119,13 @@ class PluginAceadminpanel extends Plugin
     protected function ClearCache()
     {
         if (!ACE::ClearDir(Config::Get('path.smarty.compiled'))) {
-            $this->Message()->AddErrorSingle(
+            Message::AddErrorSingle(
                 'Unable to remove content of dir <b>' . ACE::FilePath(Config::Get('path.smarty.compiled'))
                 . '</b>. It is recommended to do it manually',
                 Lang::get('attention'), true);
         }
         if (!ACE::ClearDir(Config::Get('path.smarty.cache'))) {
-            $this->Message()->AddErrorSingle(
+            Message::AddErrorSingle(
                 'Unable to remove content of dir <b>' . ACE::FilePath(Config::Get('path.smarty.cache'))
                 . '</b>. It is recommended to do it manually',
                 Lang::get('attention'), true);

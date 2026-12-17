@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 
 class PluginSHistory_ActionSessions extends ActionSettings
 {
@@ -13,7 +14,7 @@ class PluginSHistory_ActionSessions extends ActionSettings
          * Проверяем авторизован ли юзер
          */
         if (!$this->User_IsAuthorization()) {
-            $this->Message()->AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }
         $this->oUserCurrent = $this->User_GetUserCurrent();

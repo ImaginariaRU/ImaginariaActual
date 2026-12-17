@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 use Imaginaria\Cache\Cache;
 /*-------------------------------------------------------
 *
@@ -109,7 +110,7 @@ class ActionAdmin extends Action
         $this->Comment_RestoreTree();
         Cache::Clean();
 
-        $this->Message()->AddNotice(Lang::get('admin_comment_restore_tree'), Lang::get('attention'));
+        Message::AddNotice(Lang::get('admin_comment_restore_tree'), Lang::get('attention'));
         $this->SetTemplateAction('index');
     }
 
@@ -125,7 +126,7 @@ class ActionAdmin extends Action
         $this->Topic_RecalculateFavourite();
         Cache::Clean();
 
-        $this->Message()->AddNotice(Lang::get('admin_favourites_recalculated'), Lang::get('attention'));
+        Message::AddNotice(Lang::get('admin_favourites_recalculated'), Lang::get('attention'));
         $this->SetTemplateAction('index');
     }
 
@@ -139,7 +140,7 @@ class ActionAdmin extends Action
         $this->Topic_RecalculateVote();
         Cache::Clean();
 
-        $this->Message()->AddNotice(Lang::get('admin_votes_recalculated'), Lang::get('attention'));
+        Message::AddNotice(Lang::get('admin_votes_recalculated'), Lang::get('attention'));
         $this->SetTemplateAction('index');
     }
 
@@ -153,7 +154,7 @@ class ActionAdmin extends Action
         $this->Blog_RecalculateCountTopic();
         Cache::Clean();
 
-        $this->Message()->AddNotice(Lang::get('admin_topics_recalculated'), Lang::get('attention'));
+        Message::AddNotice(Lang::get('admin_topics_recalculated'), Lang::get('attention'));
         $this->SetTemplateAction('index');
     }
 
@@ -206,16 +207,16 @@ class ActionAdmin extends Action
     {
         $this->Security_ValidateSendForm();
         if (!in_array($sAction, array('activate', 'deactivate'))) {
-            $this->Message()->AddError(Lang::get('plugins_unknown_action'), Lang::get('error'), true);
+            Message::AddError(Lang::get('plugins_unknown_action'), Lang::get('error'), true);
             Router::Location(Router::GetPath('plugins'));
         }
         /**
          * Активируем\деактивируем плагин
          */
         if ($bResult = $this->Plugin_Toggle($sPlugin, $sAction)) {
-            $this->Message()->AddNotice(Lang::get('plugins_action_ok'), Lang::get('attention'), true);
+            Message::AddNotice(Lang::get('plugins_action_ok'), Lang::get('attention'), true);
         } else {
-            if (!($aMessages = $this->Message()->GetErrorSession()) or !count($aMessages)) $this->Message()->AddErrorSingle(Lang::get('system_error'), Lang::get('error'), true);
+            if (!($aMessages = Message::GetErrorSession()) or !count($aMessages)) Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'), true);
         }
         /**
          * Возвращаем на страницу управления плагинами
@@ -253,7 +254,7 @@ class ActionAdmin extends Action
 
                 $iId = $this->User_addUserField($oField);
                 if (!$iId) {
-                    $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+                    Message::AddError(Lang::get('system_error'), Lang::get('error'));
                     return;
                 }
                 /**
@@ -262,7 +263,7 @@ class ActionAdmin extends Action
                 $this->Viewer()->AssignAjax('id', $iId);
                 $this->Viewer()->AssignAjax('lang_delete', Lang::get('user_field_delete'));
                 $this->Viewer()->AssignAjax('lang_edit', Lang::get('user_field_update'));
-                $this->Message()->AddNotice(Lang::get('user_field_added'), Lang::get('attention'));
+                Message::AddNotice(Lang::get('user_field_added'), Lang::get('attention'));
                 break;
             /**
              * Удаление поля
@@ -273,11 +274,11 @@ class ActionAdmin extends Action
                  */
                 $this->Viewer()->SetResponseAjax('json');
                 if (!getRequestStr('id')) {
-                    $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+                    Message::AddError(Lang::get('system_error'), Lang::get('error'));
                     return;
                 }
                 $this->User_deleteUserField(getRequestStr('id'));
-                $this->Message()->AddNotice(Lang::get('user_field_deleted'), Lang::get('attention'));
+                Message::AddNotice(Lang::get('user_field_deleted'), Lang::get('attention'));
                 break;
             /**
              * Изменение поля
@@ -288,11 +289,11 @@ class ActionAdmin extends Action
                  */
                 $this->Viewer()->SetResponseAjax('json');
                 if (!getRequestStr('id')) {
-                    $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+                    Message::AddError(Lang::get('system_error'), Lang::get('error'));
                     return;
                 }
                 if (!$this->User_userFieldExistsById(getRequestStr('id'))) {
-                    $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+                    Message::AddError(Lang::get('system_error'), Lang::get('error'));
                     return false;
                 }
                 if (!$this->checkUserField()) {
@@ -310,10 +311,10 @@ class ActionAdmin extends Action
                 }
 
                 if ($this->User_updateUserField($oField)) {
-                    $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+                    Message::AddError(Lang::get('system_error'), Lang::get('error'));
                     return;
                 }
-                $this->Message()->AddNotice(Lang::get('user_field_updated'), Lang::get('attention'));
+                Message::AddNotice(Lang::get('user_field_updated'), Lang::get('attention'));
                 break;
             /**
              * Показываем страницу со списком полей
@@ -340,18 +341,18 @@ class ActionAdmin extends Action
     public function checkUserField()
     {
         if (!getRequestStr('title')) {
-            $this->Message()->AddError(Lang::get('user_field_error_add_no_title'), Lang::get('error'));
+            Message::AddError(Lang::get('user_field_error_add_no_title'), Lang::get('error'));
             return false;
         }
         if (!getRequestStr('name')) {
-            $this->Message()->AddError(Lang::get('user_field_error_add_no_name'), Lang::get('error'));
+            Message::AddError(Lang::get('user_field_error_add_no_name'), Lang::get('error'));
             return false;
         }
         /**
          * Не допускаем дубликатов по имени
          */
         if ($this->User_userFieldExistsByName(getRequestStr('name'), getRequestStr('id'))) {
-            $this->Message()->AddError(Lang::get('user_field_error_name_exists'), Lang::get('error'));
+            Message::AddError(Lang::get('user_field_error_name_exists'), Lang::get('error'));
             return false;
         }
         return true;

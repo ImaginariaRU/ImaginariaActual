@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 /*
   Urlredirect plugin
   (P) PSNet, 2008 - 2012
@@ -42,7 +43,7 @@ class PluginUrlredirect_ActionBadUrlredirect extends PluginUrlredirect_ActionUrl
 
     protected function EventNotFound()
     {
-        $this->Message()->AddErrorSingle(Lang::get('system_error_404'), 'Redirect error #2');
+        Message::AddErrorSingle(Lang::get('system_error_404'), 'Redirect error #2');
         return Router::Action('error');
     }
 

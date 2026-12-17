@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 /*---------------------------------------------------------------------------
  * @Plugin Name: aceAdminPanel
  * @Plugin Id: aceadminpanel
@@ -61,8 +62,8 @@ class PluginAceadminpanel_ModuleLogger extends PluginAceadminpanel_Inherit_Modul
                     $this->aCheckedFiles[$sFile] = true;
                 } else {
                     if (($this->oUserCurrent OR ($this->oUserCurrent = $this->User_GetUserCurrent())) AND $this->oUserCurrent->isAdministrator()) {
-                        $this->Message()->AddError('Cannot write to log file "' . $sFile . '"', Lang::get('error'));
-                        //$this->Message()->AddError('Cannot write to log file "' . $sFile . '"', Lang::get('error'), true);
+                        Message::AddError('Cannot write to log file "' . $sFile . '"', Lang::get('error'));
+                        //Message::AddError('Cannot write to log file "' . $sFile . '"', Lang::get('error'), true);
                     }
                     $this->aCheckedFiles[$sFile] = false;
                 }

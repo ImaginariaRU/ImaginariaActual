@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 
 /*-------------------------------------------------------
 *
@@ -34,28 +35,28 @@ class PluginComplaint_ActionComplaint extends ActionPlugin
          * Пользователь авторизован?
          */
         if (!$this->oUserCurrent) {
-            $this->Message()->AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
          * Топик существует?
          */
         if (!($oTopic = $this->Topic_GetTopicById(getRequestStr('topic_id', null, 'post')))) {
-            $this->Message()->AddErrorSingle(Lang::get('plugin.complaint.error.topic_not_found'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('plugin.complaint.error.topic_not_found'), Lang::get('error'));
             return;
         }
         /**
          * Самому себе нельзя довалять жалобу
          */
         if ($oTopic->getUserId() == $this->oUserCurrent->getId()) {
-            $this->Message()->AddErrorSingle(Lang::get('plugin.complaint.error.topic_user_user'), Lang::get('attention'));
+            Message::AddErrorSingle(Lang::get('plugin.complaint.error.topic_user_user'), Lang::get('attention'));
             return;
         }
         /**
          * Проверяем была уже добавлена жалоба от данного пользователя
          */
         if ($this->PluginComplaint_Complaint_CheckComplaintByTarget($oTopic->getId(), $this->oUserCurrent->getId())) {
-            $this->Message()->AddErrorSingle(Lang::get('plugin.complaint.error.already_send'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('plugin.complaint.error.already_send'), Lang::get('error'));
             return;
         }
         $sText = trim(strip_tags(getRequest('complaint_text', null, 'post')));
@@ -65,16 +66,16 @@ class PluginComplaint_ActionComplaint extends ActionPlugin
         $oComplaint->setUserId($this->oUserCurrent->getId());
         $oComplaint->setText($sText);
         if (!$oComplaint->_Validate()) {
-            $this->Message()->AddError($oComplaint->_getValidateError(), Lang::get('error'));
+            Message::AddError($oComplaint->_getValidateError(), Lang::get('error'));
             return;
         }
         if ($this->PluginComplaint_Complaint_AddComplaint($oComplaint)) {
             if (Config::Get('plugin.complaint.send_admin_mail') and Config::Get('plugin.complaint.admin_mail')) {
                 $this->PluginComplaint_Complaint_AddAdminNotice($oComplaint);
             }
-            $this->Message()->AddNoticeSingle(Lang::get('plugin.complaint.add_ok'), Lang::get('attention'));
+            Message::AddNoticeSingle(Lang::get('plugin.complaint.add_ok'), Lang::get('attention'));
         } else {
-            $this->Message()->AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
         }
     }
 

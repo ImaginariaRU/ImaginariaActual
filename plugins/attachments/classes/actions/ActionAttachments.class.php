@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 /**
  * Attachments plugin
  * (P) Rafrica.net Studio, 2010 - 2012
@@ -66,7 +67,7 @@ class PluginAttachments_ActionAttachments extends ActionPlugin
         if ((!empty($iFileId)) and (!empty($iFormId))) {
             $this->PluginAttachments_Attachments_LinkFileToFormId($iFileId, $iFormId);
         } else {
-            $this->Message()->AddErrorSingle('error: empty fileid or formid', '');
+            Message::AddErrorSingle('error: empty fileid or formid', '');
         }
     }
 

@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 /*-------------------------------------------------------
 *
 *	Plugin "Changemail"
@@ -44,7 +45,7 @@ class PluginChangemail_ActionSettings extends PluginChangemail_Inherit_ActionSet
 
             }
 
-            $this->Message()->AddNotice(Lang::get('plugin.changemail.settings_profile_mail_change_need_continue', array('mail' => $this->oUserCurrent->getMail())));
+            Message::AddNotice(Lang::get('plugin.changemail.settings_profile_mail_change_need_continue', array('mail' => $this->oUserCurrent->getMail())));
         }
     }
 

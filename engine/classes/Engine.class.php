@@ -16,6 +16,7 @@
 */
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 use Imaginaria\Cache\Cache;
 
 set_include_path(get_include_path() . PATH_SEPARATOR . dirname(__FILE__));
@@ -452,6 +453,10 @@ class Engine extends LsObject
          * Инициализируем загруженные модули
          */
         $this->InitModules();
+        /**
+         * Инициализируем системные сообщения (после Session)
+         */
+        Message::init();
         /**
          * Инициализируем загруженные плагины
          */
@@ -893,6 +898,7 @@ class Engine extends LsObject
     public function Shutdown()
     {
         $this->Viewer()->Assign('aLangJs', Lang::jsMessages());
+        Message::shutdown();
         $this->ShutdownModules();
     }
 
@@ -961,7 +967,7 @@ class Engine extends LsObject
     /**
      * Возвращает объект модуля
      *
-     * @param string $sName Имя модуля: Message, ModuleMessage, PluginX_Foo, PluginX_ModuleFoo
+     * @param string $sName Имя модуля: Hook, ModuleHook, PluginX_Foo, PluginX_ModuleFoo
      * @return Module
      * @throws Exception
      */
@@ -1015,8 +1021,8 @@ class Engine extends LsObject
      * [имя модуля, класс модуля, метод (или null)].
      *
      * Поддерживаемые формы:
-     *   Message / Message_Method                      -> ModuleMessage
-     *   ModuleMessage / ModuleMessage_Method          -> ModuleMessage
+     *   Hook / Hook_Method                            -> ModuleHook
+     *   ModuleHook / ModuleHook_Method                -> ModuleHook
      *   PluginX_Foo / PluginX_Foo_Method              -> PluginX_ModuleFoo
      *   PluginX_ModuleFoo / PluginX_ModuleFoo_Method  -> PluginX_ModuleFoo
      *

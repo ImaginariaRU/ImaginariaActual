@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 use Imaginaria\Cache\Cache;
 /*-------------------------------------------------------
 *
@@ -185,7 +186,7 @@ class ModulePlugin extends Module
                          */
                         if (defined('LS_VERSION')
                             and version_compare(LS_VERSION, (string)$aPlugins[$sPlugin]['property']->requires->livestreet, '<')) {
-                            $this->Message()->AddError(
+                            Message::AddError(
                                 Lang::get(
                                     'plugins_activation_version_error',
                                     array(
@@ -205,7 +206,7 @@ class ModulePlugin extends Module
                             foreach ($aPlugins[$sPlugin]['property']->requires->plugins->children() as $sReqPlugin) {
                                 if (!in_array($sReqPlugin, $aActivePlugins)) {
                                     $iConflict++;
-                                    $this->Message()->AddError(
+                                    Message::AddError(
                                         Lang::get('plugins_activation_requires_error',
                                             array(
                                                 'plugin' => func_camelize($sReqPlugin)
@@ -235,7 +236,7 @@ class ModulePlugin extends Module
                                 and $iCount = count($aOverlap = array_intersect_key($aReplaceList, $aPluginDelegates[$sGroup]))) {
                                 $iConflict += $iCount;
                                 foreach ($aOverlap as $sResource => $aConflict) {
-                                    $this->Message()->AddError(
+                                    Message::AddError(
                                         Lang::get('plugins_activation_overlap', array(
                                             'resource' => $sResource,
                                             'delegate' => $aConflict['delegate'],
@@ -250,7 +251,7 @@ class ModulePlugin extends Module
                                 and $iCount = count($aOverlap = array_intersect_key($aReplaceList, $aPluginInherits[$sGroup]))) {
                                 $iConflict += $iCount;
                                 foreach ($aOverlap as $sResource => $aConflict) {
-                                    $this->Message()->AddError(
+                                    Message::AddError(
                                         Lang::get('plugins_activation_overlap', array(
                                             'resource' => $sResource,
                                             'delegate' => $aConflict['delegate'],
@@ -273,7 +274,7 @@ class ModulePlugin extends Module
                                 if (isset($this->aInherits[$sResource])) {
                                     $iConflict += count($this->aInherits[$sResource]['items']);
                                     foreach ($this->aInherits[$sResource]['items'] as $aItem) {
-                                        $this->Message()->AddError(
+                                        Message::AddError(
                                             Lang::get('plugins_activation_overlap_inherit', array(
                                                 'resource' => $sResource,
                                                 'plugin' => $aItem['sign']
@@ -294,7 +295,7 @@ class ModulePlugin extends Module
                     /**
                      * Исполняемый файл плагина не найден
                      */
-                    $this->Message()->AddError(Lang::get('plugins_activation_file_not_found'), Lang::get('error'), true);
+                    Message::AddError(Lang::get('plugins_activation_file_not_found'), Lang::get('error'), true);
                     return;
                 }
 
@@ -322,7 +323,7 @@ class ModulePlugin extends Module
                      */
                     Cache::Clean();
                     if (!$this->SetActivePlugins($aActivePlugins)) {
-                        $this->Message()->AddError(Lang::get('plugins_activation_file_write_error'), Lang::get('error'), true);
+                        Message::AddError(Lang::get('plugins_activation_file_write_error'), Lang::get('error'), true);
                         return;
                     }
                     /**

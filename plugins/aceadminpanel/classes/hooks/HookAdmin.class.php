@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 /*---------------------------------------------------------------------------
  * @Plugin Name: aceAdminPanel
  * @Plugin Id: aceadminpanel
@@ -135,7 +136,7 @@ class PluginAceadminpanel_HookAdmin extends Hook
                 $aIp = ACE::GetAllUserIp();
                 foreach ($aIp as $sIp) {
                     if ($this->PluginAceadminpanel_Admin_IsBanIp($sIp)) {
-                        $this->Message()->AddErrorSingle(Lang::get('adm_banned2_text'), Lang::get('adm_denied_title'));
+                        Message::AddErrorSingle(Lang::get('adm_banned2_text'), Lang::get('adm_denied_title'));
                         return $this->_userBanned(null);
                     }
                 }
@@ -190,7 +191,7 @@ class PluginAceadminpanel_HookAdmin extends Hook
             } else {
                 $sText = Lang::get('adm_banned1_text', array('date' => $oUser->GetBanLine()));
             }
-            $this->Message()->AddErrorSingle($sText, Lang::get('adm_denied_title'));
+            Message::AddErrorSingle($sText, Lang::get('adm_denied_title'));
             $oUser->setKey(uniqid(time(), true));
             $this->User_Update($oUser);
 

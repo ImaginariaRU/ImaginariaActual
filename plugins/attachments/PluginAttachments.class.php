@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Message;
 /**
  * Attachments plugin
  * (P) Rafrica.net Studio, 2010 - 2012
@@ -51,7 +53,7 @@ class PluginAttachments extends Plugin
 */
 
         if ($StringToInform) {
-            $this->Message()->AddNoticeSingle($StringToInform, 'Attention! Your server configuration allows ', true);
+            Message::AddNoticeSingle($StringToInform, 'Attention! Your server configuration allows ', true);
         }
 
         return true;

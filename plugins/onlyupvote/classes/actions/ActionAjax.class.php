@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 
 class PluginOnlyupvote_ActionAjax extends PluginOnlyupvote_Inherit_ActionAjax
 {
@@ -8,13 +9,13 @@ class PluginOnlyupvote_ActionAjax extends PluginOnlyupvote_Inherit_ActionAjax
     protected function EventVoteUser()
     {
         if (!$this->oUserCurrent) {
-            $this->Message()->AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
 
         $iValue = getRequest('value', null, 'post');
         if ($iValue == -1 and (!$this->oUserCurrent->isAdministrator() or ($this->oUserCurrent->isAdministrator() and !Config::Get('plugin.onlyupvote.admin_allow_downvote')))) {
-            $this->Message()->AddErrorSingle(Lang::get('plugin.onlyupvote.comment_vote_error_value_down'), Lang::get('attention'));
+            Message::AddErrorSingle(Lang::get('plugin.onlyupvote.comment_vote_error_value_down'), Lang::get('attention'));
             return Router::Action('error');
         } else {
             return parent::EventVoteUser();
@@ -24,14 +25,14 @@ class PluginOnlyupvote_ActionAjax extends PluginOnlyupvote_Inherit_ActionAjax
     protected function EventVoteComment()
     {
         if (!$this->oUserCurrent) {
-            $this->Message()->AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
 
         $iValue = getRequest('value', null, 'post');
 
         if ($iValue == -1 and (!$this->oUserCurrent->isAdministrator() or ($this->oUserCurrent->isAdministrator() and !Config::Get('plugin.onlyupvote.admin_allow_downvote')))) {
-            $this->Message()->AddErrorSingle(Lang::get('plugin.onlyupvote.comment_vote_error_value_down'), Lang::get('attention'));
+            Message::AddErrorSingle(Lang::get('plugin.onlyupvote.comment_vote_error_value_down'), Lang::get('attention'));
             return Router::Action('error');
         } else {
             return parent::EventVoteComment();
@@ -41,13 +42,13 @@ class PluginOnlyupvote_ActionAjax extends PluginOnlyupvote_Inherit_ActionAjax
     protected function EventVoteTopic()
     {
         if (!$this->oUserCurrent) {
-            $this->Message()->AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
 
         $iValue = getRequest('value', null, 'post');
         if ($iValue == -1 and (!$this->oUserCurrent->isAdministrator() or ($this->oUserCurrent->isAdministrator() and !Config::Get('plugin.onlyupvote.admin_allow_downvote')))) {
-            $this->Message()->AddErrorSingle(Lang::get('plugin.onlyupvote.comment_vote_error_value_down'), Lang::get('attention'));
+            Message::AddErrorSingle(Lang::get('plugin.onlyupvote.comment_vote_error_value_down'), Lang::get('attention'));
             return Router::Action('error');
         } else {
             return parent::EventVoteTopic();
@@ -57,13 +58,13 @@ class PluginOnlyupvote_ActionAjax extends PluginOnlyupvote_Inherit_ActionAjax
     protected function EventVoteBlog()
     {
         if (!$this->oUserCurrent) {
-            $this->Message()->AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
 
         $iValue = getRequest('value', null, 'post');
         if ($iValue == -1 and (!$this->oUserCurrent->isAdministrator() or ($this->oUserCurrent->isAdministrator() and !Config::Get('plugin.onlyupvote.admin_allow_downvote')))) {
-            $this->Message()->AddErrorSingle(Lang::get('plugin.onlyupvote.comment_vote_error_value_down'), Lang::get('attention'));
+            Message::AddErrorSingle(Lang::get('plugin.onlyupvote.comment_vote_error_value_down'), Lang::get('attention'));
             return Router::Action('error');
         } else {
             return parent::EventVoteBlog();

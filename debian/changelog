@@ -1,3 +1,12 @@
+imaginaria (2.7.0) stable; urgency=medium
+
+  * [-] модуль Message (ModuleMessage) удалён; engine/modules/message/ удалён
+  * [+] Imaginaria\Message (app/Message.php) — статический сервис сообщений (AddError/AddNotice/...)
+  * [*] 536 вызовов $this->Message()->Method() в 50 файлах заменены на Message::Method() с use Imaginaria\Message
+  * [-] LsObject::Message() удалён; Message убран из module.autoLoad; init/shutdown вызываются из Engine
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 03:57:39 +0300
+
 imaginaria (2.6.0) stable; urgency=medium
 
   * [-] модуль Tools (ModuleTools) удалён; engine/modules/tools/ удалён

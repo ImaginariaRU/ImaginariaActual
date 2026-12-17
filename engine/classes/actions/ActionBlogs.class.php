@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -69,7 +70,7 @@ class ActionBlogs extends Action
             $sTitle = str_replace('%', '', $sTitle);
         }
         if (!$sTitle) {
-            $this->Message()->AddErrorSingle(Lang::get('system_error'));
+            Message::AddErrorSingle(Lang::get('system_error'));
             return;
         }
         /**

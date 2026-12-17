@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 /*---------------------------------------------------------------------------
 * @Plugin Name: aceAdminPanel
 * @Plugin Id: aceadminpanel
@@ -73,9 +74,9 @@ class PluginAceadminpanel_ActionAdmin_EventPages extends PluginAceadminpanel_Inh
                 if (($sAdminAction == 'activate') OR ($sAdminAction == 'deactivate')) {
                     $oPage->setActive(($sAdminAction == 'activate') ? 1 : 0);
                     if ($this->PluginPage_Page_UpdatePage($oPage)) {
-                        $this->Message()->AddNotice(Lang::get('adm_action_ok'), Lang::get('attention'), true);
+                        Message::AddNotice(Lang::get('adm_action_ok'), Lang::get('attention'), true);
                     } else {
-                        $this->Message()->AddError(Lang::get('adm_action_err'), Lang::get('error'), true);
+                        Message::AddError(Lang::get('adm_action_err'), Lang::get('error'), true);
                     }
                 }
             }
@@ -173,7 +174,7 @@ class PluginAceadminpanel_ActionAdmin_EventPages extends PluginAceadminpanel_Inh
 
         // * Проверяем сортировку
         if (getRequest('page_sort') and !is_numeric(getRequest('page_sort'))) {
-            $this->Message()->AddError(Lang::get('page_create_sort_error'), Lang::get('error'));
+            Message::AddError(Lang::get('page_create_sort_error'), Lang::get('error'));
             $bOk = false;
         }
 

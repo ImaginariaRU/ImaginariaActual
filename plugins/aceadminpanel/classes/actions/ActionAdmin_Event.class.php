@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 /*---------------------------------------------------------------------------
  * @Plugin Name: aceAdminPanel
  * @Plugin Id: aceadminpanel
@@ -92,7 +93,7 @@ class PluginAceadminpanel_ActionAdmin_Event extends PluginAceadminpanel_Inherit_
 
     public function EventDenied()
     {
-        $this->Message()->AddErrorSingle(Lang::get('adm_denied_text'), Lang::get('adm_denied_title'));
+        Message::AddErrorSingle(Lang::get('adm_denied_text'), Lang::get('adm_denied_title'));
         return Router::Action('error');
     }
 
@@ -214,9 +215,9 @@ class PluginAceadminpanel_ActionAdmin_Event extends PluginAceadminpanel_Inherit_
             $this->aLogsMsg[] = ' * type=>' . $type . ', cmd=>' . $cmd . ', msg=>' . $msg;
         }
         if ($type == 'error') {
-            $this->Message()->AddError($msg, null, $bUseSession);
+            Message::AddError($msg, null, $bUseSession);
         } else {
-            $this->Message()->AddNotice($msg, null, $bUseSession);
+            Message::AddNotice($msg, null, $bUseSession);
         }
         return $msg;
     }

@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Message;
 /*---------------------------------------------------------------------------
  * @Plugin Name: aceAdminPanel
  * @Plugin Id: aceadminpanel
@@ -38,32 +39,32 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
 
                 $iId = $this->User_addUserField($oField);
                 if (!$iId) {
-                    $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+                    Message::AddError(Lang::get('system_error'), Lang::get('error'));
                     return;
                 }
                 // * Прогружаем переменные в ajax ответ
                 $this->Viewer()->AssignAjax('id', $iId);
                 $this->Viewer()->AssignAjax('lang_delete', Lang::get('user_field_delete'));
                 $this->Viewer()->AssignAjax('lang_edit', Lang::get('user_field_update'));
-                $this->Message()->AddNotice(Lang::get('user_field_added'), Lang::get('attention'));
+                Message::AddNotice(Lang::get('user_field_added'), Lang::get('attention'));
                 break;
             // * Удаление поля
             case 'delete':
                 if (!getRequest('id')) {
-                    $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+                    Message::AddError(Lang::get('system_error'), Lang::get('error'));
                     return;
                 }
                 $this->User_deleteUserField(getRequest('id'));
-                $this->Message()->AddNotice(Lang::get('user_field_deleted'), Lang::get('attention'));
+                Message::AddNotice(Lang::get('user_field_deleted'), Lang::get('attention'));
                 break;
             // * Изменение поля
             case 'update':
                 if (!getRequest('id')) {
-                    $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+                    Message::AddError(Lang::get('system_error'), Lang::get('error'));
                     return;
                 }
                 if (!$this->User_userFieldExistsById(getRequest('id'))) {
-                    $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+                    Message::AddError(Lang::get('system_error'), Lang::get('error'));
                     return false;
                 }
                 if (!$this->_checkUserField()) {
@@ -76,10 +77,10 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
                 $oField->setPattern(getRequest('pattern'));
 
                 if ($this->User_updateUserField($oField)) {
-                    $this->Message()->AddError(Lang::get('system_error'), Lang::get('error'));
+                    Message::AddError(Lang::get('system_error'), Lang::get('error'));
                     return;
                 }
-                $this->Message()->AddNotice(Lang::get('user_field_updated'), Lang::get('attention'));
+                Message::AddNotice(Lang::get('user_field_updated'), Lang::get('attention'));
                 break;
         }
     }
@@ -92,16 +93,16 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
     protected function _checkUserField()
     {
         if (!getRequest('title')) {
-            $this->Message()->AddError(Lang::get('user_field_error_add_no_title'), Lang::get('error'));
+            Message::AddError(Lang::get('user_field_error_add_no_title'), Lang::get('error'));
             return false;
         }
         if (!getRequest('name')) {
-            $this->Message()->AddError(Lang::get('user_field_error_add_no_name'), Lang::get('error'));
+            Message::AddError(Lang::get('user_field_error_add_no_name'), Lang::get('error'));
             return false;
         }
         // * Не допускаем дубликатов по имени
         if ($this->User_userFieldExistsByName(getRequest('name'), getRequest('id'))) {
-            $this->Message()->AddError(Lang::get('user_field_error_name_exists'), Lang::get('error'));
+            Message::AddError(Lang::get('user_field_error_name_exists'), Lang::get('error'));
             return false;
         }
         return true;
@@ -123,7 +124,7 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
         }
 
         if (!($oUser = $this->User_GetUserById(getRequest('idUser', null, 'post')))) {
-            $this->Message()->AddErrorSingle(Lang::get('user_not_found'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('user_not_found'), Lang::get('error'));
             return;
         }
 
@@ -142,14 +143,14 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
                 $oUserVote->setValue($iVal);
                 $oUser->setCountVote($oUser->getCountVote() + 1);
                 if ($this->Vote_AddVote($oUserVote) AND $this->User_Update($oUser)) {
-                    $this->Message()->AddNoticeSingle(Lang::get('user_vote_ok'), Lang::get('attention'));
+                    Message::AddNoticeSingle(Lang::get('user_vote_ok'), Lang::get('attention'));
                     $this->Viewer()->AssignAjax('iRating', $oUser->getRating());
                     $this->Viewer()->AssignAjax('iSkill', $oUser->getSkill());
                     $this->Viewer()->AssignAjax('iCountVote', $oUser->getCountVote());
                     // * Добавляем событие в ленту
                     $this->Stream_write($oUserVote->getVoterId(), 'vote_user', $oUser->getId());
                 } else {
-                    $this->Message()->AddErrorSingle(Lang::get('adm_vote_error'), Lang::get('error'));
+                    Message::AddErrorSingle(Lang::get('adm_vote_error'), Lang::get('error'));
                 }
             } // повторное голосование
             else {
@@ -162,19 +163,19 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
                     $oUserVote->setValue($oUserVote->getValue() + $iVal);
                     $oUser->setCountVote($oUser->getCountVote() + 1);
                     if ($this->Vote_UpdateVote($oUserVote) AND $this->User_Update($oUser)) {
-                        $this->Message()->AddNoticeSingle(Lang::get('user_vote_ok'), Lang::get('attention'));
+                        Message::AddNoticeSingle(Lang::get('user_vote_ok'), Lang::get('attention'));
                         $this->Viewer()->AssignAjax('iRating', $oUser->getRating());
                         $this->Viewer()->AssignAjax('iSkill', $oUser->getSkill());
                         $this->Viewer()->AssignAjax('iCountVote', $oUser->getCountVote());
                     } else {
-                        $this->Message()->AddErrorSingle(Lang::get('adm_repeat_vote_error'), Lang::get('error'));
+                        Message::AddErrorSingle(Lang::get('adm_repeat_vote_error'), Lang::get('error'));
                     }
                 } else {
-                    $this->Message()->AddErrorSingle(Lang::get('user_vote_error_already'), Lang::get('attention'));
+                    Message::AddErrorSingle(Lang::get('user_vote_error_already'), Lang::get('attention'));
                 }
             }
         } else {
-            $this->Message()->AddErrorSingle(Lang::get('adm_action_for_admin_only'), Lang::get('attention'));
+            Message::AddErrorSingle(Lang::get('adm_action_for_admin_only'), Lang::get('attention'));
         }
 
     }
@@ -189,15 +190,15 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
             if (isset($_REQUEST['profile_email'])) $oUser->setMail(trim(getRequest('profile_email')));
             /* контроль не работает!!!
             if ($this->User_Update($oUser) !== false) {
-                $this->Message()->AddNoticeSingle(Lang::get('adm_saved_ok'), 'aceAdminPanel');
+                Message::AddNoticeSingle(Lang::get('adm_saved_ok'), 'aceAdminPanel');
             } else {
-                $this->Message()->AddErrorSingle(Lang::get('adm_saved_err'), 'aceAdminPanel');
+                Message::AddErrorSingle(Lang::get('adm_saved_err'), 'aceAdminPanel');
             }
             */
             $this->User_Update($oUser); // контроль не работает, поэтому пока так
-            $this->Message()->AddNoticeSingle(Lang::get('adm_saved_ok'), 'aceAdminPanel');
+            Message::AddNoticeSingle(Lang::get('adm_saved_ok'), 'aceAdminPanel');
         } else {
-            $this->Message()->AddErrorSingle(Lang::get('user_not_found'), Lang::get('error'));
+            Message::AddErrorSingle(Lang::get('user_not_found'), Lang::get('error'));
         }
     }
 
