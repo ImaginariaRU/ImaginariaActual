@@ -1,6 +1,6 @@
 # TODO: переход ядра Imaginaria на PSR-4
 
-Статус: план и карта классов, перенос ещё не начат.
+Статус: этапы 0–3 выполнены — ядро, модули, экшены/блоки/хуки/профайлер, функции и Smarty-плагины перенесены в `app/`. Legacy-имена сохранены через `app/bootstrap/compat.php`. Остался этап 4 (плагины).
 
 ## Текущее состояние
 
@@ -36,12 +36,12 @@
 
 ### Этап 0. Совместимость и базовая инфраструктура
 
-- [ ] Добавить в `Engine`/bootstrap карту legacy-имён → новых FQCN и `class_alias()` для старых имён.
-- [ ] Научить `Engine::autoload()` сначала отдавать управление Composer/PSR-4, затем искать legacy-файл.
-- [ ] Централизовать разбор имён (`GetClassInfo`, `GetClassPath`, `GetPluginName`, `GetModuleName`, `GetClassType`) и не ломать `$aInherits`/`$aDelegates` плагинов.
-- [ ] Снять жёсткие `require_once` из `Engine.class.php`, `Router.class.php`, `Cron.class.php`, `ActionPlugin.class.php`, `Database.class.php`, `config/loader.php`.
-- [ ] Перенести базовые классы `Imaginaria\Core\*` (см. таблицу).
-- [ ] Проверить: CLI-бутстрап, главная, топик, комментарии, логин, админка, `admin.tools/admin.recalc.php --help`.
+- [x] Добавить в `Engine`/bootstrap карту legacy-имён → новых FQCN и `class_alias()` для старых имён.
+- [x] Научить `Engine::autoload()` сначала отдавать управление Composer/PSR-4, затем искать legacy-файл.
+- [x] Централизовать разбор имён (`GetClassInfo`, `GetClassPath`, `GetPluginName`, `GetModuleName`, `GetClassType`) и не ломать `$aInherits`/`$aDelegates` плагинов.
+- [x] Снять жёсткие `require_once` из `Engine.class.php`, `Router.class.php`, `Cron.class.php`, `ActionPlugin.class.php`, `Database.class.php`, `config/loader.php`.
+- [x] Перенести базовые классы `Imaginaria\Core\*` (см. таблицу).
+- [x] Проверить: CLI-бутстрап, главная, топик, комментарии, логин, админка, `admin.tools/admin.recalc.php --help`.
 
 ### Этап 1. Модули
 
@@ -54,23 +54,23 @@
 3. **Связующие:** `Hook`, `Plugin`, `Viewer`.
 
 Для каждого модуля:
-- [ ] Перенести класс модуля, мапперы и сущности в `app/Module/<Name>/...`.
-- [ ] Добавить/обновить legacy-алиасы `ModuleX`, `ModuleX_MapperY`, `ModuleX_EntityY`.
-- [ ] Проверить вызовы через `Engine::GetModuleObject()`, `Config::Get('module.autoLoad')`, плагины с `$aInherits` на этот модуль.
-- [ ] Проверить `php -l` и вызвать затронутые страницы/хуки.
+- [x] Перенести класс модуля, мапперы и сущности в `app/Module/<Name>/...`.
+- [x] Добавить/обновить legacy-алиасы `ModuleX`, `ModuleX_MapperY`, `ModuleX_EntityY`.
+- [x] Проверить вызовы через `Engine::GetModuleObject()`, `Config::Get('module.autoLoad')`, плагины с `$aInherits` на этот модуль.
+- [x] Проверить `php -l` и вызвать затронутые страницы/хуки.
 
 ### Этап 2. Экшены, блоки, хуки, профайлер
 
-- [ ] Перенести `Action\*`, `Block\*`, `Hook\*`, `Profiler\*` по карте.
-- [ ] Обновить `Router` (поиск/загрузка экшенов), `Engine::InitHooks()`, `InitPluginHooks()`, загрузку блоков.
-- [ ] Сохранить legacy-алиасы `ActionX`, `BlockX`, `HookX`, `ProfilerSimple`.
-- [ ] Проверить все основные маршруты и админку; отдельно — `aceadminpanel` (`ActionAdmin_EventOther` / наследование экшенов).
+- [x] Перенести `Action\*`, `Block\*`, `Hook\*`, `Profiler\*` по карте.
+- [x] Обновить `Router` (поиск/загрузка экшенов), `Engine::InitHooks()`, `InitPluginHooks()`, загрузку блоков.
+- [x] Сохранить legacy-алиасы `ActionX`, `BlockX`, `HookX`, `ProfilerSimple`.
+- [x] Проверить все основные маршруты и админку; отдельно — `aceadminpanel` (`ActionAdmin_EventOther` / наследование экшенов).
 
 ### Этап 3. Функции и Smarty-плагины
 
-- [ ] Перенести `engine/functions.php` → `app/bootstrap/functions.php` (обновить `composer.json` `autoload.files`).
-- [ ] Перенести `engine/modules/viewer/plugs/*.php` → `app/Module/Viewer/Plugs/*.php` и обновить `path.smarty.plug` в конфиге/плейсхолдерах.
-- [ ] Проверить Smarty-шаблоны, `function.router`, `function.hook`, `modifier.declension`.
+- [x] Перенести `engine/functions.php` → `app/bootstrap/functions.php` (обновить `composer.json` `autoload.files`).
+- [x] Перенести `engine/modules/viewer/plugs/*.php` → `app/Module/Viewer/Plugs/*.php` и обновить `path.smarty.plug` в конфиге/плейсхолдерах.
+- [x] Проверить Smarty-шаблоны, `function.router`, `function.hook`, `modifier.declension`.
 
 ### Этап 4. Плагины
 

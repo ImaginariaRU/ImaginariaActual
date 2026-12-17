@@ -1,3 +1,14 @@
+imaginaria (2.37.4) unstable; urgency=medium
+
+  * [*] ядро переведено на PSR-4 (Imaginaria\Core\*, Action\*, Block\*, Hook\*, Profiler\*, Module\<Name>\*): 142 класса перенесены из engine/ в app/ по целевой карте
+  * [+] app/bootstrap/compat.php: карта legacy-имён → FQCN и ленивые class_alias-алиасы для старых глобальных имён (ModuleTopic, ActionAdmin, Entity/Module-классы и т.д.)
+  * [*] Engine/ModulePlugin/EntityORM/Entity/Router адаптированы под namespaced-классы: GetClassInfo/GetClassPath/GetMapper, наследование и делегирование плагинов, загрузка core-хуков из app/Hook и экшенов через autoloader
+  * [+] engine/functions.php → app/bootstrap/functions.php; Smarty-плагины Viewer → app/Module/Viewer/Plugs/; обновлены composer.json autoload.files и path.smarty.plug
+  * [-] удалены старые файлы engine/classes, engine/modules, engine/blocks, engine/hooks, engine/lib/ProfilerSimple и engine/functions.php; обновлены точки входа index.php, admin.cron, admin.tools и plugins/aceadminpanel/include/adm_helper.php
+  * [*] TODO_PSR4.md: этапы 0–3 отмечены выполненными
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 22:13:30 +0300
+
 imaginaria (2.37.3) unstable; urgency=medium
 
   * [+] TODO_PSR4.md: план перехода ядра на PSR-4 (этапы, совместимость legacy-имён через class_alias, порядок миграции модулей и критерии готовности)

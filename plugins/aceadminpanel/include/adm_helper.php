@@ -15,7 +15,7 @@
 
 /*
 if (!class_exists('Engine'))
-    require_once(Config::Get('path.root.engine') . "/classes/Engine.class.php");
+    require_once(Config::Get('path.root.server') . "/app/Core/Engine.php");
 */
 /**
  * Абстрактный класс плагина

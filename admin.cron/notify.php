@@ -1,7 +1,7 @@
 <?php
 
 require_once __DIR__ . "/../config/loader.php";
-require_once __DIR__ . "/../engine/classes/Cron.class.php";
+require_once __DIR__ . "/../app/Core/Cron.php";
 
 class NotifyCron extends Cron
 {

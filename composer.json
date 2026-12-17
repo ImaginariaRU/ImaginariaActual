@@ -59,7 +59,8 @@
     },
     "autoload": {
         "files": [
-            "engine/functions.php"
+            "app/bootstrap/compat.php",
+            "app/bootstrap/functions.php"
         ],
         "psr-4": {
             "Imaginaria\\": "app/"
@@ -70,6 +71,8 @@
             "type": "composer",
             "url": "https://satisfactor.wintersky.ru"
         },
-        { "packagist.org": false }
+        {
+            "packagist.org": false
+        }
     ]
 }

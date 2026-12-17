@@ -37,7 +37,7 @@ try {
         die(file_get_contents(Config::Get('path.root.server') . '/templates/maintenance.html' ) );
     }
 
-    require_once(Config::Get('path.root.engine') . "/classes/Engine.class.php");
+    require_once(__DIR__ . '/app/Core/Engine.php');
 
     $app_instance = bin2hex( random_bytes( 8 ) );
     $DATETIME_YMD = (new \DateTime())->format( 'Y-m-d' );

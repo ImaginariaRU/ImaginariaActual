@@ -25,7 +25,7 @@ chdir($sRoot);
 
 require_once $sRoot . '/vendor/autoload.php';
 require_once $sRoot . '/config/loader.php';
-require_once $sRoot . '/engine/classes/Engine.class.php';
+require_once $sRoot . '/app/Core/Engine.php';
 
 // Чтобы SQL-ошибки не делали exit() из CallbackError при display_errors=1.
 ini_set('display_errors', '0');

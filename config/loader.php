@@ -140,10 +140,10 @@ if (!$bCacheLoaded) {
     $aPluginList = func_list_plugins();
     if (!empty($aPluginList)) {
         if (!class_exists('LsObject', false)) {
-            require_once $sRootDir . '/engine/classes/LsObject.class.php';
+            class_exists('LsObject');
         }
         if (!class_exists('Plugin', false)) {
-            require_once $sRootDir . '/engine/classes/Plugin.class.php';
+            class_exists('Plugin');
         }
 
         foreach ($aPluginList as $sPluginName) {
@@ -199,10 +199,10 @@ if (!$bCacheLoaded) {
 $aPluginList = func_list_plugins();
 if (!empty($aPluginList)) {
     if (!class_exists('LsObject', false)) {
-        require_once $sRootDir . '/engine/classes/LsObject.class.php';
+        class_exists('LsObject');
     }
     if (!class_exists('Plugin', false)) {
-        require_once $sRootDir . '/engine/classes/Plugin.class.php';
+        class_exists('Plugin');
     }
 
     foreach ($aPluginList as $sPluginName) {
