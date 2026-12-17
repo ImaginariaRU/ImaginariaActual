@@ -49,4 +49,31 @@ class PluginSHistory extends Plugin
         );
     }
 
+
+    public static function GetConfig(): array
+    {
+        return array(
+            'hook_priority' => array(
+                'template_menu_settings_settings_item' => -10,
+            ),
+        );
+    }
+
+    public function Configure(): void
+    {
+        Config::Set('shistoryLimit', 10);
+
+        Config::Set('block.rule_sessions', array(
+            'action' => array(
+                'sessions',
+            ),
+            'blocks' => array(
+                'right' => array('actions/ActionProfile/sidebar.tpl')
+            )
+        ));
+
+        Config::Set('router.page.sessions', 'PluginSHistory_ActionSessions');
+        Config::Set('db.table.shistory', '___db.table.prefix___shistory');
+    }
+
 }

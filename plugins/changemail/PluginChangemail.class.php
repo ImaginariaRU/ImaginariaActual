@@ -56,4 +56,10 @@ class Pluginchangemail extends Plugin
         );
     }
 
+
+    public function Configure(): void
+    {
+        Config::Set('db.table.changemail', '___db.table.prefix___changemail');
+    }
+
 }

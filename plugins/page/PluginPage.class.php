@@ -111,4 +111,24 @@ class PluginPage extends Plugin
         );
     }
 
+
+    public static function GetConfig(): array
+    {
+        return array(
+            'table' => array(
+                'page' => '___db.table.prefix___page',
+            ),
+            'sitemap' => array(
+                'cache_lifetime' => 60 * 60 * 24,
+                'sitemap_priority' => '0.8',
+                'sitemap_changefreq' => 'monthly',
+            ),
+        );
+    }
+
+    public function Configure(): void
+    {
+        Config::Set('router.page.page', 'PluginPage_ActionPage');
+    }
+
 }

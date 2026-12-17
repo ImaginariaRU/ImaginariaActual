@@ -71,4 +71,20 @@ class PluginGreeting extends Plugin
         );
     }
 
+
+    public static function GetConfig(): array
+    {
+        return array(
+            'from_user_id' => 1,
+            'page_name' => 'about',
+        );
+    }
+
+    public function Configure(): void
+    {
+        if (!Config::Get('IP_SENDER')) {
+            Config::Set('IP_SENDER', '255.255.255.255');
+        }
+    }
+
 }

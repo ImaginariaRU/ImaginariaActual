@@ -477,6 +477,21 @@ class Engine extends LsObject
             foreach ($aPluginList as $sPluginName) {
                 $sClassName = 'Plugin' . func_camelize($sPluginName);
                 $oPlugin = new $sClassName;
+
+                $sConfigKey = 'plugin.' . $sPluginName;
+                $aDefaults = method_exists($oPlugin, 'GetConfig') ? $oPlugin::GetConfig() : array();
+                $aOverrides = (array)Config::Get($sConfigKey);
+                if (!empty($aOverrides)) {
+                    $aDefaults = Config::func_array_merge_assoc($aDefaults, $aOverrides);
+                }
+                if (!empty($aDefaults) || !empty($aOverrides)) {
+                    Config::Set($sConfigKey, $aDefaults);
+                }
+
+                if (method_exists($oPlugin, 'Configure')) {
+                    $oPlugin->Configure();
+                }
+
                 $oPlugin->Delegate();
                 $this->aPlugins[$sPluginName] = $oPlugin;
             }

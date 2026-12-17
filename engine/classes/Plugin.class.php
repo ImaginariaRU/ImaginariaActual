@@ -128,6 +128,25 @@ abstract class Plugin extends LsObject
     }
 
     /**
+     * Дефолтные настройки плагина (размещаются в конфиге как plugin.<name>).
+     * Переопределяются config.local.yaml / config.local.php и config_exported.yaml.
+     *
+     * @return array
+     */
+    public static function GetConfig(): array
+    {
+        return array();
+    }
+
+    /**
+     * Побочные эффекты конфигурации плагина (маршруты, блоки, таблицы и т.п.).
+     * Вызывается Engine::LoadPlugins() после применения дефолтов и до Delegate().
+     */
+    public function Configure(): void
+    {
+    }
+
+    /**
      * Метод инициализации плагина
      *
      */

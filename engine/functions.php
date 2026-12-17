@@ -605,9 +605,3 @@ if (!function_exists('is_countable')) {
     }
 }
 
-if (!function_exists('fGetConfig')) {
-    function fGetConfig($sPath) {
-        $config = [];
-        return include_once $sPath;
-    }
-}

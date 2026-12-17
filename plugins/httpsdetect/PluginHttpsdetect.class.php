@@ -97,4 +97,42 @@ class PluginHttpsdetect extends Plugin
         Config::Set('plugin.httpsdetect.staticdomain', $bStaticDomain);
         return true;
     }
+
+    public static function GetConfig(): array
+    {
+        return array(
+            'correct_js_link' => true,
+            'correct_css_link' => true,
+            'correct_img_src' => true,
+            'correct_video_src' => true,
+            'separate_path' => false,
+            'https' => false,
+        );
+    }
+
+    public function Configure(): void
+    {
+        $bHttps = ((isset($_SERVER['HTTP_SCHEME']) && strtolower($_SERVER['HTTP_SCHEME']) == 'https') ||
+            (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') ||
+            (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) == 'https') ||
+            (($_SERVER['SERVER_PORT'] ?? 80) == 443));
+
+        $sUrl = Config::Get('path.root.web');
+        Config::Set('path.root.web',
+            $bHttps ? str_replace('http://', 'https://', $sUrl) : str_replace('https://', 'http://', $sUrl)
+        );
+
+        $sUrl = Config::Get('path.static.root');
+        Config::Set('path.static.root',
+            $bHttps ? str_replace('http://', 'https://', $sUrl) : str_replace('https://', 'http://', $sUrl)
+        );
+
+        Config::Set('plugin.httpsdetect.https', $bHttps);
+
+        if (Config::Get('plugin.httpsdetect.separate_path')) {
+            Config::Set('path.smarty.cache', Config::Get('path.smarty.cache') . ($bHttps ? DIRECTORY_SEPARATOR . 'https' : ''));
+            @mkdir(Config::Get('path.smarty.cache'), 0755, true);
+        }
+    }
+
 }

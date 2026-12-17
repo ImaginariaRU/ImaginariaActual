@@ -58,6 +58,32 @@ class PluginConfigengine extends Plugin
         );
     }
 
+
+    public static function GetConfig(): array
+    {
+        return array(
+            'Plugins_Count_Per_Page' => 20,
+            'table' => array(
+                'config' => '___db.table.prefix___plugins_settings',
+            ),
+            'url' => 'configengine',
+            'plugins_data_signature_prefix' => '_data_',
+            'AC_Exclude_Config_Keys' => array(
+                'table.config',
+                'plugins_data_signature_prefix',
+                'url',
+            ),
+            'hook_priority' => array(
+                'lang_init_start' => PHP_INT_MAX,
+            ),
+        );
+    }
+
+    public function Configure(): void
+    {
+        Config::Set('router.page.' . Config::Get('plugin.configengine.url'), 'PluginConfigengine_ActionConfigengine');
+    }
+
 }
 
 ?>

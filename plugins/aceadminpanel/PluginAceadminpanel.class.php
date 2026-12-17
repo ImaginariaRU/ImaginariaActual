@@ -586,6 +586,122 @@ class PluginAceadminpanel extends Plugin
         );
     }
 
+    public static function GetConfig(): array
+    {
+        return array(
+            'api' => false,
+            'check_url' => false,
+            'admin_many_votes' => true,
+            'autoloader_error' => false,
+            'autoloader_yii' => true,
+            'skin' => 'new',
+            'custom_config' => array(
+                'enable' => false,
+                'path' => '___path.root.server___/config/plugins',
+                'plugins' => true,
+                'saved' => true,
+            ),
+            'tmp' => array(
+                'path' => array(
+                    'use' => false,
+                    'root' => '___path.root.server___/_tmp/',
+                ),
+                'dir' => array(
+                    'sys' => 'sys/',
+                    'tpl' => array(
+                        'compiled' => 'smarty/compiled/',
+                    ),
+                    'log' => 'log/',
+                ),
+            ),
+            'smarty' => array(
+                'options' => array(
+                    'compile_check' => true,
+                    'force_compile' => false,
+                    'caching' => false,
+                    'cache_lifetime' => 600,
+                    'mark_template' => false,
+                ),
+            ),
+            'autonomous' => array(
+                'events' => array(),
+            ),
+            'compatible' => array(),
+            'votes_per_page' => 15,
+            'items_per_page' => 30,
+            'altocms-logo' => false,
+            'hook_priority' => array(
+                'engine_init_complete' => 1000,
+                'init_action' => 1000,
+            ),
+        );
+    }
+
+    public function Configure(): void
+    {
+        if (!defined('ACEADMINPANEL_VERSION')) {
+            define('ACEADMINPANEL_VERSION', '2.1');
+        }
+        if (!defined('ACEADMINPANEL_VERSION_BUILD')) {
+            define('ACEADMINPANEL_VERSION_BUILD', '393');
+        }
+        if (!defined('ROUTE_PAGE_ADMIN')) {
+            define('ROUTE_PAGE_ADMIN', 'admin');
+        }
+
+        Config::Set('db.table.adminset', '___db.table.prefix___adminset');
+        Config::Set('db.table.adminban', '___db.table.prefix___adminban');
+        Config::Set('db.table.adminips', '___db.table.prefix___adminips');
+
+        Config::Set('head.rules.admin', array(
+            'path' => '___path.root.web___' . '/admin/',
+            'js' => array(
+                'exclude' => array(
+                    "___path.static.skin___/js/favourites.js",
+                    "___path.static.skin___/js/questions.js",
+                )
+            )
+        ));
+
+        Config::Set('head.admin.css', array(
+            "___path.static.skin___/css/admin.css?v=" . ACEADMINPANEL_VERSION_BUILD,
+            "___path.static.skin___/css/style.css?v=1",
+            "___path.static.skin___/css/Roar.css",
+            "___path.static.skin___/css/piechart.css",
+            "___path.static.skin___/css/Autocompleter.css",
+            "___path.static.skin___/css/prettify.css",
+        ));
+
+        Config::Set('head.admin.js', array(
+            "___path.static.skin___/js/admin.js?v=" . ACEADMINPANEL_VERSION_BUILD,
+            "___path.static.skin___/js/vote.js",
+            "___path.static.skin___/js/favourites.js",
+            "___path.static.skin___/js/questions.js",
+            "___path.static.skin___/js/block_loader.js",
+            "___path.static.skin___/js/friend.js",
+            "___path.static.skin___/js/blog.js",
+            "___path.static.skin___/js/other.js?v=" . ACEADMINPANEL_VERSION_BUILD,
+            "___path.static.skin___/js/login.js",
+            "___path.static.skin___/js/panel.js",
+            "___path.static.skin___/js/vote.js",
+        ));
+
+        if (!defined('LOCALHOST') AND isset($_SERVER['SERVER_ADDR']) AND isset($_SERVER['REMOTE_ADDR'])) {
+            $sServerName = $_SERVER['SERVER_NAME'] ?? '';
+            if (
+                ($_SERVER['SERVER_ADDR'] == '127.0.0.1' AND $_SERVER['REMOTE_ADDR'] == '127.0.0.1')
+                OR ($sServerName == 'localhost')
+                OR (substr($sServerName, -10) == '.localhost')
+                OR (substr($sServerName, -6) == '.local')
+                OR (substr($sServerName, -4) == '.loc')
+            ) {
+                define('LOCALHOST', 1);
+            } else {
+                define('LOCALHOST', 0);
+            }
+        }
+    }
+
 }
 
 if (!class_exists('ACE')) {

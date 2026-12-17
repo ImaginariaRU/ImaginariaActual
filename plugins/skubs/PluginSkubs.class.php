@@ -49,5 +49,15 @@ class PluginSkubs extends Plugin
         );
     }
 
+
+    public static function GetConfig(): array
+    {
+        $config = array();
+        $config = array();
+        $config['blogs_limit'] = 10;
+
+        return $config;
+    }
+
 }
 

@@ -38,5 +38,12 @@ class PluginRecaptcha extends Plugin
         $this->Viewer()->AppendScript(Plugin::GetTemplatePath(__CLASS__) . "js/script.js");
         Config::Set('module.user.captcha_use_registration', false);
     }
+
+    public static function GetConfig(): array
+    {
+        $config = Config::Get('recaptcha');
+        return is_array($config) ? $config : array();
+    }
+
 }
 

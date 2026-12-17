@@ -115,4 +115,49 @@ class PluginAttachments extends Plugin
         );
     }
 
+
+    public static function GetConfig(): array
+    {
+        return array(
+            'AttachmentsFileFormPlace' => 'before_text',
+            'valid_extensions' => 'jpg png gif mp3 pdf zip rar flv 7z torrent txt svg',
+            'ShowAttachedFiles' => true,
+            'ShowAttachedFilesForAdmins' => true,
+            'uploads_dir' => '/uploads/files',
+            'max_filesize_limit' => 40 * 1024 * 1024,
+            'max_files_per_topic' => 12,
+            'max_unattached_files_per_user' => 12,
+            'min_rating_to_post_files' => 0,
+            'debug_mode' => false,
+            'url' => 'attachments',
+        );
+    }
+
+    public function Configure(): void
+    {
+        Config::Set('router.page.' . Config::Get('plugin.attachments.url'), 'PluginAttachments_ActionAttachments');
+
+        Config::Set('block.rule_topic_attachments', array(
+            'action' => array(
+                'link' => array('add', 'edit'),
+                'question' => array('add', 'edit'),
+                'topic' => array('add', 'edit'),
+                'photoset' => array('add', 'edit')
+            ),
+            'blocks' => array(
+                'right' => array(
+                    'attachments' => array(
+                        'params' => array(
+                            'plugin' => 'attachments'
+                        )
+                    ),
+                    'unlinked' => array(
+                        'params' => array(
+                            'plugin' => 'attachments')
+                    )
+                )
+            ),
+        ));
+    }
+
 }

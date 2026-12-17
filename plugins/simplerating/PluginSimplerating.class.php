@@ -55,6 +55,27 @@ class PluginSimplerating extends Plugin
     {
         $this->Viewer()->AppendStyle(Plugin::GetTemplateWebPath(__CLASS__) . 'css/simplerating.css');
     }
+
+    public static function GetConfig(): array
+    {
+        $config = array();
+        // Значение на которое увеличивается рейтинг пользователя
+        // при голосовании за его комментариий
+        $config['user_vote_comment_value'] = 0.1;
+
+        // Значение на которое увеличивается рейтинг пользователя
+        // при голосовании за его топик
+        $config['user_vote_topic_value'] = 1;
+
+        // Сортировать блоги по кол-ву читателей.
+        // Если установлено в false, то блоги будут сортироваться
+        // по кол-ву топиков
+        $config['sort_blogs_by_count_user'] = true;
+
+
+        return $config;
+    }
+
 }
 
 ?>

@@ -75,4 +75,24 @@ class PluginComplaint extends Plugin
         );
     }
 
+
+    public static function GetConfig(): array
+    {
+        return array(
+            'send_admin_mail' => true,
+            'admin_mail' => 'admin@admin.adm',
+            'text' => array(
+                'max_length' => 250,
+                'min_length' => 3,
+            ),
+            'per_page' => 20,
+        );
+    }
+
+    public function Configure(): void
+    {
+        Config::Set('db.table.complaint.complaint', '___db.table.prefix___complaint');
+        Config::Set('router.page.complaint', 'PluginComplaint_ActionComplaint');
+    }
+
 }

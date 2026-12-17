@@ -55,4 +55,16 @@ class PluginMobiletpl extends Plugin
         );
     }
 
+
+    public static function GetConfig(): array
+    {
+        $config = array();
+        /**
+         * Название шаблона, который будет использоваться в мобильной версии
+         */
+        $config['template'] = 'mobile';
+
+        return $config;
+    }
+
 }

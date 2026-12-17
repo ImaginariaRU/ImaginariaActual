@@ -38,5 +38,16 @@ class PluginUsername extends Plugin
         );
     }
 
+
+    public static function GetConfig(): array
+    {
+        $config = array();
+        $config = array();
+
+        $config['article'] = true; // применять замену только в статье, иначе - везде
+
+        return $config;
+    }
+
 }
 

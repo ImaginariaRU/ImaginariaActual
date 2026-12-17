@@ -52,4 +52,14 @@ class PluginOnlyupvote extends Plugin
         );
     }
 
+
+    public static function GetConfig(): array
+    {
+        $config = array();
+        // Разрешить минусовать админам
+        $config['admin_allow_downvote'] = false;
+
+        return $config;
+    }
+
 }

@@ -57,5 +57,15 @@ class PluginSktc extends Plugin
         );
     }
 
+
+    public static function GetConfig(): array
+    {
+        $config = array();
+        $config = array();
+        $config['min_count'] = 5; // в облако выводятся только те теги, частота использования которых выше этого значения
+
+        return $config;
+    }
+
 }
 

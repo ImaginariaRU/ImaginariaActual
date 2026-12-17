@@ -62,5 +62,30 @@ class PluginExpwall extends Plugin
         );
     }
 
+
+    public static function GetConfig(): array
+    {
+        return array();
+    }
+
+    public function Configure(): void
+    {
+        Config::Set('router.page.wall', 'PluginExpwall_ActionWall');
+
+        Config::Set('block.rule_wall', array(
+            'action' => 'index',
+            'blocks' => array(
+                'right' => array(
+                    'wall' => array(
+                        'params' => array(
+                            'plugin' => 'expwall',
+                        ),
+                        'priority' => 100,
+                    ),
+                )
+            )
+        ));
+    }
+
 }
 

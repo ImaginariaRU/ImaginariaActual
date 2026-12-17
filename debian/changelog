@@ -1,3 +1,13 @@
+imaginaria (2.35.3) unstable; urgency=medium
+
+  * [+] Plugin::GetConfig()/Configure(): дефолтные настройки плагинов перенесены из plugins/*/config/*.php в классы плагинов, побочные эффекты (router, block, db.table, head, jevix, path) — в Configure()
+  * [*] Engine::LoadPlugins(): применяет GetConfig() (с приоритетом локальных overrides), затем Configure(), затем Delegate()
+  * [*] config/loader.php больше не сканирует plugins/*/config/*.php; удалены все plugin config-файлы и каталоги, удалён неиспользуемый fGetConfig()
+  * [*] дефолты newwebcode тоже перенесены в PluginNewwebcode (сам плагин отключается через plugins.dat)
+  * [*] сверка baseline-дампа Config до/после: отличий нет
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 17:56:43 +0300
+
 imaginaria (2.35.2) unstable; urgency=medium
 
   * [+] app/Config.php (Imaginaria\Config): новый конфиг-класс с dot-path, загрузкой PHP/YAML/JSON, рекурсивным мержем и раскрытием ___...___-плейсхолдеров с защитой от циклов; без eval()

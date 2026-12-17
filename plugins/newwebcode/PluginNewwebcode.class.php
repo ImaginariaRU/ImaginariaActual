@@ -67,4 +67,23 @@ class PluginNewwebcode extends Plugin
         );
     }
 
+
+    public static function GetConfig(): array
+    {
+        return array(
+            'dropuninstall' => false,
+            'show_menu' => true,
+            'hooks' => array(
+                'html_head_end',
+                'body_begin',
+                'body_end',
+            ),
+        );
+    }
+
+    public function Configure(): void
+    {
+        Config::Set('router.page.webcode', 'PluginNewwebcode_ActionWebcode');
+    }
+
 }
