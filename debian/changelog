@@ -1,3 +1,12 @@
+imaginaria (2.37.0) stable; urgency=medium
+
+  * [*] Plugin::Configure() выполняется в config/loader.php до Router::getInstance()/ParseUrl(): исправлены niceurl (/p/<title>.html) и router.uri/router.page плагинов
+  * [*] восстановлены вызовы module-hooks при прямых вызовах модулей: niceurl, delayedpost, greeting, extendedimage; исправлено сохранение черновиков (/p/<title>.html вместо /p/.html)
+  * [+] admin.tools/postinst.php: новая задача --smarty:clear (очистка path.smarty.compiled и path.smarty.cache из конфига); debian/postinst использует её вместо rm -rf cache/*
+  * [+] makefile.production-toolkit: цели clear_smarty_cache, clear_redis_cache, reload_config через admin.tools/postinst.php
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 20:43:56 +0300
+
 imaginaria (2.36.3) unstable; urgency=medium
 
   * [+] admin.tools/postinst.php --smarty:clear: рекурсивно очищает содержимое каталогов path.smarty.compiled и path.smarty.cache, взятых из конфигурации (сами каталоги сохраняются)

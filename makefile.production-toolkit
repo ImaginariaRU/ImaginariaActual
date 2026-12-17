@@ -21,7 +21,17 @@ update_sitemap:             ##@cron Update sitemaps
 
 clear_smarty_cache:           ##@tools Clear SMARTY cache
 	@echo Clearing SMARTY cache...
-	@sudo -u www-data rm -rf $(INSTALL_PATH)/cache/*
+	@sudo -u www-data php $(INSTALL_PATH)/admin.tools/postinst.php --smarty:clear
+	@echo Ok.
+
+clear_redis_cache:            ##@tools Clear Redis cache (all keys in configured DB)
+	@echo Clearing Redis cache...
+	@sudo -u www-data php $(INSTALL_PATH)/admin.tools/postinst.php --redis:clear
+	@echo Ok.
+
+reload_config:                ##@tools Reload config cache in Redis
+	@echo Reloading config cache...
+	@sudo -u www-data php $(INSTALL_PATH)/admin.tools/postinst.php --reload:config
 	@echo Ok.
 
 # ------------------------------------------------
