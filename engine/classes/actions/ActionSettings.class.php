@@ -489,7 +489,7 @@ class ActionSettings extends Action
              */
             if (!$bError) {
                 $oInvite = $this->User()->GenerateInvite($this->oUserCurrent);
-                $this->Notify_SendInvite($this->oUserCurrent, getRequestStr('invite_mail'), $oInvite);
+                $this->Notify()->SendInvite($this->oUserCurrent, getRequestStr('invite_mail'), $oInvite);
                 Message::AddNoticeSingle(Lang::get('settings_invite_submit_ok'));
                 $this->Hook()->Run('settings_invate_send_after', array('oUser' => $this->oUserCurrent));
             }

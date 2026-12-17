@@ -164,7 +164,7 @@ class PluginComplaint_ModuleComplaint extends Module
      */
     public function AddAdminNotice($oComplaint)
     {
-        $this->Notify_Send(
+        $this->Notify()->Send(
             Config::Get('plugin.complaint.admin_mail'),
             'notify.complaint.tpl',
             Lang::get('plugin.complaint.notify_admin'),

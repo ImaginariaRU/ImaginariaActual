@@ -207,7 +207,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
                         // Отправляем уведомления
                         if ($sUserLogin != $this->oUserCurrent->getLogin() OR getRequest('send_copy_self')) {
                             $oUserToMail = $this->User()->GetUserById($iUserId);
-                            $this->Notify_SendTalkNew($oUserToMail, $this->oUserCurrent, $oTalk);
+                            $this->Notify()->SendTalkNew($oUserToMail, $this->oUserCurrent, $oTalk);
                         }
                     }
                 }
@@ -257,7 +257,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
 
                     // уведомление по e-mail
                     $oUserToMail = $this->oUserCurrent;
-                    $this->Notify_SendTalkNew($oUserToMail, $this->oUserCurrent, $oSelfTalk);
+                    $this->Notify()->SendTalkNew($oUserToMail, $this->oUserCurrent, $oSelfTalk);
                 } else {
                     $bOk = false;
                 }
@@ -291,7 +291,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
 
                             // Отправляем уведомления
                             $oUserToMail = $this->User()->GetUserById($iUserId);
-                            $this->Notify_SendTalkNew($oUserToMail, $this->oUserCurrent, $oTalk);
+                            $this->Notify()->SendTalkNew($oUserToMail, $this->oUserCurrent, $oTalk);
                         } else {
                             $bOk = false;
                             break;
@@ -495,7 +495,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
                     if ($sEmail) {
                         if (func_check($sEmail, 'mail')) {
                             $oInvite = $this->User()->GenerateInvite($this->oUserCurrent);
-                            $this->Notify_SendInvite($this->oUserCurrent, $sEmail, $oInvite);
+                            $this->Notify()->SendInvite($this->oUserCurrent, $sEmail, $oInvite);
                             $aNewInviteList[$sEmail] = $oInvite->GetCode();
                             $iInviteCount += 1;
                         } else {

@@ -1712,7 +1712,7 @@ class ModuleUser extends Module
                 /**
                  * Отправляем уведомление на новый емайл
                  */
-                $this->Notify_Send($oChangemail->getMailTo(),
+                $this->Notify()->Send($oChangemail->getMailTo(),
                     'notify.user_changemail_to.tpl',
                     Lang::get('notify_subject_user_changemail'),
                     array(
@@ -1724,7 +1724,7 @@ class ModuleUser extends Module
                 /**
                  * Отправляем уведомление на старый емайл
                  */
-                $this->Notify_Send($oUser,
+                $this->Notify()->Send($oUser,
                     'notify.user_changemail_from.tpl',
                     Lang::get('notify_subject_user_changemail'),
                     array(

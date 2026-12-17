@@ -79,7 +79,7 @@ class PluginAceadminpanel_ActionAdmin_EventInvites extends PluginAceadminpanel_I
                     if ($sEmail) {
                         if (func_check($sEmail, 'mail')) {
                             $oInvite = $this->User()->GenerateInvite($this->oUserCurrent);
-                            $this->Notify_SendInvite($this->oUserCurrent, $sEmail, $oInvite);
+                            $this->Notify()->SendInvite($this->oUserCurrent, $sEmail, $oInvite);
                             $aNewInviteList[$sEmail] = $oInvite->GetCode();
                             $iInviteCount += 1;
                         } else {

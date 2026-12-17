@@ -410,7 +410,7 @@ class ActionTalk extends Action
                                     )
                                 )
                                 ) {
-                                    $this->Notify_SendTalkNew($oUser, $this->oUserCurrent, $oTalk);
+                                    $this->Notify()->SendTalkNew($oUser, $this->oUserCurrent, $oTalk);
                                     $aResult[] = array(
                                         'bStateError' => false,
                                         'sMsgTitle' => Lang::get('attention'),
@@ -470,7 +470,7 @@ class ActionTalk extends Action
                         )
                     )
                     ) {
-                        $this->Notify_SendTalkNew($oUser, $this->oUserCurrent, $oTalk);
+                        $this->Notify()->SendTalkNew($oUser, $this->oUserCurrent, $oTalk);
                         $aResult[] = array(
                             'bStateError' => false,
                             'sMsgTitle' => Lang::get('attention'),
@@ -1150,7 +1150,7 @@ class ActionTalk extends Action
 
             foreach ($aUsersTalk as $oUserTalk) {
                 if ($oUserTalk->getId() != $oCommentNew->getUserId()) {
-                    $this->Notify_SendTalkCommentNew($oUserTalk, $this->oUserCurrent, $oTalk, $oCommentNew);
+                    $this->Notify()->SendTalkCommentNew($oUserTalk, $this->oUserCurrent, $oTalk, $oCommentNew);
                 }
             }
             /**

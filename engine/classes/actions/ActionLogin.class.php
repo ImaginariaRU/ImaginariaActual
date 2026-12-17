@@ -133,7 +133,7 @@ class ActionLogin extends Action
                 $oUser->setActivateKey(md5(generateRandomString() . time()));
                 if ($this->User()->Update($oUser)) {
                     Message::AddNotice(Lang::get('reactivation_send_link'));
-                    $this->Notify_SendReactivationCode($oUser);
+                    $this->Notify()->SendReactivationCode($oUser);
                     return;
                 }
             }
@@ -194,7 +194,7 @@ class ActionLogin extends Action
             $oReminder->setUserId($oUser->getId());
             if ($this->User()->AddReminder($oReminder)) {
                 Message::AddNotice(Lang::get('password_reminder_send_link'));
-                $this->Notify_SendReminderCode($oUser, $oReminder);
+                $this->Notify()->SendReminderCode($oUser, $oReminder);
                 return;
             }
         }
@@ -226,7 +226,7 @@ class ActionLogin extends Action
                         $oReminder->setDateUsed(date("Y-m-d H:i:s"));
                         $oReminder->setIsUsed(1);
                         $this->User()->UpdateReminder($oReminder);
-                        $this->Notify_SendReminderPassword($oUser, $sNewPassword);
+                        $this->Notify()->SendReminderPassword($oUser, $sNewPassword);
                         $this->SetTemplateAction('reminder_confirm');
                         return;
                     }

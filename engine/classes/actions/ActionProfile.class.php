@@ -139,10 +139,10 @@ class ActionProfile extends Action
                  * Отправляем уведомления
                  */
                 if ($oWall->getWallUserId() != $oWall->getUserId()) {
-                    $this->Notify_SendWallNew($oWall, $this->oUserCurrent);
+                    $this->Notify()->SendWallNew($oWall, $this->oUserCurrent);
                 }
                 if ($oWallParent = $oWall->GetPidWall() and $oWallParent->getUserId() != $oWall->getUserId()) {
-                    $this->Notify_SendWallReply($oWallParent, $oWall, $this->oUserCurrent);
+                    $this->Notify()->SendWallReply($oWallParent, $oWall, $this->oUserCurrent);
                 }
                 /**
                  * Добавляем событие в ленту
@@ -787,7 +787,7 @@ class ActionProfile extends Action
             /**
              * Отправляем пользователю заявку
              */
-            $this->Notify_SendUserFriendNew(
+            $this->Notify()->SendUserFriendNew(
                 $oUser, $this->oUserCurrent, $sUserText,
                 Router::GetPath('talk') . 'read/' . $oTalk->getId() . '/'
             );
@@ -914,7 +914,7 @@ class ActionProfile extends Action
          * Отправляем уведомление
          */
         $oUser = $this->User()->GetUserById($oChangemail->getUserId());
-        $this->Notify_Send($oChangemail->getMailTo(),
+        $this->Notify()->Send($oChangemail->getMailTo(),
             'notify.user_changemail_to.tpl',
             Lang::get('notify_subject_user_changemail'),
             array(

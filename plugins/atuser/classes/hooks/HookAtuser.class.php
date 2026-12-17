@@ -78,7 +78,7 @@ class PluginAtuser_HookAtuser extends Hook
                             $params = array('oUser' => $oUser);
                             $params = array_merge($params, $aAssign);
                             $sNotifyTitle = Lang::get('plugin.atuser.notify_title');
-                            $this->Notify_Send($oUser, $template, $sNotifyTitle, $params, 'atuser');
+                            $this->Notify()->Send($oUser, $template, $sNotifyTitle, $params, 'atuser');
                         }
                     }
                 }

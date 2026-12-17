@@ -155,4 +155,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Session');
     }
+
+    /**
+     * Явный аксессор модуля Notify.
+     * Замена магическому вызову $this->Notify()->Method().
+     *
+     * @return ModuleNotify
+     */
+    protected function Notify(): ModuleNotify
+    {
+        return Engine::getInstance()->GetModuleObject('Notify');
+    }
 }

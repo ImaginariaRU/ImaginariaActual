@@ -88,7 +88,7 @@ class PluginCastuser_ModuleCast extends Module
 			
 			$oTalk = $this->Talk()->SendTalk($sTitle, $sText, $this->oUserCurrent, array($oUser), false, false);
 			
-			$this->Notify_Send(
+			$this->Notify()->Send(
 				$oUser, $sTemplateName , $sTitle, $aAssigin, 'castuser'
 			);
 						

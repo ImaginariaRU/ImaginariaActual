@@ -1704,11 +1704,11 @@ class ModuleTopic extends Module
             if ($oBlogUser->getUserId() == $oUserTopic->getId()) {
                 continue;
             }
-            $this->Notify_SendTopicNewToSubscribeBlog($oBlogUser->getUser(), $oTopic, $oBlog, $oUserTopic);
+            $this->Notify()->SendTopicNewToSubscribeBlog($oBlogUser->getUser(), $oTopic, $oBlog, $oUserTopic);
         }
         //отправляем создателю блога
         if ($oBlog->getOwnerId() != $oUserTopic->getId()) {
-            $this->Notify_SendTopicNewToSubscribeBlog($oBlog->getOwner(), $oTopic, $oBlog, $oUserTopic);
+            $this->Notify()->SendTopicNewToSubscribeBlog($oBlog->getOwner(), $oTopic, $oBlog, $oUserTopic);
         }
     }
 

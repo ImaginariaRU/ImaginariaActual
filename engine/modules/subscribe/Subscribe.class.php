@@ -260,7 +260,7 @@ class ModuleSubscribe extends Module
             $iPage++;
             foreach ($aSubscribes['collection'] as $oSubscribe) {
                 $aParams['sSubscribeKey'] = $oSubscribe->getKey();
-                $this->Notify_Send(
+                $this->Notify()->Send(
                     $oSubscribe->getMail(),
                     $sTemplate,
                     $sTitle,

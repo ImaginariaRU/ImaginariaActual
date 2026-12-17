@@ -951,7 +951,7 @@ class ActionBlog extends Action
             if ($oCommentParent and $oCommentParent->getUserId() != $oTopic->getUserId() and $oCommentNew->getUserId() != $oCommentParent->getUserId()) {
                 $oUserAuthorComment = $oCommentParent->getUser();
                 $aExcludeMail[] = $oUserAuthorComment->getMail();
-                $this->Notify_SendCommentReplyToAuthorParentComment($oUserAuthorComment, $oTopic, $oCommentNew, $this->oUserCurrent);
+                $this->Notify()->SendCommentReplyToAuthorParentComment($oUserAuthorComment, $oTopic, $oCommentNew, $this->oUserCurrent);
             }
             /**
              * Отправка уведомления автору топика
@@ -1428,7 +1428,7 @@ class ActionBlog extends Action
         /**
          * Отправляем пользователю заявку
          */
-        $this->Notify_SendBlogUserInvite(
+        $this->Notify()->SendBlogUserInvite(
             $oUser, $this->oUserCurrent, $oBlog,
             Router::GetPath('talk') . 'read/' . $oTalk->getId() . '/'
         );

@@ -232,10 +232,10 @@ class ActionRegistration extends Action
                     /**
                      * Отправляем на мыло письмо о подтверждении регистрации
                      */
-                    $this->Notify_SendRegistrationActivate($oUser, getRequestStr('password'));
+                    $this->Notify()->SendRegistrationActivate($oUser, getRequestStr('password'));
                     $this->Viewer()->AssignAjax('sUrlRedirect', Router::GetPath('registration') . 'confirm/');
                 } else {
-                    $this->Notify_SendRegistration($oUser, getRequestStr('password'));
+                    $this->Notify()->SendRegistration($oUser, getRequestStr('password'));
                     $oUser = $this->User()->GetUserById($oUser->getId());
                     /**
                      * Сразу авторизуем

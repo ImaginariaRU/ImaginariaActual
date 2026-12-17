@@ -116,7 +116,7 @@ class ModuleTalk extends Module
                         if ($iUserId != $iUserIdFrom) {
                             $oUserFrom = $this->User()->GetUserById($iUserIdFrom);
                             $oUserToMail = $this->User()->GetUserById($iUserId);
-                            $this->Notify_SendTalkNew($oUserToMail, $oUserFrom, $oTalk);
+                            $this->Notify()->SendTalkNew($oUserToMail, $oUserFrom, $oTalk);
                         }
                     }
                 }

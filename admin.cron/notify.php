@@ -10,7 +10,7 @@ class NotifyCron extends Cron
      */
     public function Client()
     {
-        $aNotifyTasks = $this->Notify_GetTasksDelayed(Config::Get('module.notify.per_process'));
+        $aNotifyTasks = $this->Notify()->GetTasksDelayed(Config::Get('module.notify.per_process'));
 
         if (empty($aNotifyTasks)) {
             $this->Log("No tasks are found.");
@@ -21,14 +21,14 @@ class NotifyCron extends Cron
          */
         $aArrayId = array();
         foreach ($aNotifyTasks as $oTask) {
-            $this->Notify_SendTask($oTask);
+            $this->Notify()->SendTask($oTask);
             $aArrayId[] = $oTask->getTaskId();
         }
         $this->Log("Send notify: " . count($aArrayId));
         /**
          * Удаляем отработанные задания
          */
-        $this->Notify_DeleteTaskByArrayId($aArrayId);
+        $this->Notify()->DeleteTaskByArrayId($aArrayId);
     }
 }
 
