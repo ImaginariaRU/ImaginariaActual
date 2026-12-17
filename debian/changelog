@@ -1,3 +1,10 @@
+imaginaria (2.35.1) unstable; urgency=medium
+
+  * [*] config/loader.php: проверка и создание каталогов кэша (sys.cache.dir, path.smarty.compiled, path.smarty.cache) при sys.cache.tmpfs_cache перенесены из config.local.php
+  * [*] config/config.local.php: удалён дублирующий блок Validate cache paths; пути берутся через Config::Get с автоматическим раскрытием плейсхолдеров
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 16:55:13 +0300
+
 imaginaria (2.35.0) stable; urgency=medium
 
   * [*] Cache: читаемые ключи Redis с явными префиксами модулей (Blog:, Comment:, Topic:, Tags:, Photoset:, User:, Favourite:, Talk:, Vote:, Session:, Search:, Files:, Entity:) и плагинов (Plugins:<plugin_name>:*)

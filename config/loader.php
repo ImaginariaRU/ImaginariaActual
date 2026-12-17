@@ -40,6 +40,23 @@ if (file_exists(Config::Get('path.root.server') . '/config/config.local.php')) {
 }
 
 /**
+ * Проверяем и создаём каталоги кэша при использовании tmpfs-кэша.
+ * Config::Get() уже раскрывает плейсхолдеры ___path.root.server___ и т.п.
+ */
+$aSysCache = (array)Config::Get('sys.cache');
+if (array_key_exists('tmpfs_cache', $aSysCache) && $aSysCache['tmpfs_cache']) {
+    foreach ([
+        Config::Get('sys.cache.dir'),
+        Config::Get('path.smarty.compiled'),
+        Config::Get('path.smarty.cache'),
+    ] as $sCachePath) {
+        if (is_string($sCachePath) && $sCachePath !== '' && !is_dir($sCachePath)) {
+            mkdir($sCachePath, 0777, true);
+        }
+    }
+}
+
+/**
  * Загружает конфиги плагинов вида /plugins/[plugin_name]/config/*.php
  * и include-файлы /plugins/[plugin_name]/include/*.php
  */
