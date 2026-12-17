@@ -1,3 +1,14 @@
+imaginaria (2.35.5) unstable; urgency=medium
+
+  * [-] удалён плагин configengine (хранилище настроек в БД); таблица ls_plugins_settings не удаляется, помечена deprecated; будущая схема plugin_settings (id, plugin, key, serialized, dt_add, dt_update) зафиксирована в TODO_PLUGIN_SETTINGS.md
+  * [+] admin.tools/admin.export_config.php: экспорт ls_adminset (config.all.*) в config/config_exported.yaml и пометка deprecated таблиц ls_adminset и ls_plugins_settings; файл config_exported.yaml добавлен в .gitignore
+  * [+] config/loader.php: слой config/config_exported.yaml подключается после дефолтов плагинов (как раньше админские настройки перекрывали local)
+  * [-] aceadminpanel: удалён раздел настроек сайта (base/sys/acl), шаблон site_settings.tpl, пункт меню и сброс конфигурации; sys.mail.* и остальные настройки читаются из файловых конфигов
+  * [-] aceAdminPanel: убраны чтение/запись cache/filecacheadm.all.cfg и загрузка custom/saved plugin config; GetCustomConfigFile удалён
+  * [*] newwebcode остаётся отключённым (убирается из plugins.dat); использование CE неактивно до будущей переработки плагина
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 18:02:32 +0300
+
 imaginaria (2.35.4) unstable; urgency=medium
 
   * [+] config/loader.php: Redis-кэш конфига в той же Redis DB (ключ Config:snapshot, envelope format=1); при наличии снапшота конфиг читается сразу из Redis, при отсутствии собирается и сохраняется

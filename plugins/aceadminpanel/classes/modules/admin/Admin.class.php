@@ -594,11 +594,6 @@ class PluginAceadminpanel_ModuleAdmin extends Module
         }
     }
 
-    public function GetCustomConfigFile()
-    {
-        return ACE::FilePath(Config::Get('sys.cache.dir') . CUSTOM_CFG);
-    }
-
     public function CheckDbStructure($sFile)
     {
         if (is_file($sFile)) {

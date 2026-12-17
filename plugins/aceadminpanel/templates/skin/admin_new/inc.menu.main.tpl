@@ -8,9 +8,6 @@
     </li>
 
     <li class="nav-header">{lang key='adm_menu_config'}</li>
-    <li class="nav-menu_settings {if $sMenuSubItemSelect=='settings'}active{/if}">
-        <a href="{router page='admin'}site/settings/">{lang key='adm_menu_settings'}</a>
-    </li>
     <li class="nav-menu_reset {if $sMenuSubItemSelect=='reset'}active{/if}">
         <a href="{router page='admin'}site/reset/">{lang key='adm_menu_reset'}</a>
     </li>

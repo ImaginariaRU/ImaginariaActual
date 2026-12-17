@@ -28,14 +28,6 @@
                 <span class="help-block">{lang key='adm_cache_clear_smarty_notice'}</span>
             </div>
 
-            <h3>{lang key='adm_menu_reset_config'}</h3>
-
-            <div class="offset1">
-                <label class="checkbox">
-                    <input type="checkbox" id="adm_reset_config_data" name="adm_reset_config_data"/>
-                    {lang key='adm_reset_config_data'}</label>
-                <span class="help-block">{lang key='adm_reset_config_data_notice'}</span>
-            </div>
 
             <div class="form-actions fix-on-container">
                 <div class="navbar fix-on-bottom">

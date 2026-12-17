@@ -172,6 +172,11 @@ if (!$bCacheLoaded) {
             }
         }
     }
+    $sExportedConfig = __DIR__ . '/config_exported.yaml';
+    if (is_file($sExportedConfig)) {
+        Config::Load(Config::parseFile($sExportedConfig), false);
+    }
+
     Config::setPluginDefaultsApplied(true);
 
     if ($oRedis !== null) {

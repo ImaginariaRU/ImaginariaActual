@@ -148,27 +148,10 @@ class PluginAceadminpanel extends Plugin
         }
         Config::Set('plugin.aceadminpanel.version', $sVersion);
 
-        if (ACE::IsMobile()) {
-            $this->_loadPluginsConfig();
-        } else {
+        if (!ACE::IsMobile()) {
             HelperPlugin::AutoLoadRegister(array($this, 'Autoloader'));
-            $sDataFile = $this->PluginAceadminpanel_Admin_GetCustomConfigFile();
-            if (!file_exists($sDataFile)) {
-                $aConfigSet = $this->PluginAceadminpanel_Admin_GetValueArrayByPrefix('config.all.');
-                @file_put_contents($sDataFile, serialize($aConfigSet));
-            }
-
-            $this->_loadPluginsConfig();
             $this->_ActionAdminInerits();
         }
-    }
-
-    /**
-     * Загрузка дополнительных конфигураций плагинов
-     */
-    protected function _loadPluginsConfig()
-    {
-        ACE_Config::LoadCustomConfig();
     }
 
     protected function _ActionAdminInerits()
