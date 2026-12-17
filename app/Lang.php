@@ -201,7 +201,7 @@ final class Lang
      */
     private static function lookup(string $sKey): mixed
     {
-        if (strpos($sKey, '.') !== false) {
+        if (str_contains($sKey, '.')) {
             $sLang = self::$messages;
             foreach (explode('.', $sKey) as $k) {
                 if (!is_array($sLang) || !array_key_exists($k, $sLang)) {

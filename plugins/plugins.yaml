@@ -1,0 +1,213 @@
+# Plugin loading registry for Imaginaria.
+# Top-level key is plugin slug (directory in plugins/).
+# loader: legacy | psr4
+
+aceadminpanel:
+  enabled: true
+  path: plugins/aceadminpanel
+  class: PluginAceadminpanel
+  loader: legacy
+
+attachments:
+  enabled: true
+  path: plugins/attachments
+  class: PluginAttachments
+  loader: legacy
+
+atuser:
+  enabled: true
+  path: plugins/atuser
+  class: PluginAtuser
+  loader: legacy
+
+autocut:
+  enabled: true
+  path: plugins/autocut
+  class: PluginAutocut
+  loader: legacy
+
+blacklist:
+  enabled: true
+  path: plugins/blacklist
+  class: PluginBlacklist
+  loader: legacy
+
+bspoiler:
+  enabled: true
+  path: plugins/bspoiler
+  class: PluginBspoiler
+  loader: legacy
+
+castuser:
+  enabled: true
+  path: plugins/castuser
+  class: PluginCastuser
+  loader: legacy
+
+changemail:
+  enabled: true
+  path: plugins/changemail
+  class: Pluginchangemail
+  loader: legacy
+
+complaint:
+  enabled: true
+  path: plugins/complaint
+  class: PluginComplaint
+  loader: legacy
+
+delayedpost:
+  enabled: true
+  path: plugins/delayedpost
+  class: PluginDelayedpost
+  loader: legacy
+
+editcomment:
+  enabled: true
+  path: plugins/editcomment
+  class: PluginEditcomment
+  loader: legacy
+
+expwall:
+  enabled: true
+  path: plugins/expwall
+  class: PluginExpwall
+  loader: legacy
+
+httpsdetect:
+  enabled: true
+  path: plugins/httpsdetect
+  class: PluginHttpsdetect
+  loader: legacy
+
+niceurl:
+  enabled: true
+  path: plugins/niceurl
+  class: PluginNiceurl
+  loader: legacy
+
+onlyupvote:
+  enabled: true
+  path: plugins/onlyupvote
+  class: PluginOnlyupvote
+  loader: legacy
+
+page:
+  enabled: true
+  path: plugins/page
+  class: PluginPage
+  loader: legacy
+
+rememberme:
+  enabled: true
+  path: plugins/rememberme
+  class: PluginRememberme
+  loader: legacy
+
+shistory:
+  enabled: true
+  path: plugins/shistory
+  class: PluginSHistory
+  loader: legacy
+
+showhidesidebar:
+  enabled: true
+  path: plugins/showhidesidebar
+  class: PluginShowhidesidebar
+  loader: legacy
+
+simplerating:
+  enabled: true
+  path: plugins/simplerating
+  class: PluginSimplerating
+  loader: legacy
+
+sktc:
+  enabled: true
+  path: plugins/sktc
+  class: PluginSktc
+  loader: legacy
+
+skubs:
+  enabled: true
+  path: plugins/skubs
+  class: PluginSkubs
+  loader: legacy
+
+tagslikefull:
+  enabled: true
+  path: plugins/tagslikefull
+  class: PluginTagslikefull
+  loader: legacy
+
+up:
+  enabled: true
+  path: plugins/up
+  class: PluginUp
+  loader: legacy
+
+urlredirect:
+  enabled: true
+  path: plugins/urlredirect
+  class: PluginUrlredirect
+  loader: legacy
+
+userstatus:
+  enabled: true
+  path: plugins/userstatus
+  class: PluginUserstatus
+  loader: legacy
+
+extendedimage:
+  enabled: false
+  path: plugins/extendedimage
+  class: PluginExtentedimage
+  loader: legacy
+
+fontsize:
+  enabled: false
+  path: plugins/fontsize
+  class: PluginFontsize
+  loader: legacy
+
+greeting:
+  enabled: false
+  path: plugins/greeting
+  class: PluginGreeting
+  loader: legacy
+
+mobiletpl:
+  enabled: false
+  path: plugins/mobiletpl
+  class: PluginMobiletpl
+  loader: legacy
+
+newwebcode:
+  enabled: false
+  path: plugins/newwebcode
+  class: PluginNewwebcode
+  loader: legacy
+
+recaptcha:
+  enabled: false
+  path: plugins/recaptcha
+  class: PluginRecaptcha
+  loader: legacy
+
+showvotes:
+  enabled: false
+  path: plugins/showvotes
+  class: PluginShowvotes
+  loader: legacy
+
+simplesearch:
+  enabled: false
+  path: plugins/simplesearch
+  class: PluginSimplesearch
+  loader: legacy
+
+username:
+  enabled: false
+  path: plugins/username
+  class: PluginUsername
+  loader: legacy
