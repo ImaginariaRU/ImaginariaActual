@@ -107,7 +107,7 @@ class ActionAdmin extends Action
     {
         $this->Security_ValidateSendForm();
         set_time_limit(0);
-        $this->Comment_RestoreTree();
+        $this->Comment()->RestoreTree();
         Cache::Clean();
 
         Message::AddNotice(Lang::get('admin_comment_restore_tree'), Lang::get('attention'));
@@ -122,7 +122,7 @@ class ActionAdmin extends Action
     {
         $this->Security_ValidateSendForm();
         set_time_limit(0);
-        $this->Comment_RecalculateFavourite();
+        $this->Comment()->RecalculateFavourite();
         $this->Topic()->RecalculateFavourite();
         Cache::Clean();
 

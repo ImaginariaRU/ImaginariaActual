@@ -747,12 +747,12 @@ class ActionBlog extends Action
          * Достаём комменты к топику
          */
         if (!Config::Get('module.comment.nested_page_reverse') and Config::Get('module.comment.use_nested') and Config::Get('module.comment.nested_per_page')) {
-            $iPageDef = ceil($this->Comment_GetCountCommentsRootByTargetId($oTopic->getId(), 'topic') / Config::Get('module.comment.nested_per_page'));
+            $iPageDef = ceil($this->Comment()->GetCountCommentsRootByTargetId($oTopic->getId(), 'topic') / Config::Get('module.comment.nested_per_page'));
         } else {
             $iPageDef = 1;
         }
         $iPage = getRequest('cmtpage', 0) ? (int)getRequest('cmtpage', 0) : $iPageDef;
-        $aReturn = $this->Comment_GetCommentsByTargetId($oTopic->getId(), 'topic', $iPage, Config::Get('module.comment.nested_per_page'));
+        $aReturn = $this->Comment()->GetCommentsByTargetId($oTopic->getId(), 'topic', $iPage, Config::Get('module.comment.nested_per_page'));
         $iMaxIdComment = $aReturn['iMaxIdComment'];
         $aComments = $aReturn['comments'];
         /**
@@ -877,7 +877,7 @@ class ActionBlog extends Action
             /**
              * Проверяем существует ли комментарий на который отвечаем
              */
-            if (!($oCommentParent = $this->Comment_GetCommentById($sParentId))) {
+            if (!($oCommentParent = $this->Comment()->GetCommentById($sParentId))) {
                 Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
             }
@@ -897,7 +897,7 @@ class ActionBlog extends Action
         /**
          * Проверка на дублирующий коммент
          */
-        if ($this->Comment_GetCommentUnique($oTopic->getId(), 'topic', $this->oUserCurrent->getId(), $sParentId, md5($sText))) {
+        if ($this->Comment()->GetCommentUnique($oTopic->getId(), 'topic', $this->oUserCurrent->getId(), $sParentId, md5($sText))) {
             Message::AddErrorSingle(Lang::get('topic_comment_spam'), Lang::get('error'));
             return;
         }
@@ -919,7 +919,7 @@ class ActionBlog extends Action
          * Добавляем коммент
          */
         $this->Hook()->Run('comment_add_before', array('oCommentNew' => $oCommentNew, 'oCommentParent' => $oCommentParent, 'oTopic' => $oTopic));
-        if ($this->Comment_AddComment($oCommentNew)) {
+        if ($this->Comment()->AddComment($oCommentNew)) {
             $this->Hook()->Run('comment_add_after', array('oCommentNew' => $oCommentNew, 'oCommentParent' => $oCommentParent, 'oTopic' => $oTopic));
 
             $this->Viewer()->AssignAjax('sCommentId', $oCommentNew->getId());
@@ -933,7 +933,7 @@ class ActionBlog extends Action
                 $oCommentOnline->setTargetParentId($oCommentNew->getTargetParentId());
                 $oCommentOnline->setCommentId($oCommentNew->getId());
 
-                $this->Comment_AddCommentOnline($oCommentOnline);
+                $this->Comment()->AddCommentOnline($oCommentOnline);
             }
             /**
              * Сохраняем дату последнего коммента для юзера
@@ -1194,13 +1194,13 @@ class ActionBlog extends Action
          * Если используется постраничность, возвращаем только добавленный комментарий
          */
         if (getRequest('bUsePaging', null, 'post') and $selfIdComment) {
-            if ($oComment = $this->Comment_GetCommentById($selfIdComment) and $oComment->getTargetId() == $oTopic->getId() and $oComment->getTargetType() == 'topic') {
+            if ($oComment = $this->Comment()->GetCommentById($selfIdComment) and $oComment->getTargetId() == $oTopic->getId() and $oComment->getTargetType() == 'topic') {
                 $oViewerLocal = $this->Viewer()->GetLocalViewer();
                 $oViewerLocal->Assign('oUserCurrent', $this->oUserCurrent);
                 $oViewerLocal->Assign('bOneComment', true);
 
                 $oViewerLocal->Assign('oComment', $oComment);
-                $sText = $oViewerLocal->Fetch($this->Comment_GetTemplateCommentByTarget($oTopic->getId(), 'topic'));
+                $sText = $oViewerLocal->Fetch($this->Comment()->GetTemplateCommentByTarget($oTopic->getId(), 'topic'));
                 $aCmt = array();
                 $aCmt[] = array(
                     'html' => $sText,
@@ -1212,7 +1212,7 @@ class ActionBlog extends Action
             $aReturn['comments'] = $aCmt;
             $aReturn['iMaxIdComment'] = $selfIdComment;
         } else {
-            $aReturn = $this->Comment_GetCommentsNewByTargetId($oTopic->getId(), 'topic', $idCommentLast);
+            $aReturn = $this->Comment()->GetCommentsNewByTargetId($oTopic->getId(), 'topic', $idCommentLast);
         }
         $iMaxIdComment = $aReturn['iMaxIdComment'];
 

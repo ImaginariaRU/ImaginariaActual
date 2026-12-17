@@ -248,7 +248,7 @@ class ActionSearch extends Action
             /**
              *  Получаем топик-объекты по списку идентификаторов
              */
-            $aComments = $this->Comment_GetCommentsAdditionalData(array_keys($this->aSphinxRes['matches']));
+            $aComments = $this->Comment()->GetCommentsAdditionalData(array_keys($this->aSphinxRes['matches']));
 
             if (Config::Get('module.search.mode') == 'legacy') {
                 /**

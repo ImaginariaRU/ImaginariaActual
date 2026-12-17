@@ -78,4 +78,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Hook');
     }
+
+    /**
+     * Явный аксессор модуля Comment.
+     * Замена магическому вызову $this->Comment()->Method().
+     *
+     * @return ModuleComment
+     */
+    protected function Comment(): ModuleComment
+    {
+        return Engine::getInstance()->GetModuleObject('Comment');
+    }
 }

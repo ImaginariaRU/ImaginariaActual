@@ -381,7 +381,7 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
             $this->iFavoriteUserId
         );
 
-        $aComments = $this->Comment_GetCommentsAdditionalData($aResult ['result']);
+        $aComments = $this->Comment()->GetCommentsAdditionalData($aResult ['result']);
 
         // highlight searched words in texts
         $RegexpForHighlight = $this->BuildPhpRegExpFromSQLExp();

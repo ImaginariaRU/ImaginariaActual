@@ -547,8 +547,8 @@ class ActionTalk extends Action
 
         $iCountTopicFavourite = $this->Topic()->GetCountTopicsFavouriteByUserId($this->oUserCurrent->getId());
         $iCountTopicUser = $this->Topic()->GetCountTopicsPersonalByUser($this->oUserCurrent->getId(), 1);
-        $iCountCommentUser = $this->Comment_GetCountCommentsByUserId($this->oUserCurrent->getId(), 'topic');
-        $iCountCommentFavourite = $this->Comment_GetCountCommentsFavouriteByUserId($this->oUserCurrent->getId());
+        $iCountCommentUser = $this->Comment()->GetCountCommentsByUserId($this->oUserCurrent->getId(), 'topic');
+        $iCountCommentFavourite = $this->Comment()->GetCountCommentsFavouriteByUserId($this->oUserCurrent->getId());
         $iCountNoteUser = $this->User()->GetCountUserNotesByUserId($this->oUserCurrent->getId());
 
         $this->Viewer()->Assign('oUserProfile', $this->oUserCurrent);
@@ -1006,7 +1006,7 @@ class ActionTalk extends Action
         /**
          * Достаём комменты к сообщению
          */
-        $aReturn = $this->Comment_GetCommentsByTargetId($oTalk->getId(), 'talk');
+        $aReturn = $this->Comment()->GetCommentsByTargetId($oTalk->getId(), 'talk');
         $iMaxIdComment = $aReturn['iMaxIdComment'];
         $aComments = $aReturn['comments'];
         /**
@@ -1093,7 +1093,7 @@ class ActionTalk extends Action
             /**
              * Проверяем существует ли комментарий на который отвечаем
              */
-            if (!($oCommentParent = $this->Comment_GetCommentById($sParentId))) {
+            if (!($oCommentParent = $this->Comment()->GetCommentById($sParentId))) {
                 Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
                 return;
             }
@@ -1113,7 +1113,7 @@ class ActionTalk extends Action
         /**
          * Проверка на дублирующий коммент
          */
-        if ($this->Comment_GetCommentUnique($oTalk->getId(), 'talk', $this->oUserCurrent->getId(), $sParentId, md5($sText))) {
+        if ($this->Comment()->GetCommentUnique($oTalk->getId(), 'talk', $this->oUserCurrent->getId(), $sParentId, md5($sText))) {
             Message::AddErrorSingle(Lang::get('topic_comment_spam'), Lang::get('error'));
             return;
         }
@@ -1134,7 +1134,7 @@ class ActionTalk extends Action
          * Добавляем коммент
          */
         $this->Hook()->Run('talk_comment_add_before', array('oCommentNew' => $oCommentNew, 'oCommentParent' => $oCommentParent, 'oTalk' => $oTalk));
-        if ($this->Comment_AddComment($oCommentNew)) {
+        if ($this->Comment()->AddComment($oCommentNew)) {
             $this->Hook()->Run('talk_comment_add_after', array('oCommentNew' => $oCommentNew, 'oCommentParent' => $oCommentParent, 'oTalk' => $oTalk));
 
             $this->Viewer()->AssignAjax('sCommentId', $oCommentNew->getId());
@@ -1194,7 +1194,7 @@ class ActionTalk extends Action
         /**
          * Получаем комментарии
          */
-        $aReturn = $this->Comment_GetCommentsNewByTargetId($oTalk->getId(), 'talk', $idCommentLast);
+        $aReturn = $this->Comment()->GetCommentsNewByTargetId($oTalk->getId(), 'talk', $idCommentLast);
         $iMaxIdComment = $aReturn['iMaxIdComment'];
         /**
          * Отмечаем дату прочтения письма

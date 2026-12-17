@@ -42,8 +42,8 @@ class PluginMobiletpl_HookMain extends Hook
          */
         $iCountTopicFavourite = $this->Topic()->GetCountTopicsFavouriteByUserId($oUserCurrent->getId());
         $iCountTopicUser = $this->Topic()->GetCountTopicsPersonalByUser($oUserCurrent->getId(), 1);
-        $iCountCommentUser = $this->Comment_GetCountCommentsByUserId($oUserCurrent->getId(), 'topic');
-        $iCountCommentFavourite = $this->Comment_GetCountCommentsFavouriteByUserId($oUserCurrent->getId());
+        $iCountCommentUser = $this->Comment()->GetCountCommentsByUserId($oUserCurrent->getId(), 'topic');
+        $iCountCommentFavourite = $this->Comment()->GetCountCommentsFavouriteByUserId($oUserCurrent->getId());
         $iCountNoteUser = $this->User()->GetCountUserNotesByUserId($oUserCurrent->getId());
 
         $this->Viewer()->Assign('iCountWallUserCurrent', $this->Wall_GetCountWall(array('wall_user_id' => $oUserCurrent->getId(), 'pid' => null)));

@@ -38,7 +38,7 @@ class PluginEditcomment_ActionAjax extends PluginEditcomment_Inherit_ActionAjax
             return;
         }
 
-        $oComment = $this->Comment_GetCommentById(getRequest('reply'));
+        $oComment = $this->Comment()->GetCommentById(getRequest('reply'));
 
         if (!$oComment) {
             Message::AddErrorSingle(Lang::get('not_access'));
@@ -73,7 +73,7 @@ class PluginEditcomment_ActionAjax extends PluginEditcomment_Inherit_ActionAjax
             return;
         }
 
-        $oComment = $this->Comment_GetCommentById(getRequest('idComment'));
+        $oComment = $this->Comment()->GetCommentById(getRequest('idComment'));
 
         if (!$oComment) {
             Message::AddErrorSingle(Lang::get('not_access'));
@@ -112,7 +112,7 @@ class PluginEditcomment_ActionAjax extends PluginEditcomment_Inherit_ActionAjax
             return;
         }
 
-        $oComment = $this->Comment_GetCommentById(getRequest('reply'));
+        $oComment = $this->Comment()->GetCommentById(getRequest('reply'));
 
         if (!$oComment) {
             Message::AddErrorSingle(Lang::get('not_access'));
@@ -154,7 +154,7 @@ class PluginEditcomment_ActionAjax extends PluginEditcomment_Inherit_ActionAjax
                 $oComment->setText($sText);
             $oComment->setTextHash(md5($sText));
 
-            if ($this->Comment_UpdateComment($oComment)) {
+            if ($this->Comment()->UpdateComment($oComment)) {
                 if (Config::Get('plugin.editcomment.change_online')) {
                     $oCommentOnline = Engine::GetEntity('Comment_CommentOnline');
                     $oCommentOnline->setTargetId($oComment->getTargetId());
@@ -162,7 +162,7 @@ class PluginEditcomment_ActionAjax extends PluginEditcomment_Inherit_ActionAjax
                     $oCommentOnline->setTargetParentId($oComment->getTargetParentId());
                     $oCommentOnline->setCommentId($oComment->getId());
 
-                    $this->Comment_AddCommentOnline($oCommentOnline);
+                    $this->Comment()->AddCommentOnline($oCommentOnline);
                 }
 
                 $this->oUserCurrent->setDateCommentLast($sDE);

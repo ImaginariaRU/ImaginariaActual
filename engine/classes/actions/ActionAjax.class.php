@@ -214,7 +214,7 @@ class ActionAjax extends Action
         /**
          * Комментарий существует?
          */
-        if (!($oComment = $this->Comment_GetCommentById(getRequestStr('idComment', null, 'post')))) {
+        if (!($oComment = $this->Comment()->GetCommentById(getRequestStr('idComment', null, 'post')))) {
             Message::AddErrorSingle(Lang::get('comment_vote_error_noexists'), Lang::get('error'));
             return;
         }
@@ -267,7 +267,7 @@ class ActionAjax extends Action
         $oTopicCommentVote->setValue($iVal);
 
         $oComment->setCountVote($oComment->getCountVote() + 1);
-        if ($this->Vote_AddVote($oTopicCommentVote) and $this->Comment_UpdateComment($oComment)) {
+        if ($this->Vote_AddVote($oTopicCommentVote) and $this->Comment()->UpdateComment($oComment)) {
             Message::AddNoticeSingle(Lang::get('comment_vote_ok'), Lang::get('attention'));
             $this->Viewer()->AssignAjax('iRating', $oComment->getRating());
             /**
@@ -758,14 +758,14 @@ class ActionAjax extends Action
         /**
          * Комментарий существует?
          */
-        if (!($oComment = $this->Comment_GetCommentById(getRequestStr('idComment', null, 'post')))) {
+        if (!($oComment = $this->Comment()->GetCommentById(getRequestStr('idComment', null, 'post')))) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
          * Комментарий уже в избранном?
          */
-        $oFavouriteComment = $this->Comment_GetFavouriteComment($oComment->getId(), $this->oUserCurrent->getId());
+        $oFavouriteComment = $this->Comment()->GetFavouriteComment($oComment->getId(), $this->oUserCurrent->getId());
         if (!$oFavouriteComment and $iType) {
             $oFavouriteCommentNew = Engine::GetEntity('Favourite',
                 array(
@@ -776,7 +776,7 @@ class ActionAjax extends Action
                 )
             );
             $oComment->setCountFavourite($oComment->getCountFavourite() + 1);
-            if ($this->Comment_AddFavouriteComment($oFavouriteCommentNew) and $this->Comment_UpdateComment($oComment)) {
+            if ($this->Comment()->AddFavouriteComment($oFavouriteCommentNew) and $this->Comment()->UpdateComment($oComment)) {
                 Message::AddNoticeSingle(Lang::get('comment_favourite_add_ok'), Lang::get('attention'));
                 $this->Viewer()->AssignAjax('bState', true);
                 $this->Viewer()->AssignAjax('iCount', $oComment->getCountFavourite());
@@ -795,7 +795,7 @@ class ActionAjax extends Action
         }
         if ($oFavouriteComment and !$iType) {
             $oComment->setCountFavourite($oComment->getCountFavourite() - 1);
-            if ($this->Comment_DeleteFavouriteComment($oFavouriteComment) and $this->Comment_UpdateComment($oComment)) {
+            if ($this->Comment()->DeleteFavouriteComment($oFavouriteComment) and $this->Comment()->UpdateComment($oComment)) {
                 Message::AddNoticeSingle(Lang::get('comment_favourite_del_ok'), Lang::get('attention'));
                 $this->Viewer()->AssignAjax('bState', false);
                 $this->Viewer()->AssignAjax('iCount', $oComment->getCountFavourite());
@@ -882,7 +882,7 @@ class ActionAjax extends Action
      */
     protected function EventStreamComment()
     {
-        if ($aComments = $this->Comment_GetCommentsOnline('topic', Config::Get('block.stream.row'))) {
+        if ($aComments = $this->Comment()->GetCommentsOnline('topic', Config::Get('block.stream.row'))) {
             $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('aComments', $aComments);
             $sTextResult = $oViewer->Fetch("blocks/block.stream_comment.tpl");
@@ -1213,7 +1213,7 @@ class ActionAjax extends Action
          * Комментарий существует?
          */
         $idComment = getRequestStr('idComment', null, 'post');
-        if (!($oComment = $this->Comment_GetCommentById($idComment))) {
+        if (!($oComment = $this->Comment()->GetCommentById($idComment))) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
@@ -1222,7 +1222,7 @@ class ActionAjax extends Action
          */
         $oComment->setDelete(($oComment->getDelete() + 1) % 2);
         $this->Hook()->Run('comment_delete_before', array('oComment' => $oComment));
-        if (!$this->Comment_UpdateCommentStatus($oComment)) {
+        if (!$this->Comment()->UpdateCommentStatus($oComment)) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }

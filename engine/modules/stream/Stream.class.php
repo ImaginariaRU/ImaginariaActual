@@ -574,7 +574,7 @@ class ModuleStream extends Module
      */
     protected function loadRelatedComment($aIds)
     {
-        return $this->Comment_GetCommentsAdditionalData($aIds);
+        return $this->Comment()->GetCommentsAdditionalData($aIds);
 
     }
 

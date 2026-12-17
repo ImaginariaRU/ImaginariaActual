@@ -92,7 +92,7 @@ class ActionComments extends Action
         /**
          * Получаем список комментов
          */
-        $aResult = $this->Comment_GetCommentsAll('topic', $iPage, Config::Get('module.comment.per_page'), array(), $aCloseBlogs);
+        $aResult = $this->Comment()->GetCommentsAll('topic', $iPage, Config::Get('module.comment.per_page'), array(), $aCloseBlogs);
         $aComments = $aResult['collection'];
         /**
          * Формируем постраничность
@@ -124,7 +124,7 @@ class ActionComments extends Action
         /**
          * Проверяем к чему относится комментарий
          */
-        if (!($oComment = $this->Comment_GetCommentById($iCommentId))) {
+        if (!($oComment = $this->Comment()->GetCommentById($iCommentId))) {
             return parent::EventNotFound();
         }
         if ($oComment->getTargetType() != 'topic' or !($oTopic = $oComment->getTarget())) {
@@ -136,7 +136,7 @@ class ActionComments extends Action
         if (!Config::Get('module.comment.use_nested') or !Config::Get('module.comment.nested_per_page')) {
             Router::Location($oTopic->getUrl() . '#comment' . $oComment->getId());
         }
-        $iPage = $this->Comment_GetPageCommentByTargetId($oComment->getTargetId(), $oComment->getTargetType(), $oComment);
+        $iPage = $this->Comment()->GetPageCommentByTargetId($oComment->getTargetId(), $oComment->getTargetType(), $oComment);
         if ($iPage == 1) {
             Router::Location($oTopic->getUrl() . '#comment' . $oComment->getId());
         } else {

@@ -201,7 +201,7 @@ class ModuleTopic extends Module
          * Удаляем комментарии к топику.
          * При удалении комментариев они удаляются из избранного,прямого эфира и голоса за них
          */
-        $this->Comment_DeleteCommentByTargetId($iTopicId, 'topic');
+        $this->Comment()->DeleteCommentByTargetId($iTopicId, 'topic');
         /**
          * Удаляем топик из избранного
          */
@@ -339,12 +339,12 @@ class ModuleTopic extends Module
                  * Удаляем комментарий топика из прямого эфира
                  */
                 if ($oTopic->getPublish() == 0) {
-                    $this->Comment_DeleteCommentOnlineByTargetId($oTopic->getId(), 'topic');
+                    $this->Comment()->DeleteCommentOnlineByTargetId($oTopic->getId(), 'topic');
                 }
                 /**
                  * Изменяем видимость комментов
                  */
-                $this->Comment_SetCommentsPublish($oTopic->getId(), 'topic', $oTopic->getPublish());
+                $this->Comment()->SetCommentsPublish($oTopic->getId(), 'topic', $oTopic->getPublish());
             }
             //чистим зависимые кеши
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('topic_update', "topic_update_user_{$oTopic->getUserId()}"));
@@ -1747,9 +1747,9 @@ class ModuleTopic extends Module
             // перемещаем теги
             $this->oMapperTopic->MoveTopicsTagsByArrayId($aTopics, $sBlogId);
             // меняем target parent у комментов
-            $this->Comment_UpdateTargetParentByTargetId($sBlogId, 'topic', $aTopics);
+            $this->Comment()->UpdateTargetParentByTargetId($sBlogId, 'topic', $aTopics);
             // меняем target parent у комментов в прямом эфире
-            $this->Comment_UpdateTargetParentByTargetIdOnline($sBlogId, 'topic', $aTopics);
+            $this->Comment()->UpdateTargetParentByTargetIdOnline($sBlogId, 'topic', $aTopics);
             return $res;
         }
         return false;
@@ -1769,9 +1769,9 @@ class ModuleTopic extends Module
             // перемещаем теги
             $this->oMapperTopic->MoveTopicsTags($sBlogId, $sBlogIdNew);
             // меняем target parent у комментов
-            $this->Comment_MoveTargetParent($sBlogId, 'topic', $sBlogIdNew);
+            $this->Comment()->MoveTargetParent($sBlogId, 'topic', $sBlogIdNew);
             // меняем target parent у комментов в прямом эфире
-            $this->Comment_MoveTargetParentOnline($sBlogId, 'topic', $sBlogIdNew);
+            $this->Comment()->MoveTargetParentOnline($sBlogId, 'topic', $sBlogIdNew);
             return $res;
         }
         return false;

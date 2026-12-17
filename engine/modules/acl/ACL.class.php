@@ -181,7 +181,7 @@ class ModuleACL extends Module
         /**
          * Проверяем, если топик опубликованный меньше чем acl.create.topic.limit_time секунд назад
          */
-        $aTalkComments = $this->Comment_GetCommentsByUserId($oUser->getId(), 'talk', 1, 1);
+        $aTalkComments = $this->Comment()->GetCommentsByUserId($oUser->getId(), 'talk', 1, 1);
         /**
          * Если комментариев не было
          */

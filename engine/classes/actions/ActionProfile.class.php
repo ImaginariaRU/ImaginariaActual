@@ -964,8 +964,8 @@ class ActionProfile extends Action
          */
         $iCountTopicFavourite = $this->Topic()->GetCountTopicsFavouriteByUserId($this->oUserProfile->getId());
         $iCountTopicUser = $this->Topic()->GetCountTopicsPersonalByUser($this->oUserProfile->getId(), 1);
-        $iCountCommentUser = $this->Comment_GetCountCommentsByUserId($this->oUserProfile->getId(), 'topic');
-        $iCountCommentFavourite = $this->Comment_GetCountCommentsFavouriteByUserId($this->oUserProfile->getId());
+        $iCountCommentUser = $this->Comment()->GetCountCommentsByUserId($this->oUserProfile->getId(), 'topic');
+        $iCountCommentFavourite = $this->Comment()->GetCountCommentsFavouriteByUserId($this->oUserProfile->getId());
         $iCountNoteUser = $this->User()->GetCountUserNotesByUserId($this->oUserProfile->getId());
 
         $this->Viewer()->Assign('oUserProfile', $this->oUserProfile);
@@ -1146,7 +1146,7 @@ class ActionProfile extends Action
         /**
          * Получаем список комментов
          */
-        $aResult = $this->Comment_GetCommentsByUserId($this->oUserProfile->getId(), 'topic', $iPage, Config::Get('module.comment.per_page'));
+        $aResult = $this->Comment()->GetCommentsByUserId($this->oUserProfile->getId(), 'topic', $iPage, Config::Get('module.comment.per_page'));
         $aComments = $aResult['collection'];
         /**
          * Формируем постраничность
@@ -1273,7 +1273,7 @@ class ActionProfile extends Action
         /**
          * Получаем список избранных комментариев
          */
-        $aResult = $this->Comment_GetCommentsFavouriteByUserId($this->oUserProfile->getId(), $iPage, Config::Get('module.comment.per_page'));
+        $aResult = $this->Comment()->GetCommentsFavouriteByUserId($this->oUserProfile->getId(), $iPage, Config::Get('module.comment.per_page'));
         $aComments = $aResult['collection'];
         /**
          * Формируем постраничность

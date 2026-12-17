@@ -396,7 +396,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
             $iPage = 1;
         }
 
-        $aResult = $this->Comment_GetCommentsByUserId($oUserProfile->getId(), 'topic', $iPage, $this->aConfig['items_per_page']);
+        $aResult = $this->Comment()->GetCommentsByUserId($oUserProfile->getId(), 'topic', $iPage, $this->aConfig['items_per_page']);
         $aComments = $aResult['collection'];
         $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, $this->aConfig['items_per_page'], 4, Config::Get('path.root.web') . '/' . ROUTE_PAGE_ADMIN . '/profile/' . $oUserProfile->getLogin() . '/comments/');
 

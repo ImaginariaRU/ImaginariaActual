@@ -518,8 +518,8 @@ class ActionPhotoset extends Action
              * Обновляем данные в комментариях, если топик был перенесен в новый блог
              */
             if ($sBlogIdOld != $oTopic->getBlogId()) {
-                $this->Comment_UpdateTargetParentByTargetId($oTopic->getBlogId(), 'topic', $oTopic->getId());
-                $this->Comment_UpdateTargetParentByTargetIdOnline($oTopic->getBlogId(), 'topic', $oTopic->getId());
+                $this->Comment()->UpdateTargetParentByTargetId($oTopic->getBlogId(), 'topic', $oTopic->getId());
+                $this->Comment()->UpdateTargetParentByTargetIdOnline($oTopic->getBlogId(), 'topic', $oTopic->getId());
             }
             /**
              * Обновляем количество топиков в блоге

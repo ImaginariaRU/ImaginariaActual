@@ -229,7 +229,7 @@ class ActionRss extends Action
         /**
          * Получаем комментарии
          */
-        $aResult = $this->Comment_GetCommentsAll('topic', 1, Config::Get('module.comment.per_page') * 2, array(), $aCloseBlogs);
+        $aResult = $this->Comment()->GetCommentsAll('topic', 1, Config::Get('module.comment.per_page') * 2, array(), $aCloseBlogs);
         $aComments = $aResult['collection'];
         /**
          * Формируем данные канала RSS
@@ -278,7 +278,7 @@ class ActionRss extends Action
         /**
          * Получаем комментарии
          */
-        $aResult = $this->Comment_GetCommentsByFilter(array('target_id' => $oTopic->getId(), 'target_type' => 'topic', 'delete' => 0), array('comment_id' => 'desc'), 1, 100);
+        $aResult = $this->Comment()->GetCommentsByFilter(array('target_id' => $oTopic->getId(), 'target_type' => 'topic', 'delete' => 0), array('comment_id' => 'desc'), 1, 100);
         $aComments = $aResult['collection'];
         /**
          * Формируем данные канала RSS

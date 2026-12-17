@@ -31,7 +31,7 @@ class BlockStream extends Block
         /**
          * Получаем комментарии
          */
-        if ($aComments = $this->Comment_GetCommentsOnline('topic', Config::Get('block.stream.row'))) {
+        if ($aComments = $this->Comment()->GetCommentsOnline('topic', Config::Get('block.stream.row'))) {
             $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('aComments', $aComments);
             /**

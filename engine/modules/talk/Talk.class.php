@@ -256,7 +256,7 @@ class ModuleTalk extends Module
             $aTalkUsers = $this->GetTalkUsersByArray($aTalkId, $this->oUserCurrent->getId());
         }
         if (isset($aAllowData['comment_last'])) {
-            $aCommentLast = $this->Comment_GetCommentsAdditionalData($aCommentLastId, array());
+            $aCommentLast = $this->Comment()->GetCommentsAdditionalData($aCommentLastId, array());
         }
 
         /**
@@ -586,7 +586,7 @@ class ModuleTalk extends Module
          * Удаляем комментарии к письму.
          * При удалении комментариев они удаляются из избранного,прямого эфира и голоса за них
          */
-        $this->Comment_DeleteCommentByTargetId($iTalkId, 'talk');
+        $this->Comment()->DeleteCommentByTargetId($iTalkId, 'talk');
     }
 
     /**

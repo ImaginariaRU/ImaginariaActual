@@ -369,7 +369,7 @@ final class WallToPost
             $oComment->setDelete(0);
             $oComment->setTextHash(md5($sText));
 
-            $oAdded = $this->oEngine->Comment_AddComment($oComment);
+            $oAdded = $this->oEngine->GetModuleObject('Comment')->AddComment($oComment);
             if (!$oAdded) {
                 throw new RuntimeException("Не удалось добавить комментарий из ответа #{$oReply->getId()}.");
             }

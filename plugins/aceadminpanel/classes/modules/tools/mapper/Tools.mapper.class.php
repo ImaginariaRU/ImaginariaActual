@@ -22,7 +22,7 @@ class PluginAceadminpanel_ModuleTools_MapperTools extends Mapper
                 LEFT JOIN " . Config::Get('db.table.topic') . " AS t ON co.target_type='topic' AND co.target_id=t.topic_id
                 WHERE t.topic_id IS NULL";
         if (($aCommentId = $this->oDb->selectCol($sql))) {
-            Engine::getInstance()->Comment_DeleteCommentOnlineByArrayId($aCommentId, 'topic');
+            Engine::getInstance()->GetModuleObject('Comment')->DeleteCommentOnlineByArrayId($aCommentId, 'topic');
         }
         return true;
     }

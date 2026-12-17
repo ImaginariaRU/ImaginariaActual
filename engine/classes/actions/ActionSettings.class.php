@@ -77,8 +77,8 @@ class ActionSettings extends Action
     {
         $iCountTopicFavourite = $this->Topic()->GetCountTopicsFavouriteByUserId($this->oUserCurrent->getId());
         $iCountTopicUser = $this->Topic()->GetCountTopicsPersonalByUser($this->oUserCurrent->getId(), 1);
-        $iCountCommentUser = $this->Comment_GetCountCommentsByUserId($this->oUserCurrent->getId(), 'topic');
-        $iCountCommentFavourite = $this->Comment_GetCountCommentsFavouriteByUserId($this->oUserCurrent->getId());
+        $iCountCommentUser = $this->Comment()->GetCountCommentsByUserId($this->oUserCurrent->getId(), 'topic');
+        $iCountCommentFavourite = $this->Comment()->GetCountCommentsFavouriteByUserId($this->oUserCurrent->getId());
         $iCountNoteUser = $this->User()->GetCountUserNotesByUserId($this->oUserCurrent->getId());
 
         $this->Viewer()->Assign('oUserProfile', $this->oUserCurrent);
