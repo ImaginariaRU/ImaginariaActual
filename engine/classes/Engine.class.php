@@ -957,9 +957,9 @@ class Engine extends LsObject
         ) {
             return file_exists($sFile);
         }
-        if (false === ($data = Cache::Get("file_exists_{$sFile}"))) {
+        if (false === ($data = Cache::Get("Files:exists_{$sFile}"))) {
             $data = file_exists($sFile);
-            Cache::Set((int)$data, "file_exists_{$sFile}", array(), $iTime);
+            Cache::Set((int)$data, "Files:exists_{$sFile}", array(), $iTime);
         }
         return $data;
     }

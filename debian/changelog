@@ -1,4 +1,17 @@
-imaginaria (2.34.2) stable; urgency=medium
+imaginaria (2.34.3) unstable; urgency=medium
+
+  * [*] Cache::valueKey(): удалена центральная таблица KEY_GROUP_RULES — модули и плагины сами задают группу в ключе; ключ без префикса попадает в Misc: как диагностический fallback
+  * [*] ядровые модули переведены на явные префиксы: Blog:, Comment:, Topic:, Tags:, Photoset:, User:, Favourite:, Talk:, Vote:, Session:, Search:, Files:, Entity:
+  * [*] плагины переведены на Plugins:<plugin_name>:* (aceadminpanel, attachments, complaint, configengine, page, simplerating, simplesearch, skubs); переопределения, работающие с ядровыми ключами, используют Topic:/Vote:/User:
+  * [*] ModuleORM временно использует Entity:<root>...; отметка о будущем выборе группы — в TODO_REDIS_CACHE.md
+  * [*] aceadminpanel: пользовательский кэш вынесен в Plugins:aceadminpanel:user_<id> и помечен общим тегом user_update (раньше делил ключ user_<id> с ядром)
+  * [*] убран лишний префикс filter= в ключах счётчиков Topic:/Plugins:complaint: — Topic:count_blog_type=..., Topic:count_user_blog_type=...
+  * [*] ':' внутри rest-части ключа кодируется как %3A (Cache::keyPart и valueKey) — даты в фильтрах больше не ломают иерархию Group:rest: Topic:count_blog_type=personal;topic_new=2026-12-16 15%3A00%3A00;topic_publish=1
+  * [*] формат ключей кэша несовместим с 2.34.2 — после обновления очистить Redis DB 2 / cache/filecache
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 15:33:22 +0300
+
+imaginaria (2.34.2) unstable; urgency=medium
 
   * [+] Cache::keyPart() — каноническое читаемое представление массивов для имён ключей (списки: 922,3904; ассоциативные: key=value;key2=value2, ключи отсортированы, пробелы схлопнуты)
   * [*] serialize() убран из имён ключей кэша в Comment, Favourite, Blog, Topic, User, Sphinx, ModuleORM, Simplesearch, Configengine, Complaint, delayedpost, aceadminpanel Admin
@@ -9,7 +22,7 @@ imaginaria (2.34.2) stable; urgency=medium
 
  -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 15:07:34 +0300
 
-imaginaria (2.34.1) stable; urgency=medium
+imaginaria (2.34.1) unstable; urgency=medium
 
   * [*] Cache: читаемые ключи Redis вместо md5 — значения хранятся под исходными именами (user_123, blog_12, topic_42, ...)
   * [*] ключи версий групп инвалидации: invalidation:<имя> (ранее t:<md5>); tagKey() переименован в invalidationKey(), публичный API Clean(MATCHING_TAG) не изменён

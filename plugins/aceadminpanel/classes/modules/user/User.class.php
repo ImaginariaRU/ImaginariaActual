@@ -34,11 +34,11 @@ class PluginAceadminpanel_ModuleUser extends PluginAceadminpanel_Inherit_ModuleU
      */
     public function GetStatUsers()
     {
-        if (false === ($aStat = Cache::Get('adm_user_stats'))) {
+        if (false === ($aStat = Cache::Get('Plugins:aceadminpanel:user_stats'))) {
             $aStat = parent::GetStatUsers();
             $aStat['count_admins'] = $this->oMapper->GetCountAdministrators();
 
-            Cache::Set($aStat, 'adm_user_stats', array('user_update', 'user_new'), 60 * 60 * 24 * 4);
+            Cache::Set($aStat, 'Plugins:aceadminpanel:user_stats', array('user_update', 'user_new'), 60 * 60 * 24 * 4);
         }
         return $aStat;
     }

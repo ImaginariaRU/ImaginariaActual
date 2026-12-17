@@ -45,7 +45,7 @@ class PluginPage_ModuleSitemap extends PluginPage_Inherit_PluginSitemap_ModuleSi
     public function getDataForPages($iCurrPage)
     {
         $iPerPage = Config::Get('plugin.sitemap.objects_per_page');
-        $sCacheKey = "sitemap_pages_{$iCurrPage}_" . $iPerPage;
+        $sCacheKey = "Plugins:page:sitemap_pages_{$iCurrPage}_" . $iPerPage;
 
         if (false === ($aData = Cache::Get($sCacheKey))) {
             $iCount = 0;

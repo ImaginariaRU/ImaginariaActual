@@ -53,7 +53,7 @@ class ModuleVote extends Module
             $oVote->setIp(func_getIp());
         }
         if ($this->oMapper->AddVote($oVote)) {
-            Cache::Delete("vote_{$oVote->getTargetType()}_{$oVote->getTargetId()}_{$oVote->getVoterId()}");
+            Cache::Delete("Vote:{$oVote->getTargetType()}_{$oVote->getTargetId()}_{$oVote->getVoterId()}");
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("vote_update_{$oVote->getTargetType()}_{$oVote->getVoterId()}"));
             return true;
         }
@@ -102,7 +102,7 @@ class ModuleVote extends Module
         /**
          * Делаем мульти-запрос к кешу
          */
-        $aCacheKeys = func_build_cache_keys($aTargetId, "vote_{$sTargetType}_", '_' . $sUserId);
+        $aCacheKeys = func_build_cache_keys($aTargetId, "Vote:{$sTargetType}_", '_' . $sUserId);
         if (false !== ($data = Cache::Get($aCacheKeys))) {
             /**
              * проверяем что досталось из кеша
@@ -129,7 +129,7 @@ class ModuleVote extends Module
                  * Добавляем к результату и сохраняем в кеш
                  */
                 $aVote[$oVote->getTargetId()] = $oVote;
-                Cache::Set($oVote, "vote_{$oVote->getTargetType()}_{$oVote->getTargetId()}_{$oVote->getVoterId()}", array(), 60 * 60 * 24 * 7);
+                Cache::Set($oVote, "Vote:{$oVote->getTargetType()}_{$oVote->getTargetId()}_{$oVote->getVoterId()}", array(), 60 * 60 * 24 * 7);
                 $aIdNeedStore = array_diff($aIdNeedStore, array($oVote->getTargetId()));
             }
         }
@@ -137,7 +137,7 @@ class ModuleVote extends Module
          * Сохраняем в кеш запросы не вернувшие результата
          */
         foreach ($aIdNeedStore as $sId) {
-            Cache::Set(null, "vote_{$sTargetType}_{$sId}_{$sUserId}", array(), 60 * 60 * 24 * 7);
+            Cache::Set(null, "Vote:{$sTargetType}_{$sId}_{$sUserId}", array(), 60 * 60 * 24 * 7);
         }
         /**
          * Сортируем результат согласно входящему массиву
@@ -162,13 +162,13 @@ class ModuleVote extends Module
         $aTargetId = array_unique($aTargetId);
         $aVote = array();
         $s = join(',', $aTargetId);
-        if (false === ($data = Cache::Get("vote_{$sTargetType}_{$sUserId}_id_{$s}"))) {
+        if (false === ($data = Cache::Get("Vote:{$sTargetType}_{$sUserId}_id_{$s}"))) {
             $data = $this->oMapper->GetVoteByArray($aTargetId, $sTargetType, $sUserId);
             foreach ($data as $oVote) {
                 $aVote[$oVote->getTargetId()] = $oVote;
             }
             Cache::Set(
-                $aVote, "vote_{$sTargetType}_{$sUserId}_id_{$s}",
+                $aVote, "Vote:{$sTargetType}_{$sUserId}_id_{$s}",
                 array("vote_update_{$sTargetType}_{$sUserId}", "vote_update_{$sTargetType}"),
                 60 * 60 * 24 * 1
             );

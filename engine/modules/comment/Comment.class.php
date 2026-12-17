@@ -183,7 +183,7 @@ class ModuleComment extends Module
         /**
          * Делаем мульти-запрос к кешу
          */
-        $aCacheKeys = func_build_cache_keys($aCommentId, 'comment_');
+        $aCacheKeys = func_build_cache_keys($aCommentId, 'Comment:');
         if (false !== ($data = Cache::Get($aCacheKeys))) {
             /**
              * Проверяем что досталось из кеша
@@ -210,7 +210,7 @@ class ModuleComment extends Module
                  * Добавляем к результату и сохраняем в кеш
                  */
                 $aComments[$oComment->getId()] = $oComment;
-                Cache::Set($oComment, "comment_{$oComment->getId()}", array(), 60 * 60 * 24 * 4);
+                Cache::Set($oComment, "Comment:{$oComment->getId()}", array(), 60 * 60 * 24 * 4);
                 $aCommentIdNeedStore = array_diff($aCommentIdNeedStore, array($oComment->getId()));
             }
         }
@@ -218,7 +218,7 @@ class ModuleComment extends Module
          * Сохраняем в кеш запросы не вернувшие результата
          */
         foreach ($aCommentIdNeedStore as $sId) {
-            Cache::Set(null, "comment_{$sId}", array(), 60 * 60 * 24 * 4);
+            Cache::Set(null, "Comment:{$sId}", array(), 60 * 60 * 24 * 4);
         }
         /**
          * Сортируем результат согласно входящему массиву
@@ -241,12 +241,12 @@ class ModuleComment extends Module
         $aCommentId = array_unique($aCommentId);
         $aComments = array();
         $s = join(',', $aCommentId);
-        if (false === ($data = Cache::Get("comment_id_{$s}"))) {
+        if (false === ($data = Cache::Get("Comment:id_{$s}"))) {
             $data = $this->oMapper->GetCommentsByArrayId($aCommentId);
             foreach ($data as $oComment) {
                 $aComments[$oComment->getId()] = $oComment;
             }
-            Cache::Set($aComments, "comment_id_{$s}", array("comment_update"), 60 * 60 * 24 * 1);
+            Cache::Set($aComments, "Comment:id_{$s}", array("comment_update"), 60 * 60 * 24 * 1);
             return $aComments;
         }
         return $data;
@@ -265,9 +265,9 @@ class ModuleComment extends Module
     public function GetCommentsAll($sTargetType, $iPage, $iPerPage, $aExcludeTarget = array(), $aExcludeParentTarget = array())
     {
         $s = Cache::keyPart(array('exclude_target' => $aExcludeTarget, 'exclude_parent' => $aExcludeParentTarget));
-        if (false === ($data = Cache::Get("comment_all_{$sTargetType}_{$iPage}_{$iPerPage}_{$s}"))) {
+        if (false === ($data = Cache::Get("Comment:all_{$sTargetType}_{$iPage}_{$iPerPage}_{$s}"))) {
             $data = array('collection' => $this->oMapper->GetCommentsAll($sTargetType, $iCount, $iPage, $iPerPage, $aExcludeTarget, $aExcludeParentTarget), 'count' => $iCount);
-            Cache::Set($data, "comment_all_{$sTargetType}_{$iPage}_{$iPerPage}_{$s}", array("comment_new_{$sTargetType}", "comment_update_status_{$sTargetType}"), 60 * 60 * 24 * 1);
+            Cache::Set($data, "Comment:all_{$sTargetType}_{$iPage}_{$iPerPage}_{$s}", array("comment_new_{$sTargetType}", "comment_update_status_{$sTargetType}"), 60 * 60 * 24 * 1);
         }
         $data['collection'] = $this->GetCommentsAdditionalData($data['collection'], array('target', 'favourite', 'user' => array()));
         return $data;
@@ -291,9 +291,9 @@ class ModuleComment extends Module
 
         $s = 'close=' . Cache::keyPart($aCloseBlogs);
 
-        if (false === ($data = Cache::Get("comment_online_{$sTargetType}_{$s}_{$iLimit}"))) {
+        if (false === ($data = Cache::Get("Comment:online_{$sTargetType}_{$s}_{$iLimit}"))) {
             $data = $this->oMapper->GetCommentsOnline($sTargetType, $aCloseBlogs, $iLimit);
-            Cache::Set($data, "comment_online_{$sTargetType}_{$s}_{$iLimit}", array("comment_online_update_{$sTargetType}"), 60 * 60 * 24 * 1);
+            Cache::Set($data, "Comment:online_{$sTargetType}_{$s}_{$iLimit}", array("comment_online_update_{$sTargetType}"), 60 * 60 * 24 * 1);
         }
         $data = $this->GetCommentsAdditionalData($data);
         return $data;
@@ -318,9 +318,9 @@ class ModuleComment extends Module
             : $this->Blog()->GetInaccessibleBlogsByUser();
         $s = 'close=' . Cache::keyPart($aCloseBlogs);
 
-        if (false === ($data = Cache::Get("comment_user_{$sId}_{$sTargetType}_{$iPage}_{$iPerPage}_{$s}"))) {
+        if (false === ($data = Cache::Get("Comment:user_{$sId}_{$sTargetType}_{$iPage}_{$iPerPage}_{$s}"))) {
             $data = array('collection' => $this->oMapper->GetCommentsByUserId($sId, $sTargetType, $iCount, $iPage, $iPerPage, array(), $aCloseBlogs), 'count' => $iCount);
-            Cache::Set($data, "comment_user_{$sId}_{$sTargetType}_{$iPage}_{$iPerPage}_{$s}", array("comment_new_user_{$sId}_{$sTargetType}", "comment_update_status_{$sTargetType}"), 60 * 60 * 24 * 2);
+            Cache::Set($data, "Comment:user_{$sId}_{$sTargetType}_{$iPage}_{$iPerPage}_{$s}", array("comment_new_user_{$sId}_{$sTargetType}", "comment_update_status_{$sTargetType}"), 60 * 60 * 24 * 2);
         }
         $data['collection'] = $this->GetCommentsAdditionalData($data['collection']);
         return $data;
@@ -343,9 +343,9 @@ class ModuleComment extends Module
             : $this->Blog()->GetInaccessibleBlogsByUser();
         $s = 'close=' . Cache::keyPart($aCloseBlogs);
 
-        if (false === ($data = Cache::Get("comment_count_user_{$sId}_{$sTargetType}_{$s}"))) {
+        if (false === ($data = Cache::Get("Comment:count_user_{$sId}_{$sTargetType}_{$s}"))) {
             $data = $this->oMapper->GetCountCommentsByUserId($sId, $sTargetType, array(), $aCloseBlogs);
-            Cache::Set($data, "comment_count_user_{$sId}_{$sTargetType}_{$s}", array("comment_new_user_{$sId}_{$sTargetType}", "comment_update_status_{$sTargetType}"), 60 * 60 * 24 * 2);
+            Cache::Set($data, "Comment:count_user_{$sId}_{$sTargetType}_{$s}", array("comment_new_user_{$sId}_{$sTargetType}", "comment_update_status_{$sTargetType}"), 60 * 60 * 24 * 2);
         }
         return $data;
     }
@@ -370,9 +370,9 @@ class ModuleComment extends Module
         /**
          * Т.к. время передаётся с точностью 1 час то можно по нему замутить кеширование
          */
-        if (false === ($data = Cache::Get("comment_rating_{$sDate}_{$sTargetType}_{$iLimit}_{$s}"))) {
+        if (false === ($data = Cache::Get("Comment:rating_{$sDate}_{$sTargetType}_{$iLimit}_{$s}"))) {
             $data = $this->oMapper->GetCommentsRatingByDate($sDate, $sTargetType, $iLimit, array(), $aCloseBlogs);
-            Cache::Set($data, "comment_rating_{$sDate}_{$sTargetType}_{$iLimit}_{$s}", array("comment_new_{$sTargetType}", "comment_update_status_{$sTargetType}", "comment_update_rating_{$sTargetType}"), 60 * 60 * 24 * 2);
+            Cache::Set($data, "Comment:rating_{$sDate}_{$sTargetType}_{$iLimit}_{$s}", array("comment_new_{$sTargetType}", "comment_update_status_{$sTargetType}", "comment_update_rating_{$sTargetType}"), 60 * 60 * 24 * 2);
         }
         $data = $this->GetCommentsAdditionalData($data);
         return $data;
@@ -466,7 +466,7 @@ class ModuleComment extends Module
         if ($this->oMapper->UpdateComment($oComment)) {
             //чистим зависимые кеши
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_update", "comment_update_{$oComment->getTargetType()}_{$oComment->getTargetId()}"));
-            Cache::Delete("comment_{$oComment->getId()}");
+            Cache::Delete("Comment:{$oComment->getId()}");
             return true;
         }
         return false;
@@ -483,7 +483,7 @@ class ModuleComment extends Module
         if ($this->oMapper->UpdateComment($oComment)) {
             //чистим зависимые кеши
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_update_rating_{$oComment->getTargetType()}"));
-            Cache::Delete("comment_{$oComment->getId()}");
+            Cache::Delete("Comment:{$oComment->getId()}");
             return true;
         }
         return false;
@@ -513,7 +513,7 @@ class ModuleComment extends Module
                 Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_update"));
             }
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_update_status_{$oComment->getTargetType()}"));
-            Cache::Delete("comment_{$oComment->getId()}");
+            Cache::Delete("Comment:{$oComment->getId()}");
             return true;
         }
         return false;
@@ -581,12 +581,12 @@ class ModuleComment extends Module
             return $this->GetCommentsTreeByTargetId($sId, $sTargetType, $iPage, $iPerPage);
         }
 
-        if (false === ($aCommentsRec = Cache::Get("comment_target_{$sId}_{$sTargetType}"))) {
+        if (false === ($aCommentsRec = Cache::Get("Comment:target_{$sId}_{$sTargetType}"))) {
             $aCommentsRow = $this->oMapper->GetCommentsByTargetId($sId, $sTargetType);
             if ($aCommentsRow && count($aCommentsRow)) {
                 $aCommentsRec = $this->BuildCommentsRecursive($aCommentsRow);
             }
-            Cache::Set($aCommentsRec, "comment_target_{$sId}_{$sTargetType}", array("comment_new_{$sTargetType}_{$sId}"), 60 * 60 * 24 * 2);
+            Cache::Set($aCommentsRec, "Comment:target_{$sId}_{$sTargetType}", array("comment_new_{$sTargetType}_{$sId}"), 60 * 60 * 24 * 2);
         }
         if (!isset($aCommentsRec['comments'])) {
             return array('comments' => array(), 'iMaxIdComment' => 0);
@@ -615,7 +615,7 @@ class ModuleComment extends Module
             $iPage = $iCountPage - $iPage + 1;
         }
         $iPage = $iPage < 1 ? 1 : $iPage;
-        if (false === ($aReturn = Cache::Get("comment_tree_target_{$sId}_{$sTargetType}_{$iPage}_{$iPerPage}"))) {
+        if (false === ($aReturn = Cache::Get("Comment:tree_target_{$sId}_{$sTargetType}_{$iPage}_{$iPerPage}"))) {
 
             /**
              * Нужно или нет использовать постраничное разбиение комментариев
@@ -628,7 +628,7 @@ class ModuleComment extends Module
             }
             $iMaxIdComment = count($aComments) ? max($aComments) : 0;
             $aReturn = array('comments' => $aComments, 'iMaxIdComment' => $iMaxIdComment, 'count' => $iCount);
-            Cache::Set($aReturn, "comment_tree_target_{$sId}_{$sTargetType}_{$iPage}_{$iPerPage}", array("comment_new_{$sTargetType}_{$sId}"), 60 * 60 * 24 * 2);
+            Cache::Set($aReturn, "Comment:tree_target_{$sId}_{$sTargetType}_{$iPage}_{$iPerPage}", array("comment_new_{$sTargetType}_{$sId}"), 60 * 60 * 24 * 2);
         }
         $aReturn['comments'] = $this->GetCommentsAdditionalData($aReturn['comments']);
         return $aReturn;
@@ -703,9 +703,9 @@ class ModuleComment extends Module
      */
     public function GetCommentsNewByTargetId($sId, $sTargetType, $sIdCommentLast)
     {
-        if (false === ($aComments = Cache::Get("comment_target_{$sId}_{$sTargetType}_{$sIdCommentLast}"))) {
+        if (false === ($aComments = Cache::Get("Comment:target_{$sId}_{$sTargetType}_{$sIdCommentLast}"))) {
             $aComments = $this->oMapper->GetCommentsNewByTargetId($sId, $sTargetType, $sIdCommentLast);
-            Cache::Set($aComments, "comment_target_{$sId}_{$sTargetType}_{$sIdCommentLast}", array("comment_new_{$sTargetType}_{$sId}"), 60 * 60 * 24 * 1);
+            Cache::Set($aComments, "Comment:target_{$sId}_{$sTargetType}_{$sIdCommentLast}", array("comment_new_{$sTargetType}_{$sId}"), 60 * 60 * 24 * 1);
         }
         if (count($aComments) == 0) {
             return array('comments' => array(), 'iMaxIdComment' => 0);
@@ -881,7 +881,7 @@ class ModuleComment extends Module
             /**
              * Удаляем кеш для каждого комментария
              */
-            foreach ($aCommentsId as $iCommentId) Cache::Delete("comment_{$iCommentId}");
+            foreach ($aCommentsId as $iCommentId) Cache::Delete("Comment:{$iCommentId}");
         }
         if ($this->oMapper->DeleteCommentByTargetId($aTargetId, $sTargetType)) {
             /**

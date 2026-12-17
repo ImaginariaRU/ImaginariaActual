@@ -53,7 +53,7 @@ class PluginComplaint_ModuleComplaint extends Module
     {
         if ($this->oMapper->UpdateComplaint($oComplaint)) {
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('complaint_update', "complaint_update_{$oComplaint->getId()}"));
-            Cache::Delete("complaint_{$oComplaint->getId()}");
+            Cache::Delete("Plugins:complaint:{$oComplaint->getId()}");
             return true;
         }
         return false;
@@ -75,7 +75,7 @@ class PluginComplaint_ModuleComplaint extends Module
                 "complaint_update"
             )
         );
-        Cache::Delete("complaint_{$iComplaintId}");
+        Cache::Delete("Plugins:complaint:{$iComplaintId}");
         $this->oMapper->DeleteComplaint($iComplaintId);
         return true;
     }
@@ -108,7 +108,7 @@ class PluginComplaint_ModuleComplaint extends Module
     public function GetComplaintsByFilter($aFilter, $iPage = 0, $iPerPage = 0, $aAllowData = array(), $bOnlyIds = false)
     {
         $s = Cache::keyPart($aFilter);
-        $sCacheKey = "complaint_filter_{$s}_{$iPage}_{$iPerPage}";
+        $sCacheKey = "Plugins:complaint:filter_{$s}_{$iPage}_{$iPerPage}";
         $iCount = 0;
         if (false === ($data = Cache::Get($sCacheKey))) {
             $data = ($iPage * $iPerPage != 0) ? array(
@@ -133,10 +133,10 @@ class PluginComplaint_ModuleComplaint extends Module
      */
     public function GetCountComplaintsByFilter($aFilter)
     {
-        $s = 'filter=' . Cache::keyPart($aFilter);
-        if (false === ($data = Cache::Get("complaint_count_{$s}"))) {
+        $s = Cache::keyPart($aFilter);
+        if (false === ($data = Cache::Get("Plugins:complaint:count_{$s}"))) {
             $data = $this->oMapper->GetCountComplaintsByFilter($aFilter);
-            Cache::Set($data, "complaint_count_{$s}", array('complaint_update', 'complaint_new'), 60 * 60 * 24 * 1);
+            Cache::Set($data, "Plugins:complaint:count_{$s}", array('complaint_update', 'complaint_new'), 60 * 60 * 24 * 1);
         }
         return $data;
     }

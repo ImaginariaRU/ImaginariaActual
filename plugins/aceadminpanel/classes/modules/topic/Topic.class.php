@@ -59,7 +59,7 @@ class PluginAceadminpanel_ModuleTopic extends PluginAceadminpanel_Inherit_Module
 
         // * Чистим зависимые кеши ПОСЛЕ удаления топика
         Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('topic_update'));
-        Cache::Delete('topic_' . $nTopicId);
+        Cache::Delete('Topic:' . $nTopicId);
         return true;
     }
 

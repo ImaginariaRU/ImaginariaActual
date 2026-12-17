@@ -152,7 +152,7 @@ class ModuleTopic extends Module
          * Чистим зависимые кеши
          */
         Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('topic_update'));
-        Cache::Delete("topic_{$sTopicId}");
+        Cache::Delete("Topic:{$sTopicId}");
         /**
          * Список изображений
          */
@@ -192,7 +192,7 @@ class ModuleTopic extends Module
          * Чистим зависимые кеши
          */
         Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('topic_update'));
-        Cache::Delete("topic_{$iTopicId}");
+        Cache::Delete("Topic:{$iTopicId}");
         /**
          * Удаляем контент топика
          */
@@ -348,7 +348,7 @@ class ModuleTopic extends Module
             }
             //чистим зависимые кеши
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('topic_update', "topic_update_user_{$oTopic->getUserId()}"));
-            Cache::Delete("topic_{$oTopic->getId()}");
+            Cache::Delete("Topic:{$oTopic->getId()}");
             return true;
         }
         return false;
@@ -502,7 +502,7 @@ class ModuleTopic extends Module
         /**
          * Делаем мульти-запрос к кешу
          */
-        $aCacheKeys = func_build_cache_keys($aTopicId, 'topic_');
+        $aCacheKeys = func_build_cache_keys($aTopicId, 'Topic:');
         if (false !== ($data = Cache::Get($aCacheKeys))) {
             /**
              * проверяем что досталось из кеша
@@ -529,7 +529,7 @@ class ModuleTopic extends Module
                  * Добавляем к результату и сохраняем в кеш
                  */
                 $aTopics[$oTopic->getId()] = $oTopic;
-                Cache::Set($oTopic, "topic_{$oTopic->getId()}", array(), 60 * 60 * 24 * 4);
+                Cache::Set($oTopic, "Topic:{$oTopic->getId()}", array(), 60 * 60 * 24 * 4);
                 $aTopicIdNeedStore = array_diff($aTopicIdNeedStore, array($oTopic->getId()));
             }
         }
@@ -537,7 +537,7 @@ class ModuleTopic extends Module
          * Сохраняем в кеш запросы не вернувшие результата
          */
         foreach ($aTopicIdNeedStore as $sId) {
-            Cache::Set(null, "topic_{$sId}", array(), 60 * 60 * 24 * 4);
+            Cache::Set(null, "Topic:{$sId}", array(), 60 * 60 * 24 * 4);
         }
         /**
          * Сортируем результат согласно входящему массиву
@@ -560,12 +560,12 @@ class ModuleTopic extends Module
         $aTopicId = array_unique($aTopicId);
         $aTopics = array();
         $s = join(',', $aTopicId);
-        if (false === ($data = Cache::Get("topic_id_{$s}"))) {
+        if (false === ($data = Cache::Get("Topic:id_{$s}"))) {
             $data = $this->oMapperTopic->GetTopicsByArrayId($aTopicId);
             foreach ($data as $oTopic) {
                 $aTopics[$oTopic->getId()] = $oTopic;
             }
-            Cache::Set($aTopics, "topic_id_{$s}", array("topic_update"), 60 * 60 * 24 * 1);
+            Cache::Set($aTopics, "Topic:id_{$s}", array("topic_update"), 60 * 60 * 24 * 1);
             return $aTopics;
         }
         return $data;
@@ -595,7 +595,7 @@ class ModuleTopic extends Module
         /**
          * Делаем мульти-запрос к кешу
          */
-        $aCacheKeys = func_build_cache_keys($aTopicId, 'topic_question_vote_', '_' . $sUserId);
+        $aCacheKeys = func_build_cache_keys($aTopicId, 'Topic:question_vote_', '_' . $sUserId);
         if (false !== ($data = Cache::Get($aCacheKeys))) {
             /**
              * проверяем что досталось из кеша
@@ -622,7 +622,7 @@ class ModuleTopic extends Module
                  * Добавляем к результату и сохраняем в кеш
                  */
                 $aTopicsQuestionVote[$oTopicVote->getTopicId()] = $oTopicVote;
-                Cache::Set($oTopicVote, "topic_question_vote_{$oTopicVote->getTopicId()}_{$oTopicVote->getVoterId()}", array(), 60 * 60 * 24 * 4);
+                Cache::Set($oTopicVote, "Topic:question_vote_{$oTopicVote->getTopicId()}_{$oTopicVote->getVoterId()}", array(), 60 * 60 * 24 * 4);
                 $aTopicIdNeedStore = array_diff($aTopicIdNeedStore, array($oTopicVote->getTopicId()));
             }
         }
@@ -630,7 +630,7 @@ class ModuleTopic extends Module
          * Сохраняем в кеш запросы не вернувшие результата
          */
         foreach ($aTopicIdNeedStore as $sId) {
-            Cache::Set(null, "topic_question_vote_{$sId}_{$sUserId}", array(), 60 * 60 * 24 * 4);
+            Cache::Set(null, "Topic:question_vote_{$sId}_{$sUserId}", array(), 60 * 60 * 24 * 4);
         }
         /**
          * Сортируем результат согласно входящему массиву
@@ -654,12 +654,12 @@ class ModuleTopic extends Module
         $aTopicId = array_unique($aTopicId);
         $aTopicsQuestionVote = array();
         $s = join(',', $aTopicId);
-        if (false === ($data = Cache::Get("topic_question_vote_{$sUserId}_id_{$s}"))) {
+        if (false === ($data = Cache::Get("Topic:question_vote_{$sUserId}_id_{$s}"))) {
             $data = $this->oMapperTopic->GetTopicsQuestionVoteByArray($aTopicId, $sUserId);
             foreach ($data as $oTopicVote) {
                 $aTopicsQuestionVote[$oTopicVote->getTopicId()] = $oTopicVote;
             }
-            Cache::Set($aTopicsQuestionVote, "topic_question_vote_{$sUserId}_id_{$s}", array("topic_question_vote_user_{$sUserId}"), 60 * 60 * 24 * 1);
+            Cache::Set($aTopicsQuestionVote, "Topic:question_vote_{$sUserId}_id_{$s}", array("topic_question_vote_user_{$sUserId}"), 60 * 60 * 24 * 1);
             return $aTopicsQuestionVote;
         }
         return $data;
@@ -701,7 +701,7 @@ class ModuleTopic extends Module
         /**
          * Делаем мульти-запрос к кешу
          */
-        $aCacheKeys = func_build_cache_keys($aTopicId, 'topic_read_', '_' . $sUserId);
+        $aCacheKeys = func_build_cache_keys($aTopicId, 'Topic:read_', '_' . $sUserId);
         if (false !== ($data = Cache::Get($aCacheKeys))) {
             /**
              * проверяем что досталось из кеша
@@ -728,7 +728,7 @@ class ModuleTopic extends Module
                  * Добавляем к результату и сохраняем в кеш
                  */
                 $aTopicsRead[$oTopicRead->getTopicId()] = $oTopicRead;
-                Cache::Set($oTopicRead, "topic_read_{$oTopicRead->getTopicId()}_{$oTopicRead->getUserId()}", array(), 60 * 60 * 24 * 4);
+                Cache::Set($oTopicRead, "Topic:read_{$oTopicRead->getTopicId()}_{$oTopicRead->getUserId()}", array(), 60 * 60 * 24 * 4);
                 $aTopicIdNeedStore = array_diff($aTopicIdNeedStore, array($oTopicRead->getTopicId()));
             }
         }
@@ -736,7 +736,7 @@ class ModuleTopic extends Module
          * Сохраняем в кеш запросы не вернувшие результата
          */
         foreach ($aTopicIdNeedStore as $sId) {
-            Cache::Set(null, "topic_read_{$sId}_{$sUserId}", array(), 60 * 60 * 24 * 4);
+            Cache::Set(null, "Topic:read_{$sId}_{$sUserId}", array(), 60 * 60 * 24 * 4);
         }
         /**
          * Сортируем результат согласно входящему массиву
@@ -760,12 +760,12 @@ class ModuleTopic extends Module
         $aTopicId = array_unique($aTopicId);
         $aTopicsRead = array();
         $s = join(',', $aTopicId);
-        if (false === ($data = Cache::Get("topic_read_{$sUserId}_id_{$s}"))) {
+        if (false === ($data = Cache::Get("Topic:read_{$sUserId}_id_{$s}"))) {
             $data = $this->oMapperTopic->GetTopicsReadByArray($aTopicId, $sUserId);
             foreach ($data as $oTopicRead) {
                 $aTopicsRead[$oTopicRead->getTopicId()] = $oTopicRead;
             }
-            Cache::Set($aTopicsRead, "topic_read_{$sUserId}_id_{$s}", array("topic_read_user_{$sUserId}"), 60 * 60 * 24 * 1);
+            Cache::Set($aTopicsRead, "Topic:read_{$sUserId}_id_{$s}", array("topic_read_user_{$sUserId}"), 60 * 60 * 24 * 1);
             return $aTopicsRead;
         }
         return $data;
@@ -788,12 +788,12 @@ class ModuleTopic extends Module
         $aPhotoId = array_unique($aPhotoId);
         $aPhotos = array();
         $s = join(',', $aPhotoId);
-        if (false === ($data = Cache::Get("photoset_photo_id_{$s}"))) {
+        if (false === ($data = Cache::Get("Photoset:photo_id_{$s}"))) {
             $data = $this->oMapperTopic->GetTopicPhotosByArrayId($aPhotoId);
             foreach ($data as $oPhoto) {
                 $aPhotos[$oPhoto->getId()] = $oPhoto;
             }
-            Cache::Set($aPhotos, "photoset_photo_id_{$s}", array("photoset_photo_update"), 60 * 60 * 24 * 1);
+            Cache::Set($aPhotos, "Photoset:photo_id_{$s}", array("photoset_photo_update"), 60 * 60 * 24 * 1);
             return $aPhotos;
         }
         return $data;
@@ -871,10 +871,10 @@ class ModuleTopic extends Module
      */
     public function GetCountTopicsByFilter($aFilter)
     {
-        $s = 'filter=' . Cache::keyPart($aFilter);
-        if (false === ($data = Cache::Get("topic_count_{$s}"))) {
+        $s = Cache::keyPart($aFilter);
+        if (false === ($data = Cache::Get("Topic:count_{$s}"))) {
             $data = $this->oMapperTopic->GetCountTopics($aFilter);
-            Cache::Set($data, "topic_count_{$s}", array('topic_update', 'topic_new'), 60 * 60 * 24 * 1);
+            Cache::Set($data, "Topic:count_{$s}", array('topic_update', 'topic_new'), 60 * 60 * 24 * 1);
         }
         return $data;
     }
@@ -930,12 +930,12 @@ class ModuleTopic extends Module
             $iPage = 1;
         }
         $s = Cache::keyPart($aFilter);
-        if (false === ($data = Cache::Get("topic_filter_{$s}_{$iPage}_{$iPerPage}"))) {
+        if (false === ($data = Cache::Get("Topic:filter_{$s}_{$iPage}_{$iPerPage}"))) {
             $data = array(
                 'collection' => $this->oMapperTopic->GetTopics($aFilter, $iCount, $iPage, $iPerPage),
                 'count' => $iCount
             );
-            Cache::Set($data, "topic_filter_{$s}_{$iPage}_{$iPerPage}", array('topic_update', 'topic_new'), 60 * 60 * 24 * 3);
+            Cache::Set($data, "Topic:filter_{$s}_{$iPage}_{$iPerPage}", array('topic_update', 'topic_new'), 60 * 60 * 24 * 3);
         }
         $data['collection'] = $this->GetTopicsAdditionalData($data['collection'], $aAllowData);
         return $data;
@@ -1259,10 +1259,10 @@ class ModuleTopic extends Module
         if ($this->oUserCurrent && $this->oUserCurrent->getId() == $sUserId) {
             $aFilter['blog_type'][] = 'close';
         }
-        $s = 'filter=' . Cache::keyPart($aFilter);
-        if (false === ($data = Cache::Get("topic_count_user_{$s}"))) {
+        $s = Cache::keyPart($aFilter);
+        if (false === ($data = Cache::Get("Topic:count_user_{$s}"))) {
             $data = $this->oMapperTopic->GetCountTopics($aFilter);
-            Cache::Set($data, "topic_count_user_{$s}", array("topic_update_user_{$sUserId}"), 60 * 60 * 24);
+            Cache::Set($data, "Topic:count_user_{$s}", array("topic_update_user_{$sUserId}"), 60 * 60 * 24);
         }
         return $data;
     }
@@ -1397,9 +1397,9 @@ class ModuleTopic extends Module
 
         $s = 'close=' . Cache::keyPart($aCloseBlogs);
 
-        if (false === ($data = Cache::Get("topic_rating_{$sDate}_{$iLimit}_{$s}"))) {
+        if (false === ($data = Cache::Get("Topic:rating_{$sDate}_{$iLimit}_{$s}"))) {
             $data = $this->oMapperTopic->GetTopicsRatingByDate($sDate, $iLimit, $aCloseBlogs);
-            Cache::Set($data, "topic_rating_{$sDate}_{$iLimit}_{$s}", array('topic_update'), 60 * 60 * 24 * 2);
+            Cache::Set($data, "Topic:rating_{$sDate}_{$iLimit}_{$s}", array('topic_update'), 60 * 60 * 24 * 2);
         }
         $data = $this->GetTopicsAdditionalData($data);
         return $data;
@@ -1495,9 +1495,9 @@ class ModuleTopic extends Module
             : $this->Blog()->GetInaccessibleBlogsByUser();
 
         $s = 'close=' . Cache::keyPart($aCloseBlogs);
-        if (false === ($data = Cache::Get("topic_tag_{$sTag}_{$iPage}_{$iPerPage}_{$s}"))) {
+        if (false === ($data = Cache::Get("Topic:tag_{$sTag}_{$iPage}_{$iPerPage}_{$s}"))) {
             $data = array('collection' => $this->oMapperTopic->GetTopicsByTag($sTag, $aCloseBlogs, $iCount, $iPage, $iPerPage), 'count' => $iCount);
-            Cache::Set($data, "topic_tag_{$sTag}_{$iPage}_{$iPerPage}_{$s}", array('topic_update', 'topic_new'), 60 * 60 * 24 * 2);
+            Cache::Set($data, "Topic:tag_{$sTag}_{$iPage}_{$iPerPage}_{$s}", array('topic_update', 'topic_new'), 60 * 60 * 24 * 2);
         }
         $data['collection'] = $this->GetTopicsAdditionalData($data['collection']);
         return $data;
@@ -1513,9 +1513,9 @@ class ModuleTopic extends Module
     public function GetTopicTags($iLimit, $aExcludeTopic = array())
     {
         $s = 'exclude=' . Cache::keyPart($aExcludeTopic);
-        if (false === ($data = Cache::Get("tag_{$iLimit}_{$s}"))) {
+        if (false === ($data = Cache::Get("Tags:{$iLimit}_{$s}"))) {
             $data = $this->oMapperTopic->GetTopicTags($iLimit, $aExcludeTopic);
-            Cache::Set($data, "tag_{$iLimit}_{$s}", array('topic_update', 'topic_new'), 60 * 60 * 24 * 3);
+            Cache::Set($data, "Tags:{$iLimit}_{$s}", array('topic_update', 'topic_new'), 60 * 60 * 24 * 3);
         }
         return $data;
     }
@@ -1529,9 +1529,9 @@ class ModuleTopic extends Module
      */
     public function GetOpenTopicTags($iLimit, $iUserId = null)
     {
-        if (false === ($data = Cache::Get("tag_{$iLimit}_{$iUserId}_open"))) {
+        if (false === ($data = Cache::Get("Tags:{$iLimit}_{$iUserId}_open"))) {
             $data = $this->oMapperTopic->GetOpenTopicTags($iLimit, $iUserId);
-            Cache::Set($data, "tag_{$iLimit}_{$iUserId}_open", array('topic_update', 'topic_new'), 60 * 60 * 24 * 3);
+            Cache::Set($data, "Tags:{$iLimit}_{$iUserId}_open", array('topic_update', 'topic_new'), 60 * 60 * 24 * 3);
         }
         return $data;
     }
@@ -1544,7 +1544,7 @@ class ModuleTopic extends Module
      */
     public function increaseTopicCountComment($sTopicId)
     {
-        Cache::Delete("topic_{$sTopicId}");
+        Cache::Delete("Topic:{$sTopicId}");
         Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("topic_update"));
         return $this->oMapperTopic->increaseTopicCountComment($sTopicId);
     }
@@ -1604,9 +1604,9 @@ class ModuleTopic extends Module
      */
     public function GetTopicTagsByLike($sTag, $iLimit)
     {
-        if (false === ($data = Cache::Get("tag_like_{$sTag}_{$iLimit}"))) {
+        if (false === ($data = Cache::Get("Tags:like_{$sTag}_{$iLimit}"))) {
             $data = $this->oMapperTopic->GetTopicTagsByLike($sTag, $iLimit);
-            Cache::Set($data, "tag_like_{$sTag}_{$iLimit}", array("topic_update", "topic_new"), 60 * 60 * 24 * 3);
+            Cache::Set($data, "Tags:like_{$sTag}_{$iLimit}", array("topic_update", "topic_new"), 60 * 60 * 24 * 3);
         }
         return $data;
     }
@@ -1620,11 +1620,11 @@ class ModuleTopic extends Module
     public function SetTopicRead(ModuleTopic_EntityTopicRead $oTopicRead)
     {
         if ($this->GetTopicRead($oTopicRead->getTopicId(), $oTopicRead->getUserId())) {
-            Cache::Delete("topic_read_{$oTopicRead->getTopicId()}_{$oTopicRead->getUserId()}");
+            Cache::Delete("Topic:read_{$oTopicRead->getTopicId()}_{$oTopicRead->getUserId()}");
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("topic_read_user_{$oTopicRead->getUserId()}"));
             $this->oMapperTopic->UpdateTopicRead($oTopicRead);
         } else {
-            Cache::Delete("topic_read_{$oTopicRead->getTopicId()}_{$oTopicRead->getUserId()}");
+            Cache::Delete("Topic:read_{$oTopicRead->getTopicId()}_{$oTopicRead->getUserId()}");
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("topic_read_user_{$oTopicRead->getUserId()}"));
             $this->oMapperTopic->AddTopicRead($oTopicRead);
         }
@@ -1671,7 +1671,7 @@ class ModuleTopic extends Module
      */
     public function AddTopicQuestionVote(ModuleTopic_EntityTopicQuestionVote $oTopicQuestionVote)
     {
-        Cache::Delete("topic_question_vote_{$oTopicQuestionVote->getTopicId()}_{$oTopicQuestionVote->getVoterId()}");
+        Cache::Delete("Topic:question_vote_{$oTopicQuestionVote->getTopicId()}_{$oTopicQuestionVote->getVoterId()}");
         Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("topic_question_vote_user_{$oTopicQuestionVote->getVoterId()}"));
         return $this->oMapperTopic->AddTopicQuestionVote($oTopicQuestionVote);
     }

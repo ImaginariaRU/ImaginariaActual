@@ -63,7 +63,7 @@ class PluginSimplesearch_ModuleSimplesearch extends Module
         }
         $Time = (int)$iTime;
 
-        $Cache_Key = 'search_' . $FuncName . '_' . $QueryHash;
+        $Cache_Key = 'Plugins:simplesearch:' . $FuncName . '_' . $QueryHash;
         if (false === ($Data = Cache::Get($Cache_Key))) {
             $Data = call_user_func_array($FunctionToCall, $Params);
             if ($Data !== false) {

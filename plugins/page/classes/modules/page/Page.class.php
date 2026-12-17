@@ -59,12 +59,12 @@ class PluginPage_ModulePage extends Module
      */
     public function GetPageByUrlFull($sUrlFull, $iActive = 1)
     {
-        if (false === ($data = Cache::Get("page_{$sUrlFull}_{$iActive}"))) {
+        if (false === ($data = Cache::Get("Plugins:page:{$sUrlFull}_{$iActive}"))) {
             $data = $this->oMapper->GetPageByUrlFull($sUrlFull, $iActive);
             if ($data) {
-                Cache::Set($data, "page_{$sUrlFull}_{$iActive}", array("page_change_{$data->getId()}"), 60 * 60 * 24 * 5);
+                Cache::Set($data, "Plugins:page:{$sUrlFull}_{$iActive}", array("page_change_{$data->getId()}"), 60 * 60 * 24 * 5);
             } else {
-                Cache::Set($data, "page_{$sUrlFull}_{$iActive}", array("page_change_urlfull_{$sUrlFull}"), 60 * 60 * 24 * 5);
+                Cache::Set($data, "Plugins:page:{$sUrlFull}_{$iActive}", array("page_change_urlfull_{$sUrlFull}"), 60 * 60 * 24 * 5);
             }
         }
         return $data;

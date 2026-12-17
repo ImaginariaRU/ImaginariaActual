@@ -128,7 +128,7 @@ class PluginAttachments_ModuleAttachments extends Module
      */
     public function GetAttachedFilesByExtensionByTopicId($iTopicId, $sExtension)
     {
-        $sCacheKey = "files_by_topic_{$iTopicId}_extension_{$sExtension}";
+        $sCacheKey = "Plugins:attachments:files_by_topic_{$iTopicId}_extension_{$sExtension}";
         $aCacheTags = array("delete_file_any", "topic_update");
         $iCacheLifeTime = 5 * 24 * 60 * 60; //@todo: move to plugin config
 
@@ -181,7 +181,7 @@ class PluginAttachments_ModuleAttachments extends Module
      */
     public function GetAttachedFilesByTopicId($iTopicId)
     {
-        $sCacheKey = "files_by_topic_$iTopicId";
+        $sCacheKey = "Plugins:attachments:files_by_topic_$iTopicId";
         $aCacheTags = array("delete_file_any", "topic_update");
         $iCacheLifeTime = 5 * 24 * 60 * 60;     //@todo: move to plugin config
 

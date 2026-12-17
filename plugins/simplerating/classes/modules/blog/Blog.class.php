@@ -14,9 +14,9 @@ class PluginSimplerating_ModuleBlog extends PluginSimplerating_Inherit_ModuleBlo
      */
     public function GetBlogsJoin($sUserId, $iLimit, $sOrderBy)
     {
-        if (false === ($data = Cache::Get("blog_rating_join_{$sUserId}_{$iLimit}_{$sOrderBy}"))) {
+        if (false === ($data = Cache::Get("Plugins:simplerating:blog_rating_join_{$sUserId}_{$iLimit}_{$sOrderBy}"))) {
             $data = $this->oMapperBlog->GetBlogsJoin($sUserId, $iLimit, $sOrderBy);
-            Cache::Set($data, "blog_rating_join_{$sUserId}_{$iLimit}_{$sOrderBy}", array('blog_update', "blog_relation_change_{$sUserId}"), 60 * 60 * 24);
+            Cache::Set($data, "Plugins:simplerating:blog_rating_join_{$sUserId}_{$iLimit}_{$sOrderBy}", array('blog_update', "blog_relation_change_{$sUserId}"), 60 * 60 * 24);
         }
         return $data;
     }

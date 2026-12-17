@@ -190,7 +190,7 @@ class ModuleSession extends Module
      */
     protected function ReadData()
     {
-        $this->aData = Cache::Get('session_' . $this->sId);
+        $this->aData = Cache::Get('Session:' . $this->sId);
     }
 
     /**
@@ -199,7 +199,7 @@ class ModuleSession extends Module
      */
     protected function Save()
     {
-        Cache::Set($this->aData, 'session_' . $this->sId, array(), Config::Get('sys.session.timeout'));
+        Cache::Set($this->aData, 'Session:' . $this->sId, array(), Config::Get('sys.session.timeout'));
     }
 
     /**

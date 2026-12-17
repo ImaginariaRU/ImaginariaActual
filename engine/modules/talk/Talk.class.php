@@ -162,7 +162,7 @@ class ModuleTalk extends Module
      */
     public function AddTalkUser(ModuleTalk_EntityTalkUser $oTalkUser)
     {
-        Cache::Delete("talk_{$oTalkUser->getTalkId()}");
+        Cache::Delete("Talk:{$oTalkUser->getTalkId()}");
         Cache::Clean(
             \Imaginaria\Cache\CleanMode::MATCHING_TAG,
             array(
@@ -180,7 +180,7 @@ class ModuleTalk extends Module
      */
     public function UpdateTalk(ModuleTalk_EntityTalk $oTalk)
     {
-        Cache::Delete("talk_{$oTalk->getId()}");
+        Cache::Delete("Talk:{$oTalk->getId()}");
         return $this->oMapper->UpdateTalk($oTalk);
     }
 
@@ -310,7 +310,7 @@ class ModuleTalk extends Module
         /**
          * Делаем мульти-запрос к кешу
          */
-        $aCacheKeys = func_build_cache_keys($aTalkId, 'talk_');
+        $aCacheKeys = func_build_cache_keys($aTalkId, 'Talk:');
         if (false !== ($data = Cache::Get($aCacheKeys))) {
             /**
              * проверяем что досталось из кеша
@@ -337,7 +337,7 @@ class ModuleTalk extends Module
                  * Добавляем к результату и сохраняем в кеш
                  */
                 $aTalks[$oTalk->getId()] = $oTalk;
-                Cache::Set($oTalk, "talk_{$oTalk->getId()}", array(), 60 * 60 * 24 * 4);
+                Cache::Set($oTalk, "Talk:{$oTalk->getId()}", array(), 60 * 60 * 24 * 4);
                 $aTalkIdNeedStore = array_diff($aTalkIdNeedStore, array($oTalk->getId()));
             }
         }
@@ -345,7 +345,7 @@ class ModuleTalk extends Module
          * Сохраняем в кеш запросы не вернувшие результата
          */
         foreach ($aTalkIdNeedStore as $sId) {
-            Cache::Set(null, "talk_{$sId}", array(), 60 * 60 * 24 * 4);
+            Cache::Set(null, "Talk:{$sId}", array(), 60 * 60 * 24 * 4);
         }
         /**
          * Сортируем результат согласно входящему массиву
@@ -368,12 +368,12 @@ class ModuleTalk extends Module
         $aTalkId = array_unique($aTalkId);
         $aTalks = array();
         $s = join(',', $aTalkId);
-        if (false === ($data = Cache::Get("talk_id_{$s}"))) {
+        if (false === ($data = Cache::Get("Talk:id_{$s}"))) {
             $data = $this->oMapper->GetTalksByArrayId($aTalkId);
             foreach ($data as $oTalk) {
                 $aTalks[$oTalk->getId()] = $oTalk;
             }
-            Cache::Set($aTalks, "talk_id_{$s}", array("update_talk_user", "talk_new"), 60 * 60 * 24 * 1);
+            Cache::Set($aTalks, "Talk:id_{$s}", array("update_talk_user", "talk_new"), 60 * 60 * 24 * 1);
             return $aTalks;
         }
         return $data;
@@ -397,7 +397,7 @@ class ModuleTalk extends Module
         /**
          * Делаем мульти-запрос к кешу
          */
-        $aCacheKeys = func_build_cache_keys($aTalkId, 'talk_user_', '_' . $sUserId);
+        $aCacheKeys = func_build_cache_keys($aTalkId, 'Talk:user_', '_' . $sUserId);
         if (false !== ($data = Cache::Get($aCacheKeys))) {
             /**
              * проверяем что досталось из кеша
@@ -424,7 +424,7 @@ class ModuleTalk extends Module
                  * Добавляем к результату и сохраняем в кеш
                  */
                 $aTalkUsers[$oTalkUser->getTalkId()] = $oTalkUser;
-                Cache::Set($oTalkUser, "talk_user_{$oTalkUser->getTalkId()}_{$oTalkUser->getUserId()}", array("update_talk_user_{$oTalkUser->getTalkId()}"), 60 * 60 * 24 * 4);
+                Cache::Set($oTalkUser, "Talk:user_{$oTalkUser->getTalkId()}_{$oTalkUser->getUserId()}", array("update_talk_user_{$oTalkUser->getTalkId()}"), 60 * 60 * 24 * 4);
                 $aTalkIdNeedStore = array_diff($aTalkIdNeedStore, array($oTalkUser->getTalkId()));
             }
         }
@@ -432,7 +432,7 @@ class ModuleTalk extends Module
          * Сохраняем в кеш запросы не вернувшие результата
          */
         foreach ($aTalkIdNeedStore as $sId) {
-            Cache::Set(null, "talk_user_{$sId}_{$sUserId}", array("update_talk_user_{$sId}"), 60 * 60 * 24 * 4);
+            Cache::Set(null, "Talk:user_{$sId}_{$sUserId}", array("update_talk_user_{$sId}"), 60 * 60 * 24 * 4);
         }
         /**
          * Сортируем результат согласно входящему массиву
@@ -452,9 +452,9 @@ class ModuleTalk extends Module
         if (is_null($aAllowData)) {
             $aAllowData = array('user' => array());
         }
-        if (false === ($aTalkUsers = Cache::Get("talk_relation_user_by_talk_id_{$sTalkId}"))) {
+        if (false === ($aTalkUsers = Cache::Get("Talk:relation_user_by_talk_id_{$sTalkId}"))) {
             $aTalkUsers = $this->oMapper->GetTalkUsers($sTalkId);
-            Cache::Set($aTalkUsers, "talk_relation_user_by_talk_id_{$sTalkId}", array("update_talk_user_{$sTalkId}"), 60 * 60 * 24 * 1);
+            Cache::Set($aTalkUsers, "Talk:relation_user_by_talk_id_{$sTalkId}", array("update_talk_user_{$sTalkId}"), 60 * 60 * 24 * 1);
         }
 
         if ($aTalkUsers) {
@@ -644,7 +644,7 @@ class ModuleTalk extends Module
     {
         //чистим зависимые кеши
         Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("talk_read_user_{$oTalkUser->getUserId()}"));
-        Cache::Delete("talk_user_{$oTalkUser->getTalkId()}_{$oTalkUser->getUserId()}");
+        Cache::Delete("Talk:user_{$oTalkUser->getTalkId()}_{$oTalkUser->getUserId()}");
         return $this->oMapper->UpdateTalkUser($oTalkUser);
     }
 
@@ -656,9 +656,9 @@ class ModuleTalk extends Module
      */
     public function GetCountTalkNew($sUserId)
     {
-        if (false === ($data = Cache::Get("talk_count_all_new_user_{$sUserId}"))) {
+        if (false === ($data = Cache::Get("Talk:count_all_new_user_{$sUserId}"))) {
             $data = $this->oMapper->GetCountCommentNew($sUserId) + $this->oMapper->GetCountTalkNew($sUserId);
-            Cache::Set($data, "talk_count_all_new_user_{$sUserId}", array("talk_new", "update_talk_user", "talk_read_user_{$sUserId}"), 60 * 60 * 24);
+            Cache::Set($data, "Talk:count_all_new_user_{$sUserId}", array("talk_new", "update_talk_user", "talk_read_user_{$sUserId}"), 60 * 60 * 24);
         }
         return $data;
     }

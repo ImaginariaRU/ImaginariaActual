@@ -120,7 +120,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
     {
         $filter = 'filter=' . Cache::keyPart($aFilter);
         $sort = 'sort=' . Cache::keyPart($aSort);
-        $sCacheKey = 'adm_user_list_' . $filter . '_' . $sort . '_' . $iCurrPage . '_' . $iPerPage;
+        $sCacheKey = 'Plugins:aceadminpanel:user_list_' . $filter . '_' . $sort . '_' . $iCurrPage . '_' . $iPerPage;
         if (false === ($data = Cache::Get($sCacheKey))) {
             $data = array('collection' => $this->oMapper->GetUserList($iCount, $iCurrPage, $iPerPage, $aFilter, $aSort), 'count' => $iCount);
             if ($data['count']) {
@@ -157,7 +157,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
         if (is_object($oUserId)) $nUserId = $oUserId->getId();
         else $nUserId = intval($oUserId);
 
-        $sCacheKey = 'user_' . $nUserId;
+        $sCacheKey = 'Plugins:aceadminpanel:user_' . $nUserId;
         if ((($data = Cache::Get($sCacheKey)) === false) OR (strpos(get_class($data), 'PluginAceadminpanel_') === false)) {
             $data = $this->oMapper->GetUserById($nUserId);
             if ($data) {
@@ -168,7 +168,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
                     $data->setSession(null);
                 }
             }
-            Cache::Set($data, $sCacheKey, array('user_update_' . $nUserId), 60 * 5);
+            Cache::Set($data, $sCacheKey, array('user_update'), 60 * 5);
         }
         return $data;
     }
@@ -228,7 +228,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
     {
         $filter = 'filter=' . Cache::keyPart($aFilter);
         $sort = 'sort=' . Cache::keyPart($aSort);
-        $sCacheKey = 'adm_banlist_' . $filter . '_' . $sort . '_' . $iCurrPage . '_' . $iPerPage;
+        $sCacheKey = 'Plugins:aceadminpanel:banlist_' . $filter . '_' . $sort . '_' . $iCurrPage . '_' . $iPerPage;
         if (false === ($data = Cache::Get($sCacheKey))) {
             $aUsersData = $this->oMapper->GetBanList($iCount, $iCurrPage, $iPerPage, $aFilter, $aSort);
             if ($aUsersData) {
@@ -250,7 +250,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
 
     public function GetBanListIp(&$iCount, $iCurrPage, $iPerPage)
     {
-        $sCacheKey = 'adm_banlist_ip_' . $iCurrPage . '_' . $iPerPage;
+        $sCacheKey = 'Plugins:aceadminpanel:banlist_ip_' . $iCurrPage . '_' . $iPerPage;
         if (false === ($data = Cache::Get($sCacheKey))) {
             $data = array('collection' => $this->oMapper->GetBanListIp($iCount, $iCurrPage, $iPerPage), 'count' => $iCount);
             Cache::Set($data, $sCacheKey, array('adm_banlist_ip'), 60 * 15);
@@ -282,7 +282,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
 
     public function IsBanIp($sIp)
     {
-        $sCacheKey = 'adm_is_ban_ip_' . $sIp;
+        $sCacheKey = 'Plugins:aceadminpanel:is_ban_ip_' . $sIp;
         if (false === ($data = Cache::Get($sCacheKey))) {
             $data = $this->oMapper->IsBanIp($sIp);
             Cache::Set($data, $sCacheKey, array('adm_banlist_ip'), 60 * 15);
@@ -460,7 +460,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
      */
     public function GetBlogTypes()
     {
-        $sCacheKey = 'adm_blog_types';
+        $sCacheKey = 'Plugins:aceadminpanel:blog_types';
         if (false === ($data = Cache::Get($sCacheKey))) {
             $data = $this->oMapper->GetBlogTypes();
             Cache::Set($data, $sCacheKey, array('blog_update', 'blog_new'), 60 * 15);
@@ -496,7 +496,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
      */
     public function GetBlogList($iCount, $iCurrPage, $iPerPage, $aParam = array())
     {
-        $sCacheKey = 'adm_blog_list_' . $iCurrPage . '_' . $iPerPage . '_param=' . Cache::keyPart($aParam);
+        $sCacheKey = 'Plugins:aceadminpanel:blog_list_' . $iCurrPage . '_' . $iPerPage . '_param=' . Cache::keyPart($aParam);
         if (false === ($data = Cache::Get($sCacheKey))) {
             $data = array('collection' => $this->oMapper->GetBlogList($iCount, $iCurrPage, $iPerPage, $aParam), 'count' => $iCount);
             if ($data['collection'])
@@ -527,7 +527,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
      */
     public function GetInvites($iCount, $iCurrPage, $iPerPage, $aParam = array())
     {
-        //$sCacheKey = 'adm_invite_list_' . $iCurrPage . '_' . $iPerPage . '_param=' . Cache::keyPart($aParam);
+        //$sCacheKey = 'Plugins:aceadminpanel:invite_list_' . $iCurrPage . '_' . $iPerPage . '_param=' . Cache::keyPart($aParam);
         // Инвайты не кешируются, поэтому работаем напрямую с БД
         $data = array('collection' => $this->oMapper->GetInvites($iCount, $iCurrPage, $iPerPage, $aParam), 'count' => $iCount);
         return $data;
@@ -555,7 +555,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
 
     public function GetSiteStat()
     {
-        $sCacheKey = 'adm_site_stat';
+        $sCacheKey = 'Plugins:aceadminpanel:site_stat';
         if (false === ($data = Cache::Get($sCacheKey))) {
             $data = $this->oMapper->GetSiteStat();
             Cache::Set($data, $sCacheKey, array('user_new', 'blog_new', 'topic_new', 'comment_new'), 60 * 15);

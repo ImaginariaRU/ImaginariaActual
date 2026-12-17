@@ -53,7 +53,7 @@ class PluginDelayedpost_ModuleTopic extends PluginDelayedpost_Inherit_ModuleTopi
         $s = Cache::keyPart($aFilter);
         $iSecondsToNextDelayedTopicDatetime = $this->GetSecondsToNextDelayedTopic();
 
-        if (false === ($data = Cache::Get("topic_filter_{$s}_{$iPage}_{$iPerPage}"))) {
+        if (false === ($data = Cache::Get("Topic:filter_{$s}_{$iPage}_{$iPerPage}"))) {
 
             $data = ($iPage * $iPerPage != 0)
                 ? array(
@@ -64,7 +64,7 @@ class PluginDelayedpost_ModuleTopic extends PluginDelayedpost_Inherit_ModuleTopi
                     'collection' => $this->oMapperTopic->GetAllTopics($aFilter),
                     'count' => $this->GetCountTopicsByFilter($aFilter)
                 );
-            Cache::Set($data, "topic_filter_{$s}_{$iPage}_{$iPerPage}", array('topic_update', 'topic_new'), $iSecondsToNextDelayedTopicDatetime);
+            Cache::Set($data, "Topic:filter_{$s}_{$iPage}_{$iPerPage}", array('topic_update', 'topic_new'), $iSecondsToNextDelayedTopicDatetime);
         }
         $data['collection'] = $this->GetTopicsAdditionalData($data['collection'], $aAllowData);
         return $data;
@@ -93,10 +93,10 @@ class PluginDelayedpost_ModuleTopic extends PluginDelayedpost_Inherit_ModuleTopi
     public function GetCountTopicsByFilter($aFilter)
     {
         $iSecondsToNextDelayedTopicDatetime = $this->GetSecondsToNextDelayedTopic();
-        $s = 'filter=' . Cache::keyPart($aFilter);
-        if (false === ($data = Cache::Get("topic_count_{$s}"))) {
+        $s = Cache::keyPart($aFilter);
+        if (false === ($data = Cache::Get("Topic:count_{$s}"))) {
             $data = $this->oMapperTopic->GetCountTopics($aFilter);
-            Cache::Set($data, "topic_count_{$s}", array('topic_update', 'topic_new'), $iSecondsToNextDelayedTopicDatetime);
+            Cache::Set($data, "Topic:count_{$s}", array('topic_update', 'topic_new'), $iSecondsToNextDelayedTopicDatetime);
         }
         return $data;
     }

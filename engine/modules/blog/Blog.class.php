@@ -193,7 +193,7 @@ class ModuleBlog extends Module
         /**
          * Делаем мульти-запрос к кешу
          */
-        $aCacheKeys = func_build_cache_keys($aBlogId, 'blog_');
+        $aCacheKeys = func_build_cache_keys($aBlogId, 'Blog:');
         if (false !== ($data = Cache::Get($aCacheKeys))) {
             /**
              * проверяем что досталось из кеша
@@ -220,7 +220,7 @@ class ModuleBlog extends Module
                  * Добавляем к результату и сохраняем в кеш
                  */
                 $aBlogs[$oBlog->getId()] = $oBlog;
-                Cache::Set($oBlog, "blog_{$oBlog->getId()}", array(), 60 * 60 * 24 * 4);
+                Cache::Set($oBlog, "Blog:{$oBlog->getId()}", array(), 60 * 60 * 24 * 4);
                 $aBlogIdNeedStore = array_diff($aBlogIdNeedStore, array($oBlog->getId()));
             }
         }
@@ -228,7 +228,7 @@ class ModuleBlog extends Module
          * Сохраняем в кеш запросы не вернувшие результата
          */
         foreach ($aBlogIdNeedStore as $sId) {
-            Cache::Set(null, "blog_{$sId}", array(), 60 * 60 * 24 * 4);
+            Cache::Set(null, "Blog:{$sId}", array(), 60 * 60 * 24 * 4);
         }
         /**
          * Сортируем результат согласно входящему массиву
@@ -252,12 +252,12 @@ class ModuleBlog extends Module
         $aBlogId = array_unique($aBlogId);
         $aBlogs = array();
         $s = join(',', $aBlogId);
-        if (false === ($data = Cache::Get("blog_id_{$s}"))) {
+        if (false === ($data = Cache::Get("Blog:id_{$s}"))) {
             $data = $this->oMapperBlog->GetBlogsByArrayId($aBlogId, $aOrder);
             foreach ($data as $oBlog) {
                 $aBlogs[$oBlog->getId()] = $oBlog;
             }
-            Cache::Set($aBlogs, "blog_id_{$s}", array("blog_update"), 60 * 60 * 24 * 1);
+            Cache::Set($aBlogs, "Blog:id_{$s}", array("blog_update"), 60 * 60 * 24 * 1);
             return $aBlogs;
         }
         return $data;
@@ -287,7 +287,7 @@ class ModuleBlog extends Module
         /**
          * Делаем мульти-запрос к кешу
          */
-        $aCacheKeys = func_build_cache_keys($aBlogId, 'blog_relation_user_', '_' . $sUserId);
+        $aCacheKeys = func_build_cache_keys($aBlogId, 'Blog:relation_user_', '_' . $sUserId);
         if (false !== ($data = Cache::Get($aCacheKeys))) {
             /**
              * проверяем что досталось из кеша
@@ -314,7 +314,7 @@ class ModuleBlog extends Module
                  * Добавляем к результату и сохраняем в кеш
                  */
                 $aBlogUsers[$oBlogUser->getBlogId()] = $oBlogUser;
-                Cache::Set($oBlogUser, "blog_relation_user_{$oBlogUser->getBlogId()}_{$oBlogUser->getUserId()}", array(), 60 * 60 * 24 * 4);
+                Cache::Set($oBlogUser, "Blog:relation_user_{$oBlogUser->getBlogId()}_{$oBlogUser->getUserId()}", array(), 60 * 60 * 24 * 4);
                 $aBlogIdNeedStore = array_diff($aBlogIdNeedStore, array($oBlogUser->getBlogId()));
             }
         }
@@ -322,7 +322,7 @@ class ModuleBlog extends Module
          * Сохраняем в кеш запросы не вернувшие результата
          */
         foreach ($aBlogIdNeedStore as $sId) {
-            Cache::Set(null, "blog_relation_user_{$sId}_{$sUserId}", array(), 60 * 60 * 24 * 4);
+            Cache::Set(null, "Blog:relation_user_{$sId}_{$sUserId}", array(), 60 * 60 * 24 * 4);
         }
         /**
          * Сортируем результат согласно входящему массиву
@@ -346,12 +346,12 @@ class ModuleBlog extends Module
         $aBlogId = array_unique($aBlogId);
         $aBlogUsers = array();
         $s = join(',', $aBlogId);
-        if (false === ($data = Cache::Get("blog_relation_user_{$sUserId}_id_{$s}"))) {
+        if (false === ($data = Cache::Get("Blog:relation_user_{$sUserId}_id_{$s}"))) {
             $data = $this->oMapperBlog->GetBlogUsersByArrayBlog($aBlogId, $sUserId);
             foreach ($data as $oBlogUser) {
                 $aBlogUsers[$oBlogUser->getBlogId()] = $oBlogUser;
             }
-            Cache::Set($aBlogUsers, "blog_relation_user_{$sUserId}_id_{$s}", array("blog_update", "blog_relation_change_{$sUserId}"), 60 * 60 * 24 * 1);
+            Cache::Set($aBlogUsers, "Blog:relation_user_{$sUserId}_id_{$s}", array("blog_update", "blog_relation_change_{$sUserId}"), 60 * 60 * 24 * 1);
             return $aBlogUsers;
         }
         return $data;
@@ -365,11 +365,11 @@ class ModuleBlog extends Module
      */
     public function GetBlogByUrl($sBlogUrl)
     {
-        if (false === ($id = Cache::Get("blog_url_{$sBlogUrl}"))) {
+        if (false === ($id = Cache::Get("Blog:url_{$sBlogUrl}"))) {
             if ($id = $this->oMapperBlog->GetBlogByUrl($sBlogUrl)) {
-                Cache::Set($id, "blog_url_{$sBlogUrl}", array("blog_update_{$id}"), 60 * 60 * 24 * 2);
+                Cache::Set($id, "Blog:url_{$sBlogUrl}", array("blog_update_{$id}"), 60 * 60 * 24 * 2);
             } else {
-                Cache::Set(null, "blog_url_{$sBlogUrl}", array('blog_update', 'blog_new'), 60 * 60);
+                Cache::Set(null, "Blog:url_{$sBlogUrl}", array('blog_update', 'blog_new'), 60 * 60);
             }
         }
         return $this->GetBlogById($id);
@@ -383,11 +383,11 @@ class ModuleBlog extends Module
      */
     public function GetBlogByTitle($sTitle)
     {
-        if (false === ($id = Cache::Get("blog_title_{$sTitle}"))) {
+        if (false === ($id = Cache::Get("Blog:title_{$sTitle}"))) {
             if ($id = $this->oMapperBlog->GetBlogByTitle($sTitle)) {
-                Cache::Set($id, "blog_title_{$sTitle}", array("blog_update_{$id}", 'blog_new'), 60 * 60 * 24 * 2);
+                Cache::Set($id, "Blog:title_{$sTitle}", array("blog_update_{$id}", 'blog_new'), 60 * 60 * 24 * 2);
             } else {
-                Cache::Set(null, "blog_title_{$sTitle}", array('blog_update', 'blog_new'), 60 * 60);
+                Cache::Set(null, "Blog:title_{$sTitle}", array('blog_update', 'blog_new'), 60 * 60);
             }
         }
         return $this->GetBlogById($id);
@@ -443,7 +443,7 @@ class ModuleBlog extends Module
         if ($res) {
             //чистим зависимые кеши
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('blog_update', "blog_update_{$oBlog->getId()}", "topic_update"));
-            Cache::Delete("blog_{$oBlog->getId()}");
+            Cache::Delete("Blog:{$oBlog->getId()}");
             return true;
         }
         return false;
@@ -459,7 +459,7 @@ class ModuleBlog extends Module
     {
         if ($this->oMapperBlog->AddRelationBlogUser($oBlogUser)) {
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("blog_relation_change_{$oBlogUser->getUserId()}", "blog_relation_change_blog_{$oBlogUser->getBlogId()}"));
-            Cache::Delete("blog_relation_user_{$oBlogUser->getBlogId()}_{$oBlogUser->getUserId()}");
+            Cache::Delete("Blog:relation_user_{$oBlogUser->getBlogId()}_{$oBlogUser->getUserId()}");
             return true;
         }
         return false;
@@ -475,7 +475,7 @@ class ModuleBlog extends Module
     {
         if ($this->oMapperBlog->DeleteRelationBlogUser($oBlogUser)) {
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("blog_relation_change_{$oBlogUser->getUserId()}", "blog_relation_change_blog_{$oBlogUser->getBlogId()}"));
-            Cache::Delete("blog_relation_user_{$oBlogUser->getBlogId()}_{$oBlogUser->getUserId()}");
+            Cache::Delete("Blog:relation_user_{$oBlogUser->getBlogId()}_{$oBlogUser->getUserId()}");
             return true;
         }
         return false;
@@ -500,9 +500,9 @@ class ModuleBlog extends Module
             $aFilter['user_role'] = $iRole;
         }
         $s = Cache::keyPart($aFilter);
-        if (false === ($data = Cache::Get("blog_relation_user_by_filter_{$s}_{$iPage}_{$iPerPage}"))) {
+        if (false === ($data = Cache::Get("Blog:relation_user_by_filter_{$s}_{$iPage}_{$iPerPage}"))) {
             $data = array('collection' => $this->oMapperBlog->GetBlogUsers($aFilter, $iCount, $iPage, $iPerPage), 'count' => $iCount);
-            Cache::Set($data, "blog_relation_user_by_filter_{$s}_{$iPage}_{$iPerPage}", array("blog_relation_change_blog_{$sBlogId}"), 60 * 60 * 24 * 3);
+            Cache::Set($data, "Blog:relation_user_by_filter_{$s}_{$iPage}_{$iPerPage}", array("blog_relation_change_blog_{$sBlogId}"), 60 * 60 * 24 * 3);
         }
         /**
          * Достаем дополнительные данные, для этого формируем список юзеров и делаем мульти-запрос
@@ -560,7 +560,7 @@ class ModuleBlog extends Module
     public function UpdateRelationBlogUser(ModuleBlog_EntityBlogUser $oBlogUser)
     {
         Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("blog_relation_change_{$oBlogUser->getUserId()}", "blog_relation_change_blog_{$oBlogUser->getBlogId()}"));
-        Cache::Delete("blog_relation_user_{$oBlogUser->getBlogId()}_{$oBlogUser->getUserId()}");
+        Cache::Delete("Blog:relation_user_{$oBlogUser->getBlogId()}_{$oBlogUser->getUserId()}");
         return $this->oMapperBlog->UpdateRelationBlogUser($oBlogUser);
     }
 
@@ -591,7 +591,7 @@ class ModuleBlog extends Module
         if (is_null($aAllowData)) {
             $aAllowData = array('owner' => array(), 'relation_user');
         }
-        $sKey = "blog_filter_" . Cache::keyPart($aFilter) . "_order_" . Cache::keyPart($aOrder) . "_{$iCurrPage}_{$iPerPage}";
+        $sKey = "Blog:filter_" . Cache::keyPart($aFilter) . "_order_" . Cache::keyPart($aOrder) . "_{$iCurrPage}_{$iPerPage}";
         if (false === ($data = Cache::Get($sKey))) {
             $data = array('collection' => $this->oMapperBlog->GetBlogsByFilter($aFilter, $aOrder, $iCount, $iCurrPage, $iPerPage), 'count' => $iCount);
             Cache::Set($data, $sKey, array("blog_update", "blog_new"), 60 * 60 * 24 * 2);
@@ -609,9 +609,9 @@ class ModuleBlog extends Module
      */
     public function GetBlogsRatingJoin($sUserId, $iLimit)
     {
-        if (false === ($data = Cache::Get("blog_rating_join_{$sUserId}_{$iLimit}"))) {
+        if (false === ($data = Cache::Get("Blog:rating_join_{$sUserId}_{$iLimit}"))) {
             $data = $this->oMapperBlog->GetBlogsRatingJoin($sUserId, $iLimit);
-            Cache::Set($data, "blog_rating_join_{$sUserId}_{$iLimit}", array('blog_update', "blog_relation_change_{$sUserId}"), 60 * 60 * 24);
+            Cache::Set($data, "Blog:rating_join_{$sUserId}_{$iLimit}", array('blog_update', "blog_relation_change_{$sUserId}"), 60 * 60 * 24);
         }
         return $data;
     }
@@ -706,9 +706,9 @@ class ModuleBlog extends Module
             $aFilter['user_role'] = $iRole;
         }
         $s = Cache::keyPart($aFilter);
-        if (false === ($data = Cache::Get("blog_relation_user_by_filter_$s"))) {
+        if (false === ($data = Cache::Get("Blog:relation_user_by_filter_$s"))) {
             $data = $this->oMapperBlog->GetBlogUsers($aFilter);
-            Cache::Set($data, "blog_relation_user_by_filter_$s", array("blog_update", "blog_relation_change_{$sUserId}"), 60 * 60 * 24 * 3);
+            Cache::Set($data, "Blog:relation_user_by_filter_$s", array("blog_update", "blog_relation_change_{$sUserId}"), 60 * 60 * 24 * 3);
         }
         /**
          * Достаем дополнительные данные, для этого формируем список блогов и делаем мульти-запрос
@@ -752,7 +752,7 @@ class ModuleBlog extends Module
         if ($oUser->isAdministrator()) {
             return $this->GetBlogs(true);
         }
-        if (false === ($aOpenBlogsUser = Cache::Get("blog_accessible_user_{$oUser->getId()}"))) {
+        if (false === ($aOpenBlogsUser = Cache::Get("Blog:accessible_user_{$oUser->getId()}"))) {
             /**
              * Заносим блоги, созданные пользователем
              */
@@ -762,7 +762,7 @@ class ModuleBlog extends Module
              * (читателем, модератором, или администратором)
              */
             $aOpenBlogsUser = array_merge($aOpenBlogsUser, $this->GetBlogUsersByUserId($oUser->getId(), null, true));
-            Cache::Set($aOpenBlogsUser, "blog_accessible_user_{$oUser->getId()}", array('blog_new', 'blog_update', "blog_relation_change_{$oUser->getId()}"), 60 * 60 * 24);
+            Cache::Set($aOpenBlogsUser, "Blog:accessible_user_{$oUser->getId()}", array('blog_new', 'blog_update', "blog_relation_change_{$oUser->getId()}"), 60 * 60 * 24);
         }
         return $aOpenBlogsUser;
     }
@@ -779,7 +779,7 @@ class ModuleBlog extends Module
             return array();
         }
         $sUserId = $oUser ? $oUser->getId() : 'quest';
-        if (false === ($aCloseBlogs = Cache::Get("blog_inaccessible_user_{$sUserId}"))) {
+        if (false === ($aCloseBlogs = Cache::Get("Blog:inaccessible_user_{$sUserId}"))) {
             $aCloseBlogs = $this->oMapperBlog->GetCloseBlogs();
 
             if ($oUser) {
@@ -799,9 +799,9 @@ class ModuleBlog extends Module
              * Сохраняем в кеш
              */
             if ($oUser) {
-                Cache::Set($aCloseBlogs, "blog_inaccessible_user_{$sUserId}", array('blog_new', 'blog_update', "blog_relation_change_{$oUser->getId()}"), 60 * 60 * 24);
+                Cache::Set($aCloseBlogs, "Blog:inaccessible_user_{$sUserId}", array('blog_new', 'blog_update', "blog_relation_change_{$oUser->getId()}"), 60 * 60 * 24);
             } else {
-                Cache::Set($aCloseBlogs, "blog_inaccessible_user_{$sUserId}", array('blog_new', 'blog_update'), 60 * 60 * 24 * 3);
+                Cache::Set($aCloseBlogs, "Blog:inaccessible_user_{$sUserId}", array('blog_new', 'blog_update'), 60 * 60 * 24 * 3);
             }
         }
         return $aCloseBlogs;
@@ -839,14 +839,14 @@ class ModuleBlog extends Module
                 "topic_update", "comment_online_update_topic", "comment_update"
             )
         );
-        Cache::Delete("blog_{$iBlogId}");
+        Cache::Delete("Blog:{$iBlogId}");
 
         if (is_array($aTopicIds) and count($aTopicIds)) {
             /**
              * Удаляем топики
              */
             foreach ($aTopicIds as $iTopicId) {
-                Cache::Delete("topic_{$iTopicId}");
+                Cache::Delete("Topic:{$iTopicId}");
                 if (Config::Get('db.tables.engine') == "InnoDB") {
                     $this->Topic()->DeleteTopicAdditionalData($iTopicId);
                 } else {
@@ -969,7 +969,7 @@ class ModuleBlog extends Module
     {
         //чистим зависимые кеши
         Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('blog_update', "blog_update_{$iBlogId}"));
-        Cache::Delete("blog_{$iBlogId}");
+        Cache::Delete("Blog:{$iBlogId}");
         return $this->oMapperBlog->RecalculateCountTopic($iBlogId);
     }
 
