@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Cache\Cache;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -216,7 +217,7 @@ class ModuleUser extends Module
          * Делаем мульти-запрос к кешу
          */
         $aCacheKeys = func_build_cache_keys($aUserId, 'user_');
-        if (false !== ($data = $this->Cache_Get($aCacheKeys))) {
+        if (false !== ($data = Cache::Get($aCacheKeys))) {
             /**
              * проверяем что досталось из кеша
              */
@@ -242,7 +243,7 @@ class ModuleUser extends Module
                  * Добавляем к результату и сохраняем в кеш
                  */
                 $aUsers[$oUser->getId()] = $oUser;
-                $this->Cache_Set($oUser, "user_{$oUser->getId()}", array(), 60 * 60 * 24 * 4);
+                Cache::Set($oUser, "user_{$oUser->getId()}", array(), 60 * 60 * 24 * 4);
                 $aUserIdNeedStore = array_diff($aUserIdNeedStore, array($oUser->getId()));
             }
         }
@@ -250,7 +251,7 @@ class ModuleUser extends Module
          * Сохраняем в кеш запросы не вернувшие результата
          */
         foreach ($aUserIdNeedStore as $sId) {
-            $this->Cache_Set(null, "user_{$sId}", array(), 60 * 60 * 24 * 4);
+            Cache::Set(null, "user_{$sId}", array(), 60 * 60 * 24 * 4);
         }
         /**
          * Сортируем результат согласно входящему массиву
@@ -273,12 +274,12 @@ class ModuleUser extends Module
         $aUserId = array_unique($aUserId);
         $aUsers = array();
         $s = join(',', $aUserId);
-        if (false === ($data = $this->Cache_Get("user_id_{$s}"))) {
+        if (false === ($data = Cache::Get("user_id_{$s}"))) {
             $data = $this->oMapper->GetUsersByArrayId($aUserId);
             foreach ($data as $oUser) {
                 $aUsers[$oUser->getId()] = $oUser;
             }
-            $this->Cache_Set($aUsers, "user_id_{$s}", array("user_update", "user_new"), 60 * 60 * 24 * 1);
+            Cache::Set($aUsers, "user_id_{$s}", array("user_update", "user_new"), 60 * 60 * 24 * 1);
             return $aUsers;
         }
         return $data;
@@ -308,7 +309,7 @@ class ModuleUser extends Module
          * Делаем мульти-запрос к кешу
          */
         $aCacheKeys = func_build_cache_keys($aUserId, 'user_session_');
-        if (false !== ($data = $this->Cache_Get($aCacheKeys))) {
+        if (false !== ($data = Cache::Get($aCacheKeys))) {
             /**
              * проверяем что досталось из кеша
              */
@@ -334,7 +335,7 @@ class ModuleUser extends Module
                  * Добавляем к результату и сохраняем в кеш
                  */
                 $aSessions[$oSession->getUserId()] = $oSession;
-                $this->Cache_Set(array('time' => time(), 'session' => $oSession), "user_session_{$oSession->getUserId()}", array(), 60 * 60 * 24 * 4);
+                Cache::Set(array('time' => time(), 'session' => $oSession), "user_session_{$oSession->getUserId()}", array(), 60 * 60 * 24 * 4);
                 $aUserIdNeedStore = array_diff($aUserIdNeedStore, array($oSession->getUserId()));
             }
         }
@@ -342,7 +343,7 @@ class ModuleUser extends Module
          * Сохраняем в кеш запросы не вернувшие результата
          */
         foreach ($aUserIdNeedStore as $sId) {
-            $this->Cache_Set(array('time' => time(), 'session' => null), "user_session_{$sId}", array(), 60 * 60 * 24 * 4);
+            Cache::Set(array('time' => time(), 'session' => null), "user_session_{$sId}", array(), 60 * 60 * 24 * 4);
         }
         /**
          * Сортируем результат согласно входящему массиву
@@ -365,12 +366,12 @@ class ModuleUser extends Module
         $aUserId = array_unique($aUserId);
         $aSessions = array();
         $s = join(',', $aUserId);
-        if (false === ($data = $this->Cache_Get("user_session_id_{$s}"))) {
+        if (false === ($data = Cache::Get("user_session_id_{$s}"))) {
             $data = $this->oMapper->GetSessionsByArrayId($aUserId);
             foreach ($data as $oSession) {
                 $aSessions[$oSession->getUserId()] = $oSession;
             }
-            $this->Cache_Set($aSessions, "user_session_id_{$s}", array("user_session_update"), 60 * 60 * 24 * 1);
+            Cache::Set($aSessions, "user_session_id_{$s}", array("user_session_update"), 60 * 60 * 24 * 1);
             return $aSessions;
         }
         return $data;
@@ -401,7 +402,7 @@ class ModuleUser extends Module
          * Делаем мульти-запрос к кешу
          */
         $aCacheKeys = func_build_cache_keys($aUserId, 'user_friend_', '_' . $sUserId);
-        if (false !== ($data = $this->Cache_Get($aCacheKeys))) {
+        if (false !== ($data = Cache::Get($aCacheKeys))) {
             /**
              * проверяем что досталось из кеша
              */
@@ -432,7 +433,7 @@ class ModuleUser extends Module
                  * Пока не трогаю, ибо этот код все равно не выполняется.
                  * by Kachaev
                  */
-                $this->Cache_Set($oFriend, "user_friend_{$oFriend->getFriendId()}_{$oFriend->getUserId()}", array(), 60 * 60 * 24 * 4);
+                Cache::Set($oFriend, "user_friend_{$oFriend->getFriendId()}_{$oFriend->getUserId()}", array(), 60 * 60 * 24 * 4);
                 $aUserIdNeedStore = array_diff($aUserIdNeedStore, array($oFriend->getFriendId()));
             }
         }
@@ -440,7 +441,7 @@ class ModuleUser extends Module
          * Сохраняем в кеш запросы не вернувшие результата
          */
         foreach ($aUserIdNeedStore as $sId) {
-            $this->Cache_Set(null, "user_friend_{$sId}_{$sUserId}", array(), 60 * 60 * 24 * 4);
+            Cache::Set(null, "user_friend_{$sId}_{$sUserId}", array(), 60 * 60 * 24 * 4);
         }
         /**
          * Сортируем результат согласно входящему массиву
@@ -464,13 +465,13 @@ class ModuleUser extends Module
         $aUserId = array_unique($aUserId);
         $aFriends = array();
         $s = join(',', $aUserId);
-        if (false === ($data = $this->Cache_Get("user_friend_{$sUserId}_id_{$s}"))) {
+        if (false === ($data = Cache::Get("user_friend_{$sUserId}_id_{$s}"))) {
             $data = $this->oMapper->GetFriendsByArrayId($aUserId, $sUserId);
             foreach ($data as $oFriend) {
                 $aFriends[$oFriend->getFriendId($sUserId)] = $oFriend;
             }
 
-            $this->Cache_Set($aFriends, "user_friend_{$sUserId}_id_{$s}", array("friend_change_user_{$sUserId}"), 60 * 60 * 24 * 1);
+            Cache::Set($aFriends, "user_friend_{$sUserId}_id_{$s}", array("friend_change_user_{$sUserId}"), 60 * 60 * 24 * 1);
             return $aFriends;
         }
         return $data;
@@ -494,13 +495,13 @@ class ModuleUser extends Module
         $aUserId = array_unique($aUserId);
         $aNotes = array();
         $s = join(',', $aUserId);
-        if (false === ($data = $this->Cache_Get("user_notes_{$sUserId}_id_{$s}"))) {
+        if (false === ($data = Cache::Get("user_notes_{$sUserId}_id_{$s}"))) {
             $data = $this->oMapper->GetUserNotesByArrayUserId($aUserId, $sUserId);
             foreach ($data as $oNote) {
                 $aNotes[$oNote->getTargetUserId()] = $oNote;
             }
 
-            $this->Cache_Set($aNotes, "user_notes_{$sUserId}_id_{$s}", array("user_note_change_by_user_{$sUserId}"), 60 * 60 * 24 * 1);
+            Cache::Set($aNotes, "user_notes_{$sUserId}_id_{$s}", array("user_note_change_by_user_{$sUserId}"), 60 * 60 * 24 * 1);
             return $aNotes;
         }
         return $data;
@@ -591,8 +592,8 @@ class ModuleUser extends Module
      */
     protected function CreateSession(ModuleUser_EntityUser $oUser, $sKey)
     {
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('user_session_update'));
-        $this->Cache_Delete("user_session_{$oUser->getId()}");
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('user_session_update'));
+        Cache::Delete("user_session_{$oUser->getId()}");
         $oSession = Engine::GetEntity('User_Session');
         $oSession->setUserId($oUser->getId());
         $oSession->setKey($sKey);
@@ -640,7 +641,7 @@ class ModuleUser extends Module
     {
         $this->oSession->setDateLast(date("Y-m-d H:i:s"));
         $this->oSession->setIpLast(func_getIp());
-        if (false === ($data = $this->Cache_Get("user_session_{$this->oSession->getUserId()}"))) {
+        if (false === ($data = Cache::Get("user_session_{$this->oSession->getUserId()}"))) {
             $data = array(
                 'time' => time(),
                 'session' => $this->oSession
@@ -651,9 +652,9 @@ class ModuleUser extends Module
         if (!Config::Get('sys.cache.use') or $data['time'] < time() - 60 * 10) {
             $data['time'] = time();
             $this->oMapper->UpdateSession($this->oSession);
-            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('user_session_update'));
+            Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('user_session_update'));
         }
-        $this->Cache_Set($data, "user_session_{$this->oSession->getUserId()}", array(), 60 * 60 * 24 * 4);
+        Cache::Set($data, "user_session_{$this->oSession->getUserId()}", array(), 60 * 60 * 24 * 4);
     }
 
     /**
@@ -731,7 +732,7 @@ class ModuleUser extends Module
         if ($sId = $this->oMapper->Add($oUser)) {
             $oUser->setId($sId);
             //чистим зависимые кеши
-            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('user_new'));
+            Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('user_new'));
             /**
              * Создаем персональный блог
              */
@@ -774,9 +775,9 @@ class ModuleUser extends Module
     public function GetUserByLogin($sLogin)
     {
         $s = strtolower($sLogin);
-        if (false === ($id = $this->Cache_Get("user_login_{$s}"))) {
+        if (false === ($id = Cache::Get("user_login_{$s}"))) {
             if ($id = $this->oMapper->GetUserByLogin($sLogin)) {
-                $this->Cache_Set($id, "user_login_{$s}", array(), 60 * 60 * 24 * 1);
+                Cache::Set($id, "user_login_{$s}", array(), 60 * 60 * 24 * 1);
             }
         }
         return $this->GetUserById($id);
@@ -791,8 +792,8 @@ class ModuleUser extends Module
     public function Update(ModuleUser_EntityUser $oUser)
     {
         //чистим зависимые кеши
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('user_update'));
-        $this->Cache_Delete("user_{$oUser->getId()}");
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('user_update'));
+        Cache::Delete("user_{$oUser->getId()}");
         return $this->oMapper->Update($oUser);
     }
 
@@ -816,9 +817,9 @@ class ModuleUser extends Module
     {
         if ($this->IsAuthorization()) {
             $data = $this->oMapper->GetUsersByDateLast($iLimit);
-        } elseif (false === ($data = $this->Cache_Get("user_date_last_{$iLimit}"))) {
+        } elseif (false === ($data = Cache::Get("user_date_last_{$iLimit}"))) {
             $data = $this->oMapper->GetUsersByDateLast($iLimit);
-            $this->Cache_Set($data, "user_date_last_{$iLimit}", array("user_session_update"), 60 * 60 * 24 * 2);
+            Cache::Set($data, "user_date_last_{$iLimit}", array("user_session_update"), 60 * 60 * 24 * 2);
         }
         $data = $this->GetUsersAdditionalData($data);
         return $data;
@@ -863,9 +864,9 @@ class ModuleUser extends Module
     public function GetUsersByFilter($aFilter, $aOrder, $iCurrPage, $iPerPage, $aAllowData = null)
     {
         $sKey = "user_filter_" . serialize($aFilter) . serialize($aOrder) . "_{$iCurrPage}_{$iPerPage}";
-        if (false === ($data = $this->Cache_Get($sKey))) {
+        if (false === ($data = Cache::Get($sKey))) {
             $data = array('collection' => $this->oMapper->GetUsersByFilter($aFilter, $aOrder, $iCount, $iCurrPage, $iPerPage), 'count' => $iCount);
-            $this->Cache_Set($data, $sKey, array("user_update", "user_new"), 60 * 60 * 24 * 2);
+            Cache::Set($data, $sKey, array("user_update", "user_new"), 60 * 60 * 24 * 2);
         }
         $data['collection'] = $this->GetUsersAdditionalData($data['collection'], $aAllowData);
         return $data;
@@ -878,7 +879,7 @@ class ModuleUser extends Module
      */
     public function GetStatUsers()
     {
-        if (false === ($aStat = $this->Cache_Get("user_stats"))) {
+        if (false === ($aStat = Cache::Get("user_stats"))) {
             $aStat = [];
             $aStat['count_all'] = $this->oMapper->GetCountUsers();
             $sDate = date("Y-m-d H:i:s", time() - Config::Get('module.user.time_active'));
@@ -889,7 +890,7 @@ class ModuleUser extends Module
             $aStat['count_sex_woman'] = (isset($aSex['woman']) ? $aSex['woman']['count'] : 0);
             $aStat['count_sex_other'] = (isset($aSex['other']) ? $aSex['other']['count'] : 0);
 
-            $this->Cache_Set($aStat, "user_stats", array("user_update", "user_new"), 60 * 60 * 24 * 4);
+            Cache::Set($aStat, "user_stats", array("user_update", "user_new"), 60 * 60 * 24 * 4);
         }
         return $aStat;
     }
@@ -903,9 +904,9 @@ class ModuleUser extends Module
      */
     public function GetUsersByLoginLike($sUserLogin, $iLimit)
     {
-        if (false === ($data = $this->Cache_Get("user_like_{$sUserLogin}_{$iLimit}"))) {
+        if (false === ($data = Cache::Get("user_like_{$sUserLogin}_{$iLimit}"))) {
             $data = $this->oMapper->GetUsersByLoginLike($sUserLogin, $iLimit);
-            $this->Cache_Set($data, "user_like_{$sUserLogin}_{$iLimit}", array("user_new"), 60 * 60 * 24 * 2);
+            Cache::Set($data, "user_like_{$sUserLogin}_{$iLimit}", array("user_new"), 60 * 60 * 24 * 2);
         }
         $data = $this->GetUsersAdditionalData($data);
         return $data;
@@ -936,9 +937,9 @@ class ModuleUser extends Module
     public function AddFriend(ModuleUser_EntityFriend $oFriend)
     {
         //чистим зависимые кеши
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("friend_change_user_{$oFriend->getUserFrom()}", "friend_change_user_{$oFriend->getUserTo()}"));
-        $this->Cache_Delete("user_friend_{$oFriend->getUserFrom()}_{$oFriend->getUserTo()}");
-        $this->Cache_Delete("user_friend_{$oFriend->getUserTo()}_{$oFriend->getUserFrom()}");
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("friend_change_user_{$oFriend->getUserFrom()}", "friend_change_user_{$oFriend->getUserTo()}"));
+        Cache::Delete("user_friend_{$oFriend->getUserFrom()}_{$oFriend->getUserTo()}");
+        Cache::Delete("user_friend_{$oFriend->getUserTo()}_{$oFriend->getUserFrom()}");
 
         return $this->oMapper->AddFriend($oFriend);
     }
@@ -952,9 +953,9 @@ class ModuleUser extends Module
     public function DeleteFriend(ModuleUser_EntityFriend $oFriend)
     {
         //чистим зависимые кеши
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("friend_change_user_{$oFriend->getUserFrom()}", "friend_change_user_{$oFriend->getUserTo()}"));
-        $this->Cache_Delete("user_friend_{$oFriend->getUserFrom()}_{$oFriend->getUserTo()}");
-        $this->Cache_Delete("user_friend_{$oFriend->getUserTo()}_{$oFriend->getUserFrom()}");
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("friend_change_user_{$oFriend->getUserFrom()}", "friend_change_user_{$oFriend->getUserTo()}"));
+        Cache::Delete("user_friend_{$oFriend->getUserFrom()}_{$oFriend->getUserTo()}");
+        Cache::Delete("user_friend_{$oFriend->getUserTo()}_{$oFriend->getUserFrom()}");
 
         // устанавливаем статус дружбы "удалено"
         $oFriend->setStatusByUserId(ModuleUser::USER_FRIEND_DELETE, $oFriend->getUserId());
@@ -970,9 +971,9 @@ class ModuleUser extends Module
     public function EraseFriend(ModuleUser_EntityFriend $oFriend)
     {
         //чистим зависимые кеши
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("friend_change_user_{$oFriend->getUserFrom()}", "friend_change_user_{$oFriend->getUserTo()}"));
-        $this->Cache_Delete("user_friend_{$oFriend->getUserFrom()}_{$oFriend->getUserTo()}");
-        $this->Cache_Delete("user_friend_{$oFriend->getUserTo()}_{$oFriend->getUserFrom()}");
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("friend_change_user_{$oFriend->getUserFrom()}", "friend_change_user_{$oFriend->getUserTo()}"));
+        Cache::Delete("user_friend_{$oFriend->getUserFrom()}_{$oFriend->getUserTo()}");
+        Cache::Delete("user_friend_{$oFriend->getUserTo()}_{$oFriend->getUserFrom()}");
         return $this->oMapper->EraseFriend($oFriend);
     }
 
@@ -985,9 +986,9 @@ class ModuleUser extends Module
     public function UpdateFriend(ModuleUser_EntityFriend $oFriend)
     {
         //чистим зависимые кеши
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("friend_change_user_{$oFriend->getUserFrom()}", "friend_change_user_{$oFriend->getUserTo()}"));
-        $this->Cache_Delete("user_friend_{$oFriend->getUserFrom()}_{$oFriend->getUserTo()}");
-        $this->Cache_Delete("user_friend_{$oFriend->getUserTo()}_{$oFriend->getUserFrom()}");
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("friend_change_user_{$oFriend->getUserFrom()}", "friend_change_user_{$oFriend->getUserTo()}"));
+        Cache::Delete("user_friend_{$oFriend->getUserFrom()}_{$oFriend->getUserTo()}");
+        Cache::Delete("user_friend_{$oFriend->getUserTo()}_{$oFriend->getUserFrom()}");
         return $this->oMapper->UpdateFriend($oFriend);
     }
 
@@ -1002,9 +1003,9 @@ class ModuleUser extends Module
     public function GetUsersFriend($sUserId, $iPage = 1, $iPerPage = 10)
     {
         $sKey = "user_friend_{$sUserId}_{$iPage}_{$iPerPage}";
-        if (false === ($data = $this->Cache_Get($sKey))) {
+        if (false === ($data = Cache::Get($sKey))) {
             $data = array('collection' => $this->oMapper->GetUsersFriend($sUserId, $iCount, $iPage, $iPerPage), 'count' => $iCount);
-            $this->Cache_Set($data, $sKey, array("friend_change_user_{$sUserId}"), 60 * 60 * 24 * 2);
+            Cache::Set($data, $sKey, array("friend_change_user_{$sUserId}"), 60 * 60 * 24 * 2);
         }
         $data['collection'] = $this->GetUsersAdditionalData($data['collection']);
         return $data;
@@ -1019,9 +1020,9 @@ class ModuleUser extends Module
     public function GetCountUsersFriend($sUserId)
     {
         $sKey = "count_user_friend_{$sUserId}";
-        if (false === ($data = $this->Cache_Get($sKey))) {
+        if (false === ($data = Cache::Get($sKey))) {
             $data = $this->oMapper->GetCountUsersFriend($sUserId);
-            $this->Cache_Set($data, $sKey, array("friend_change_user_{$sUserId}"), 60 * 60 * 24 * 2);
+            Cache::Set($data, $sKey, array("friend_change_user_{$sUserId}"), 60 * 60 * 24 * 2);
         }
         return $data;
     }
@@ -1047,7 +1048,7 @@ class ModuleUser extends Module
     public function UpdateInvite(ModuleUser_EntityInvite $oInvite)
     {
         //чистим зависимые кеши
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("invate_new_to_{$oInvite->getUserToId()}", "invate_new_from_{$oInvite->getUserFromId()}"));
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("invate_new_to_{$oInvite->getUserToId()}", "invate_new_from_{$oInvite->getUserFromId()}"));
         return $this->oMapper->UpdateInvite($oInvite);
     }
 
@@ -1129,9 +1130,9 @@ class ModuleUser extends Module
      */
     public function GetUsersInvite($sUserId)
     {
-        if (false === ($data = $this->Cache_Get("users_invite_{$sUserId}"))) {
+        if (false === ($data = Cache::Get("users_invite_{$sUserId}"))) {
             $data = $this->oMapper->GetUsersInvite($sUserId);
-            $this->Cache_Set($data, "users_invite_{$sUserId}", array("invate_new_from_{$sUserId}"), 60 * 60 * 24 * 1);
+            Cache::Set($data, "users_invite_{$sUserId}", array("invate_new_from_{$sUserId}"), 60 * 60 * 24 * 1);
         }
         $data = $this->GetUsersAdditionalData($data);
         return $data;
@@ -1145,9 +1146,9 @@ class ModuleUser extends Module
      */
     public function GetUserInviteFrom($sUserIdTo)
     {
-        if (false === ($id = $this->Cache_Get("user_invite_from_{$sUserIdTo}"))) {
+        if (false === ($id = Cache::Get("user_invite_from_{$sUserIdTo}"))) {
             $id = $this->oMapper->GetUserInviteFrom($sUserIdTo);
-            $this->Cache_Set($id, "user_invite_from_{$sUserIdTo}", array("invate_new_to_{$sUserIdTo}"), 60 * 60 * 24 * 1);
+            Cache::Set($id, "user_invite_from_{$sUserIdTo}", array("invate_new_to_{$sUserIdTo}"), 60 * 60 * 24 * 1);
         }
         return $this->GetUserById($id);
     }
@@ -1581,7 +1582,7 @@ class ModuleUser extends Module
     public function DeleteUserNoteById($iId)
     {
         if ($oNote = $this->GetUserNoteById($iId)) {
-            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("user_note_change_by_user_{$oNote->getUserId()}"));
+            Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("user_note_change_by_user_{$oNote->getUserId()}"));
         }
         return $this->oMapper->DeleteUserNoteById($iId);
     }
@@ -1609,7 +1610,7 @@ class ModuleUser extends Module
             $oNote->setDateAdd(date("Y-m-d H:i:s"));
         }
 
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("user_note_change_by_user_{$oNote->getUserId()}"));
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("user_note_change_by_user_{$oNote->getUserId()}"));
         if ($oNoteOld = $this->GetUserNote($oNote->getTargetUserId(), $oNote->getUserId())) {
             $oNoteOld->setText($oNote->getText());
             $this->oMapper->UpdateUserNote($oNoteOld);
@@ -1643,9 +1644,9 @@ class ModuleUser extends Module
      */
     public function GetGroupPrefixUser($iPrefixLength = 1)
     {
-        if (false === ($data = $this->Cache_Get("group_prefix_user_{$iPrefixLength}"))) {
+        if (false === ($data = Cache::Get("group_prefix_user_{$iPrefixLength}"))) {
             $data = $this->oMapper->GetGroupPrefixUser($iPrefixLength);
-            $this->Cache_Set($data, "group_prefix_user_{$iPrefixLength}", array("user_new"), 60 * 60 * 24 * 1);
+            Cache::Set($data, "group_prefix_user_{$iPrefixLength}", array("user_new"), 60 * 60 * 24 * 1);
         }
         return $data;
     }

@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Cache\Cache;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -45,7 +47,7 @@ class PluginPage_ModuleSitemap extends PluginPage_Inherit_PluginSitemap_ModuleSi
         $iPerPage = Config::Get('plugin.sitemap.objects_per_page');
         $sCacheKey = "sitemap_pages_{$iCurrPage}_" . $iPerPage;
 
-        if (false === ($aData = $this->Cache_Get($sCacheKey))) {
+        if (false === ($aData = Cache::Get($sCacheKey))) {
             $iCount = 0;
             $aPages = $this->PluginPage_Page_GetListOfActivePages($iCount, $iCurrPage, $iPerPage);
 
@@ -59,7 +61,7 @@ class PluginPage_ModuleSitemap extends PluginPage_Inherit_PluginSitemap_ModuleSi
                 );
             }
 
-            $this->Cache_Set($aData, $sCacheKey, array('page_change'), Config::Get('plugin.page.sitemap.cache_lifetime'));
+            Cache::Set($aData, $sCacheKey, array('page_change'), Config::Get('plugin.page.sitemap.cache_lifetime'));
         }
 
         return $aData;

@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Cache\Cache;
 /*---------------------------------------------------------------------------
  * @Plugin Name: aceAdminPanel
  * @Plugin Id: aceadminpanel
@@ -119,7 +121,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
         $filter = serialize($aFilter);
         $sort = serialize($aSort);
         $sCacheKey = 'adm_user_list_' . $filter . '_' . $sort . '_' . $iCurrPage . '_' . $iPerPage;
-        if (false === ($data = $this->Cache_Get($sCacheKey))) {
+        if (false === ($data = Cache::Get($sCacheKey))) {
             $data = array('collection' => $this->oMapper->GetUserList($iCount, $iCurrPage, $iPerPage, $aFilter, $aSort), 'count' => $iCount);
             if ($data['count']) {
                 $aUserId = array();
@@ -135,7 +137,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
                     }
                 }
             }
-            $this->Cache_Set($data, $sCacheKey, array('user_update', 'user_new'), 60 * 15);
+            Cache::Set($data, $sCacheKey, array('user_update', 'user_new'), 60 * 15);
         }
         return $data;
     }
@@ -156,7 +158,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
         else $nUserId = intval($oUserId);
 
         $sCacheKey = 'user_' . $nUserId;
-        if ((($data = $this->Cache_Get($sCacheKey)) === false) OR (strpos(get_class($data), 'PluginAceadminpanel_') === false)) {
+        if ((($data = Cache::Get($sCacheKey)) === false) OR (strpos(get_class($data), 'PluginAceadminpanel_') === false)) {
             $data = $this->oMapper->GetUserById($nUserId);
             if ($data) {
                 $oSession = $this->User_GetSessionByUserId($data->GetId());
@@ -166,7 +168,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
                     $data->setSession(null);
                 }
             }
-            $this->Cache_Set($data, $sCacheKey, array('user_update_' . $nUserId), 60 * 5);
+            Cache::Set($data, $sCacheKey, array('user_update_' . $nUserId), 60 * 5);
         }
         return $data;
     }
@@ -227,7 +229,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
         $filter = serialize($aFilter);
         $sort = serialize($aSort);
         $sCacheKey = 'adm_banlist_' . $filter . '_' . $sort . '_' . $iCurrPage . '_' . $iPerPage;
-        if (false === ($data = $this->Cache_Get($sCacheKey))) {
+        if (false === ($data = Cache::Get($sCacheKey))) {
             $aUsersData = $this->oMapper->GetBanList($iCount, $iCurrPage, $iPerPage, $aFilter, $aSort);
             if ($aUsersData) {
                 $aUsers = $this->User_GetUsersByArrayId(array_keys($aUsersData));
@@ -241,7 +243,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
             } else {
                 $data = array('collection' => array(), 'count' => 0);
             }
-            $this->Cache_Set($data, $sCacheKey, array('adm_banlist', 'user_update'), 60 * 15);
+            Cache::Set($data, $sCacheKey, array('adm_banlist', 'user_update'), 60 * 15);
         }
         return $data;
     }
@@ -249,9 +251,9 @@ class PluginAceadminpanel_ModuleAdmin extends Module
     public function GetBanListIp(&$iCount, $iCurrPage, $iPerPage)
     {
         $sCacheKey = 'adm_banlist_ip_' . $iCurrPage . '_' . $iPerPage;
-        if (false === ($data = $this->Cache_Get($sCacheKey))) {
+        if (false === ($data = Cache::Get($sCacheKey))) {
             $data = array('collection' => $this->oMapper->GetBanListIp($iCount, $iCurrPage, $iPerPage), 'count' => $iCount);
-            $this->Cache_Set($data, $sCacheKey, array('adm_banlist_ip'), 60 * 15);
+            Cache::Set($data, $sCacheKey, array('adm_banlist_ip'), 60 * 15);
         }
         return $data;
     }
@@ -267,23 +269,23 @@ class PluginAceadminpanel_ModuleAdmin extends Module
         }
 
         //чистим зависимые кеши
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('adm_banlist_ip'));
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('adm_banlist_ip'));
         return $this->oMapper->SetBanIp($sIp1, $sIp2, $dDate, $nUnlim, $sComment);
     }
 
     public function ClearBanIp($nId)
     {
         //чистим зависимые кеши
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('adm_banlist_ip'));
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('adm_banlist_ip'));
         return $this->oMapper->DelBanIp($nId);
     }
 
     public function IsBanIp($sIp)
     {
         $sCacheKey = 'adm_is_ban_ip_' . $sIp;
-        if (false === ($data = $this->Cache_Get($sCacheKey))) {
+        if (false === ($data = Cache::Get($sCacheKey))) {
             $data = $this->oMapper->IsBanIp($sIp);
-            $this->Cache_Set($data, $sCacheKey, array('adm_banlist_ip'), 60 * 15);
+            Cache::Set($data, $sCacheKey, array('adm_banlist_ip'), 60 * 15);
         }
         return $data;
     }
@@ -388,7 +390,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
         */
 
         // Слишком много взаимосвязей, поэтому просто сбрасываем кеш
-        $this->Cache_Clean();
+        Cache::Clean();
 
         return $bOk;
     }
@@ -406,7 +408,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
                 foreach ($aTopicsId as $nTopicId) $this->DelTopic($nTopicId, false);
             }
             // Слишком много взаимосвязей, поэтому просто сбрасываем кеш
-            if ($bClearCache) $this->Cache_Clean();
+            if ($bClearCache) Cache::Clean();
         }
         return $bOk;
     }
@@ -433,7 +435,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
     public function DelTopic($oTopicId, $bClearCache = true)
     {
         $bOk = $this->Topic_DeleteTopic($oTopicId);
-        if ($bOk AND $bClearCache) $this->Cache_Clean();
+        if ($bOk AND $bClearCache) Cache::Clean();
         return $bOk;
     }
 
@@ -459,9 +461,9 @@ class PluginAceadminpanel_ModuleAdmin extends Module
     public function GetBlogTypes()
     {
         $sCacheKey = 'adm_blog_types';
-        if (false === ($data = $this->Cache_Get($sCacheKey))) {
+        if (false === ($data = Cache::Get($sCacheKey))) {
             $data = $this->oMapper->GetBlogTypes();
-            $this->Cache_Set($data, $sCacheKey, array('blog_update', 'blog_new'), 60 * 15);
+            Cache::Set($data, $sCacheKey, array('blog_update', 'blog_new'), 60 * 15);
         }
         return $data;
     }
@@ -495,7 +497,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
     public function GetBlogList($iCount, $iCurrPage, $iPerPage, $aParam = array())
     {
         $sCacheKey = 'adm_blog_list_' . $iCurrPage . '_' . $iPerPage . '_' . serialize($aParam);
-        if (false === ($data = $this->Cache_Get($sCacheKey))) {
+        if (false === ($data = Cache::Get($sCacheKey))) {
             $data = array('collection' => $this->oMapper->GetBlogList($iCount, $iCurrPage, $iPerPage, $aParam), 'count' => $iCount);
             if ($data['collection'])
                 foreach ($data['collection'] as $sBlogId => $aBlog)
@@ -504,7 +506,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
                     } else {
                         $data['collection'][$sBlogId]['blog_url_full'] = Router::GetPath('blog') . $aBlog['blog_url'] . '/';
                     }
-            $this->Cache_Set($data, $sCacheKey, array('blog_update', 'blog_new'), 60 * 15);
+            Cache::Set($data, $sCacheKey, array('blog_update', 'blog_new'), 60 * 15);
         }
         return $data;
     }
@@ -554,9 +556,9 @@ class PluginAceadminpanel_ModuleAdmin extends Module
     public function GetSiteStat()
     {
         $sCacheKey = 'adm_site_stat';
-        if (false === ($data = $this->Cache_Get($sCacheKey))) {
+        if (false === ($data = Cache::Get($sCacheKey))) {
             $data = $this->oMapper->GetSiteStat();
-            $this->Cache_Set($data, $sCacheKey, array('user_new', 'blog_new', 'topic_new', 'comment_new'), 60 * 15);
+            Cache::Set($data, $sCacheKey, array('user_new', 'blog_new', 'topic_new', 'comment_new'), 60 * 15);
         }
         return $data;
     }
@@ -654,7 +656,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
     public function DelUnlinkedBlogsForUsers($aBlogIds)
     {
         $bResult = $this->oMapper->DelUnlinkedBlogsForUsers($aBlogIds);
-        $this->Cache_Clean();
+        Cache::Clean();
         return $bResult;
     }
 
@@ -666,7 +668,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
     public function DelUnlinkedBlogsForCommentsOnline($aBlogIds)
     {
         $bResult = $this->oMapper->DelUnlinkedBlogsForCommentsOnline($aBlogIds);
-        $this->Cache_Clean();
+        Cache::Clean();
         return $bResult;
     }
 

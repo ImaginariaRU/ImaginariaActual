@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Arris\Toolkit\CLIConsole;
 use Arris\Toolkit\CLIRunner;
 use Arris\Toolkit\CLI\OptionType;
+use Imaginaria\Cache\Cache;
 
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
@@ -138,7 +139,7 @@ final class WallToPost
         }
 
         $this->oEngine->Blog_RecalculateCountTopicByBlogId($oBlog->getId());
-        $this->oEngine->Cache_Clean();
+        Cache::Clean();
 
         $oTopicFull = $this->oEngine->Topic_GetTopicById((int)$oTopic->getId());
         $sUrl = $oTopicFull

@@ -16,6 +16,7 @@
 */
 
 use Imaginaria\Lang;
+use Imaginaria\Cache\Cache;
 
 set_include_path(get_include_path() . PATH_SEPARATOR . dirname(__FILE__));
 require_once(Config::Get('path.root.engine') . '/lib/ProfilerSimple/Profiler.class.php');
@@ -577,7 +578,7 @@ class Engine extends LsObject
          */
         $oModule = new $sModuleClass($this);
         $this->aModules[$sModuleClass] = $oModule;
-        if ($bInit or $sModuleClass == 'ModuleCache') {
+        if ($bInit) {
             $this->InitModule($oModule);
         }
         $tm2 = microtime(true);
@@ -950,9 +951,9 @@ class Engine extends LsObject
         ) {
             return file_exists($sFile);
         }
-        if (false === ($data = $this->Cache_Get("file_exists_{$sFile}"))) {
+        if (false === ($data = Cache::Get("file_exists_{$sFile}"))) {
             $data = file_exists($sFile);
-            $this->Cache_Set((int)$data, "file_exists_{$sFile}", array(), $iTime);
+            Cache::Set((int)$data, "file_exists_{$sFile}", array(), $iTime);
         }
         return $data;
     }
@@ -1095,7 +1096,7 @@ class Engine extends LsObject
      */
     public function getStats()
     {
-        return array('sql' => $this->Database_GetStats(), 'cache' => $this->Cache_GetStats(), 'engine' => array('time_load_module' => round($this->iTimeLoadModule, 3)));
+        return array('sql' => $this->Database_GetStats(), 'cache' => Cache::GetStats(), 'engine' => array('time_load_module' => round($this->iTimeLoadModule, 3)));
     }
 
     /**

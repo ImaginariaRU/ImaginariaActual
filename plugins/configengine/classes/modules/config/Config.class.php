@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Cache\Cache;
 /*
 	Configengine plugin
 	(P) PSNet, 2008 - 2013
@@ -36,7 +38,7 @@ class PluginConfigengine_ModuleConfig extends Module
 
     public function SaveConfig($sPluginName, $iAutoLoad, $sSerializedConfig = null)
     {
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array(
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array(
                 'ce_autoload',
                 'ce_config_' . $sPluginName,
                 'ce_all_configs'
@@ -136,7 +138,7 @@ class PluginConfigengine_ModuleConfig extends Module
     {
         if (empty ($sKey)) return false;
         $sPluginNameKey = $this->GetPluginKeyForData($sPluginName, $sKey);
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array(
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array(
                 'ce_data_' . $sPluginNameKey,
                 'ce_data_like'
             )
@@ -203,7 +205,7 @@ class PluginConfigengine_ModuleConfig extends Module
     {
         if (empty ($sKey)) return false;
         $sPluginNameKey = $this->GetPluginKeyForData($sPluginName, $sKey);
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array(
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array(
                 'ce_data_' . $sPluginNameKey,
                 'ce_data_like'
             )
@@ -271,7 +273,7 @@ class PluginConfigengine_ModuleConfig extends Module
     {
         if (empty ($sKey)) return false;
         $sPluginNameKey = $this->GetPluginKeyForData($sPluginName, $sKey);
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array(
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array(
                 'ce_data_' . $sPluginNameKey,
                 'ce_data_like'
             )
@@ -331,7 +333,7 @@ class PluginConfigengine_ModuleConfig extends Module
     public function DeletePluginSettings($sPluginName)
     {
         if (empty ($sPluginName)) return false;
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array(
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array(
                 'ce_autoload',
                 'ce_config_' . $sPluginName,
                 'ce_all_configs'

@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Cache\Cache;
 /**
  * Attachments plugin
  * (P) Rafrica.net Studio, 2010 - 2012
@@ -131,11 +132,11 @@ class PluginAttachments_ModuleAttachments extends Module
         $aCacheTags = array("delete_file_any", "topic_update");
         $iCacheLifeTime = 5 * 24 * 60 * 60; //@todo: move to plugin config
 
-        $aData = $this->Cache_Get($sCacheKey);
+        $aData = Cache::Get($sCacheKey);
         if ($aData !== false) $aResult = $aData;
         else {
             $aResult = $this->oMapper->GetAttachedFilesByExtensionByTopicId($iTopicId, $sExtension);
-            $this->Cache_Set($aResult, $sCacheKey, $aCacheTags, $iCacheLifeTime);
+            Cache::Set($aResult, $sCacheKey, $aCacheTags, $iCacheLifeTime);
         }
 
         return $aResult;
@@ -184,11 +185,11 @@ class PluginAttachments_ModuleAttachments extends Module
         $aCacheTags = array("delete_file_any", "topic_update");
         $iCacheLifeTime = 5 * 24 * 60 * 60;     //@todo: move to plugin config
 
-        $aData = $this->Cache_Get($sCacheKey);
+        $aData = Cache::Get($sCacheKey);
         if ($aData !== false) $aResult = $aData;
         else {
             $aResult = $this->oMapper->GetAttachedFilesByTopicId($iTopicId);
-            $this->Cache_Set($aResult, $sCacheKey, $aCacheTags, $iCacheLifeTime);
+            Cache::Set($aResult, $sCacheKey, $aCacheTags, $iCacheLifeTime);
         }
 
         return $aResult;
@@ -206,7 +207,7 @@ class PluginAttachments_ModuleAttachments extends Module
         $this->oMapper->DeleteFileById($iFileId);
 
         $aDropcacheTags = array("delete_file_any");
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, $aDropcacheTags);
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, $aDropcacheTags);
     }
 
     /**

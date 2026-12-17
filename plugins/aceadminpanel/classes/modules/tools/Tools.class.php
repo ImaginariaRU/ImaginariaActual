@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Cache\Cache;
 /*---------------------------------------------------------------------------
  * @Plugin Name: aceAdminPanel
  * @Plugin Id: aceadminpanel
@@ -24,7 +26,7 @@ class PluginAceadminpanel_ModuleTools extends Module
     public function ClearComments()
     {
         if ($this->oMapper->ClearComments()) {
-            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_update"));
+            Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_update"));
             return true;
         }
         return false;

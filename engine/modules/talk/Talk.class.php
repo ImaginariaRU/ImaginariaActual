@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Cache\Cache;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -146,7 +148,7 @@ class ModuleTalk extends Module
         if ($sId = $this->oMapper->AddTalk($oTalk)) {
             $oTalk->setId($sId);
             //чистим зависимые кеши
-            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('talk_new', "talk_new_user_{$oTalk->getUserId()}"));
+            Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('talk_new', "talk_new_user_{$oTalk->getUserId()}"));
             return $oTalk;
         }
         return false;
@@ -160,8 +162,8 @@ class ModuleTalk extends Module
      */
     public function AddTalkUser(ModuleTalk_EntityTalkUser $oTalkUser)
     {
-        $this->Cache_Delete("talk_{$oTalkUser->getTalkId()}");
-        $this->Cache_Clean(
+        Cache::Delete("talk_{$oTalkUser->getTalkId()}");
+        Cache::Clean(
             \Imaginaria\Cache\CleanMode::MATCHING_TAG,
             array(
                 "update_talk_user_{$oTalkUser->getTalkId()}"
@@ -178,7 +180,7 @@ class ModuleTalk extends Module
      */
     public function UpdateTalk(ModuleTalk_EntityTalk $oTalk)
     {
-        $this->Cache_Delete("talk_{$oTalk->getId()}");
+        Cache::Delete("talk_{$oTalk->getId()}");
         return $this->oMapper->UpdateTalk($oTalk);
     }
 
@@ -309,7 +311,7 @@ class ModuleTalk extends Module
          * Делаем мульти-запрос к кешу
          */
         $aCacheKeys = func_build_cache_keys($aTalkId, 'talk_');
-        if (false !== ($data = $this->Cache_Get($aCacheKeys))) {
+        if (false !== ($data = Cache::Get($aCacheKeys))) {
             /**
              * проверяем что досталось из кеша
              */
@@ -335,7 +337,7 @@ class ModuleTalk extends Module
                  * Добавляем к результату и сохраняем в кеш
                  */
                 $aTalks[$oTalk->getId()] = $oTalk;
-                $this->Cache_Set($oTalk, "talk_{$oTalk->getId()}", array(), 60 * 60 * 24 * 4);
+                Cache::Set($oTalk, "talk_{$oTalk->getId()}", array(), 60 * 60 * 24 * 4);
                 $aTalkIdNeedStore = array_diff($aTalkIdNeedStore, array($oTalk->getId()));
             }
         }
@@ -343,7 +345,7 @@ class ModuleTalk extends Module
          * Сохраняем в кеш запросы не вернувшие результата
          */
         foreach ($aTalkIdNeedStore as $sId) {
-            $this->Cache_Set(null, "talk_{$sId}", array(), 60 * 60 * 24 * 4);
+            Cache::Set(null, "talk_{$sId}", array(), 60 * 60 * 24 * 4);
         }
         /**
          * Сортируем результат согласно входящему массиву
@@ -366,12 +368,12 @@ class ModuleTalk extends Module
         $aTalkId = array_unique($aTalkId);
         $aTalks = array();
         $s = join(',', $aTalkId);
-        if (false === ($data = $this->Cache_Get("talk_id_{$s}"))) {
+        if (false === ($data = Cache::Get("talk_id_{$s}"))) {
             $data = $this->oMapper->GetTalksByArrayId($aTalkId);
             foreach ($data as $oTalk) {
                 $aTalks[$oTalk->getId()] = $oTalk;
             }
-            $this->Cache_Set($aTalks, "talk_id_{$s}", array("update_talk_user", "talk_new"), 60 * 60 * 24 * 1);
+            Cache::Set($aTalks, "talk_id_{$s}", array("update_talk_user", "talk_new"), 60 * 60 * 24 * 1);
             return $aTalks;
         }
         return $data;
@@ -396,7 +398,7 @@ class ModuleTalk extends Module
          * Делаем мульти-запрос к кешу
          */
         $aCacheKeys = func_build_cache_keys($aTalkId, 'talk_user_', '_' . $sUserId);
-        if (false !== ($data = $this->Cache_Get($aCacheKeys))) {
+        if (false !== ($data = Cache::Get($aCacheKeys))) {
             /**
              * проверяем что досталось из кеша
              */
@@ -422,7 +424,7 @@ class ModuleTalk extends Module
                  * Добавляем к результату и сохраняем в кеш
                  */
                 $aTalkUsers[$oTalkUser->getTalkId()] = $oTalkUser;
-                $this->Cache_Set($oTalkUser, "talk_user_{$oTalkUser->getTalkId()}_{$oTalkUser->getUserId()}", array("update_talk_user_{$oTalkUser->getTalkId()}"), 60 * 60 * 24 * 4);
+                Cache::Set($oTalkUser, "talk_user_{$oTalkUser->getTalkId()}_{$oTalkUser->getUserId()}", array("update_talk_user_{$oTalkUser->getTalkId()}"), 60 * 60 * 24 * 4);
                 $aTalkIdNeedStore = array_diff($aTalkIdNeedStore, array($oTalkUser->getTalkId()));
             }
         }
@@ -430,7 +432,7 @@ class ModuleTalk extends Module
          * Сохраняем в кеш запросы не вернувшие результата
          */
         foreach ($aTalkIdNeedStore as $sId) {
-            $this->Cache_Set(null, "talk_user_{$sId}_{$sUserId}", array("update_talk_user_{$sId}"), 60 * 60 * 24 * 4);
+            Cache::Set(null, "talk_user_{$sId}_{$sUserId}", array("update_talk_user_{$sId}"), 60 * 60 * 24 * 4);
         }
         /**
          * Сортируем результат согласно входящему массиву
@@ -450,9 +452,9 @@ class ModuleTalk extends Module
         if (is_null($aAllowData)) {
             $aAllowData = array('user' => array());
         }
-        if (false === ($aTalkUsers = $this->Cache_Get("talk_relation_user_by_talk_id_{$sTalkId}"))) {
+        if (false === ($aTalkUsers = Cache::Get("talk_relation_user_by_talk_id_{$sTalkId}"))) {
             $aTalkUsers = $this->oMapper->GetTalkUsers($sTalkId);
-            $this->Cache_Set($aTalkUsers, "talk_relation_user_by_talk_id_{$sTalkId}", array("update_talk_user_{$sTalkId}"), 60 * 60 * 24 * 1);
+            Cache::Set($aTalkUsers, "talk_relation_user_by_talk_id_{$sTalkId}", array("update_talk_user_{$sTalkId}"), 60 * 60 * 24 * 1);
         }
 
         if ($aTalkUsers) {
@@ -526,12 +528,12 @@ class ModuleTalk extends Module
         // Нужно почистить зависимые кеши
         foreach ($aTalkId as $sTalkId) {
             $sTalkId = (string)$sTalkId;
-            $this->Cache_Clean(
+            Cache::Clean(
                 \Imaginaria\Cache\CleanMode::MATCHING_TAG,
                 array("update_talk_user_{$sTalkId}")
             );
         }
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("update_talk_user"));
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("update_talk_user"));
         $ret = $this->oMapper->DeleteTalkUserByArray($aTalkId, $sUserId, $iActive);
 
         // Удаляем пустые беседы, если в них нет пользователей
@@ -641,8 +643,8 @@ class ModuleTalk extends Module
     public function UpdateTalkUser(ModuleTalk_EntityTalkUser $oTalkUser)
     {
         //чистим зависимые кеши
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("talk_read_user_{$oTalkUser->getUserId()}"));
-        $this->Cache_Delete("talk_user_{$oTalkUser->getTalkId()}_{$oTalkUser->getUserId()}");
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("talk_read_user_{$oTalkUser->getUserId()}"));
+        Cache::Delete("talk_user_{$oTalkUser->getTalkId()}_{$oTalkUser->getUserId()}");
         return $this->oMapper->UpdateTalkUser($oTalkUser);
     }
 
@@ -654,9 +656,9 @@ class ModuleTalk extends Module
      */
     public function GetCountTalkNew($sUserId)
     {
-        if (false === ($data = $this->Cache_Get("talk_count_all_new_user_{$sUserId}"))) {
+        if (false === ($data = Cache::Get("talk_count_all_new_user_{$sUserId}"))) {
             $data = $this->oMapper->GetCountCommentNew($sUserId) + $this->oMapper->GetCountTalkNew($sUserId);
-            $this->Cache_Set($data, "talk_count_all_new_user_{$sUserId}", array("talk_new", "update_talk_user", "talk_read_user_{$sUserId}"), 60 * 60 * 24);
+            Cache::Set($data, "talk_count_all_new_user_{$sUserId}", array("talk_new", "update_talk_user", "talk_read_user_{$sUserId}"), 60 * 60 * 24);
         }
         return $data;
     }
@@ -670,8 +672,8 @@ class ModuleTalk extends Module
      */
     public function increaseCountCommentNew($sTalkId, $aExcludeId = null)
     {
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("update_talk_user_{$sTalkId}"));
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("update_talk_user"));
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("update_talk_user_{$sTalkId}"));
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("update_talk_user"));
         return $this->oMapper->increaseCountCommentNew($sTalkId, $aExcludeId);
     }
 

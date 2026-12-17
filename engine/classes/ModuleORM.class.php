@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Cache\Cache;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -227,7 +229,7 @@ abstract class ModuleORM extends Module
         // сбрасываем кеш
         if ($res === 0 or $res) {
             $sEntity = $this->Plugin_GetRootDelegater('entity', get_class($oEntity));
-            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array($sEntity . '_save'));
+            Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array($sEntity . '_save'));
         }
         if ($res === 0) {
             // у таблицы нет автоинремента
@@ -240,7 +242,7 @@ abstract class ModuleORM extends Module
             foreach ($oEntity->_getRelations() as $sRelName => $aRelation) {
                 if ($aRelation[0] == EntityORM::RELATION_TYPE_MANY_TO_MANY && $oEntity->$sRelName->isUpdated()) {
                     // Сброс кэша по связям
-                    $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('m2m_' . $aRelation[2] . $aRelation[4] . $oEntity->_getPrimaryKeyValue()));
+                    Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('m2m_' . $aRelation[2] . $aRelation[4] . $oEntity->_getPrimaryKeyValue()));
                     $this->_updateManyToManySet($aRelation, $oEntity->$sRelName->getCollection(), $oEntity->_getDataOne($oEntity->_getPrimaryKey()));
                     $oEntity->resetRelationsData($sRelName);
                 }
@@ -306,14 +308,14 @@ abstract class ModuleORM extends Module
                 if ($aRelation[0] == EntityORM::RELATION_TYPE_MANY_TO_MANY && $oEntity->$sRelName->isUpdated()) {
                     // Сброс кэша по связям
 
-                    $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('m2m_' . $aRelation[2] . $aRelation[4] . $oEntity->_getPrimaryKeyValue()));
+                    Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('m2m_' . $aRelation[2] . $aRelation[4] . $oEntity->_getPrimaryKeyValue()));
                     $this->_updateManyToManySet($aRelation, $oEntity->$sRelName->getCollection(), $oEntity->_getDataOne($oEntity->_getPrimaryKey()));
                     $oEntity->resetRelationsData($sRelName);
                 }
             }
             // сбрасываем кеш
             $sEntity = $this->Plugin_GetRootDelegater('entity', get_class($oEntity));
-            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array($sEntity . '_save'));
+            Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array($sEntity . '_save'));
             return $oEntity;
         }
         return false;
@@ -346,7 +348,7 @@ abstract class ModuleORM extends Module
         if ($res) {
             // сбрасываем кеш
             $sEntity = $this->Plugin_GetRootDelegater('entity', get_class($oEntity));
-            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array($sEntity . '_delete'));
+            Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array($sEntity . '_delete'));
 
             // Обновление связей many_to_many
             foreach ($oEntity->_getRelations() as $sRelName => $aRelation) {
@@ -491,9 +493,9 @@ abstract class ModuleORM extends Module
             if (isset($aFilter['#cache'][1])) $aCacheTags = $aFilter['#cache'][1];
             if (isset($aFilter['#cache'][2])) $iCacheTime = $aFilter['#cache'][2];
 
-            if (false === ($aEntities = $this->Cache_Get($sCacheKey))) {
+            if (false === ($aEntities = Cache::Get($sCacheKey))) {
                 $aEntities = $this->oMapperORM->GetItemsByFilter($aFilter, $sEntityFull);
-                $this->Cache_Set($aEntities, $sCacheKey, $aCacheTags, $iCacheTime);
+                Cache::Set($aEntities, $sCacheKey, $aCacheTags, $iCacheTime);
             }
         }
         /**
@@ -605,9 +607,9 @@ abstract class ModuleORM extends Module
             if (isset($aFilter['#cache'][1])) $aCacheTags = $aFilter['#cache'][1];
             if (isset($aFilter['#cache'][2])) $iCacheTime = $aFilter['#cache'][2];
 
-            if (false === ($iCount = $this->Cache_Get($sCacheKey))) {
+            if (false === ($iCount = Cache::Get($sCacheKey))) {
                 $iCount = $this->oMapperORM->GetCountItemsByFilter($aFilter, $sEntityFull);
-                $this->Cache_Set($iCount, $sCacheKey, $aCacheTags, $iCacheTime);
+                Cache::Set($iCount, $sCacheKey, $aCacheTags, $iCacheTime);
             }
         }
         return $iCount;
@@ -817,9 +819,9 @@ abstract class ModuleORM extends Module
 
             // Добавление тега для обработки MANY_TO_MANY
             $aCacheTags[] = 'm2m_' . $aJoinData['#relation_key'] . $aJoinData['#by_key'] . $aJoinData['#by_value'];
-            if (false === ($aEntities = $this->Cache_Get($sCacheKey))) {
+            if (false === ($aEntities = Cache::Get($sCacheKey))) {
                 $aEntities = $this->oMapperORM->GetItemsByJoinTable($aJoinData, $sEntityFull);
-                $this->Cache_Set($aEntities, $sCacheKey, $aCacheTags, $iCacheTime);
+                Cache::Set($aEntities, $sCacheKey, $aCacheTags, $iCacheTime);
             }
         }
 
@@ -863,9 +865,9 @@ abstract class ModuleORM extends Module
             if (isset($aJoinData['#cache'][2])) $iCacheTime = $aJoinData['#cache'][2];
 
             $aCacheTags[] = 'm2m_' . $aJoinData['#relation_key'] . $aJoinData['#by_key'] . $aJoinData['#by_value'];
-            if (false === ($iCount = $this->Cache_Get($sCacheKey))) {
+            if (false === ($iCount = Cache::Get($sCacheKey))) {
                 $iCount = $this->oMapperORM->GetCountItemsByJoinTable($aJoinData, $sEntityFull);
-                $this->Cache_Set($iCount, $sCacheKey, $aCacheTags, $iCacheTime);
+                Cache::Set($iCount, $sCacheKey, $aCacheTags, $iCacheTime);
             }
         }
         return $iCount;

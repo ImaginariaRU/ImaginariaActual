@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Cache\Cache;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -46,7 +48,7 @@ class PluginNiceurl_ModuleNiceurl extends Module
      */
     public function UpdateTopic(PluginNiceurl_ModuleNiceurl_EntityTopic $oNiceurlTopic)
     {
-        //$this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG,array('niceurl_topic_update'));
+        //Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG,array('niceurl_topic_update'));
         return $this->oMapper->UpdateTopic($oNiceurlTopic);
     }
 
@@ -58,7 +60,7 @@ class PluginNiceurl_ModuleNiceurl extends Module
      */
     public function DeleteTopicById($sId)
     {
-        //$this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG,array('niceurl_topic_update'));
+        //Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG,array('niceurl_topic_update'));
         return $this->oMapper->DeleteTopicById($sId);
     }
 

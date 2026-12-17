@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Cache\Cache;
 /*---------------------------------------------------------------------------
  * @Plugin Name: aceAdminPanel
  * @Plugin Id: aceadminpanel
@@ -24,8 +26,8 @@ class PluginAceadminpanel_ModuleVote extends PluginAceadminpanel_Inherit_ModuleV
     public function UpdateVote($oVote)
     {
         if ($this->oMapper->UpdateVote($oVote)) {
-            $this->Cache_Delete("vote_{$oVote->getTargetType()}_{$oVote->getTargetId()}_{$oVote->getVoterId()}");
-            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("vote_update_{$oVote->getTargetType()}_{$oVote->getVoterId()}"));
+            Cache::Delete("vote_{$oVote->getTargetType()}_{$oVote->getTargetId()}_{$oVote->getVoterId()}");
+            Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("vote_update_{$oVote->getTargetType()}_{$oVote->getVoterId()}"));
             return true;
         }
         return false;

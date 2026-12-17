@@ -1,5 +1,7 @@
 <?php
 
+use Imaginaria\Cache\Cache;
+
 /*-------------------------------------------------------
 *
 *   CMS LiveStreet (1.x)
@@ -18,7 +20,7 @@ class PluginComplaint extends Plugin
 {
     public function Activate()
     {
-        $this->Cache_Clean();
+        Cache::Clean();
         if (!$this->isTableExists('prefix_complaint')) {
             $resutls = $this->ExportSQL(dirname(__FILE__) . '/sql/install.sql');
         }

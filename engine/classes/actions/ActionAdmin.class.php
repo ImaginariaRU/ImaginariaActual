@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Cache\Cache;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -106,7 +107,7 @@ class ActionAdmin extends Action
         $this->Security_ValidateSendForm();
         set_time_limit(0);
         $this->Comment_RestoreTree();
-        $this->Cache_Clean();
+        Cache::Clean();
 
         $this->Message()->AddNotice(Lang::get('admin_comment_restore_tree'), Lang::get('attention'));
         $this->SetTemplateAction('index');
@@ -122,7 +123,7 @@ class ActionAdmin extends Action
         set_time_limit(0);
         $this->Comment_RecalculateFavourite();
         $this->Topic_RecalculateFavourite();
-        $this->Cache_Clean();
+        Cache::Clean();
 
         $this->Message()->AddNotice(Lang::get('admin_favourites_recalculated'), Lang::get('attention'));
         $this->SetTemplateAction('index');
@@ -136,7 +137,7 @@ class ActionAdmin extends Action
         $this->Security_ValidateSendForm();
         set_time_limit(0);
         $this->Topic_RecalculateVote();
-        $this->Cache_Clean();
+        Cache::Clean();
 
         $this->Message()->AddNotice(Lang::get('admin_votes_recalculated'), Lang::get('attention'));
         $this->SetTemplateAction('index');
@@ -150,7 +151,7 @@ class ActionAdmin extends Action
         $this->Security_ValidateSendForm();
         set_time_limit(0);
         $this->Blog_RecalculateCountTopic();
-        $this->Cache_Clean();
+        Cache::Clean();
 
         $this->Message()->AddNotice(Lang::get('admin_topics_recalculated'), Lang::get('attention'));
         $this->SetTemplateAction('index');

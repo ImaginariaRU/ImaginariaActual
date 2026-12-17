@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Cache\Cache;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -427,7 +429,7 @@ class MapperORM extends Mapper
      */
     public function ShowColumnsFromTable($sTableName)
     {
-        if (false === ($aItems = Engine::getInstance()->Cache_GetLife("columns_table_{$sTableName}"))) {
+        if (false === ($aItems = Cache::GetLife("columns_table_{$sTableName}"))) {
             $sql = "SHOW COLUMNS FROM {$sTableName}";
             $aItems = array();
             if ($aRows = $this->oDb->select($sql)) {
@@ -438,7 +440,7 @@ class MapperORM extends Mapper
                     }
                 }
             }
-            Engine::getInstance()->Cache_SetLife($aItems, "columns_table_{$sTableName}");
+            Cache::SetLife($aItems, "columns_table_{$sTableName}");
         }
         return $aItems;
     }
@@ -463,7 +465,7 @@ class MapperORM extends Mapper
      */
     public function ShowPrimaryIndexFromTable($sTableName)
     {
-        if (false === ($aItems = Engine::getInstance()->Cache_GetLife("index_table_{$sTableName}"))) {
+        if (false === ($aItems = Cache::GetLife("index_table_{$sTableName}"))) {
             $sql = "SHOW INDEX FROM {$sTableName}";
             $aItems = array();
             if ($aRows = $this->oDb->select($sql)) {
@@ -473,7 +475,7 @@ class MapperORM extends Mapper
                     }
                 }
             }
-            Engine::getInstance()->Cache_SetLife($aItems, "index_table_{$sTableName}");
+            Cache::SetLife($aItems, "index_table_{$sTableName}");
         }
         return $aItems;
     }

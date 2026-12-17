@@ -1,5 +1,7 @@
 <?php
 
+use Imaginaria\Cache\Cache;
+
 class PluginSkubs_ModuleSkubs extends Module
 {
 
@@ -12,9 +14,9 @@ class PluginSkubs_ModuleSkubs extends Module
 
     public function GetSkubStat($sUserId, $iLimit)
     {
-        if (false === ($data = $this->Cache_Get("plugin_skub_{$sUserId}_{$iLimit}"))) {
+        if (false === ($data = Cache::Get("plugin_skub_{$sUserId}_{$iLimit}"))) {
             $data = $this->oMapper->GetSkubStat($sUserId, $iLimit);
-            $this->Cache_Set($data, "plugin_skub_{$sUserId}_{$iLimit}", array('blog_update', "blog_relation_change_{$sUserId}"), 60 * 60 * 24);
+            Cache::Set($data, "plugin_skub_{$sUserId}_{$iLimit}", array('blog_update', "blog_relation_change_{$sUserId}"), 60 * 60 * 24);
         }
         return $data;
     }

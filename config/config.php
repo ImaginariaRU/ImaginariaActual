@@ -310,7 +310,7 @@ $config['module']['topic']['photoset']['size'] = array(             // спис�
 );
 
 // Какие модули должны быть загружены на старте
-$config['module']['autoLoad'] = array('Hook', 'Cache', 'Security', 'Session', 'Message', 'User');
+$config['module']['autoLoad'] = array('Hook', 'Security', 'Session', 'Message', 'User');
 
 /**
  * Настройка базы данных

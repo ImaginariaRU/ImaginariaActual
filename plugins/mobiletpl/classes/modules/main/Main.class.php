@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Cache\Cache;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -60,8 +62,8 @@ class PluginMobiletpl_ModuleMain extends Module
     {
         $this->oMapper->IncTopicCountRead($oTopic->getId());
         //чистим зависимые кеши
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('topic_update', "topic_update_user_{$oTopic->getUserId()}"));
-        $this->Cache_Delete("topic_{$oTopic->getId()}");
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('topic_update', "topic_update_user_{$oTopic->getUserId()}"));
+        Cache::Delete("topic_{$oTopic->getId()}");
     }
 
 }

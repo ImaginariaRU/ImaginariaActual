@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Cache\Cache;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -84,7 +86,7 @@ class ModuleFavourite extends Module
          * Делаем мульти-запрос к кешу
          */
         $aCacheKeys = func_build_cache_keys($aTargetId, "favourite_{$sTargetType}_", '_' . $sUserId);
-        if (false !== ($data = $this->Cache_Get($aCacheKeys))) {
+        if (false !== ($data = Cache::Get($aCacheKeys))) {
             /**
              * проверяем что досталось из кеша
              */
@@ -110,7 +112,7 @@ class ModuleFavourite extends Module
                  * Добавляем к результату и сохраняем в кеш
                  */
                 $aFavourite[$oFavourite->getTargetId()] = $oFavourite;
-                $this->Cache_Set($oFavourite, "favourite_{$oFavourite->getTargetType()}_{$oFavourite->getTargetId()}_{$sUserId}", array(), 60 * 60 * 24 * 7);
+                Cache::Set($oFavourite, "favourite_{$oFavourite->getTargetType()}_{$oFavourite->getTargetId()}_{$sUserId}", array(), 60 * 60 * 24 * 7);
                 $aIdNeedStore = array_diff($aIdNeedStore, array($oFavourite->getTargetId()));
             }
         }
@@ -118,7 +120,7 @@ class ModuleFavourite extends Module
          * Сохраняем в кеш запросы не вернувшие результата
          */
         foreach ($aIdNeedStore as $sId) {
-            $this->Cache_Set(null, "favourite_{$sTargetType}_{$sId}_{$sUserId}", array(), 60 * 60 * 24 * 7);
+            Cache::Set(null, "favourite_{$sTargetType}_{$sId}_{$sUserId}", array(), 60 * 60 * 24 * 7);
         }
         /**
          * Сортируем результат согласно входящему массиву
@@ -143,12 +145,12 @@ class ModuleFavourite extends Module
         $aTargetId = array_unique($aTargetId);
         $aFavourites = array();
         $s = join(',', $aTargetId);
-        if (false === ($data = $this->Cache_Get("favourite_{$sTargetType}_{$sUserId}_id_{$s}"))) {
+        if (false === ($data = Cache::Get("favourite_{$sTargetType}_{$sUserId}_id_{$s}"))) {
             $data = $this->oMapper->GetFavouritesByArray($aTargetId, $sTargetType, $sUserId);
             foreach ($data as $oFavourite) {
                 $aFavourites[$oFavourite->getTargetId()] = $oFavourite;
             }
-            $this->Cache_Set($aFavourites, "favourite_{$sTargetType}_{$sUserId}_id_{$s}", array("favourite_{$sTargetType}_change_user_{$sUserId}"), 60 * 60 * 24 * 1);
+            Cache::Set($aFavourites, "favourite_{$sTargetType}_{$sUserId}_id_{$s}", array("favourite_{$sTargetType}_change_user_{$sUserId}"), 60 * 60 * 24 * 1);
             return $aFavourites;
         }
         return $data;
@@ -167,12 +169,12 @@ class ModuleFavourite extends Module
     public function GetFavouritesByUserId($sUserId, $sTargetType, $iCurrPage, $iPerPage, $aExcludeTarget = array())
     {
         $s = serialize($aExcludeTarget);
-        if (false === ($data = $this->Cache_Get("{$sTargetType}_favourite_user_{$sUserId}_{$iCurrPage}_{$iPerPage}_{$s}"))) {
+        if (false === ($data = Cache::Get("{$sTargetType}_favourite_user_{$sUserId}_{$iCurrPage}_{$iPerPage}_{$s}"))) {
             $data = array(
                 'collection' => $this->oMapper->GetFavouritesByUserId($sUserId, $sTargetType, $iCount, $iCurrPage, $iPerPage, $aExcludeTarget),
                 'count' => $iCount
             );
-            $this->Cache_Set(
+            Cache::Set(
                 $data,
                 "{$sTargetType}_favourite_user_{$sUserId}_{$iCurrPage}_{$iPerPage}_{$s}",
                 array(
@@ -196,9 +198,9 @@ class ModuleFavourite extends Module
     public function GetCountFavouritesByUserId($sUserId, $sTargetType, $aExcludeTarget = array())
     {
         $s = serialize($aExcludeTarget);
-        if (false === ($data = $this->Cache_Get("{$sTargetType}_count_favourite_user_{$sUserId}_{$s}"))) {
+        if (false === ($data = Cache::Get("{$sTargetType}_count_favourite_user_{$sUserId}_{$s}"))) {
             $data = $this->oMapper->GetCountFavouritesByUserId($sUserId, $sTargetType, $aExcludeTarget);
-            $this->Cache_Set(
+            Cache::Set(
                 $data,
                 "{$sTargetType}_count_favourite_user_{$sUserId}_{$s}",
                 array(
@@ -222,12 +224,12 @@ class ModuleFavourite extends Module
      */
     public function GetFavouriteOpenCommentsByUserId($sUserId, $iCurrPage, $iPerPage)
     {
-        if (false === ($data = $this->Cache_Get("comment_favourite_user_{$sUserId}_{$iCurrPage}_{$iPerPage}_open"))) {
+        if (false === ($data = Cache::Get("comment_favourite_user_{$sUserId}_{$iCurrPage}_{$iPerPage}_open"))) {
             $data = array(
                 'collection' => $this->oMapper->GetFavouriteOpenCommentsByUserId($sUserId, $iCount, $iCurrPage, $iPerPage),
                 'count' => $iCount
             );
-            $this->Cache_Set(
+            Cache::Set(
                 $data,
                 "comment_favourite_user_{$sUserId}_{$iCurrPage}_{$iPerPage}_open",
                 array(
@@ -248,9 +250,9 @@ class ModuleFavourite extends Module
      */
     public function GetCountFavouriteOpenCommentsByUserId($sUserId)
     {
-        if (false === ($data = $this->Cache_Get("comment_count_favourite_user_{$sUserId}_open"))) {
+        if (false === ($data = Cache::Get("comment_count_favourite_user_{$sUserId}_open"))) {
             $data = $this->oMapper->GetCountFavouriteOpenCommentsByUserId($sUserId);
-            $this->Cache_Set(
+            Cache::Set(
                 $data,
                 "comment_count_favourite_user_{$sUserId}_open",
                 array(
@@ -274,12 +276,12 @@ class ModuleFavourite extends Module
      */
     public function GetFavouriteOpenTopicsByUserId($sUserId, $iCurrPage, $iPerPage)
     {
-        if (false === ($data = $this->Cache_Get("topic_favourite_user_{$sUserId}_{$iCurrPage}_{$iPerPage}_open"))) {
+        if (false === ($data = Cache::Get("topic_favourite_user_{$sUserId}_{$iCurrPage}_{$iPerPage}_open"))) {
             $data = array(
                 'collection' => $this->oMapper->GetFavouriteOpenTopicsByUserId($sUserId, $iCount, $iCurrPage, $iPerPage),
                 'count' => $iCount
             );
-            $this->Cache_Set(
+            Cache::Set(
                 $data,
                 "topic_favourite_user_{$sUserId}_{$iCurrPage}_{$iPerPage}_open",
                 array(
@@ -300,9 +302,9 @@ class ModuleFavourite extends Module
      */
     public function GetCountFavouriteOpenTopicsByUserId($sUserId)
     {
-        if (false === ($data = $this->Cache_Get("topic_count_favourite_user_{$sUserId}_open"))) {
+        if (false === ($data = Cache::Get("topic_count_favourite_user_{$sUserId}_open"))) {
             $data = $this->oMapper->GetCountFavouriteOpenTopicsByUserId($sUserId);
-            $this->Cache_Set(
+            Cache::Set(
                 $data,
                 "topic_count_favourite_user_{$sUserId}_open",
                 array(
@@ -328,8 +330,8 @@ class ModuleFavourite extends Module
         }
         $this->SetFavouriteTags($oFavourite);
         //чистим зависимые кеши
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("favourite_{$oFavourite->getTargetType()}_change_user_{$oFavourite->getUserId()}"));
-        $this->Cache_Delete("favourite_{$oFavourite->getTargetType()}_{$oFavourite->getTargetId()}_{$oFavourite->getUserId()}");
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("favourite_{$oFavourite->getTargetType()}_change_user_{$oFavourite->getUserId()}"));
+        Cache::Delete("favourite_{$oFavourite->getTargetType()}_{$oFavourite->getTargetId()}_{$oFavourite->getUserId()}");
         return $this->oMapper->AddFavourite($oFavourite);
     }
 
@@ -400,8 +402,8 @@ class ModuleFavourite extends Module
             $oFavourite->setTags('');
         }
         $this->SetFavouriteTags($oFavourite);
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("favourite_{$oFavourite->getTargetType()}_change_user_{$oFavourite->getUserId()}"));
-        $this->Cache_Delete("favourite_{$oFavourite->getTargetType()}_{$oFavourite->getTargetId()}_{$oFavourite->getUserId()}");
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("favourite_{$oFavourite->getTargetType()}_change_user_{$oFavourite->getUserId()}"));
+        Cache::Delete("favourite_{$oFavourite->getTargetType()}_{$oFavourite->getTargetId()}_{$oFavourite->getUserId()}");
         return $this->oMapper->UpdateFavourite($oFavourite);
     }
 
@@ -415,8 +417,8 @@ class ModuleFavourite extends Module
     {
         $this->SetFavouriteTags($oFavourite, false);
         //чистим зависимые кеши
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("favourite_{$oFavourite->getTargetType()}_change_user_{$oFavourite->getUserId()}"));
-        $this->Cache_Delete("favourite_{$oFavourite->getTargetType()}_{$oFavourite->getTargetId()}_{$oFavourite->getUserId()}");
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("favourite_{$oFavourite->getTargetType()}_change_user_{$oFavourite->getUserId()}"));
+        Cache::Delete("favourite_{$oFavourite->getTargetType()}_{$oFavourite->getTargetId()}_{$oFavourite->getUserId()}");
         return $this->oMapper->DeleteFavourite($oFavourite);
     }
 
@@ -432,7 +434,7 @@ class ModuleFavourite extends Module
     {
         if (!is_array($aTargetId)) $aTargetId = array($aTargetId);
 
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("favourite_{$sTargetType}_change"));
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("favourite_{$sTargetType}_change"));
         return $this->oMapper->SetFavouriteTargetPublish($aTargetId, $sTargetType, $iPublish);
     }
 
@@ -449,7 +451,7 @@ class ModuleFavourite extends Module
         /**
          * Чистим зависимые кеши
          */
-        $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("favourite_{$sTargetType}_change"));
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("favourite_{$sTargetType}_change"));
         $this->DeleteTagByTarget($aTargetId, $sTargetType);
         return $this->oMapper->DeleteFavouriteByTargetId($aTargetId, $sTargetType);
     }

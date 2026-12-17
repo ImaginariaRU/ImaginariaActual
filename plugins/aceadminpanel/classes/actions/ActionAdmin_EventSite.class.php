@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Cache\Cache;
 /*---------------------------------------------------------------------------
  * @Plugin Name: aceAdminPanel
  * @Plugin Id: aceadminpanel
@@ -442,7 +443,7 @@ class PluginAceadminpanel_ActionAdmin_EventSite extends PluginAceadminpanel_Inhe
     protected function _EventSiteResetSubmit()
     {
         $this->Security_ValidateSendForm();
-        if (isPost('adm_cache_clear_data')) $this->Cache_Clean();
+        if (isPost('adm_cache_clear_data')) Cache::Clean();
         if (isPost('adm_cache_clear_headfiles')) ACE::ClearHeadfilesCache();
         if (isPost('adm_cache_clear_smarty')) ACE::ClearSmartyCache();
         if (isPost('adm_reset_config_data')) $this->_ResetCustomConfig();

@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Cache\Cache;
 
 /*-------------------------------------------------------
 *
@@ -36,7 +37,7 @@ class PluginComplaint_ModuleComplaint extends Module
     {
         if ($sId = $this->oMapper->AddComplaint($oComplaint)) {
             $oComplaint->setId($sId);
-            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('complaint_new'));
+            Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('complaint_new'));
             return true;
         }
         return false;
@@ -51,8 +52,8 @@ class PluginComplaint_ModuleComplaint extends Module
     public function UpdateComplaint(PluginComplaint_ModuleComplaint_EntityComplaint $oComplaint)
     {
         if ($this->oMapper->UpdateComplaint($oComplaint)) {
-            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('complaint_update', "complaint_update_{$oComplaint->getId()}"));
-            $this->Cache_Delete("complaint_{$oComplaint->getId()}");
+            Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('complaint_update', "complaint_update_{$oComplaint->getId()}"));
+            Cache::Delete("complaint_{$oComplaint->getId()}");
             return true;
         }
         return false;
@@ -69,12 +70,12 @@ class PluginComplaint_ModuleComplaint extends Module
         if ($iComplaintId instanceof PluginComplaint_ModuleComplaint_EntityComplaint) {
             $iComplaintId = $iComplaintId->getId();
         }
-        $this->Cache_Clean(
+        Cache::Clean(
             \Imaginaria\Cache\CleanMode::MATCHING_TAG, array(
                 "complaint_update"
             )
         );
-        $this->Cache_Delete("complaint_{$iComplaintId}");
+        Cache::Delete("complaint_{$iComplaintId}");
         $this->oMapper->DeleteComplaint($iComplaintId);
         return true;
     }
@@ -109,7 +110,7 @@ class PluginComplaint_ModuleComplaint extends Module
         $s = serialize($aFilter);
         $sCacheKey = "complaint_filter_{$s}_{$iPage}_{$iPerPage}";
         $iCount = 0;
-        if (false === ($data = $this->Cache_Get($sCacheKey))) {
+        if (false === ($data = Cache::Get($sCacheKey))) {
             $data = ($iPage * $iPerPage != 0) ? array(
                 'collection' => $this->oMapper->GetComplaintsByFilter($aFilter, $iCount, $iPage, $iPerPage),
                 'count' => $iCount
@@ -117,7 +118,7 @@ class PluginComplaint_ModuleComplaint extends Module
                 'collection' => $this->oMapper->GetAllComplaintsByFilter($aFilter),
                 'count' => $this->GetCountComplaintsByFilter($aFilter)
             );
-            $this->Cache_Set($data, $sCacheKey, array('complaint_update', 'complaint_new'), 60 * 60 * 24 * 3);
+            Cache::Set($data, $sCacheKey, array('complaint_update', 'complaint_new'), 60 * 60 * 24 * 3);
         }
         if (!$bOnlyIds) {
             $data['collection'] = $this->GetComplaintsAdditionalData($data['collection'], $aAllowData);
@@ -133,9 +134,9 @@ class PluginComplaint_ModuleComplaint extends Module
     public function GetCountComplaintsByFilter($aFilter)
     {
         $s = serialize($aFilter);
-        if (false === ($data = $this->Cache_Get("complaint_count_{$s}"))) {
+        if (false === ($data = Cache::Get("complaint_count_{$s}"))) {
             $data = $this->oMapper->GetCountComplaintsByFilter($aFilter);
-            $this->Cache_Set($data, "complaint_count_{$s}", array('complaint_update', 'complaint_new'), 60 * 60 * 24 * 1);
+            Cache::Set($data, "complaint_count_{$s}", array('complaint_update', 'complaint_new'), 60 * 60 * 24 * 1);
         }
         return $data;
     }

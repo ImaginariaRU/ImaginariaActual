@@ -1,3 +1,13 @@
+imaginaria (2.5.0) stable; urgency=medium
+
+  * [-] модуль Cache (ModuleCache) удалён; engine/modules/cache/ удалён
+  * [+] Imaginaria\Cache\Cache (app/Cache/Cache.php) — статический сервис кэша (Get/Set/Delete/Clean/SmartGet/SmartSet/multiGet/GetLife/SetLife/GetStats)
+  * [*] 367 магических вызовов Cache_* в 39 файлах заменены на Cache::* с use Imaginaria\Cache\Cache
+  * [-] Cache убран из module.autoLoad и спец-условия Engine::LoadModule
+  * [-] в коммит 2.4.2 не попал app/Lang.php — добавлен здесь
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 03:17:03 +0300
+
 imaginaria (2.4.1) unstable; urgency=medium
 
   * [*] makefile: в сборку добавлен каталог app/ (cp -r app)

@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Cache\Cache;
 /*---------------------------------------------------------------------------
  * @Plugin Name: aceAdminPanel
  * @Plugin Id: aceadminpanel
@@ -528,7 +530,7 @@ Redirect to <a href="' . $sLocation . '">' . $sLocation . '</a>
 
     static function ClearAllCache()
     {
-        Engine::getInstance()->Cache_Clean();
+        Cache::Clean();
         $result = ACE::ClearSmartyCache() AND ACE::ClearHeadfilesCache();
         setcookie('ls_photoset_target_tmp', null);
         return $result;

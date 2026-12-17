@@ -1,5 +1,7 @@
 <?php
 
+use Imaginaria\Cache\Cache;
+
 /* ---------------------------------------------------------------------------
  * @Plugin Name: Greeting
  * @Plugin Id: greeting
@@ -31,7 +33,7 @@ class PluginGreeting extends Plugin
      */
     public function Activate()
     {
-        $this->Cache_Clean();
+        Cache::Clean();
         return true;
     }
 
@@ -51,7 +53,7 @@ class PluginGreeting extends Plugin
      */
     public function Deactivate()
     {
-        $this->Cache_Clean();
+        Cache::Clean();
         return true;
     }
 

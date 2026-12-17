@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Cache\Cache;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -44,7 +46,7 @@ class PluginPage_ModulePage extends Module
         if ($sId = $this->oMapper->AddPage($oPage)) {
             $oPage->setId($sId);
             //чистим зависимые кеши
-            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('page_change', "page_change_{$oPage->getId()}", "page_change_urlfull_{$oPage->getUrlFull()}"));
+            Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('page_change', "page_change_{$oPage->getId()}", "page_change_urlfull_{$oPage->getUrlFull()}"));
             return true;
         }
         return false;
@@ -57,12 +59,12 @@ class PluginPage_ModulePage extends Module
      */
     public function GetPageByUrlFull($sUrlFull, $iActive = 1)
     {
-        if (false === ($data = $this->Cache_Get("page_{$sUrlFull}_{$iActive}"))) {
+        if (false === ($data = Cache::Get("page_{$sUrlFull}_{$iActive}"))) {
             $data = $this->oMapper->GetPageByUrlFull($sUrlFull, $iActive);
             if ($data) {
-                $this->Cache_Set($data, "page_{$sUrlFull}_{$iActive}", array("page_change_{$data->getId()}"), 60 * 60 * 24 * 5);
+                Cache::Set($data, "page_{$sUrlFull}_{$iActive}", array("page_change_{$data->getId()}"), 60 * 60 * 24 * 5);
             } else {
-                $this->Cache_Set($data, "page_{$sUrlFull}_{$iActive}", array("page_change_urlfull_{$sUrlFull}"), 60 * 60 * 24 * 5);
+                Cache::Set($data, "page_{$sUrlFull}_{$iActive}", array("page_change_urlfull_{$sUrlFull}"), 60 * 60 * 24 * 5);
             }
         }
         return $data;
@@ -167,7 +169,7 @@ class PluginPage_ModulePage extends Module
     {
         if ($this->oMapper->UpdatePage($oPage)) {
             //чистим зависимые кеши
-            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('page_change', "page_change_{$oPage->getId()}", "page_change_urlfull_{$oPage->getUrlFull()}"));
+            Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('page_change', "page_change_{$oPage->getId()}", "page_change_urlfull_{$oPage->getUrlFull()}"));
             return true;
         }
         return false;
@@ -184,7 +186,7 @@ class PluginPage_ModulePage extends Module
     {
         if ($this->oMapper->deletePageById($sId)) {
             //чистим зависимые кеши
-            $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('page_change', "page_change_{$sId}"));
+            Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('page_change', "page_change_{$sId}"));
             return true;
         }
         return false;

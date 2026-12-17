@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Cache\Cache;
 /*
 	Configengine plugin
 	(P) PSNet, 2008 - 2013
@@ -52,10 +54,10 @@ class PluginConfigengine_ModuleConfigengine extends Module
         $Time = (int)$iTime;
 
         $Cache_Key = $FuncName . '_' . $QueryHash;
-        if (false === ($Data = $this->Cache_Get($Cache_Key))) {
+        if (false === ($Data = Cache::Get($Cache_Key))) {
             $Data = call_user_func_array($FunctionToCall, $Params);
             if ($Data !== false) {
-                $this->Cache_Set($Data, $Cache_Key, $Tags, $Time);
+                Cache::Set($Data, $Cache_Key, $Tags, $Time);
             }
         }
         return $Data;

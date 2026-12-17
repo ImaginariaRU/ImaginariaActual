@@ -11,8 +11,8 @@ use Throwable;
 /**
  * Redis-бэкенд кэша на Arris\Toolkit\RedisClient (nanoredis).
  *
- * Клиент создаётся один раз (на запрос/процесс) в ModuleCache::Init().
- * Сериализация и теги — в ModuleCache, здесь «сырой» транспорт строк.
+ * Клиент создаётся один раз (на запрос/процесс) в Cache::init().
+ * Сериализация и теги — в Imaginaria\Cache\Cache, здесь «сырой» транспорт строк.
  */
 final class Redis implements BackendInterface
 {
@@ -39,7 +39,7 @@ final class Redis implements BackendInterface
                 true
             );
 
-            // Значения кэша уже сериализованы ModuleCache — не трогаем их JSON/native-сериализатором
+            // Значения кэша уже сериализованы Cache — не трогаем их JSON/native-сериализатором
             $oClient->setSerializer(
                 'raw',
                 static fn($value): string => (string)$value,

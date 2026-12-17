@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Cache\Cache;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -437,7 +438,7 @@ class ActionBlog extends Action
              * Нужна доработка, т.к. в этом блоге могут быть топики других юзеров
              */
             if ($oBlog->getType() != getRequestStr('blog_type')) {
-                $this->Cache_Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("topic_update_user_{$oBlog->getOwnerId()}"));
+                Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("topic_update_user_{$oBlog->getOwnerId()}"));
             }
             $oBlog->setType(getRequestStr('blog_type'));
             $oBlog->setLimitRatingTopic(getRequestStr('blog_limit_rating_topic'));

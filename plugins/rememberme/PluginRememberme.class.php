@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Cache\Cache;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -38,7 +40,7 @@ class PluginRememberme extends Plugin
      */
     public function Activate()
     {
-        Engine::getInstance()->Cache_Clean();
+        Cache::Clean();
         $this->ExportSQL(dirname(__FILE__) . '/sql.sql');
         return true;
     }
@@ -48,7 +50,7 @@ class PluginRememberme extends Plugin
      */
     public function Deactivate()
     {
-        Engine::getInstance()->Cache_Clean();
+        Cache::Clean();
         $this->ExportSQL(dirname(__FILE__) . '/deactivate.sql');
         return true;
     }

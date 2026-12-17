@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Cache\Cache;
 /*
   Delayed post plugin
   (P) Rafrica.net Studio, 2010 - 2012
@@ -51,7 +53,7 @@ class PluginDelayedpost_ModuleTopic extends PluginDelayedpost_Inherit_ModuleTopi
         $s = serialize($aFilter);
         $iSecondsToNextDelayedTopicDatetime = $this->GetSecondsToNextDelayedTopic();
 
-        if (false === ($data = $this->Cache_Get("topic_filter_{$s}_{$iPage}_{$iPerPage}"))) {
+        if (false === ($data = Cache::Get("topic_filter_{$s}_{$iPage}_{$iPerPage}"))) {
 
             $data = ($iPage * $iPerPage != 0)
                 ? array(
@@ -62,7 +64,7 @@ class PluginDelayedpost_ModuleTopic extends PluginDelayedpost_Inherit_ModuleTopi
                     'collection' => $this->oMapperTopic->GetAllTopics($aFilter),
                     'count' => $this->GetCountTopicsByFilter($aFilter)
                 );
-            $this->Cache_Set($data, "topic_filter_{$s}_{$iPage}_{$iPerPage}", array('topic_update', 'topic_new'), $iSecondsToNextDelayedTopicDatetime);
+            Cache::Set($data, "topic_filter_{$s}_{$iPage}_{$iPerPage}", array('topic_update', 'topic_new'), $iSecondsToNextDelayedTopicDatetime);
         }
         $data['collection'] = $this->GetTopicsAdditionalData($data['collection'], $aAllowData);
         return $data;
@@ -92,9 +94,9 @@ class PluginDelayedpost_ModuleTopic extends PluginDelayedpost_Inherit_ModuleTopi
     {
         $iSecondsToNextDelayedTopicDatetime = $this->GetSecondsToNextDelayedTopic();
         $s = serialize($aFilter);
-        if (false === ($data = $this->Cache_Get("topic_count_{$s}"))) {
+        if (false === ($data = Cache::Get("topic_count_{$s}"))) {
             $data = $this->oMapperTopic->GetCountTopics($aFilter);
-            $this->Cache_Set($data, "topic_count_{$s}", array('topic_update', 'topic_new'), $iSecondsToNextDelayedTopicDatetime);
+            Cache::Set($data, "topic_count_{$s}", array('topic_update', 'topic_new'), $iSecondsToNextDelayedTopicDatetime);
         }
         return $data;
     }

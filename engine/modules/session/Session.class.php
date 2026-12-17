@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Cache\Cache;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -188,7 +190,7 @@ class ModuleSession extends Module
      */
     protected function ReadData()
     {
-        $this->aData = $this->Cache_Get($this->sId);
+        $this->aData = Cache::Get($this->sId);
     }
 
     /**
@@ -197,7 +199,7 @@ class ModuleSession extends Module
      */
     protected function Save()
     {
-        $this->Cache_Set($this->aData, $this->sId, array(), Config::Get('sys.session.timeout'));
+        Cache::Set($this->aData, $this->sId, array(), Config::Get('sys.session.timeout'));
     }
 
     /**

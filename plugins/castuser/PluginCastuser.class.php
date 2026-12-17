@@ -1,5 +1,7 @@
 <?php
 
+use Imaginaria\Cache\Cache;
+
 /**
  * Запрещаем напрямую через браузер обращение к этому файлу.
  */
@@ -10,7 +12,7 @@ if (!class_exists('Plugin')) {
 class PluginCastuser extends Plugin {
 
     public function Activate() {
-        $this->Cache_Clean();
+        Cache::Clean();
         if (!$this->isTableExists('prefix_user_cast_history')) {
             $resutls = $this->ExportSQL(dirname(__FILE__) . '/activate.sql');
             return $resutls['result'];
@@ -20,7 +22,7 @@ class PluginCastuser extends Plugin {
     }
 
     public function Deactivate(){
-    	$this->Cache_Clean();
+    	Cache::Clean();
     	return true;
     }
 

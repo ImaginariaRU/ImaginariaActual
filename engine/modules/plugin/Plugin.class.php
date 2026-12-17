@@ -1,6 +1,7 @@
 <?php
 
 use Imaginaria\Lang;
+use Imaginaria\Cache\Cache;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -319,7 +320,7 @@ class ModulePlugin extends Module
                     /**
                      * Сбрасываем весь кеш, т.к. могут быть закешированы унаследованые плагинами сущности
                      */
-                    $this->Cache_Clean();
+                    Cache::Clean();
                     if (!$this->SetActivePlugins($aActivePlugins)) {
                         $this->Message()->AddError(Lang::get('plugins_activation_file_write_error'), Lang::get('error'), true);
                         return;

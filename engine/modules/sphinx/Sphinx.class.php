@@ -5,6 +5,7 @@
 use Arris\Toolkit\SphinxToolkit;
 use Foolz\SphinxQL\SphinxQL;
 use NilPortugues\Sphinx\SphinxClient;
+use Imaginaria\Cache\Cache;
 
 /**
  * Модуль для работы с машиной полнотекстового поиска Sphinx
@@ -188,7 +189,7 @@ class ModuleSphinx extends Module
          */
         $sExtraFilters = serialize($aExtraFilters);
         $cacheKey = Config::Get('module.search.entity_prefix') . "searchResult_{$sObjType}_{$sTerms}_{$iOffset}_{$iLimit}_{$sExtraFilters}";
-        if (false === ($data = $this->Cache_Get($cacheKey))) {
+        if (false === ($data = Cache::Get($cacheKey))) {
             /**
              * Параметры поиска
              */
@@ -217,7 +218,7 @@ class ModuleSphinx extends Module
              * хотя тут момент спорный
              */
             if ($data['total'] > 0) {
-                $this->Cache_Set($data, $cacheKey, array(), 60 * 15);
+                Cache::Set($data, $cacheKey, array(), 60 * 15);
             }
         }
         return $data;
