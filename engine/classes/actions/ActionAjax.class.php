@@ -1139,7 +1139,7 @@ class ActionAjax extends Action
          * Если файл успешно загружен, формируем HTML вставки и возвращаем в ajax ответе
          */
         if ($sFile) {
-            $sText = $this->Image_BuildHTML($sFile, $_REQUEST);
+            $sText = $this->Image()->BuildHTML($sFile, $_REQUEST);
             $this->Viewer()->AssignAjax('sText', $sText);
         }
     }

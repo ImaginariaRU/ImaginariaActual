@@ -7,7 +7,7 @@ class PluginExtentedimage_ModuleImage extends PluginExtendimage_Inherit_ModuleIm
 
         list($sEnableKey, $sWidthKey) = $this->Image_getPreviewConfigKey();
         if (Config::Get($sEnableKey) == true) {
-            $sPreviewPath = $this->Image_GetPreviewServerPath($sPath);
+            $sPreviewPath = $this->Image()->GetPreviewServerPath($sPath);
         } else {
             $sPreviewPath = $sPath;
         }

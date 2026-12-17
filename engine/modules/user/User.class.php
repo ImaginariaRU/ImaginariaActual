@@ -1200,13 +1200,13 @@ class ModuleUser extends Module
         if (!file_exists($sFileTmp)) {
             return false;
         }
-        $sPath = $this->Image_GetIdDir($oUser->getId());
-        $aParams = $this->Image_BuildParams('avatar');
+        $sPath = $this->Image()->GetIdDir($oUser->getId());
+        $aParams = $this->Image()->BuildParams('avatar');
 
         /**
          * Срезаем квадрат
          */
-        $oImage = $this->Image_CreateImageObject($sFileTmp);
+        $oImage = $this->Image()->CreateImageObject($sFileTmp);
         /**
          * Если объект изображения не создан,
          * возвращаем ошибку
@@ -1219,7 +1219,7 @@ class ModuleUser extends Module
         }
 
         if (!$aSize) {
-            $oImage = $this->Image_CropSquare($oImage);
+            $oImage = $this->Image()->CropSquare($oImage);
             $oImage->set_jpg_quality($aParams['jpg_quality']);
             $oImage->output(null, $sFileTmp);
         } else {
@@ -1266,20 +1266,20 @@ class ModuleUser extends Module
             $oImage->output(null, $sFileTmp);
         }
 
-        if ($sFileAvatar = $this->Image_Resize($sFileTmp, $sPath, 'avatar_100x100', Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), 100, 100, false, $aParams)) {
+        if ($sFileAvatar = $this->Image()->Resize($sFileTmp, $sPath, 'avatar_100x100', Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), 100, 100, false, $aParams)) {
             $aSize = Config::Get('module.user.avatar_size');
             foreach ($aSize as $iSize) {
                 if ($iSize == 0) {
-                    $this->Image_Resize($sFileTmp, $sPath, 'avatar', Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), null, null, false, $aParams);
+                    $this->Image()->Resize($sFileTmp, $sPath, 'avatar', Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), null, null, false, $aParams);
                 } else {
-                    $this->Image_Resize($sFileTmp, $sPath, "avatar_{$iSize}x{$iSize}", Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), $iSize, $iSize, false, $aParams);
+                    $this->Image()->Resize($sFileTmp, $sPath, "avatar_{$iSize}x{$iSize}", Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), $iSize, $iSize, false, $aParams);
                 }
             }
             @unlink($sFileTmp);
             /**
              * Если все нормально, возвращаем расширение загруженного аватара
              */
-            return $this->Image_GetWebPath($sFileAvatar);
+            return $this->Image()->GetWebPath($sFileAvatar);
         }
         @unlink($sFileTmp);
         /**
@@ -1301,7 +1301,7 @@ class ModuleUser extends Module
         if ($oUser->getProfileAvatar()) {
             $aSize = array_merge(Config::Get('module.user.avatar_size'), array(100));
             foreach ($aSize as $iSize) {
-                $this->Image_RemoveFile($this->Image_GetServerPath($oUser->getProfileAvatarPath($iSize)));
+                $this->Image()->RemoveFile($this->Image()->GetServerPath($oUser->getProfileAvatarPath($iSize)));
             }
         }
     }
@@ -1319,11 +1319,11 @@ class ModuleUser extends Module
         if (!file_exists($sFileTmp)) {
             return false;
         }
-        $sDirUpload = $this->Image_GetIdDir($oUser->getId());
-        $aParams = $this->Image_BuildParams('foto');
+        $sDirUpload = $this->Image()->GetIdDir($oUser->getId());
+        $aParams = $this->Image()->BuildParams('foto');
 
         if ($aSize) {
-            $oImage = $this->Image_CreateImageObject($sFileTmp);
+            $oImage = $this->Image()->CreateImageObject($sFileTmp);
             /**
              * Если объект изображения не создан,
              * возвращаем ошибку
@@ -1378,13 +1378,13 @@ class ModuleUser extends Module
             $oImage->output(null, $sFileTmp);
         }
 
-        if ($sFileFoto = $this->Image_Resize($sFileTmp, $sDirUpload, generateRandomString(6), Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), Config::Get('module.user.profile_photo_width'), null, true, $aParams)) {
+        if ($sFileFoto = $this->Image()->Resize($sFileTmp, $sDirUpload, generateRandomString(6), Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), Config::Get('module.user.profile_photo_width'), null, true, $aParams)) {
             @unlink($sFileTmp);
             /**
              * удаляем старое фото
              */
             $this->DeleteFoto($oUser);
-            return $this->Image_GetWebPath($sFileFoto);
+            return $this->Image()->GetWebPath($sFileFoto);
         }
         @unlink($sFileTmp);
         return false;
@@ -1397,7 +1397,7 @@ class ModuleUser extends Module
      */
     public function DeleteFoto($oUser)
     {
-        $this->Image_RemoveFile($this->Image_GetServerPath($oUser->getProfileFoto()));
+        $this->Image()->RemoveFile($this->Image()->GetServerPath($oUser->getProfileFoto()));
     }
 
     /**

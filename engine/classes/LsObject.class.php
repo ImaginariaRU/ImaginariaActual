@@ -100,4 +100,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Talk');
     }
+
+    /**
+     * Явный аксессор модуля Image.
+     * Замена магическому вызову $this->Image()->Method().
+     *
+     * @return ModuleImage
+     */
+    protected function Image(): ModuleImage
+    {
+        return Engine::getInstance()->GetModuleObject('Image');
+    }
 }

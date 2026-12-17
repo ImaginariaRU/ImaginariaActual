@@ -19,14 +19,14 @@ class PluginExtentedimage_HookExtentedimage extends Hook
         list($sEnableKey, $sWidthKey) = $this->Image_getPreviewConfigKey();
 
         if ($sPath && Config::Get($sEnableKey) && Config::Get($sWidthKey)) {
-            $sLocalPath = $this->Image_GetServerPath($sPath);
-            $sPreviewPath = $this->Image_GetPreviewServerPath($sLocalPath);
+            $sLocalPath = $this->Image()->GetServerPath($sPath);
+            $sPreviewPath = $this->Image()->GetPreviewServerPath($sLocalPath);
 
             $sDirUpload = str_replace(Config::Get('path.root.server'), '', dirname($sPreviewPath));
             $sFileNameTmp = basename($sPreviewPath);
             list($sFileName, $sExtension) = explode('.', $sFileNameTmp);
 
-            $this->Image_Resize(
+            $this->Image()->Resize(
                 $sLocalPath,
                 $sDirUpload,
                 $sFileName,

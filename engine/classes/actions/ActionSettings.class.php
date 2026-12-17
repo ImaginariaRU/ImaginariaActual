@@ -149,19 +149,19 @@ class ActionSettings extends Action
          * Храним две копии - мелкую для показа пользователю и крупную в качестве исходной для ресайза
          */
         $sDir = Config::Get('path.uploads.images') . "/tmp/fotos/{$this->oUserCurrent->getId()}";
-        if ($sFile = $this->Image_Resize($sFileTmp, $sDir, 'original', Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), 1000, null, true)) {
-            if ($sFilePreview = $this->Image_Resize($sFileTmp, $sDir, 'preview', Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), 200, null, true)) {
+        if ($sFile = $this->Image()->Resize($sFileTmp, $sDir, 'original', Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), 1000, null, true)) {
+            if ($sFilePreview = $this->Image()->Resize($sFileTmp, $sDir, 'preview', Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), 200, null, true)) {
                 /**
                  * Сохраняем в сессии временный файл с изображением
                  */
                 $this->Session_Set('sFotoFileTmp', $sFile);
                 $this->Session_Set('sFotoFilePreviewTmp', $sFilePreview);
-                $this->Viewer()->AssignAjax('sTmpFile', $this->Image_GetWebPath($sFilePreview));
+                $this->Viewer()->AssignAjax('sTmpFile', $this->Image()->GetWebPath($sFilePreview));
                 unlink($sFileTmp);
                 return;
             }
         }
-        Message::AddError($this->Image_GetLastError(), Lang::get('error'));
+        Message::AddError($this->Image()->GetLastError(), Lang::get('error'));
         unlink($sFileTmp);
     }
 
@@ -214,7 +214,7 @@ class ActionSettings extends Action
             $this->oUserCurrent->setProfileFoto($sFileWeb);
             $this->User()->Update($this->oUserCurrent);
 
-            $this->Image_RemoveFile($sFilePreview);
+            $this->Image()->RemoveFile($sFilePreview);
             /**
              * Удаляем из сессии
              */
@@ -262,10 +262,10 @@ class ActionSettings extends Action
          * Достаем из сессии файл и удаляем
          */
         $sFile = $this->Session_Get('sFotoFileTmp');
-        $this->Image_RemoveFile($sFile);
+        $this->Image()->RemoveFile($sFile);
 
         $sFile = $this->Session_Get('sFotoFilePreviewTmp');
-        $this->Image_RemoveFile($sFile);
+        $this->Image()->RemoveFile($sFile);
         /**
          * Удаляем из сессии
          */
@@ -297,14 +297,14 @@ class ActionSettings extends Action
          * Ресайзим и сохраняем уменьшенную копию
          */
         $sDir = Config::Get('path.uploads.images') . "/tmp/avatars/{$this->oUserCurrent->getId()}";
-        if ($sFileAvatar = $this->Image_Resize($sFileTmp, $sDir, 'original', Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), 200, null, true)) {
+        if ($sFileAvatar = $this->Image()->Resize($sFileTmp, $sDir, 'original', Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), 200, null, true)) {
             /**
              * Зписываем в сессию
              */
             $this->Session_Set('sAvatarFileTmp', $sFileAvatar);
-            $this->Viewer()->AssignAjax('sTmpFile', $this->Image_GetWebPath($sFileAvatar));
+            $this->Viewer()->AssignAjax('sTmpFile', $this->Image()->GetWebPath($sFileAvatar));
         } else {
-            Message::AddError($this->Image_GetLastError(), Lang::get('error'));
+            Message::AddError($this->Image()->GetLastError(), Lang::get('error'));
         }
         unlink($sFileTmp);
     }
@@ -393,7 +393,7 @@ class ActionSettings extends Action
          * Достаем из сессии файл и удаляем
          */
         $sFileAvatar = $this->Session_Get('sAvatarFileTmp');
-        $this->Image_RemoveFile($sFileAvatar);
+        $this->Image()->RemoveFile($sFileAvatar);
         $this->Session_Drop('sAvatarFileTmp');
     }
 

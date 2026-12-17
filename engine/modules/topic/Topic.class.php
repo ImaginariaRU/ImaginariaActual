@@ -284,7 +284,7 @@ class ModuleTopic extends Module
         Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("photoset_photo_update"));
         $this->oMapperTopic->deleteTopicPhoto($oPhoto->getId());
 
-        $this->Image_RemoveFile($this->Image_GetServerPath($oPhoto->getWebPath()));
+        $this->Image()->RemoveFile($this->Image()->GetServerPath($oPhoto->getWebPath()));
         $aSizes = Config::Get('module.topic.photoset.size');
         // Удаляем все сгенерированные миниатюры основываясь на данных из конфига.
         foreach ($aSizes as $aSize) {
@@ -292,7 +292,7 @@ class ModuleTopic extends Module
             if ($aSize['crop']) {
                 $sSize .= 'crop';
             }
-            $this->Image_RemoveFile($this->Image_GetServerPath($oPhoto->getWebPath($sSize)));
+            $this->Image()->RemoveFile($this->Image()->GetServerPath($oPhoto->getWebPath($sSize)));
         }
     }
 
@@ -1794,12 +1794,12 @@ class ModuleTopic extends Module
         if (!move_uploaded_file($aFile['tmp_name'], $sFileTmp)) {
             return false;
         }
-        $sDirUpload = $this->Image_GetIdDir($oUser->getId());
-        $aParams = $this->Image_BuildParams('topic');
+        $sDirUpload = $this->Image()->GetIdDir($oUser->getId());
+        $aParams = $this->Image()->BuildParams('topic');
 
-        if ($sFileImage = $this->Image_Resize($sFileTmp, $sDirUpload, generateRandomString(6), Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), Config::Get('view.img_resize_width'), null, true, $aParams)) {
+        if ($sFileImage = $this->Image()->Resize($sFileTmp, $sDirUpload, generateRandomString(6), Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), Config::Get('view.img_resize_width'), null, true, $aParams)) {
             @unlink($sFileTmp);
-            return $this->Image_GetWebPath($sFileImage);
+            return $this->Image()->GetWebPath($sFileImage);
         }
         @unlink($sFileTmp);
         return false;
@@ -1853,14 +1853,14 @@ class ModuleTopic extends Module
         fwrite($fp, $sContent);
         fclose($fp);
 
-        $sDirSave = $this->Image_GetIdDir($oUser->getId());
-        $aParams = $this->Image_BuildParams('topic');
+        $sDirSave = $this->Image()->GetIdDir($oUser->getId());
+        $aParams = $this->Image()->BuildParams('topic');
         /**
          * Передаем изображение на обработку
          */
-        if ($sFileImg = $this->Image_Resize($sFileTmp, $sDirSave, generateRandomString(), Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), Config::Get('view.img_resize_width'), null, true, $aParams)) {
+        if ($sFileImg = $this->Image()->Resize($sFileTmp, $sDirSave, generateRandomString(), Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), Config::Get('view.img_resize_width'), null, true, $aParams)) {
             @unlink($sFileTmp);
-            return $this->Image_GetWebPath($sFileImg);
+            return $this->Image()->GetWebPath($sFileImg);
         }
 
         @unlink($sFileTmp);
@@ -1967,9 +1967,9 @@ class ModuleTopic extends Module
         }
 
 
-        $aParams = $this->Image_BuildParams('photoset');
+        $aParams = $this->Image()->BuildParams('photoset');
 
-        $oImage = $this->Image_CreateImageObject($sFileTmp);
+        $oImage = $this->Image()->CreateImageObject($sFileTmp);
         /**
          * Если объект изображения не создан,
          * возвращаем ошибку
@@ -2001,14 +2001,14 @@ class ModuleTopic extends Module
              * Для каждого указанного в конфиге размера генерируем картинку
              */
             $sNewFileName = $sFileName . '_' . $aSize['w'];
-            $oImage = $this->Image_CreateImageObject($sFile);
+            $oImage = $this->Image()->CreateImageObject($sFile);
             if ($aSize['crop']) {
-                $this->Image_CropProportion($oImage, $aSize['w'], $aSize['h'], true);
+                $this->Image()->CropProportion($oImage, $aSize['w'], $aSize['h'], true);
                 $sNewFileName .= 'crop';
             }
-            $this->Image_Resize($sFile, $sPath, $sNewFileName, Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), $aSize['w'], $aSize['h'], true, $aParams, $oImage);
+            $this->Image()->Resize($sFile, $sPath, $sNewFileName, Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), $aSize['w'], $aSize['h'], true, $aParams, $oImage);
         }
-        return $this->Image_GetWebPath($sFile);
+        return $this->Image()->GetWebPath($sFile);
     }
 
     /**

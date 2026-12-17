@@ -886,10 +886,10 @@ class ModuleBlog extends Module
             return false;
         }
 
-        $sPath = $this->Image_GetIdDir($oBlog->getOwnerId());
-        $aParams = $this->Image_BuildParams('avatar');
+        $sPath = $this->Image()->GetIdDir($oBlog->getOwnerId());
+        $aParams = $this->Image()->BuildParams('avatar');
 
-        $oImage = $this->Image_CreateImageObject($sFileTmp);
+        $oImage = $this->Image()->CreateImageObject($sFileTmp);
         /**
          * Если объект изображения не создан,
          * возвращаем ошибку
@@ -903,24 +903,24 @@ class ModuleBlog extends Module
         /**
          * Срезаем квадрат
          */
-        $oImage = $this->Image_CropSquare($oImage);
+        $oImage = $this->Image()->CropSquare($oImage);
 
         $aSize = Config::Get('module.blog.avatar_size');
         rsort($aSize, SORT_NUMERIC);
         $sSizeBig = array_shift($aSize);
-        if ($oImage && $sFileAvatar = $this->Image_Resize($sFileTmp, $sPath, "avatar_blog_{$oBlog->getUrl()}_{$sSizeBig}x{$sSizeBig}", Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), $sSizeBig, $sSizeBig, false, $aParams, $oImage)) {
+        if ($oImage && $sFileAvatar = $this->Image()->Resize($sFileTmp, $sPath, "avatar_blog_{$oBlog->getUrl()}_{$sSizeBig}x{$sSizeBig}", Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), $sSizeBig, $sSizeBig, false, $aParams, $oImage)) {
             foreach ($aSize as $iSize) {
                 if ($iSize == 0) {
-                    $this->Image_Resize($sFileTmp, $sPath, "avatar_blog_{$oBlog->getUrl()}", Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), null, null, false, $aParams, $oImage);
+                    $this->Image()->Resize($sFileTmp, $sPath, "avatar_blog_{$oBlog->getUrl()}", Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), null, null, false, $aParams, $oImage);
                 } else {
-                    $this->Image_Resize($sFileTmp, $sPath, "avatar_blog_{$oBlog->getUrl()}_{$iSize}x{$iSize}", Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), $iSize, $iSize, false, $aParams, $oImage);
+                    $this->Image()->Resize($sFileTmp, $sPath, "avatar_blog_{$oBlog->getUrl()}_{$iSize}x{$iSize}", Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), $iSize, $iSize, false, $aParams, $oImage);
                 }
             }
             @unlink($sFileTmp);
             /**
              * Если все нормально, возвращаем расширение загруженного аватара
              */
-            return $this->Image_GetWebPath($sFileAvatar);
+            return $this->Image()->GetWebPath($sFileAvatar);
         }
         @unlink($sFileTmp);
         /**
@@ -942,7 +942,7 @@ class ModuleBlog extends Module
         if ($oBlog->getAvatar()) {
             $aSize = array_merge(Config::Get('module.blog.avatar_size'), array(48));
             foreach ($aSize as $iSize) {
-                $this->Image_RemoveFile($this->Image_GetServerPath($oBlog->getAvatarPath($iSize)));
+                $this->Image()->RemoveFile($this->Image()->GetServerPath($oBlog->getAvatarPath($iSize)));
             }
         }
     }
