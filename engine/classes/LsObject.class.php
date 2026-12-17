@@ -232,4 +232,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Mail');
     }
+
+    /**
+     * Явный аксессор модуля Logger.
+     * Замена магическому вызову $this->Logger()->Method().
+     *
+     * @return ModuleLogger
+     */
+    protected function Logger(): ModuleLogger
+    {
+        return Engine::getInstance()->GetModuleObject('Logger');
+    }
 }

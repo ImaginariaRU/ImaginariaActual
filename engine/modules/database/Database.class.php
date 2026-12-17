@@ -358,10 +358,10 @@ class ModuleDatabase extends Module
             /**
              * Меняем имя файла лога на нужное, записываем в него ошибку и меняем имя обратно :)
              */
-            $sOldName = $this->Logger_GetFileName();
-            $this->Logger_SetFileName(Config::Get('sys.logs.sql_error_file'));
-            $this->Logger_Error($sMessage);
-            $this->Logger_SetFileName($sOldName);
+            $sOldName = $this->Logger()->GetFileName();
+            $this->Logger()->SetFileName(Config::Get('sys.logs.sql_error_file'));
+            $this->Logger()->Error($sMessage);
+            $this->Logger()->SetFileName($sOldName);
         }
         /**
          * Если стоит вывод ошибок то выводим ошибку на экран(браузер)
@@ -389,10 +389,10 @@ class ModuleDatabase extends Module
         /**
          * Логируем
          */
-        $sOldName = $this->Logger_GetFileName();
-        $this->Logger_SetFileName(Config::Get('sys.logs.sql_query_file'));
-        $this->Logger_Debug($sDbPrefix . $sMsg);
-        $this->Logger_SetFileName($sOldName);
+        $sOldName = $this->Logger()->GetFileName();
+        $this->Logger()->SetFileName(Config::Get('sys.logs.sql_query_file'));
+        $this->Logger()->Debug($sDbPrefix . $sMsg);
+        $this->Logger()->SetFileName($sOldName);
     }
 
 }

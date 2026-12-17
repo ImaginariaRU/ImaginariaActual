@@ -1,3 +1,12 @@
+imaginaria (2.26.0) stable; urgency=medium
+
+  * [+] LsObject::Logger() — явный аксессор модуля Logger (ModuleLogger)
+  * [*] 12 магических вызовов $this->Logger_Method() заменены на $this->Logger()->Method() в 5 файлах
+  * [*] 2 вызовов через $oEngine/Engine переведены на GetModuleObject('Logger')
+  * [*] Cron переведён на GetModuleObject('Logger'); модуль наследует плагин aceadminpanel
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 08:47:03 +0300
+
 imaginaria (2.25.0) stable; urgency=medium
 
   * [+] LsObject::Mail() — явный аксессор модуля Mail (ModuleMail)

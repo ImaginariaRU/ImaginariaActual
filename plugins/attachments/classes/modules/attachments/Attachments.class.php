@@ -96,7 +96,7 @@ class PluginAttachments_ModuleAttachments extends Module
         }
 
         if ($iToLog == 1) {
-            $this->Logger_Error($sError);
+            $this->Logger()->Error($sError);
         }
 
         $this->bError = true;
@@ -108,7 +108,7 @@ class PluginAttachments_ModuleAttachments extends Module
     public function SetDebug($sText)
     {
         if (Config::Get('plugin.attachments.debug_mode')) {
-            $this->Logger_Debug($sText);
+            $this->Logger()->Debug($sText);
         }
     }
 

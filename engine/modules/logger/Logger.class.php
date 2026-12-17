@@ -19,7 +19,7 @@
  * Модуль логирования
  * Имеет 3 уровня логирования: 'DEBUG','NOTICE','ERROR'
  * <pre>
- * $this->Logger_Debug('Debug message');
+ * $this->Logger()->Debug('Debug message');
  * </pre>
  *
  * @package engine.modules

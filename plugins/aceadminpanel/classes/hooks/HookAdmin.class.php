@@ -112,7 +112,7 @@ class PluginAceadminpanel_HookAdmin extends Hook
     public function EngineInitComplete()
     {
         ACE_Config::LoadCustomConfig();
-        $this->Logger_CheckLogFiles(true);
+        $this->Logger()->CheckLogFiles(true);
     }
 
     public function InitAction()
