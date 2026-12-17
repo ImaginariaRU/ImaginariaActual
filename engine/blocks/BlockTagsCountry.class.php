@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Tools;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -35,7 +37,7 @@ class BlockTagsCountry extends Block
         /**
          * Формируем облако тегов
          */
-        $this->Tools_MakeCloud($aCountries);
+        Tools::MakeCloud($aCountries);
         /**
          * Выводим в шаблон
          */

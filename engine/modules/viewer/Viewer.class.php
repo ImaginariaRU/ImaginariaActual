@@ -18,6 +18,7 @@ use Imaginaria\Lang;
 */
 
 use JSMin\JSMin;
+use Imaginaria\Tools;
 
 //@composer: CSSTidy does not have namespace and can be used without additional declarations
 
@@ -790,7 +791,7 @@ class ModuleViewer extends Module
             'iCurrentPage' => $iCurrentPage,
             'iNextPage' => $iNextPage,
             'iPrevPage' => $iPrevPage,
-            'sBaseUrl' => rtrim($this->Tools_Urlspecialchars($sBaseUrl), '/'),
+            'sBaseUrl' => rtrim(Tools::Urlspecialchars($sBaseUrl), '/'),
             'sGetParams' => $sGetParams,
         );
         /**
@@ -1566,7 +1567,7 @@ class ModuleViewer extends Module
         $this->Assign("sHtmlDescription", htmlspecialchars($this->sHtmlDescription));
         $this->Assign("aHtmlHeadFiles", $this->aHtmlHeadFiles);
         $this->Assign("aHtmlRssAlternate", $this->aHtmlRssAlternate);
-        $this->Assign("sHtmlCanonical", $this->Tools_Urlspecialchars($this->sHtmlCanonical));
+        $this->Assign("sHtmlCanonical", Tools::Urlspecialchars($this->sHtmlCanonical));
         /**
          * Загружаем список активных плагинов
          */

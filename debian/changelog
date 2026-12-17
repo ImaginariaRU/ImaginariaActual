@@ -1,3 +1,11 @@
+imaginaria (2.6.0) stable; urgency=medium
+
+  * [-] модуль Tools (ModuleTools) удалён; engine/modules/tools/ удалён
+  * [+] Imaginaria\Tools (app/Tools.php) — статические MakeCloud() и Urlspecialchars()
+  * [*] 8 вызовов Tools_* в 5 файлах заменены на Tools::* с use Imaginaria\Tools
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 03:52:36 +0300
+
 imaginaria (2.5.0) stable; urgency=medium
 
   * [-] модуль Cache (ModuleCache) удалён; engine/modules/cache/ удалён

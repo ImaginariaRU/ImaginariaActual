@@ -1,4 +1,6 @@
 <?php
+
+use Imaginaria\Tools;
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -36,7 +38,7 @@ class BlockTags extends Block
          * Расчитываем логарифмическое облако тегов
          */
         if ($aTags) {
-            $this->Tools_MakeCloud($aTags);
+            Tools::MakeCloud($aTags);
             /**
              * Устанавливаем шаблон вывода
              */
@@ -51,7 +53,7 @@ class BlockTags extends Block
              * Расчитываем логарифмическое облако тегов
              */
             if ($aTags) {
-                $this->Tools_MakeCloud($aTags);
+                Tools::MakeCloud($aTags);
                 /**
                  * Устанавливаем шаблон вывода
                  */
