@@ -538,7 +538,7 @@ class ModuleTopic_EntityTopic extends Entity
         if (!($oUserCurrent = $this->User()->GetUserCurrent())) {
             return null;
         }
-        return $this->Subscribe_GetSubscribeByTargetAndMail('topic_new_comment', $this->getId(), $oUserCurrent->getMail());
+        return $this->Subscribe()->GetSubscribeByTargetAndMail('topic_new_comment', $this->getId(), $oUserCurrent->getMail());
     }
 
     /***************************************************************************************************************************************************

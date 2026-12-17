@@ -67,20 +67,20 @@ class ActionSubscribe extends Action
         /**
          * Получаем подписку по ключу
          */
-        if ($oSubscribe = $this->Subscribe_GetSubscribeByKey($this->getParam(0)) and $oSubscribe->getStatus() == 1) {
+        if ($oSubscribe = $this->Subscribe()->GetSubscribeByKey($this->getParam(0)) and $oSubscribe->getStatus() == 1) {
             /**
              * Отписываем пользователя
              */
             $oSubscribe->setStatus(0);
             $oSubscribe->setDateRemove(date("Y-m-d H:i:s"));
-            $this->Subscribe_UpdateSubscribe($oSubscribe);
+            $this->Subscribe()->UpdateSubscribe($oSubscribe);
 
             Message::AddNotice(Lang::get('subscribe_change_ok'), null, true);
         }
         /**
          * Получаем URL для редиректа
          */
-        if ((!$sUrl = $this->Subscribe_GetUrlTarget($oSubscribe->getTargetType(), $oSubscribe->getTargetId()))) {
+        if ((!$sUrl = $this->Subscribe()->GetUrlTarget($oSubscribe->getTargetType(), $oSubscribe->getTargetId()))) {
             $sUrl = Router::GetPath('index');
         }
         Router::Location($sUrl);
@@ -110,7 +110,7 @@ class ActionSubscribe extends Action
          * Получаем тип объекта подписки
          */
         $sTargetType = getRequestStr('target_type');
-        if (!$this->Subscribe_IsAllowTargetType($sTargetType)) {
+        if (!$this->Subscribe()->IsAllowTargetType($sTargetType)) {
             Message::AddError(Lang::get('system_error'), Lang::get('error'));
             return;
         }
@@ -121,23 +121,23 @@ class ActionSubscribe extends Action
         /**
          * Есть ли доступ к подписке гостям?
          */
-        if (!$this->oUserCurrent and !$this->Subscribe_IsAllowTargetForGuest($sTargetType)) {
+        if (!$this->oUserCurrent and !$this->Subscribe()->IsAllowTargetForGuest($sTargetType)) {
             Message::AddError(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
         /**
          * Проверка объекта подписки
          */
-        if (!$this->Subscribe_CheckTarget($sTargetType, $sTargetId, $iValue)) {
+        if (!$this->Subscribe()->CheckTarget($sTargetType, $sTargetId, $iValue)) {
             Message::AddError(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
          * Если подписка еще не существовала, то создаем её
          */
-        if ($oSubscribe = $this->Subscribe_AddSubscribeSimple($sTargetType, $sTargetId, $sMail)) {
+        if ($oSubscribe = $this->Subscribe()->AddSubscribeSimple($sTargetType, $sTargetId, $sMail)) {
             $oSubscribe->setStatus($iValue);
-            $this->Subscribe_UpdateSubscribe($oSubscribe);
+            $this->Subscribe()->UpdateSubscribe($oSubscribe);
             Message::AddNotice(Lang::get('subscribe_change_ok'), Lang::get('attention'));
             return;
         }

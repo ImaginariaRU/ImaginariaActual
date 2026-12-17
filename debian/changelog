@@ -1,3 +1,11 @@
+imaginaria (2.24.0) stable; urgency=medium
+
+  * [+] LsObject::Subscribe() — явный аксессор модуля Subscribe (ModuleSubscribe)
+  * [*] 18 магических вызовов $this->Subscribe_Method() заменены на $this->Subscribe()->Method() в 8 файлах
+  * [*] модуль Subscribe остаётся в engine/modules/subscribe
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 08:46:31 +0300
+
 imaginaria (2.23.0) stable; urgency=medium
 
   * [+] LsObject::Vote() — явный аксессор модуля Vote (ModuleVote)

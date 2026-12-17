@@ -170,7 +170,7 @@ class ModuleSubscribe extends Module
         if (!$sMail) {
             return false;
         }
-        if (!($oSubscribe = $this->Subscribe_GetSubscribeByTargetAndMail($sTargetType, $sTargetId, $sMail))) {
+        if (!($oSubscribe = $this->Subscribe()->GetSubscribeByTargetAndMail($sTargetType, $sTargetId, $sMail))) {
             $oSubscribe = Engine::GetEntity('Subscribe');
             $oSubscribe->setTargetType($sTargetType);
             $oSubscribe->setTargetId($sTargetId);
@@ -179,7 +179,7 @@ class ModuleSubscribe extends Module
             $oSubscribe->setKey(generateRandomString(32));
             $oSubscribe->setIp(func_getIp());
             $oSubscribe->setStatus(1);
-            $this->Subscribe_AddSubscribe($oSubscribe);
+            $this->Subscribe()->AddSubscribe($oSubscribe);
         }
         return $oSubscribe;
     }
@@ -255,7 +255,7 @@ class ModuleSubscribe extends Module
     public function Send($sTargetType, $iTargetId, $sTemplate, $sTitle, $aParams = array(), $aExcludeMail = array(), $sPluginName = null)
     {
         $iPage = 1;
-        $aSubscribes = $this->Subscribe_GetSubscribes(array('target_type' => $sTargetType, 'target_id' => $iTargetId, 'status' => 1, 'exclude_mail' => $aExcludeMail), array(), $iPage, 20);
+        $aSubscribes = $this->Subscribe()->GetSubscribes(array('target_type' => $sTargetType, 'target_id' => $iTargetId, 'status' => 1, 'exclude_mail' => $aExcludeMail), array(), $iPage, 20);
         while ($aSubscribes['collection']) {
             $iPage++;
             foreach ($aSubscribes['collection'] as $oSubscribe) {
@@ -268,7 +268,7 @@ class ModuleSubscribe extends Module
                     $sPluginName
                 );
             }
-            $aSubscribes = $this->Subscribe_GetSubscribes(array('target_type' => $sTargetType, 'target_id' => $iTargetId, 'status' => 1), array(), $iPage, 20);
+            $aSubscribes = $this->Subscribe()->GetSubscribes(array('target_type' => $sTargetType, 'target_id' => $iTargetId, 'status' => 1), array(), $iPage, 20);
         }
     }
 

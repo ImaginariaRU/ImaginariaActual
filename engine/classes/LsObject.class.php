@@ -210,4 +210,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Vote');
     }
+
+    /**
+     * Явный аксессор модуля Subscribe.
+     * Замена магическому вызову $this->Subscribe()->Method().
+     *
+     * @return ModuleSubscribe
+     */
+    protected function Subscribe(): ModuleSubscribe
+    {
+        return Engine::getInstance()->GetModuleObject('Subscribe');
+    }
 }
