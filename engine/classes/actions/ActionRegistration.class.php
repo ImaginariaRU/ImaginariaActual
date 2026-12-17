@@ -120,7 +120,7 @@ class ActionRegistration extends Action
         if (is_array($aFields)) {
             foreach ($aFields as $aField) {
                 if (isset($aField['field']) and isset($aField['value'])) {
-                    $this->Hook_Run('registration_validate_field', array('aField' => &$aField));
+                    $this->Hook()->Run('registration_validate_field', array('aField' => &$aField));
 
                     $sField = $aField['field'];
                     $sValue = $aField['value'];
@@ -199,15 +199,15 @@ class ActionRegistration extends Action
             $oUser->setActivate(1);
             $oUser->setActivateKey(null);
         }
-        $this->Hook_Run('registration_validate_before', array('oUser' => $oUser));
+        $this->Hook()->Run('registration_validate_before', array('oUser' => $oUser));
         /**
          * Запускаем валидацию
          */
         if ($oUser->_Validate()) {
-            $this->Hook_Run('registration_validate_after', array('oUser' => $oUser));
+            $this->Hook()->Run('registration_validate_after', array('oUser' => $oUser));
             $oUser->setPassword(md5($oUser->getPassword()));
             if ($this->User()->Add($oUser)) {
-                $this->Hook_Run('registration_after', array('oUser' => $oUser));
+                $this->Hook()->Run('registration_after', array('oUser' => $oUser));
                 /**
                  * Убиваем каптчу
                  */

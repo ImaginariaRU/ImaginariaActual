@@ -66,7 +66,7 @@ class ModuleLs extends Module
          */
         if (Config::Get('module.ls.use_counter')) {
             // лучше вставлять в html_head_end, но здесь нужно постараться вставить код в самом конце, чтобы уменьшить вероятность повторного вызова GA, если сайт его использует
-            $this->Hook_AddExecModule('template_body_end', 'Ls_InjectCounter', -10000);
+            $this->Hook()->AddExecModule('template_body_end', 'Ls_InjectCounter', -10000);
         }
         /**
          * Отправка данных
@@ -146,7 +146,7 @@ class ModuleLs extends Module
              * Отправка не удалась, скорее всего нет нужных расширений, пробуем передать данные через клиента инжекцией тега <img/>
              * Такой способ отправки нужно делать только для админа сайта, чтобы не "засветить" данные третьим лицам.
              */
-            //$this->Hook_AddExecModule('template_body_end','Ls_InjectImgForSendToLs',-2000);
+            //$this->Hook()->AddExecModule('template_body_end','Ls_InjectImgForSendToLs',-2000);
         } else {
             if ($sResponse == 'accepted') {
                 $bOk = true;

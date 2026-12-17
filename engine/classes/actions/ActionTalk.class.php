@@ -967,7 +967,7 @@ class ActionTalk extends Action
         /**
          * Выполнение хуков
          */
-        $this->Hook_Run('check_talk_fields', array('bOk' => &$bOk));
+        $this->Hook()->Run('check_talk_fields', array('bOk' => &$bOk));
 
         return $bOk;
     }
@@ -1133,9 +1133,9 @@ class ActionTalk extends Action
         /**
          * Добавляем коммент
          */
-        $this->Hook_Run('talk_comment_add_before', array('oCommentNew' => $oCommentNew, 'oCommentParent' => $oCommentParent, 'oTalk' => $oTalk));
+        $this->Hook()->Run('talk_comment_add_before', array('oCommentNew' => $oCommentNew, 'oCommentParent' => $oCommentParent, 'oTalk' => $oTalk));
         if ($this->Comment_AddComment($oCommentNew)) {
-            $this->Hook_Run('talk_comment_add_after', array('oCommentNew' => $oCommentNew, 'oCommentParent' => $oCommentParent, 'oTalk' => $oTalk));
+            $this->Hook()->Run('talk_comment_add_after', array('oCommentNew' => $oCommentNew, 'oCommentParent' => $oCommentParent, 'oTalk' => $oTalk));
 
             $this->Viewer()->AssignAjax('sCommentId', $oCommentNew->getId());
             $oTalk->setDateLast(date("Y-m-d H:i:s"));

@@ -65,15 +65,15 @@ class PluginExpwall_ActionWall extends ActionPlugin
         $oWall->setText(getRequest('sText'));
         $oWall->setPid(getRequest('iPid'));
         // print_r($_POST);
-        $this->Hook_Run('wall_add_validate_before', array('oWall' => $oWall));
+        $this->Hook()->Run('wall_add_validate_before', array('oWall' => $oWall));
         if ($oWall->_Validate()) {
             /**
              * Экранируем текст и добавляем запись в БД
              */
             $oWall->setText($this->Text_Parser($oWall->getText()));
-            $this->Hook_Run('wall_add_before', array('oWall' => $oWall));
+            $this->Hook()->Run('wall_add_before', array('oWall' => $oWall));
             if ($this->Wall_AddWall($oWall)) {
-                $this->Hook_Run('wall_add_after', array('oWall' => $oWall));
+                $this->Hook()->Run('wall_add_after', array('oWall' => $oWall));
                 /**
                  * Отправляем уведомления
                  */

@@ -1,3 +1,12 @@
+imaginaria (2.11.0) stable; urgency=medium
+
+  * [+] LsObject::Hook() — явный аксессор модуля Hook (ModuleHook)
+  * [*] 105 магических вызовов $this->Hook_Method() заменены на $this->Hook()->Method() в 26 файлах
+  * [*] Smarty-плагины block.hookb/function.hook и Engine::_CallModule переведены на GetModuleObject('Hook')/Hook()->Run()
+  * [*] ModuleHook::Run() — убран & у $aVars: прямой вызов не принимал array-литералы по ссылке, семантика магического вызова сохранена
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 08:29:26 +0300
+
 imaginaria (2.10.0) stable; urgency=medium
 
   * [+] LsObject::Topic() — явный аксессор модуля Topic (ModuleTopic)

@@ -67,4 +67,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Topic');
     }
+
+    /**
+     * Явный аксессор модуля Hook.
+     * Замена магическому вызову $this->Hook()->Method().
+     *
+     * @return ModuleHook
+     */
+    protected function Hook(): ModuleHook
+    {
+        return Engine::getInstance()->GetModuleObject('Hook');
+    }
 }

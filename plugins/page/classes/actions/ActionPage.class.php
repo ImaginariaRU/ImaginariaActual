@@ -294,7 +294,7 @@ class PluginPage_ActionPage extends ActionPlugin
         /**
          * Выполнение хуков
          */
-        $this->Hook_Run('check_page_fields', array('bOk' => &$bOk));
+        $this->Hook()->Run('check_page_fields', array('bOk' => &$bOk));
 
         return $bOk;
     }

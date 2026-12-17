@@ -97,7 +97,7 @@ class ActionUserfeed extends Action
         /**
          * Вызов хуков
          */
-        $this->Hook_Run('topics_list_show', array('aTopics' => $aTopics));
+        $this->Hook()->Run('topics_list_show', array('aTopics' => $aTopics));
         $this->Viewer()->Assign('aTopics', $aTopics);
         if (count($aTopics)) {
             $this->Viewer()->Assign('iUserfeedLastId', end($aTopics)->getId());
@@ -135,7 +135,7 @@ class ActionUserfeed extends Action
         /**
          * Вызов хуков
          */
-        $this->Hook_Run('topics_list_show', array('aTopics' => $aTopics));
+        $this->Hook()->Run('topics_list_show', array('aTopics' => $aTopics));
         /**
          * Загружаем данные в ajax ответ
          */

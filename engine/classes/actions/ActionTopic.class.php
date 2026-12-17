@@ -132,7 +132,7 @@ class ActionTopic extends Action
         /**
          * Вызов хуков
          */
-        $this->Hook_Run('topic_edit_show', array('oTopic' => $oTopic));
+        $this->Hook()->Run('topic_edit_show', array('oTopic' => $oTopic));
         /**
          * Загружаем переменные в шаблон
          */
@@ -262,12 +262,12 @@ class ActionTopic extends Action
         if (getRequest('topic_forbid_comment')) {
             $oTopic->setForbidComment(1);
         }
-        $this->Hook_Run('topic_edit_before', array('oTopic' => $oTopic, 'oBlog' => $oBlog));
+        $this->Hook()->Run('topic_edit_before', array('oTopic' => $oTopic, 'oBlog' => $oBlog));
         /**
          * Сохраняем топик
          */
         if ($this->Topic()->UpdateTopic($oTopic)) {
-            $this->Hook_Run('topic_edit_after', array('oTopic' => $oTopic, 'oBlog' => $oBlog, 'bSendNotify' => &$bSendNotify));
+            $this->Hook()->Run('topic_edit_after', array('oTopic' => $oTopic, 'oBlog' => $oBlog, 'bSendNotify' => &$bSendNotify));
             /**
              * Обновляем данные в комментариях, если топик был перенесен в новый блог
              */
@@ -322,7 +322,7 @@ class ActionTopic extends Action
         /**
          * Выполнение хуков
          */
-        $this->Hook_Run('check_topic_fields', array('bOk' => &$bOk));
+        $this->Hook()->Run('check_topic_fields', array('bOk' => &$bOk));
 
         return $bOk;
     }
@@ -350,9 +350,9 @@ class ActionTopic extends Action
         /**
          * Удаляем топик
          */
-        $this->Hook_Run('topic_delete_before', array('oTopic' => $oTopic));
+        $this->Hook()->Run('topic_delete_before', array('oTopic' => $oTopic));
         $this->Topic()->DeleteTopic($oTopic);
-        $this->Hook_Run('topic_delete_after', array('oTopic' => $oTopic));
+        $this->Hook()->Run('topic_delete_after', array('oTopic' => $oTopic));
         /**
          * Перенаправляем на страницу со списком топиков из блога этого топика
          */
@@ -368,7 +368,7 @@ class ActionTopic extends Action
         /**
          * Вызов хуков
          */
-        $this->Hook_Run('topic_add_show');
+        $this->Hook()->Run('topic_add_show');
         /**
          * Загружаем переменные в шаблон
          */
@@ -482,7 +482,7 @@ class ActionTopic extends Action
         /**
          * Запускаем выполнение хуков
          */
-        $this->Hook_Run('topic_add_before', array('oTopic' => $oTopic, 'oBlog' => $oBlog));
+        $this->Hook()->Run('topic_add_before', array('oTopic' => $oTopic, 'oBlog' => $oBlog));
         /**
          * Добавляем топик
          */
@@ -490,7 +490,7 @@ class ActionTopic extends Action
         //@todo: ПОЧЕМУ НЕ $this->Topic->AddTopic() ???
 
         if ($this->Topic()->AddTopic($oTopic)) {
-            $this->Hook_Run('topic_add_after', array('oTopic' => $oTopic, 'oBlog' => $oBlog));
+            $this->Hook()->Run('topic_add_after', array('oTopic' => $oTopic, 'oBlog' => $oBlog));
             /**
              * Получаем топик, чтоб подцепить связанные данные
              */

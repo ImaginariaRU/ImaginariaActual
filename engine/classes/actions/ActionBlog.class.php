@@ -221,7 +221,7 @@ class ActionBlog extends Action
             Message::AddErrorSingle(Lang::get('blog_create_acl'), Lang::get('error'));
             return Router::Action('error');
         }
-        $this->Hook_Run('blog_add_show');
+        $this->Hook()->Run('blog_add_show');
         /**
          * Запускаем проверку корректности ввода полей при добалении блога.
          * Дополнительно проверяем, что был отправлен POST запрос.
@@ -259,9 +259,9 @@ class ActionBlog extends Action
         /**
          * Создаём блог
          */
-        $this->Hook_Run('blog_add_before', array('oBlog' => $oBlog));
+        $this->Hook()->Run('blog_add_before', array('oBlog' => $oBlog));
         if ($this->Blog()->AddBlog($oBlog)) {
-            $this->Hook_Run('blog_add_after', array('oBlog' => $oBlog));
+            $this->Hook()->Run('blog_add_after', array('oBlog' => $oBlog));
             /**
              * Получаем блог, это для получение полного пути блога, если он в будущем будет зависит от других сущностей(компании, юзер и т.п.)
              */
@@ -364,7 +364,7 @@ class ActionBlog extends Action
         /**
          * Выполнение хуков
          */
-        $this->Hook_Run('check_blog_fields', array('bOk' => &$bOk));
+        $this->Hook()->Run('check_blog_fields', array('bOk' => &$bOk));
         return $bOk;
     }
 
@@ -406,7 +406,7 @@ class ActionBlog extends Action
             return parent::EventNotFound();
         }
 
-        $this->Hook_Run('blog_edit_show', array('oBlog' => $oBlog));
+        $this->Hook()->Run('blog_edit_show', array('oBlog' => $oBlog));
         /**
          * Устанавливаем title страницы
          */
@@ -467,9 +467,9 @@ class ActionBlog extends Action
             /**
              * Обновляем блог
              */
-            $this->Hook_Run('blog_edit_before', array('oBlog' => $oBlog));
+            $this->Hook()->Run('blog_edit_before', array('oBlog' => $oBlog));
             if ($this->Blog()->UpdateBlog($oBlog)) {
-                $this->Hook_Run('blog_edit_after', array('oBlog' => $oBlog));
+                $this->Hook()->Run('blog_edit_after', array('oBlog' => $oBlog));
                 Router::Location($oBlog->getUrlFull());
             } else {
                 Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
@@ -651,7 +651,7 @@ class ActionBlog extends Action
         /**
          * Вызов хуков
          */
-        $this->Hook_Run('topics_list_show', array('aTopics' => $aTopics));
+        $this->Hook()->Run('topics_list_show', array('aTopics' => $aTopics));
         /**
          * Формируем постраничность
          */
@@ -659,7 +659,7 @@ class ActionBlog extends Action
         /**
          * Вызов хуков
          */
-        $this->Hook_Run('blog_show', array('sShowType' => $sShowType));
+        $this->Hook()->Run('blog_show', array('sShowType' => $sShowType));
         /**
          * Загружаем переменные в шаблон
          */
@@ -789,7 +789,7 @@ class ActionBlog extends Action
         /**
          * Вызов хуков
          */
-        $this->Hook_Run('topic_show', array("oTopic" => $oTopic));
+        $this->Hook()->Run('topic_show', array("oTopic" => $oTopic));
         /**
          * Загружаем переменные в шаблон
          */
@@ -918,9 +918,9 @@ class ActionBlog extends Action
         /**
          * Добавляем коммент
          */
-        $this->Hook_Run('comment_add_before', array('oCommentNew' => $oCommentNew, 'oCommentParent' => $oCommentParent, 'oTopic' => $oTopic));
+        $this->Hook()->Run('comment_add_before', array('oCommentNew' => $oCommentNew, 'oCommentParent' => $oCommentParent, 'oTopic' => $oTopic));
         if ($this->Comment_AddComment($oCommentNew)) {
-            $this->Hook_Run('comment_add_after', array('oCommentNew' => $oCommentNew, 'oCommentParent' => $oCommentParent, 'oTopic' => $oTopic));
+            $this->Hook()->Run('comment_add_after', array('oCommentNew' => $oCommentNew, 'oCommentParent' => $oCommentParent, 'oTopic' => $oTopic));
 
             $this->Viewer()->AssignAjax('sCommentId', $oCommentNew->getId());
             if ($oTopic->getPublish()) {
@@ -1002,7 +1002,7 @@ class ActionBlog extends Action
         /**
          * Вызов хуков
          */
-        $this->Hook_Run('blog_collective_show_users', array('oBlog' => $oBlog));
+        $this->Hook()->Run('blog_collective_show_users', array('oBlog' => $oBlog));
         /**
          * Загружаем переменные в шаблон
          */
@@ -1125,7 +1125,7 @@ class ActionBlog extends Action
         /**
          * Вызов хуков
          */
-        $this->Hook_Run('blog_collective_show', array('oBlog' => $oBlog, 'sShowType' => $sShowType));
+        $this->Hook()->Run('blog_collective_show', array('oBlog' => $oBlog, 'sShowType' => $sShowType));
         /**
          * Загружаем переменные в шаблон
          */
@@ -1694,9 +1694,9 @@ class ActionBlog extends Action
         /**
          * Удаляяем блог и перенаправляем пользователя к списку блогов
          */
-        $this->Hook_Run('blog_delete_before', array('sBlogId' => $sBlogId));
+        $this->Hook()->Run('blog_delete_before', array('sBlogId' => $sBlogId));
         if ($this->Blog()->DeleteBlog($sBlogId)) {
-            $this->Hook_Run('blog_delete_after', array('sBlogId' => $sBlogId));
+            $this->Hook()->Run('blog_delete_after', array('sBlogId' => $sBlogId));
             Message::AddNoticeSingle(Lang::get('blog_admin_delete_success'), Lang::get('attention'), true);
             Router::Location(Router::GetPath('blogs'));
         } else {

@@ -47,9 +47,9 @@ class PluginAceadminpanel_ActionTopic extends PluginAceadminpanel_Inherit_Action
         }
         $oBlog = $oTopic->getBlog();
         // * Гарантировано удаляем топик и его зависимости
-        $this->Hook_Run('topic_delete_before', array('oTopic' => $oTopic));
+        $this->Hook()->Run('topic_delete_before', array('oTopic' => $oTopic));
         $this->PluginAceadminpanel_Admin_DelTopic($oTopic->GetId());
-        $this->Hook_Run('topic_delete_after', array('oTopic' => $oTopic));
+        $this->Hook()->Run('topic_delete_after', array('oTopic' => $oTopic));
 
         // * Перенаправляем на страницу со списком топиков из блога этого топика
         //Router::Location($oTopic->getBlog()->getUrlFull());

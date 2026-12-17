@@ -179,7 +179,7 @@ class PluginAceadminpanel_ActionAdmin_EventPages extends PluginAceadminpanel_Inh
         }
 
         // * Выполнение хуков
-        $this->Hook_Run('check_page_fields', array('bOk' => &$bOk));
+        $this->Hook()->Run('check_page_fields', array('bOk' => &$bOk));
 
         return $bOk;
     }

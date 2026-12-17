@@ -1221,12 +1221,12 @@ class ActionAjax extends Action
          * Устанавливаем пометку о том, что комментарий удален
          */
         $oComment->setDelete(($oComment->getDelete() + 1) % 2);
-        $this->Hook_Run('comment_delete_before', array('oComment' => $oComment));
+        $this->Hook()->Run('comment_delete_before', array('oComment' => $oComment));
         if (!$this->Comment_UpdateCommentStatus($oComment)) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
-        $this->Hook_Run('comment_delete_after', array('oComment' => $oComment));
+        $this->Hook()->Run('comment_delete_after', array('oComment' => $oComment));
         /**
          * Формируем текст ответа
          */

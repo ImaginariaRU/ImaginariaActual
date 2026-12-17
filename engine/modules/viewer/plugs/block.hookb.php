@@ -36,7 +36,7 @@ function smarty_block_hookb($aParams, $sContent, &$oSmarty, &$bRepeat)
         $sHookName = 'template_block_' . strtolower($aParams['run']);
         unset($aParams['run']);
         $aParams['content'] = $sContent;
-        $aResultHook = Engine::getInstance()->Hook_Run($sHookName, $aParams);
+        $aResultHook = Engine::getInstance()->GetModuleObject('Hook')->Run($sHookName, $aParams);
         if (array_key_exists('template_result', $aResultHook)) {
             echo join('', $aResultHook['template_result']);
             return;

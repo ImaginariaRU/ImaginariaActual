@@ -196,7 +196,7 @@ class PluginAceadminpanel_ActionAdmin_Event extends PluginAceadminpanel_Inherit_
         $this->Viewer()->Assign('sFormAction', $this->sFormAction);
         $this->Viewer()->Assign('LS_VERSION', LS_VERSION);
 
-        //$this->Hook_AddExecFunction('template_body_begin', array($this, '_CssUrls'));
+        //$this->Hook()->AddExecFunction('template_body_begin', array($this, '_CssUrls'));
     }
 
     protected function RegisterEvent()

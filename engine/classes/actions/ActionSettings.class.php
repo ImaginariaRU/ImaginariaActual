@@ -96,7 +96,7 @@ class ActionSettings extends Action
         $this->Viewer()->Assign('sMenuItemSelect', $this->sMenuItemSelect);
         $this->Viewer()->Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
 
-        $this->Hook_Run('action_shutdown_settings');
+        $this->Hook()->Run('action_shutdown_settings');
     }
 
 
@@ -427,10 +427,10 @@ class ActionSettings extends Action
             /**
              * Запускаем выполнение хуков
              */
-            $this->Hook_Run('settings_tuning_save_before', array('oUser' => $this->oUserCurrent));
+            $this->Hook()->Run('settings_tuning_save_before', array('oUser' => $this->oUserCurrent));
             if ($this->User()->Update($this->oUserCurrent)) {
                 Message::AddNoticeSingle(Lang::get('settings_tuning_submit_ok'));
-                $this->Hook_Run('settings_tuning_save_after', array('oUser' => $this->oUserCurrent));
+                $this->Hook()->Run('settings_tuning_save_after', array('oUser' => $this->oUserCurrent));
             } else {
                 Message::AddErrorSingle(Lang::get('system_error'));
             }
@@ -483,7 +483,7 @@ class ActionSettings extends Action
             /**
              * Запускаем выполнение хуков
              */
-            $this->Hook_Run('settings_invate_send_before', array('oUser' => $this->oUserCurrent));
+            $this->Hook()->Run('settings_invate_send_before', array('oUser' => $this->oUserCurrent));
             /**
              * Если нет ошибок, то отправляем инвайт
              */
@@ -491,7 +491,7 @@ class ActionSettings extends Action
                 $oInvite = $this->User()->GenerateInvite($this->oUserCurrent);
                 $this->Notify_SendInvite($this->oUserCurrent, getRequestStr('invite_mail'), $oInvite);
                 Message::AddNoticeSingle(Lang::get('settings_invite_submit_ok'));
-                $this->Hook_Run('settings_invate_send_after', array('oUser' => $this->oUserCurrent));
+                $this->Hook()->Run('settings_invate_send_after', array('oUser' => $this->oUserCurrent));
             }
         }
 
@@ -556,7 +556,7 @@ class ActionSettings extends Action
             /**
              * Запускаем выполнение хуков
              */
-            $this->Hook_Run('settings_account_save_before', array('oUser' => $this->oUserCurrent, 'bError' => &$bError));
+            $this->Hook()->Run('settings_account_save_before', array('oUser' => $this->oUserCurrent, 'bError' => &$bError));
             /**
              * Сохраняем изменения
              */
@@ -576,7 +576,7 @@ class ActionSettings extends Action
                         }
                     }
 
-                    $this->Hook_Run('settings_account_save_after', array('oUser' => $this->oUserCurrent));
+                    $this->Hook()->Run('settings_account_save_after', array('oUser' => $this->oUserCurrent));
                 } else {
                     Message::AddErrorSingle(Lang::get('system_error'));
                 }
@@ -663,7 +663,7 @@ class ActionSettings extends Action
             /**
              * Запускаем выполнение хуков
              */
-            $this->Hook_Run('settings_profile_save_before', array('oUser' => $this->oUserCurrent, 'bError' => &$bError));
+            $this->Hook()->Run('settings_profile_save_before', array('oUser' => $this->oUserCurrent, 'bError' => &$bError));
             /**
              * Сохраняем изменения профиля
              */
@@ -728,7 +728,7 @@ class ActionSettings extends Action
                         }
                     }
                     Message::AddNoticeSingle(Lang::get('settings_profile_submit_ok'));
-                    $this->Hook_Run('settings_profile_save_after', array('oUser' => $this->oUserCurrent));
+                    $this->Hook()->Run('settings_profile_save_after', array('oUser' => $this->oUserCurrent));
                 } else {
                     Message::AddErrorSingle(Lang::get('system_error'));
                 }

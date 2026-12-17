@@ -185,7 +185,7 @@ class ModuleViewer extends Module
      */
     public function Init($bLocal = false)
     {
-        $this->Hook_Run('viewer_init_start', compact('bLocal'));
+        $this->Hook()->Run('viewer_init_start', compact('bLocal'));
         /**
          * Load template config
          */

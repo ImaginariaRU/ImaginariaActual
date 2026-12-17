@@ -442,7 +442,7 @@ class Router extends LsObject
         /**
          * Сначала запускаем инициализирующий евент
          */
-        $this->Hook_Run('init_action');
+        $this->Hook()->Run('init_action');
 
         $sActionClass = $this->DefineActionClass();
         /**
@@ -468,9 +468,9 @@ class Router extends LsObject
         /**
          * Инициализируем экшен
          */
-        $this->Hook_Run("action_init_" . strtolower($sActionClass) . "_before");
+        $this->Hook()->Run("action_init_" . strtolower($sActionClass) . "_before");
         $sInitResult = $this->oAction->Init();
-        $this->Hook_Run("action_init_" . strtolower($sActionClass) . "_after");
+        $this->Hook()->Run("action_init_" . strtolower($sActionClass) . "_after");
 
         if ($sInitResult === 'next') {
             $this->ExecAction();
@@ -484,9 +484,9 @@ class Router extends LsObject
             $res = $this->oAction->ExecEvent();
             self::$sActionEventName = $this->oAction->GetCurrentEventName();
 
-            $this->Hook_Run("action_shutdown_" . strtolower($sActionClass) . "_before");
+            $this->Hook()->Run("action_shutdown_" . strtolower($sActionClass) . "_before");
             $this->oAction->EventShutdown();
-            $this->Hook_Run("action_shutdown_" . strtolower($sActionClass) . "_after");
+            $this->Hook()->Run("action_shutdown_" . strtolower($sActionClass) . "_after");
 
             $oProfiler->Stop($iTimeId);
 

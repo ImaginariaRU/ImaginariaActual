@@ -135,7 +135,7 @@ class ActionPersonalBlog extends Action
         /**
          * Вызов хуков
          */
-        $this->Hook_Run('topics_list_show', array('aTopics' => $aTopics));
+        $this->Hook()->Run('topics_list_show', array('aTopics' => $aTopics));
         /**
          * Формируем постраничность
          */
@@ -143,7 +143,7 @@ class ActionPersonalBlog extends Action
         /**
          * Вызов хуков
          */
-        $this->Hook_Run('personal_show', array('sShowType' => $sShowType));
+        $this->Hook()->Run('personal_show', array('sShowType' => $sShowType));
         /**
          * Загружаем переменные в шаблон
          */

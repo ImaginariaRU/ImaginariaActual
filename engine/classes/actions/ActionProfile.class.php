@@ -126,15 +126,15 @@ class ActionProfile extends Action
         $oWall->setText(getRequestStr('sText'));
         $oWall->setPid(getRequestStr('iPid'));
 
-        $this->Hook_Run('wall_add_validate_before', array('oWall' => $oWall));
+        $this->Hook()->Run('wall_add_validate_before', array('oWall' => $oWall));
         if ($oWall->_Validate()) {
             /**
              * Экранируем текст и добавляем запись в БД
              */
             $oWall->setText($this->Text_Parser($oWall->getText()));
-            $this->Hook_Run('wall_add_before', array('oWall' => $oWall));
+            $this->Hook()->Run('wall_add_before', array('oWall' => $oWall));
             if ($this->Wall_AddWall($oWall)) {
-                $this->Hook_Run('wall_add_after', array('oWall' => $oWall));
+                $this->Hook()->Run('wall_add_after', array('oWall' => $oWall));
                 /**
                  * Отправляем уведомления
                  */
@@ -1111,7 +1111,7 @@ class ActionProfile extends Action
         /**
          * Вызов хуков
          */
-        $this->Hook_Run('topics_list_show', array('aTopics' => $aTopics));
+        $this->Hook()->Run('topics_list_show', array('aTopics' => $aTopics));
         /**
          * Формируем постраничность
          */
@@ -1191,7 +1191,7 @@ class ActionProfile extends Action
         /**
          * Вызов хуков
          */
-        $this->Hook_Run('topics_list_show', array('aTopics' => $aTopics));
+        $this->Hook()->Run('topics_list_show', array('aTopics' => $aTopics));
         /**
          * Формируем постраничность
          */
@@ -1338,7 +1338,7 @@ class ActionProfile extends Action
         /**
          * Вызов хуков
          */
-        $this->Hook_Run('profile_whois_show', array("oUserProfile" => $this->oUserProfile));
+        $this->Hook()->Run('profile_whois_show', array("oUserProfile" => $this->oUserProfile));
         /**
          * Загружаем переменные в шаблон
          */

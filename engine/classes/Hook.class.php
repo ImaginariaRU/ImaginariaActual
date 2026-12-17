@@ -58,7 +58,7 @@ abstract class Hook extends LsObject
         if (is_null($sClassNameHook)) {
             $sClassNameHook = get_class($this);
         }
-        $this->Hook_AddExecHook($sName, $sCallBack, $iPriority, array('sClassName' => $sClassNameHook));
+        $this->Hook()->AddExecHook($sName, $sCallBack, $iPriority, array('sClassName' => $sClassNameHook));
     }
 
     /**
@@ -75,6 +75,6 @@ abstract class Hook extends LsObject
         if (is_null($sClassNameHook)) {
             $sClassNameHook = get_class($this);
         }
-        $this->Hook_AddDelegateHook($sName, $sCallBack, $iPriority, array('sClassName' => $sClassNameHook));
+        $this->Hook()->AddDelegateHook($sName, $sCallBack, $iPriority, array('sClassName' => $sClassNameHook));
     }
 }

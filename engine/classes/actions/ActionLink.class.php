@@ -164,7 +164,7 @@ class ActionLink extends Action
         /**
          * Вызов хуков
          */
-        $this->Hook_Run('topic_edit_show', array('oTopic' => $oTopic));
+        $this->Hook()->Run('topic_edit_show', array('oTopic' => $oTopic));
         /**
          * Загружаем переменные в шаблон
          */
@@ -293,12 +293,12 @@ class ActionLink extends Action
         if (getRequest('topic_forbid_comment')) {
             $oTopic->setForbidComment(1);
         }
-        $this->Hook_Run('topic_edit_before', array('oTopic' => $oTopic, 'oBlog' => $oBlog));
+        $this->Hook()->Run('topic_edit_before', array('oTopic' => $oTopic, 'oBlog' => $oBlog));
         /**
          * Сохраняем топик
          */
         if ($this->Topic()->UpdateTopic($oTopic)) {
-            $this->Hook_Run('topic_edit_after', array('oTopic' => $oTopic, 'oBlog' => $oBlog, 'bSendNotify' => &$bSendNotify));
+            $this->Hook()->Run('topic_edit_after', array('oTopic' => $oTopic, 'oBlog' => $oBlog, 'bSendNotify' => &$bSendNotify));
             /**
              * Обновляем данные в комментариях, если топик был перенесен в новый блог
              */
@@ -351,7 +351,7 @@ class ActionLink extends Action
         /**
          * Выполнение хуков
          */
-        $this->Hook_Run('check_link_fields', array('bOk' => &$bOk));
+        $this->Hook()->Run('check_link_fields', array('bOk' => &$bOk));
         return $bOk;
     }
 
@@ -371,7 +371,7 @@ class ActionLink extends Action
         /**
          * Вызов хуков
          */
-        $this->Hook_Run('topic_add_show');
+        $this->Hook()->Run('topic_add_show');
         /**
          * Загружаем переменные в шаблон
          */
@@ -482,12 +482,12 @@ class ActionLink extends Action
         /**
          * Запускаем выполнение хуков
          */
-        $this->Hook_Run('topic_add_before', array('oTopic' => $oTopic, 'oBlog' => $oBlog));
+        $this->Hook()->Run('topic_add_before', array('oTopic' => $oTopic, 'oBlog' => $oBlog));
         /**
          * Добавляем топик
          */
         if ($this->Topic()->AddTopic($oTopic)) {
-            $this->Hook_Run('topic_add_after', array('oTopic' => $oTopic, 'oBlog' => $oBlog));
+            $this->Hook()->Run('topic_add_after', array('oTopic' => $oTopic, 'oBlog' => $oBlog));
             /**
              * Получаем топик, чтоб подцепить связанные данные
              */

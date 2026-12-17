@@ -464,7 +464,7 @@ class Engine extends LsObject
         /**
          * Запускаем хуки для события завершения инициализации Engine
          */
-        $this->Hook_Run('engine_init_complete');
+        $this->Hook()->Run('engine_init_complete');
     }
 
     /**
@@ -623,12 +623,12 @@ class Engine extends LsObject
             $sHookPrefix .= self::GetModuleName($sClassName) . '_init_';
         }
         if ($bRunHooks) {
-            $this->Hook_Run($sHookPrefix . 'before');
+            $this->Hook()->Run($sHookPrefix . 'before');
         }
         $oModule->Init();
         $oModule->SetInit();
         if ($bRunHooks || $sClassName == 'ModuleHook') {
-            $this->Hook_Run($sHookPrefix . 'after');
+            $this->Hook()->Run($sHookPrefix . 'after');
         }
     }
 
@@ -1152,7 +1152,7 @@ class Engine extends LsObject
         $sModuleName = strtolower($sModuleName);
         $aResultHook = array();
         if (!in_array($sModuleName, array('plugin', 'hook'))) {
-            $aResultHook = $this->_CallModule('Hook_Run', array('module_' . $sModuleName . '_' . strtolower($sMethod) . '_before', &$aArgs));
+            $aResultHook = $this->Hook()->Run('module_' . $sModuleName . '_' . strtolower($sMethod) . '_before', $aArgs);
         }
         /**
          * Хук может делегировать результат выполнения метода модуля, сам метод при этом не выполняется, происходит только подмена результата
@@ -1168,7 +1168,7 @@ class Engine extends LsObject
         }
 
         if (!in_array($sModuleName, array('plugin', 'hook'))) {
-            $this->Hook_Run('module_' . $sModuleName . '_' . strtolower($sMethod) . '_after', array('result' => &$result, 'params' => $aArgs));
+            $this->Hook()->Run('module_' . $sModuleName . '_' . strtolower($sMethod) . '_after', array('result' => &$result, 'params' => $aArgs));
         }
 
         $oProfiler->Stop($iTimeId);

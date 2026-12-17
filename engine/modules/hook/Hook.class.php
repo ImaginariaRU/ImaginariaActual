@@ -19,7 +19,7 @@
  * Модуль обработки хуков(hooks)
  * В различных местах кода могут быть определеные вызовы хуков, например:
  * <pre>
- * $this->Hook_Run('topic_edit_before', array('oTopic'=>$oTopic,'oBlog'=>$oBlog));
+ * $this->Hook()->Run('topic_edit_before', array('oTopic'=>$oTopic,'oBlog'=>$oBlog));
  * </pre>
  * Данный вызов "вешает" хук "topic_edit_before"
  * Чтобы повесить обработчик на этот хук, его нужно объявить, например, через файл в /engine/hooks/HookTest.class.php
@@ -295,7 +295,7 @@ class ModuleHook extends Module
      * @param array $aVars Список параметров хука, передаются в обработчик
      * @return array
      */
-    public function Run($sName, &$aVars = array())
+    public function Run($sName, $aVars = array())
     {
         $result = array();
         $sName = strtolower($sName);
