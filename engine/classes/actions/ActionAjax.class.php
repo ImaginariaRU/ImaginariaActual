@@ -623,7 +623,7 @@ class ActionAjax extends Action
         /**
          * Объект уже должен быть в избранном
          */
-        if ($oFavourite = $this->Favourite_GetFavourite(getRequestStr('target_id'), getRequestStr('target_type'), $this->oUserCurrent->getId())) {
+        if ($oFavourite = $this->Favourite()->GetFavourite(getRequestStr('target_id'), getRequestStr('target_type'), $this->oUserCurrent->getId())) {
             /**
              * Обрабатываем теги
              */
@@ -649,7 +649,7 @@ class ActionAjax extends Action
                 $oFavourite->setTags(join(',', $aTagsNew));
             }
             $this->Viewer()->AssignAjax('aTags', $aTagsReturn);
-            $this->Favourite_UpdateFavourite($oFavourite);
+            $this->Favourite()->UpdateFavourite($oFavourite);
             return;
         }
         Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));

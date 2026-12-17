@@ -248,7 +248,7 @@ class ModuleTopic extends Module
      */
     public function DeleteFavouriteTopicByArrayId($aTopicId)
     {
-        return $this->Favourite_DeleteFavouriteByTargetId($aTopicId, 'topic');
+        return $this->Favourite()->DeleteFavouriteByTargetId($aTopicId, 'topic');
     }
 
     /**
@@ -674,7 +674,7 @@ class ModuleTopic extends Module
      */
     public function GetFavouriteTopicsByArray($aTopicId, $sUserId)
     {
-        return $this->Favourite_GetFavouritesByArray($aTopicId, 'topic', $sUserId);
+        return $this->Favourite()->GetFavouritesByArray($aTopicId, 'topic', $sUserId);
     }
 
     /**
@@ -808,7 +808,7 @@ class ModuleTopic extends Module
      */
     public function SetFavouriteTopicPublish($sTopicId, $iPublish)
     {
-        return $this->Favourite_SetFavouriteTargetPublish($sTopicId, 'topic', $iPublish);
+        return $this->Favourite()->SetFavouriteTargetPublish($sTopicId, 'topic', $iPublish);
     }
 
     /**
@@ -826,8 +826,8 @@ class ModuleTopic extends Module
          * Получаем список идентификаторов избранных записей
          */
         $data = ($this->oUserCurrent && $sUserId == $this->oUserCurrent->getId())
-            ? $this->Favourite_GetFavouritesByUserId($sUserId, 'topic', $iCurrPage, $iPerPage, $aCloseTopics)
-            : $this->Favourite_GetFavouriteOpenTopicsByUserId($sUserId, $iCurrPage, $iPerPage);
+            ? $this->Favourite()->GetFavouritesByUserId($sUserId, 'topic', $iCurrPage, $iPerPage, $aCloseTopics)
+            : $this->Favourite()->GetFavouriteOpenTopicsByUserId($sUserId, $iCurrPage, $iPerPage);
         /**
          * Получаем записи по переданому массиву айдишников
          */
@@ -845,8 +845,8 @@ class ModuleTopic extends Module
     {
         $aCloseTopics = array();
         return ($this->oUserCurrent && $sUserId == $this->oUserCurrent->getId())
-            ? $this->Favourite_GetCountFavouritesByUserId($sUserId, 'topic', $aCloseTopics)
-            : $this->Favourite_GetCountFavouriteOpenTopicsByUserId($sUserId);
+            ? $this->Favourite()->GetCountFavouritesByUserId($sUserId, 'topic', $aCloseTopics)
+            : $this->Favourite()->GetCountFavouriteOpenTopicsByUserId($sUserId);
     }
 
     /**
@@ -1558,7 +1558,7 @@ class ModuleTopic extends Module
      */
     public function GetFavouriteTopic($sTopicId, $sUserId)
     {
-        return $this->Favourite_GetFavourite($sTopicId, 'topic', $sUserId);
+        return $this->Favourite()->GetFavourite($sTopicId, 'topic', $sUserId);
     }
 
     /**
@@ -1570,7 +1570,7 @@ class ModuleTopic extends Module
      */
     public function GetFavouriteTopicsByArraySolid($aTopicId, $sUserId)
     {
-        return $this->Favourite_GetFavouritesByArraySolid($aTopicId, 'topic', $sUserId);
+        return $this->Favourite()->GetFavouritesByArraySolid($aTopicId, 'topic', $sUserId);
     }
 
     /**
@@ -1581,7 +1581,7 @@ class ModuleTopic extends Module
      */
     public function AddFavouriteTopic(ModuleFavourite_EntityFavourite $oFavouriteTopic)
     {
-        return $this->Favourite_AddFavourite($oFavouriteTopic);
+        return $this->Favourite()->AddFavourite($oFavouriteTopic);
     }
 
     /**
@@ -1592,7 +1592,7 @@ class ModuleTopic extends Module
      */
     public function DeleteFavouriteTopic(ModuleFavourite_EntityFavourite $oFavouriteTopic)
     {
-        return $this->Favourite_DeleteFavourite($oFavouriteTopic);
+        return $this->Favourite()->DeleteFavourite($oFavouriteTopic);
     }
 
     /**

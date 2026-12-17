@@ -1232,7 +1232,7 @@ class ActionProfile extends Action
         /**
          * Получаем список избранных топиков
          */
-        $aResult = $this->Favourite_GetTags(array('target_type' => 'topic', 'user_id' => $this->oUserProfile->getId(), 'text' => $sTag), array('target_id' => 'desc'), $iPage, Config::Get('module.topic.per_page'));
+        $aResult = $this->Favourite()->GetTags(array('target_type' => 'topic', 'user_id' => $this->oUserProfile->getId(), 'text' => $sTag), array('target_id' => 'desc'), $iPage, Config::Get('module.topic.per_page'));
         $aTopicId = array();
         foreach ($aResult['collection'] as $oTag) {
             $aTopicId[] = $oTag->getTargetId();

@@ -231,7 +231,7 @@ class ModuleTalk extends Module
          * Формируем ID дополнительных данных, которые нужно получить
          */
         if (isset($aAllowData['favourite']) and $this->oUserCurrent) {
-            $aFavouriteTalks = $this->Favourite_GetFavouritesByArray($aTalkId, 'talk', $this->oUserCurrent->getId());
+            $aFavouriteTalks = $this->Favourite()->GetFavouritesByArray($aTalkId, 'talk', $this->oUserCurrent->getId());
         }
 
         $aUserId = array();
@@ -555,7 +555,7 @@ class ModuleTalk extends Module
     public function DeleteFavouriteTalk(ModuleFavourite_EntityFavourite $oFavourite)
     {
         return ($oFavourite->getTargetType() == 'talk')
-            ? $this->Favourite_DeleteFavourite($oFavourite)
+            ? $this->Favourite()->DeleteFavourite($oFavourite)
             : false;
     }
 
@@ -686,7 +686,7 @@ class ModuleTalk extends Module
      */
     public function GetFavouriteTalk($sTalkId, $sUserId)
     {
-        return $this->Favourite_GetFavourite($sTalkId, 'talk', $sUserId);
+        return $this->Favourite()->GetFavourite($sTalkId, 'talk', $sUserId);
     }
 
     /**
@@ -698,7 +698,7 @@ class ModuleTalk extends Module
      */
     public function GetFavouriteTalkByArray($aTalkId, $sUserId)
     {
-        return $this->Favourite_GetFavouritesByArray($aTalkId, 'talk', $sUserId);
+        return $this->Favourite()->GetFavouritesByArray($aTalkId, 'talk', $sUserId);
     }
 
     /**
@@ -710,7 +710,7 @@ class ModuleTalk extends Module
      */
     public function GetFavouriteTalksByArraySolid($aTalkId, $sUserId)
     {
-        return $this->Favourite_GetFavouritesByArraySolid($aTalkId, 'talk', $sUserId);
+        return $this->Favourite()->GetFavouritesByArraySolid($aTalkId, 'talk', $sUserId);
     }
 
     /**
@@ -724,7 +724,7 @@ class ModuleTalk extends Module
     public function GetTalksFavouriteByUserId($sUserId, $iCurrPage, $iPerPage)
     {
         // Получаем список идентификаторов избранных комментов
-        $data = $this->Favourite_GetFavouritesByUserId($sUserId, 'talk', $iCurrPage, $iPerPage);
+        $data = $this->Favourite()->GetFavouritesByUserId($sUserId, 'talk', $iCurrPage, $iPerPage);
         // Получаем комменты по переданому массиву айдишников
         $aTalks = $this->GetTalksAdditionalData($data['collection']);
 
@@ -751,7 +751,7 @@ class ModuleTalk extends Module
      */
     public function GetCountTalksFavouriteByUserId($sUserId)
     {
-        return $this->Favourite_GetCountFavouritesByUserId($sUserId, 'talk');
+        return $this->Favourite()->GetCountFavouritesByUserId($sUserId, 'talk');
     }
 
     /**
@@ -763,7 +763,7 @@ class ModuleTalk extends Module
     public function AddFavouriteTalk(ModuleFavourite_EntityFavourite $oFavourite)
     {
         return ($oFavourite->getTargetType() == 'talk')
-            ? $this->Favourite_AddFavourite($oFavourite)
+            ? $this->Favourite()->AddFavourite($oFavourite)
             : false;
     }
 

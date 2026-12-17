@@ -130,7 +130,7 @@ class ModuleComment extends Module
             $aVote = $this->Vote_GetVoteByArray($aCommentId, 'comment', $this->oUserCurrent->getId());
         }
         if (isset($aAllowData['favourite']) and $this->oUserCurrent) {
-            $aFavouriteComments = $this->Favourite_GetFavouritesByArray($aCommentId, 'comment', $this->oUserCurrent->getId());
+            $aFavouriteComments = $this->Favourite()->GetFavouritesByArray($aCommentId, 'comment', $this->oUserCurrent->getId());
         }
         /**
          * Добавляем данные к результату
@@ -505,7 +505,7 @@ class ModuleComment extends Module
             /**
              * Обновляем избранное
              */
-            $this->Favourite_SetFavouriteTargetPublish($oComment->getId(), 'comment', !$oComment->getDelete());
+            $this->Favourite()->SetFavouriteTargetPublish($oComment->getId(), 'comment', !$oComment->getDelete());
             /**
              * Чистим зависимые кеши
              */
@@ -559,7 +559,7 @@ class ModuleComment extends Module
          * Если комментарии снимаются с публикации, удаляем их из прямого эфира.
          */
         if ($this->oMapper->SetCommentsPublish($sTargetId, $sTargetType, $iPublish)) {
-            $this->Favourite_SetFavouriteTargetPublish(array_keys($aComments['comments']), 'comment', $iPublish);
+            $this->Favourite()->SetFavouriteTargetPublish(array_keys($aComments['comments']), 'comment', $iPublish);
             if ($iPublish != 1) $this->DeleteCommentOnlineByTargetId($sTargetId, $sTargetType);
             return true;
         }
@@ -753,7 +753,7 @@ class ModuleComment extends Module
      */
     public function GetFavouriteComment($sCommentId, $sUserId)
     {
-        return $this->Favourite_GetFavourite($sCommentId, 'comment', $sUserId);
+        return $this->Favourite()->GetFavourite($sCommentId, 'comment', $sUserId);
     }
 
     /**
@@ -765,7 +765,7 @@ class ModuleComment extends Module
      */
     public function GetFavouriteCommentsByArray($aCommentId, $sUserId)
     {
-        return $this->Favourite_GetFavouritesByArray($aCommentId, 'comment', $sUserId);
+        return $this->Favourite()->GetFavouritesByArray($aCommentId, 'comment', $sUserId);
     }
 
     /**
@@ -777,7 +777,7 @@ class ModuleComment extends Module
      */
     public function GetFavouriteCommentsByArraySolid($aCommentId, $sUserId)
     {
-        return $this->Favourite_GetFavouritesByArraySolid($aCommentId, 'comment', $sUserId);
+        return $this->Favourite()->GetFavouritesByArraySolid($aCommentId, 'comment', $sUserId);
     }
 
     /**
@@ -795,8 +795,8 @@ class ModuleComment extends Module
          * Получаем список идентификаторов избранных комментов
          */
         $data = ($this->oUserCurrent && $sUserId == $this->oUserCurrent->getId())
-            ? $this->Favourite_GetFavouritesByUserId($sUserId, 'comment', $iCurrPage, $iPerPage, $aCloseTopics)
-            : $this->Favourite_GetFavouriteOpenCommentsByUserId($sUserId, $iCurrPage, $iPerPage);
+            ? $this->Favourite()->GetFavouritesByUserId($sUserId, 'comment', $iCurrPage, $iPerPage, $aCloseTopics)
+            : $this->Favourite()->GetFavouriteOpenCommentsByUserId($sUserId, $iCurrPage, $iPerPage);
         /**
          * Получаем комменты по переданому массиву айдишников
          */
@@ -813,8 +813,8 @@ class ModuleComment extends Module
     public function GetCountCommentsFavouriteByUserId($sUserId)
     {
         return ($this->oUserCurrent && $sUserId == $this->oUserCurrent->getId())
-            ? $this->Favourite_GetCountFavouritesByUserId($sUserId, 'comment')
-            : $this->Favourite_GetCountFavouriteOpenCommentsByUserId($sUserId);
+            ? $this->Favourite()->GetCountFavouritesByUserId($sUserId, 'comment')
+            : $this->Favourite()->GetCountFavouriteOpenCommentsByUserId($sUserId);
     }
 
     /**
@@ -828,7 +828,7 @@ class ModuleComment extends Module
         if (($oFavourite->getTargetType() == 'comment')
             && ($oComment = $this->Comment()->GetCommentById($oFavourite->getTargetId()))
             && in_array($oComment->getTargetType(), Config::get('module.comment.favourite_target_allow'))) {
-            return $this->Favourite_AddFavourite($oFavourite);
+            return $this->Favourite()->AddFavourite($oFavourite);
         }
         return false;
     }
@@ -844,7 +844,7 @@ class ModuleComment extends Module
         if (($oFavourite->getTargetType() == 'comment')
             && ($oComment = $this->Comment()->GetCommentById($oFavourite->getTargetId()))
             && in_array($oComment->getTargetType(), Config::get('module.comment.favourite_target_allow'))) {
-            return $this->Favourite_DeleteFavourite($oFavourite);
+            return $this->Favourite()->DeleteFavourite($oFavourite);
         }
         return false;
     }
@@ -909,7 +909,7 @@ class ModuleComment extends Module
      */
     public function DeleteFavouriteCommentsByArrayId($aCommentId)
     {
-        return $this->Favourite_DeleteFavouriteByTargetId($aCommentId, 'comment');
+        return $this->Favourite()->DeleteFavouriteByTargetId($aCommentId, 'comment');
     }
 
     /**

@@ -797,7 +797,7 @@ class ActionTalk extends Action
          * Искать только в избранных письмах
          */
         if (getRequest('favourite')) {
-            $aTalkIdResult = $this->Favourite_GetFavouritesByUserId($this->oUserCurrent->getId(), 'talk', 1, 500); // ограничиваем
+            $aTalkIdResult = $this->Favourite()->GetFavouritesByUserId($this->oUserCurrent->getId(), 'talk', 1, 500); // ограничиваем
             $aFilter['id'] = $aTalkIdResult['collection'];
             $_REQUEST['favourite'] = 1;
         } else {

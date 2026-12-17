@@ -166,4 +166,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Notify');
     }
+
+    /**
+     * Явный аксессор модуля Favourite.
+     * Замена магическому вызову $this->Favourite()->Method().
+     *
+     * @return ModuleFavourite
+     */
+    protected function Favourite(): ModuleFavourite
+    {
+        return Engine::getInstance()->GetModuleObject('Favourite');
+    }
 }

@@ -1,3 +1,12 @@
+imaginaria (2.20.0) stable; urgency=medium
+
+  * [+] LsObject::Favourite() — явный аксессор модуля Favourite (ModuleFavourite)
+  * [*] 36 магических вызовов $this->Favourite_Method() заменены на $this->Favourite()->Method() в 7 файлах
+  * [*] 2 вызовов через $oEngine/Engine переведены на GetModuleObject('Favourite')
+  * [*] block BlockTagsFavouriteTopic переведён на GetModuleObject('Favourite')
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 08:45:19 +0300
+
 imaginaria (2.19.0) stable; urgency=medium
 
   * [+] LsObject::Notify() — явный аксессор модуля Notify (ModuleNotify)
