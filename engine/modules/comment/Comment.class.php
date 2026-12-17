@@ -127,7 +127,7 @@ class ModuleComment extends Module
         $aTargets['topic'] = $this->Topic()->GetTopicsAdditionalData($aTargetId['topic'], array('blog' => array('owner' => array()), 'user' => array()));
         $aVote = array();
         if (isset($aAllowData['vote']) and $this->oUserCurrent) {
-            $aVote = $this->Vote_GetVoteByArray($aCommentId, 'comment', $this->oUserCurrent->getId());
+            $aVote = $this->Vote()->GetVoteByArray($aCommentId, 'comment', $this->oUserCurrent->getId());
         }
         if (isset($aAllowData['favourite']) and $this->oUserCurrent) {
             $aFavouriteComments = $this->Favourite()->GetFavouritesByArray($aCommentId, 'comment', $this->oUserCurrent->getId());
@@ -895,7 +895,7 @@ class ModuleComment extends Module
             /**
              * Удаляем голосование за комментарии
              */
-            $this->Vote_DeleteVoteByTarget($aCommentsId, 'comment');
+            $this->Vote()->DeleteVoteByTarget($aCommentsId, 'comment');
             return true;
         }
         return false;

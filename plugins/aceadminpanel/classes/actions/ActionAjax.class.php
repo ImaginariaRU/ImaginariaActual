@@ -132,7 +132,7 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
 
         if ($this->oUserCurrent AND $this->oUserCurrent->isAdministrator()) {
             // первичное голосование
-            if (!($oUserVote = $this->Vote_GetVote($oUser->getId(), 'user', $this->oUserCurrent->getId()))) {
+            if (!($oUserVote = $this->Vote()->GetVote($oUser->getId(), 'user', $this->oUserCurrent->getId()))) {
                 $oUserVote = Engine::GetEntity('Vote');
                 $oUserVote->setTargetId($oUser->getId());
                 $oUserVote->setTargetType('user');
@@ -142,7 +142,7 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
                 $iVal = (float)$this->Rating_VoteUser($this->oUserCurrent, $oUser, $iValue);
                 $oUserVote->setValue($iVal);
                 $oUser->setCountVote($oUser->getCountVote() + 1);
-                if ($this->Vote_AddVote($oUserVote) AND $this->User()->Update($oUser)) {
+                if ($this->Vote()->AddVote($oUserVote) AND $this->User()->Update($oUser)) {
                     Message::AddNoticeSingle(Lang::get('user_vote_ok'), Lang::get('attention'));
                     $this->Viewer()->AssignAjax('iRating', $oUser->getRating());
                     $this->Viewer()->AssignAjax('iSkill', $oUser->getSkill());
@@ -162,7 +162,7 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
                     $iVal = (float)$this->Rating_VoteUser($this->oUserCurrent, $oUser, $iValue);
                     $oUserVote->setValue($oUserVote->getValue() + $iVal);
                     $oUser->setCountVote($oUser->getCountVote() + 1);
-                    if ($this->Vote_UpdateVote($oUserVote) AND $this->User()->Update($oUser)) {
+                    if ($this->Vote()->UpdateVote($oUserVote) AND $this->User()->Update($oUser)) {
                         Message::AddNoticeSingle(Lang::get('user_vote_ok'), Lang::get('attention'));
                         $this->Viewer()->AssignAjax('iRating', $oUser->getRating());
                         $this->Viewer()->AssignAjax('iSkill', $oUser->getSkill());

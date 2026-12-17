@@ -228,7 +228,7 @@ class ActionAjax extends Action
         /**
          * Пользователь уже голосовал?
          */
-        if ($oTopicCommentVote = $this->Vote_GetVote($oComment->getId(), 'comment', $this->oUserCurrent->getId())) {
+        if ($oTopicCommentVote = $this->Vote()->GetVote($oComment->getId(), 'comment', $this->oUserCurrent->getId())) {
             Message::AddErrorSingle(Lang::get('comment_vote_error_already'), Lang::get('attention'));
             return;
         }
@@ -267,7 +267,7 @@ class ActionAjax extends Action
         $oTopicCommentVote->setValue($iVal);
 
         $oComment->setCountVote($oComment->getCountVote() + 1);
-        if ($this->Vote_AddVote($oTopicCommentVote) and $this->Comment()->UpdateComment($oComment)) {
+        if ($this->Vote()->AddVote($oTopicCommentVote) and $this->Comment()->UpdateComment($oComment)) {
             Message::AddNoticeSingle(Lang::get('comment_vote_ok'), Lang::get('attention'));
             $this->Viewer()->AssignAjax('iRating', $oComment->getRating());
             /**
@@ -310,7 +310,7 @@ class ActionAjax extends Action
         /**
          * Пользователь уже голосовал?
          */
-        if ($oTopicVote = $this->Vote_GetVote($oTopic->getId(), 'topic', $this->oUserCurrent->getId())) {
+        if ($oTopicVote = $this->Vote()->GetVote($oTopic->getId(), 'topic', $this->oUserCurrent->getId())) {
             Message::AddErrorSingle(Lang::get('topic_vote_error_already'), Lang::get('attention'));
             return;
         }
@@ -358,7 +358,7 @@ class ActionAjax extends Action
         } elseif ($iValue == 0) {
             $oTopic->setCountVoteAbstain($oTopic->getCountVoteAbstain() + 1);
         }
-        if ($this->Vote_AddVote($oTopicVote) and $this->Topic()->UpdateTopic($oTopic)) {
+        if ($this->Vote()->AddVote($oTopicVote) and $this->Topic()->UpdateTopic($oTopic)) {
             if ($iValue) {
                 Message::AddNoticeSingle(Lang::get('topic_vote_ok'), Lang::get('attention'));
             } else {
@@ -405,7 +405,7 @@ class ActionAjax extends Action
         /**
          * Уже голосовал?
          */
-        if ($oBlogVote = $this->Vote_GetVote($oBlog->getId(), 'blog', $this->oUserCurrent->getId())) {
+        if ($oBlogVote = $this->Vote()->GetVote($oBlog->getId(), 'blog', $this->oUserCurrent->getId())) {
             Message::AddErrorSingle(Lang::get('blog_vote_error_already'), Lang::get('attention'));
             return;
         }
@@ -425,7 +425,7 @@ class ActionAjax extends Action
                     $iVal = (float)$this->Rating_VoteBlog($this->oUserCurrent, $oBlog, $iValue);
                     $oBlogVote->setValue($iVal);
                     $oBlog->setCountVote($oBlog->getCountVote() + 1);
-                    if ($this->Vote_AddVote($oBlogVote) and $this->Blog()->UpdateBlog($oBlog)) {
+                    if ($this->Vote()->AddVote($oBlogVote) and $this->Blog()->UpdateBlog($oBlog)) {
                         $this->Viewer()->AssignAjax('iCountVote', $oBlog->getCountVote());
                         $this->Viewer()->AssignAjax('iRating', $oBlog->getRating());
                         Message::AddNoticeSingle(Lang::get('blog_vote_ok'), Lang::get('attention'));
@@ -485,7 +485,7 @@ class ActionAjax extends Action
         /**
          * Уже голосовал?
          */
-        if ($oUserVote = $this->Vote_GetVote($oUser->getId(), 'user', $this->oUserCurrent->getId())) {
+        if ($oUserVote = $this->Vote()->GetVote($oUser->getId(), 'user', $this->oUserCurrent->getId())) {
             Message::AddErrorSingle(Lang::get('user_vote_error_already'), Lang::get('attention'));
             return;
         }
@@ -517,7 +517,7 @@ class ActionAjax extends Action
         $oUserVote->setValue($iVal);
         //$oUser->setRating($oUser->getRating()+$iValue);
         $oUser->setCountVote($oUser->getCountVote() + 1);
-        if ($this->Vote_AddVote($oUserVote) and $this->User()->Update($oUser)) {
+        if ($this->Vote()->AddVote($oUserVote) and $this->User()->Update($oUser)) {
             Message::AddNoticeSingle(Lang::get('user_vote_ok'), Lang::get('attention'));
             $this->Viewer()->AssignAjax('iRating', $oUser->getRating());
             $this->Viewer()->AssignAjax('iSkill', $oUser->getSkill());

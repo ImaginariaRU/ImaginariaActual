@@ -213,7 +213,7 @@ class ModuleTopic extends Module
         /**
          * Удаляем голосование к топику
          */
-        $this->Vote_DeleteVoteByTarget($iTopicId, 'topic');
+        $this->Vote()->DeleteVoteByTarget($iTopicId, 'topic');
         /**
          * Удаляем теги
          */
@@ -423,7 +423,7 @@ class ModuleTopic extends Module
         $aUsers = isset($aAllowData['user']) && is_array($aAllowData['user']) ? $this->User()->GetUsersAdditionalData($aUserId, $aAllowData['user']) : $this->User()->GetUsersAdditionalData($aUserId);
         $aBlogs = isset($aAllowData['blog']) && is_array($aAllowData['blog']) ? $this->Blog()->GetBlogsAdditionalData($aBlogId, $aAllowData['blog']) : $this->Blog()->GetBlogsAdditionalData($aBlogId);
         if (isset($aAllowData['vote']) and $this->oUserCurrent) {
-            $aTopicsVote = $this->Vote_GetVoteByArray($aTopicId, 'topic', $this->oUserCurrent->getId());
+            $aTopicsVote = $this->Vote()->GetVoteByArray($aTopicId, 'topic', $this->oUserCurrent->getId());
             $aTopicsQuestionVote = $this->GetTopicsQuestionVoteByArray($aTopicIdQuestion, $this->oUserCurrent->getId());
         }
         if (isset($aAllowData['favourite']) and $this->oUserCurrent) {

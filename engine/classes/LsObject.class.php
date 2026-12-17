@@ -199,4 +199,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Wall');
     }
+
+    /**
+     * Явный аксессор модуля Vote.
+     * Замена магическому вызову $this->Vote()->Method().
+     *
+     * @return ModuleVote
+     */
+    protected function Vote(): ModuleVote
+    {
+        return Engine::getInstance()->GetModuleObject('Vote');
+    }
 }

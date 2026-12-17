@@ -140,7 +140,7 @@ class ModuleBlog extends Module
             $aBlogUsers = $this->GetBlogUsersByArrayBlog($aBlogId, $this->oUserCurrent->getId());
         }
         if (isset($aAllowData['vote']) and $this->oUserCurrent) {
-            $aBlogsVote = $this->Vote_GetVoteByArray($aBlogId, 'blog', $this->oUserCurrent->getId());
+            $aBlogsVote = $this->Vote()->GetVoteByArray($aBlogId, 'blog', $this->oUserCurrent->getId());
         }
         /**
          * Добавляем данные к результату - списку блогов
@@ -864,7 +864,7 @@ class ModuleBlog extends Module
         /**
          * Удаляем голосование за блог
          */
-        $this->Vote_DeleteVoteByTarget($iBlogId, 'blog');
+        $this->Vote()->DeleteVoteByTarget($iBlogId, 'blog');
         return true;
     }
 
