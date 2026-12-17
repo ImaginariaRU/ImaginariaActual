@@ -1,3 +1,12 @@
+imaginaria (2.36.2) unstable; urgency=medium
+
+  * [*] восстановлены вызовы module-hooks после перехода на явные аксессоры: в ModuleTopic::AddTopic() добавлены module_topic_addtopic_before/after
+  * [*] ModuleTopic::UpdateTopic() — module_topic_updatetopic_before/after; ModuleTopic::UploadTopicImageFile() — module_topic_uploadtopicimagefile_after; ModuleUser::Add() — module_user_add_after
+  * [*] исправлено сохранение черновиков: niceurl снова получает title_lat при добавлении/обновлении топика, URL черновика /p/<title>.html вместо /p/.html
+  * [*] хуки delayedpost/greeting/extendedimage снова получают result/params в формате Engine::_CallModule()
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 20:24:15 +0300
+
 imaginaria (2.36.1) unstable; urgency=medium
 
   * [*] Plugin::Configure() переведён на статический вызов и выполняется в config/loader.php до Router::getInstance()/ParseUrl(): исправлен 404 для niceurl (/p/<title>.html) и маршруты router.uri/router.page плагинов

@@ -102,6 +102,10 @@ class ModuleTopic extends Module
      */
     public function AddTopic(ModuleTopic_EntityTopic $oTopic)
     {
+        $aArgs = array($oTopic);
+        $this->Hook()->Run('module_topic_addtopic_before', $aArgs);
+
+        $result = false;
         if ($sId = $this->oMapperTopic->AddTopic($oTopic)) {
             $oTopic->setId($sId);
             if ($oTopic->getPublish() and $oTopic->getTags()) {
@@ -117,9 +121,11 @@ class ModuleTopic extends Module
             }
             //чистим зависимые кеши
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('topic_new', "topic_update_user_{$oTopic->getUserId()}", "topic_new_blog_{$oTopic->getBlogId()}"));
-            return $oTopic;
+            $result = $oTopic;
         }
-        return false;
+
+        $this->Hook()->Run('module_topic_addtopic_after', array('result' => &$result, 'params' => $aArgs));
+        return $result;
     }
 
     /**
@@ -304,11 +310,15 @@ class ModuleTopic extends Module
      */
     public function UpdateTopic(ModuleTopic_EntityTopic $oTopic)
     {
+        $aArgs = array($oTopic);
+        $this->Hook()->Run('module_topic_updatetopic_before', $aArgs);
+
         /**
          * Получаем топик ДО изменения
          */
         $oTopicOld = $this->GetTopicById($oTopic->getId());
         $oTopic->setDateEdit(date("Y-m-d H:i:s"));
+        $result = false;
         if ($this->oMapperTopic->UpdateTopic($oTopic)) {
             /**
              * Если топик изменил видимость(publish) или локацию (BlogId) или список тегов
@@ -349,9 +359,11 @@ class ModuleTopic extends Module
             //чистим зависимые кеши
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('topic_update', "topic_update_user_{$oTopic->getUserId()}"));
             Cache::Delete("Topic:{$oTopic->getId()}");
-            return true;
+            $result = true;
         }
-        return false;
+
+        $this->Hook()->Run('module_topic_updatetopic_after', array('result' => &$result, 'params' => $aArgs));
+        return $result;
     }
 
     /**
@@ -1786,23 +1798,26 @@ class ModuleTopic extends Module
      */
     public function UploadTopicImageFile($aFile, $oUser)
     {
-        if (!is_array($aFile) || !isset($aFile['tmp_name'])) {
-            return false;
+        $aArgs = array($aFile, $oUser);
+        $result = false;
+
+        if (is_array($aFile) && isset($aFile['tmp_name'])) {
+            $sFileTmp = Config::Get('sys.cache.dir') . generateRandomString();
+            if (move_uploaded_file($aFile['tmp_name'], $sFileTmp)) {
+                $sDirUpload = $this->Image()->GetIdDir($oUser->getId());
+                $aParams = $this->Image()->BuildParams('topic');
+
+                if ($sFileImage = $this->Image()->Resize($sFileTmp, $sDirUpload, generateRandomString(6), Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), Config::Get('view.img_resize_width'), null, true, $aParams)) {
+                    @unlink($sFileTmp);
+                    $result = $this->Image()->GetWebPath($sFileImage);
+                } else {
+                    @unlink($sFileTmp);
+                }
+            }
         }
 
-        $sFileTmp = Config::Get('sys.cache.dir') . generateRandomString();
-        if (!move_uploaded_file($aFile['tmp_name'], $sFileTmp)) {
-            return false;
-        }
-        $sDirUpload = $this->Image()->GetIdDir($oUser->getId());
-        $aParams = $this->Image()->BuildParams('topic');
-
-        if ($sFileImage = $this->Image()->Resize($sFileTmp, $sDirUpload, generateRandomString(6), Config::Get('view.img_max_width'), Config::Get('view.img_max_height'), Config::Get('view.img_resize_width'), null, true, $aParams)) {
-            @unlink($sFileTmp);
-            return $this->Image()->GetWebPath($sFileImage);
-        }
-        @unlink($sFileTmp);
-        return false;
+        $this->Hook()->Run('module_topic_uploadtopicimagefile_after', array('result' => &$result, 'params' => $aArgs));
+        return $result;
     }
 
     /**

@@ -730,6 +730,8 @@ class ModuleUser extends Module
      */
     public function Add(ModuleUser_EntityUser $oUser)
     {
+        $aArgs = array($oUser);
+        $result = false;
         if ($sId = $this->oMapper->Add($oUser)) {
             $oUser->setId($sId);
             //чистим зависимые кеши
@@ -738,9 +740,10 @@ class ModuleUser extends Module
              * Создаем персональный блог
              */
             $this->Blog()->CreatePersonalBlog($oUser);
-            return $oUser;
+            $result = $oUser;
         }
-        return false;
+        $this->Hook()->Run('module_user_add_after', array('result' => &$result, 'params' => $aArgs));
+        return $result;
     }
 
     /**
