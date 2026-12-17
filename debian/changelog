@@ -1,3 +1,11 @@
+imaginaria (2.37.2) stable; urgency=medium
+
+  * [+] admin.tools/admin.recalc.php: тяжёлые задачи «Дополнительно → пересчитать» вынесены в CLI (comments-tree/restorecomment, favourites/recalcfavourite, votes/recalcvote, topics/recalctopic, all) с прогрессом и кодами возврата
+  * [+] ModuleComment::RestoreTree() — опциональный callback прогресса; ModuleComment_MapperComment::GetCountTargetsByType() считает общее число целей для прогресса
+  * [-] из админки удалены события и обработчики ActionAdmin restorecomment/recalcfavourite/recalcvote/recalctopic, ссылки в aceadminpanel и skin-шаблонах; удалён admin.tools/admin.recalc.topics.php
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 21:20:05 +0300
+
 imaginaria (2.37.1) unstable; urgency=medium
 
   * [+] admin.tools/admin.recalc.php: тяжёлые задачи «Дополнительно → пересчитать» вынесены в CLI (comments-tree/restorecomment, favourites/recalcfavourite, votes/recalcvote, topics/recalctopic, all) с прогрессом и кодами возврата
