@@ -139,7 +139,7 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
                 $oUserVote->setVoterId($this->oUserCurrent->getId());
                 $oUserVote->setDirection($iValue);
                 $oUserVote->setDate(date('Y-m-d H:i:s'));
-                $iVal = (float)$this->Rating_VoteUser($this->oUserCurrent, $oUser, $iValue);
+                $iVal = (float)$this->Rating()->VoteUser($this->oUserCurrent, $oUser, $iValue);
                 $oUserVote->setValue($iVal);
                 $oUser->setCountVote($oUser->getCountVote() + 1);
                 if ($this->Vote()->AddVote($oUserVote) AND $this->User()->Update($oUser)) {
@@ -159,7 +159,7 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
                     $iNewValue = $oUserVote->getValue() + $iValue;
                     $oUserVote->setDirection($iNewValue);
                     $oUserVote->setDate(date('Y-m-d H:i:s'));
-                    $iVal = (float)$this->Rating_VoteUser($this->oUserCurrent, $oUser, $iValue);
+                    $iVal = (float)$this->Rating()->VoteUser($this->oUserCurrent, $oUser, $iValue);
                     $oUserVote->setValue($oUserVote->getValue() + $iVal);
                     $oUser->setCountVote($oUser->getCountVote() + 1);
                     if ($this->Vote()->UpdateVote($oUserVote) AND $this->User()->Update($oUser)) {

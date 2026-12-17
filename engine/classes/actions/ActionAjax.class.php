@@ -263,7 +263,7 @@ class ActionAjax extends Action
         $oTopicCommentVote->setVoterId($this->oUserCurrent->getId());
         $oTopicCommentVote->setDirection($iValue);
         $oTopicCommentVote->setDate(date("Y-m-d H:i:s"));
-        $iVal = (float)$this->Rating_VoteComment($this->oUserCurrent, $oComment, $iValue);
+        $iVal = (float)$this->Rating()->VoteComment($this->oUserCurrent, $oComment, $iValue);
         $oTopicCommentVote->setValue($iVal);
 
         $oComment->setCountVote($oComment->getCountVote() + 1);
@@ -347,7 +347,7 @@ class ActionAjax extends Action
         $oTopicVote->setDate(date("Y-m-d H:i:s"));
         $iVal = 0;
         if ($iValue != 0) {
-            $iVal = (float)$this->Rating_VoteTopic($this->oUserCurrent, $oTopic, $iValue);
+            $iVal = (float)$this->Rating()->VoteTopic($this->oUserCurrent, $oTopic, $iValue);
         }
         $oTopicVote->setValue($iVal);
         $oTopic->setCountVote($oTopic->getCountVote() + 1);
@@ -422,7 +422,7 @@ class ActionAjax extends Action
                     $oBlogVote->setVoterId($this->oUserCurrent->getId());
                     $oBlogVote->setDirection($iValue);
                     $oBlogVote->setDate(date("Y-m-d H:i:s"));
-                    $iVal = (float)$this->Rating_VoteBlog($this->oUserCurrent, $oBlog, $iValue);
+                    $iVal = (float)$this->Rating()->VoteBlog($this->oUserCurrent, $oBlog, $iValue);
                     $oBlogVote->setValue($iVal);
                     $oBlog->setCountVote($oBlog->getCountVote() + 1);
                     if ($this->Vote()->AddVote($oBlogVote) and $this->Blog()->UpdateBlog($oBlog)) {
@@ -513,7 +513,7 @@ class ActionAjax extends Action
         $oUserVote->setVoterId($this->oUserCurrent->getId());
         $oUserVote->setDirection($iValue);
         $oUserVote->setDate(date("Y-m-d H:i:s"));
-        $iVal = (float)$this->Rating_VoteUser($this->oUserCurrent, $oUser, $iValue);
+        $iVal = (float)$this->Rating()->VoteUser($this->oUserCurrent, $oUser, $iValue);
         $oUserVote->setValue($iVal);
         //$oUser->setRating($oUser->getRating()+$iValue);
         $oUser->setCountVote($oUser->getCountVote() + 1);

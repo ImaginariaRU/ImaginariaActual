@@ -254,4 +254,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Stream');
     }
+
+    /**
+     * Явный аксессор модуля Rating.
+     * Замена магическому вызову $this->Rating()->Method().
+     *
+     * @return ModuleRating
+     */
+    protected function Rating(): ModuleRating
+    {
+        return Engine::getInstance()->GetModuleObject('Rating');
+    }
 }
