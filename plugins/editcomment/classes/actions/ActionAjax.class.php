@@ -166,7 +166,7 @@ class PluginEditcomment_ActionAjax extends PluginEditcomment_Inherit_ActionAjax
                 }
 
                 $this->oUserCurrent->setDateCommentLast($sDE);
-                $this->User_Update($this->oUserCurrent);
+                $this->User()->Update($this->oUserCurrent);
 
                 $oData = Engine::GetEntity('PluginEditcomment_ModuleEditcomment_EntityData');
                 $oData->setCommentTextSource(getRequest('comment_text'));

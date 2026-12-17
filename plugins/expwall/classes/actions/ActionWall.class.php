@@ -37,7 +37,7 @@ class PluginExpwall_ActionWall extends ActionPlugin
         /**
          * Инициализация текущего юзера
          */
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
 
         $this->SetDefaultEvent('index');
     }
@@ -51,7 +51,7 @@ class PluginExpwall_ActionWall extends ActionPlugin
 
         $iUserId = getRequest('iuser');
 
-        if (!$oUser = $this->User_GetUserById($iUserId)) {
+        if (!$oUser = $this->User()->GetUserById($iUserId)) {
             return parent::EventNotFound();
         }
         

@@ -508,7 +508,7 @@ class Router extends LsObject
      */
     private function showSystemHooks()
     {
-        if (!$this->User_IsAuthorization() or !$oUserCurrent = $this->User_GetUserCurrent() or !$oUserCurrent->isAdministrator()) {
+        if (!$this->User()->IsAuthorization() or !$oUserCurrent = $this->User()->GetUserCurrent() or !$oUserCurrent->isAdministrator()) {
             die(__METHOD__ . " : Hacking attemp!");
         }
 

@@ -52,7 +52,7 @@ class ModuleSubscribe extends Module
     public function Init()
     {
         $this->oMapper = Engine::GetMapper(__CLASS__);
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
     }
 
     /**

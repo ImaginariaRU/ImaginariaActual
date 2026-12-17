@@ -39,7 +39,7 @@ class ActionSubscribe extends Action
      */
     public function Init()
     {
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
     }
 
     /**

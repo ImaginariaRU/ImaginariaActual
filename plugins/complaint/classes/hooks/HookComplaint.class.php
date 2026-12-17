@@ -38,7 +38,7 @@ class PluginComplaint_HookComplaint extends Hook
         if (Router::GetAction() != 'blog') return '';
 
         $oTopic = $aVars['topic'];
-        $oUserCurrent = $this->User_GetUserCurrent();
+        $oUserCurrent = $this->User()->GetUserCurrent();
 
         // Проверяем авторизован ли пользователь
         if ($oUserCurrent) {

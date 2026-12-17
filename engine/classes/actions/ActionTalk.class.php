@@ -54,14 +54,14 @@ class ActionTalk extends Action
         /**
          * Проверяем авторизован ли юзер
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(Lang::get('not_access'));
             return Router::Action('error');
         }
         /**
          * Получаем текущего юзера
          */
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
         $this->SetDefaultEvent('inbox');
         $this->Viewer()->AddHtmlTitle(Lang::get('talk_menu_inbox'));
 
@@ -87,7 +87,7 @@ class ActionTalk extends Action
         /**
          * Если пользователь не авторизирован, возвращаем ошибку
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
@@ -121,7 +121,7 @@ class ActionTalk extends Action
             /**
              * Если пользователь не найден или неактивен, возвращаем ошибку
              */
-            if ($oUser = $this->User_GetUserByLogin($sUser) and $oUser->getActivate() == 1) {
+            if ($oUser = $this->User()->GetUserByLogin($sUser) and $oUser->getActivate() == 1) {
                 if (!isset($aUserBlacklist[$oUser->getId()])) {
                     if ($this->Talk_AddUserToBlackList($oUser->getId(), $this->oUserCurrent->getId())) {
                         $aResult[] = array(
@@ -188,7 +188,7 @@ class ActionTalk extends Action
         /**
          * Если пользователь не авторизирован, возвращаем ошибку
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(
                 Lang::get('need_authorization'),
                 Lang::get('error')
@@ -198,7 +198,7 @@ class ActionTalk extends Action
         /**
          * Если пользователь не существуем, возращаем ошибку
          */
-        if (!$oUserTarget = $this->User_GetUserById($idTarget)) {
+        if (!$oUserTarget = $this->User()->GetUserById($idTarget)) {
             Message::AddErrorSingle(
                 Lang::get('user_not_found_by_id', array('id' => htmlspecialchars($idTarget))),
                 Lang::get('error')
@@ -256,7 +256,7 @@ class ActionTalk extends Action
         /**
          * Если пользователь не авторизирован, возвращаем ошибку
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(
                 Lang::get('need_authorization'),
                 Lang::get('error')
@@ -266,7 +266,7 @@ class ActionTalk extends Action
         /**
          * Если удаляемый участник не существует в базе данных, возвращаем ошибку
          */
-        if (!$oUserTarget = $this->User_GetUserById($idTarget)) {
+        if (!$oUserTarget = $this->User()->GetUserById($idTarget)) {
             Message::AddErrorSingle(
                 Lang::get('user_not_found_by_id', array('id' => htmlspecialchars($idTarget))),
                 Lang::get('error')
@@ -336,7 +336,7 @@ class ActionTalk extends Action
         /**
          * Если пользователь не авторизирован, возвращаем ошибку
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(
                 Lang::get('need_authorization'),
                 Lang::get('error')
@@ -389,7 +389,7 @@ class ActionTalk extends Action
                 );
                 continue;
             }
-            if (($oUser = $this->User_GetUserByLogin($sUser))
+            if (($oUser = $this->User()->GetUserByLogin($sUser))
                 && ($oUser->getActivate() == 1)) {
                 if (!in_array($oUser->getId(), $aUserInBlacklist)) {
                     if (array_key_exists($oUser->getId(), $aTalkUsers)) {
@@ -549,7 +549,7 @@ class ActionTalk extends Action
         $iCountTopicUser = $this->Topic_GetCountTopicsPersonalByUser($this->oUserCurrent->getId(), 1);
         $iCountCommentUser = $this->Comment_GetCountCommentsByUserId($this->oUserCurrent->getId(), 'topic');
         $iCountCommentFavourite = $this->Comment_GetCountCommentsFavouriteByUserId($this->oUserCurrent->getId());
-        $iCountNoteUser = $this->User_GetCountUserNotesByUserId($this->oUserCurrent->getId());
+        $iCountNoteUser = $this->User()->GetCountUserNotesByUserId($this->oUserCurrent->getId());
 
         $this->Viewer()->Assign('oUserProfile', $this->oUserCurrent);
         $this->Viewer()->Assign('iCountWallUser', $this->Wall_GetCountWall(array('wall_user_id' => $this->oUserCurrent->getId(), 'pid' => null)));
@@ -558,7 +558,7 @@ class ActionTalk extends Action
          */
         $this->Viewer()->Assign('iCountCreated', $iCountNoteUser + $iCountTopicUser + $iCountCommentUser);
         $this->Viewer()->Assign('iCountFavourite', $iCountCommentFavourite + $iCountTopicFavourite);
-        $this->Viewer()->Assign('iCountFriendsUser', $this->User_GetCountUsersFriend($this->oUserCurrent->getId()));
+        $this->Viewer()->Assign('iCountFriendsUser', $this->User()->GetCountUsersFriend($this->oUserCurrent->getId()));
 
         $this->Viewer()->Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
         /**
@@ -859,7 +859,7 @@ class ActionTalk extends Action
         /**
          * Получаем список друзей
          */
-        $aUsersFriend = $this->User_GetUsersFriend($this->oUserCurrent->getId());
+        $aUsersFriend = $this->User()->GetUsersFriend($this->oUserCurrent->getId());
         if ($aUsersFriend['collection']) {
             $this->Viewer()->Assign('aUsersFriend', $aUsersFriend['collection']);
         }
@@ -931,7 +931,7 @@ class ActionTalk extends Action
             if ($sUser == '' or strtolower($sUser) == strtolower($this->oUserCurrent->getLogin())) {
                 continue;
             }
-            if ($oUser = $this->User_GetUserByLogin($sUser) and $oUser->getActivate() == 1) {
+            if ($oUser = $this->User()->GetUserByLogin($sUser) and $oUser->getActivate() == 1) {
                 // Проверяем, попал ли отправиль в блек лист
                 if (!in_array($oUser->getId(), $aUserInBlacklist)) {
                     $this->aUsersId[] = $oUser->getId();
@@ -1050,7 +1050,7 @@ class ActionTalk extends Action
         /**
          * Проверям авторизован ли пользователь
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
@@ -1176,7 +1176,7 @@ class ActionTalk extends Action
         /**
          * Проверям авторизован ли пользователь
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }

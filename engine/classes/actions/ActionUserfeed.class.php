@@ -186,7 +186,7 @@ class ActionUserfeed extends Action
                 /**
                  * Проверяем существование пользователя
                  */
-                if (!$this->User_GetUserById(getRequestStr('id'))) {
+                if (!$this->User()->GetUserById(getRequestStr('id'))) {
                     Message::AddError(Lang::get('system_error'), Lang::get('error'));
                     return;
                 }

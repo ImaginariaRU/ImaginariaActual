@@ -20,10 +20,10 @@ class PluginSimplerating_ModuleRating extends PluginSimplerating_Inherit_ModuleR
         // Обновляем рейтинг пользователя
         $iValue *= Config::Get('plugin.simplerating.user_vote_comment_value');
 
-        $oUserComment = $this->User_GetUserById($oComment->getUserId());
+        $oUserComment = $this->User()->GetUserById($oComment->getUserId());
         $oUserComment->setRating($oUserComment->getRating() + $iValue);
 
-        $this->User_Update($oUserComment);
+        $this->User()->Update($oUserComment);
 
         return $iValue;
     }
@@ -45,10 +45,10 @@ class PluginSimplerating_ModuleRating extends PluginSimplerating_Inherit_ModuleR
         // Обновляем рейтинг пользователя
         $iValue *= Config::Get('plugin.simplerating.user_vote_topic_value');
 
-        $oUserTopic = $this->User_GetUserById($oTopic->getUserId());
+        $oUserTopic = $this->User()->GetUserById($oTopic->getUserId());
         $oUserTopic->setRating($oUserTopic->getRating() + $iValue);
 
-        $this->User_Update($oUserTopic);
+        $this->User()->Update($oUserTopic);
 
         return $iValue;
     }

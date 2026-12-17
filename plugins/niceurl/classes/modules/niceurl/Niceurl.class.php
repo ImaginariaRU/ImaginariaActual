@@ -25,7 +25,7 @@ class PluginNiceurl_ModuleNiceurl extends Module
     public function Init()
     {
         $this->oMapper = Engine::GetMapper(__CLASS__);
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
     }
 
 
@@ -140,7 +140,7 @@ class PluginNiceurl_ModuleNiceurl extends Module
 
         if (strpos($sUrlSource, '%login%') !== false) {
             if (!($oUser = $oTopic->GetUser())) {
-                $oUser = $this->User_GetUserById($oTopic->getUserId());
+                $oUser = $this->User()->GetUserById($oTopic->getUserId());
             }
             $aPreg['%login%'] = $oUser->getLogin();
         }

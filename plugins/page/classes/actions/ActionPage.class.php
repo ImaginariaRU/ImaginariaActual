@@ -98,7 +98,7 @@ class PluginPage_ActionPage extends ActionPlugin
         /**
          * Если пользователь не авторизован и не админ, то выкидываем его
          */
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
         if (!$this->oUserCurrent or !$this->oUserCurrent->isAdministrator()) {
             return $this->EventNotFound();
         }

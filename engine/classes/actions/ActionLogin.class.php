@@ -77,7 +77,7 @@ class ActionLogin extends Action
         /**
          * Проверяем есть ли такой юзер по логину
          */
-        if ((func_check(getRequest('login'), 'mail') and $oUser = $this->User_GetUserByMail(getRequest('login'))) or $oUser = $this->User_GetUserByLogin(getRequest('login'))) {
+        if ((func_check(getRequest('login'), 'mail') and $oUser = $this->User()->GetUserByMail(getRequest('login'))) or $oUser = $this->User()->GetUserByLogin(getRequest('login'))) {
             /**
              * Сверяем хеши паролей и проверяем активен ли юзер
              */
@@ -91,7 +91,7 @@ class ActionLogin extends Action
                 /**
                  * Авторизуем
                  */
-                $this->User_Authorization($oUser, $bRemember);
+                $this->User()->Authorization($oUser, $bRemember);
                 /**
                  * Определяем редирект
                  */
@@ -111,7 +111,7 @@ class ActionLogin extends Action
      */
     protected function EventReactivation()
     {
-        if ($this->User_GetUserCurrent()) {
+        if ($this->User()->GetUserCurrent()) {
             Router::Location(Config::Get('path.root.web') . '/');
         }
 
@@ -125,13 +125,13 @@ class ActionLogin extends Action
     {
         $this->Viewer()->SetResponseAjax('json');
 
-        if ((func_check(getRequestStr('mail'), 'mail') and $oUser = $this->User_GetUserByMail(getRequestStr('mail')))) {
+        if ((func_check(getRequestStr('mail'), 'mail') and $oUser = $this->User()->GetUserByMail(getRequestStr('mail')))) {
             if ($oUser->getActivate()) {
                 Message::AddErrorSingle(Lang::get('registration_activate_error_reactivate'));
                 return;
             } else {
                 $oUser->setActivateKey(md5(generateRandomString() . time()));
-                if ($this->User_Update($oUser)) {
+                if ($this->User()->Update($oUser)) {
                     Message::AddNotice(Lang::get('reactivation_send_link'));
                     $this->Notify_SendReactivationCode($oUser);
                     return;
@@ -152,7 +152,7 @@ class ActionLogin extends Action
         /**
          * Если уже авторизирован
          */
-        if ($this->User_GetUserCurrent()) {
+        if ($this->User()->GetUserCurrent()) {
             Router::Location(Config::Get('path.root.web') . '/');
         }
         $this->Viewer()->AddHtmlTitle(Lang::get('login'));
@@ -165,7 +165,7 @@ class ActionLogin extends Action
     protected function EventExit()
     {
         $this->Security_ValidateSendForm();
-        $this->User_Logout();
+        $this->User()->Logout();
         $this->Viewer()->Assign('bRefreshToHome', true);
     }
 
@@ -181,7 +181,7 @@ class ActionLogin extends Action
         /**
          * Пользователь с таким емайлом существует?
          */
-        if ((func_check(getRequestStr('mail'), 'mail') and $oUser = $this->User_GetUserByMail(getRequestStr('mail')))) {
+        if ((func_check(getRequestStr('mail'), 'mail') and $oUser = $this->User()->GetUserByMail(getRequestStr('mail')))) {
             /**
              * Формируем и отправляем ссылку на смену пароля
              */
@@ -192,7 +192,7 @@ class ActionLogin extends Action
             $oReminder->setDateUsed(null);
             $oReminder->setIsUsed(0);
             $oReminder->setUserId($oUser->getId());
-            if ($this->User_AddReminder($oReminder)) {
+            if ($this->User()->AddReminder($oReminder)) {
                 Message::AddNotice(Lang::get('password_reminder_send_link'));
                 $this->Notify_SendReminderCode($oUser, $oReminder);
                 return;
@@ -218,14 +218,14 @@ class ActionLogin extends Action
             /**
              * Проверка кода подтверждения
              */
-            if ($oReminder = $this->User_GetReminderByCode($this->GetParam(0))) {
-                if (!$oReminder->getIsUsed() and strtotime($oReminder->getDateExpire()) > time() and $oUser = $this->User_GetUserById($oReminder->getUserId())) {
+            if ($oReminder = $this->User()->GetReminderByCode($this->GetParam(0))) {
+                if (!$oReminder->getIsUsed() and strtotime($oReminder->getDateExpire()) > time() and $oUser = $this->User()->GetUserById($oReminder->getUserId())) {
                     $sNewPassword = generateRandomString(7);
                     $oUser->setPassword(func_encrypt($sNewPassword));
-                    if ($this->User_Update($oUser)) {
+                    if ($this->User()->Update($oUser)) {
                         $oReminder->setDateUsed(date("Y-m-d H:i:s"));
                         $oReminder->setIsUsed(1);
-                        $this->User_UpdateReminder($oReminder);
+                        $this->User()->UpdateReminder($oReminder);
                         $this->Notify_SendReminderPassword($oUser, $sNewPassword);
                         $this->SetTemplateAction('reminder_confirm');
                         return;

@@ -56,7 +56,7 @@ class ActionProfile extends Action
      */
     public function Init()
     {
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
     }
 
     /**
@@ -92,7 +92,7 @@ class ActionProfile extends Action
         /**
          * Проверяем есть ли такой юзер
          */
-        if (!($this->oUserProfile = $this->User_GetUserByLogin($this->sCurrentEvent))) {
+        if (!($this->oUserProfile = $this->User()->GetUserByLogin($this->sCurrentEvent))) {
             return false;
         }
         return true;
@@ -297,7 +297,7 @@ class ActionProfile extends Action
              * Экранируем текст и добавляем запись в БД
              */
             $oNote->setText(htmlspecialchars(strip_tags($oNote->getText())));
-            if ($this->User_SaveNote($oNote)) {
+            if ($this->User()->SaveNote($oNote)) {
                 $this->Viewer()->AssignAjax('sText', $oNote->getText());
             } else {
                 Message::AddError(Lang::get('user_note_save_error'), Lang::get('error'));
@@ -320,13 +320,13 @@ class ActionProfile extends Action
             return parent::EventNotFound();
         }
 
-        if (!($oUserTarget = $this->User_GetUserById(getRequestStr('iUserId')))) {
+        if (!($oUserTarget = $this->User()->GetUserById(getRequestStr('iUserId')))) {
             return parent::EventNotFound();
         }
-        if (!($oNote = $this->User_GetUserNote($oUserTarget->getId(), $this->oUserCurrent->getId()))) {
+        if (!($oNote = $this->User()->GetUserNote($oUserTarget->getId(), $this->oUserCurrent->getId()))) {
             return parent::EventNotFound();
         }
-        $this->User_DeleteUserNoteById($oNote->getId());
+        $this->User()->DeleteUserNoteById($oNote->getId());
     }
 
     /**
@@ -351,7 +351,7 @@ class ActionProfile extends Action
         /**
          * Получаем список заметок
          */
-        $aResult = $this->User_GetUserNotesByUserId($this->oUserProfile->getId(), $iPage, Config::Get('module.user.usernote_per_page'));
+        $aResult = $this->User()->GetUserNotesByUserId($this->oUserProfile->getId(), $iPage, Config::Get('module.user.usernote_per_page'));
         $aNotes = $aResult['collection'];
         /**
          * Формируем постраничность
@@ -388,17 +388,17 @@ class ActionProfile extends Action
         /**
          * Получаем текущего пользователя
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             return $this->EventNotFound();
         }
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
         /**
          * Получаем объект пользователя приславшего заявку,
          * если пользователь не найден, переводим в раздел сообщений (Talk) -
          * так как пользователь мог перейти сюда либо из talk-сообщений,
          * либо из e-mail письма-уведомления
          */
-        if (!$oUser = $this->User_GetUserById($sUserId)) {
+        if (!$oUser = $this->User()->GetUserById($sUserId)) {
             Message::AddError(Lang::get('user_not_found'), Lang::get('error'), true);
             Router::Location(Router::GetPath('talk'));
             return;
@@ -408,7 +408,7 @@ class ActionProfile extends Action
          * Если связь не найдена либо статус отличен от OFFER,
          * переходим в раздел Talk и возвращаем сообщение об ошибке
          */
-        $oFriend = $this->User_GetFriend($this->oUserCurrent->getId(), $oUser->getId(), 0);
+        $oFriend = $this->User()->GetFriend($this->oUserCurrent->getId(), $oUser->getId(), 0);
         if (!$oFriend
             || !in_array(
                 $oFriend->getFriendStatus(),
@@ -434,7 +434,7 @@ class ActionProfile extends Action
                 : ModuleUser::USER_FRIEND_REJECT
         );
 
-        if ($this->User_UpdateFriend($oFriend)) {
+        if ($this->User()->UpdateFriend($oFriend)) {
             $sMessage = ($sAction == 'accept')
                 ? Lang::get('user_friend_add_ok')
                 : Lang::get('user_friend_offer_reject');
@@ -496,14 +496,14 @@ class ActionProfile extends Action
         /**
          * Если пользователь не авторизирован, возвращаем ошибку
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(
                 Lang::get('need_authorization'),
                 Lang::get('error')
             );
             return;
         }
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
         /**
          * При попытке добавить в друзья себя, возвращаем ошибку
          */
@@ -517,7 +517,7 @@ class ActionProfile extends Action
         /**
          * Если пользователь не найден, возвращаем ошибку
          */
-        if (!$oUser = $this->User_GetUserById($sUserId)) {
+        if (!$oUser = $this->User()->GetUserById($sUserId)) {
             Message::AddErrorSingle(
                 Lang::get('user_not_found'),
                 Lang::get('error')
@@ -528,7 +528,7 @@ class ActionProfile extends Action
         /**
          * Получаем статус дружбы между пользователями
          */
-        $oFriend = $this->User_GetFriend($oUser->getId(), $this->oUserCurrent->getId());
+        $oFriend = $this->User()->GetFriend($oUser->getId(), $this->oUserCurrent->getId());
         /**
          * При попытке потдвердить ранее отклоненную заявку,
          * проверяем, чтобы изменяющий был принимающей стороной
@@ -541,7 +541,7 @@ class ActionProfile extends Action
              * Меняем статус с отвергнутое, на акцептованное
              */
             $oFriend->setStatusByUserId(ModuleUser::USER_FRIEND_ACCEPT, $this->oUserCurrent->getId());
-            if ($this->User_UpdateFriend($oFriend)) {
+            if ($this->User()->UpdateFriend($oFriend)) {
                 Message::AddNoticeSingle(Lang::get('user_friend_add_ok'), Lang::get('attention'));
                 $this->NoticeFriendOffer($oUser, 'accept');
                 /**
@@ -612,14 +612,14 @@ class ActionProfile extends Action
         /**
          * Если пользователь не авторизирован, возвращаем ошибку
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(
                 Lang::get('need_authorization'),
                 Lang::get('error')
             );
             return;
         }
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
         /**
          * При попытке добавить в друзья себя, возвращаем ошибку
          */
@@ -633,7 +633,7 @@ class ActionProfile extends Action
         /**
          * Если пользователь не найден, возвращаем ошибку
          */
-        if (!$oUser = $this->User_GetUserById($sUserId)) {
+        if (!$oUser = $this->User()->GetUserById($sUserId)) {
             Message::AddErrorSingle(
                 Lang::get('user_not_found'),
                 Lang::get('error')
@@ -644,7 +644,7 @@ class ActionProfile extends Action
         /**
          * Получаем статус дружбы между пользователями
          */
-        $oFriend = $this->User_GetFriend($oUser->getId(), $this->oUserCurrent->getId());
+        $oFriend = $this->User()->GetFriend($oUser->getId(), $this->oUserCurrent->getId());
         /**
          * Если связи ранее не было в базе данных, добавляем новую
          */
@@ -691,7 +691,7 @@ class ActionProfile extends Action
                  * Меняем статус с удаленного, на акцептованное
                  */
                 $oFriend->setStatusByUserId(ModuleUser::USER_FRIEND_ACCEPT, $this->oUserCurrent->getId());
-                if ($this->User_UpdateFriend($oFriend)) {
+                if ($this->User()->UpdateFriend($oFriend)) {
                     /**
                      * Добавляем событие в ленту
                      */
@@ -752,8 +752,8 @@ class ActionProfile extends Action
         $oFriendNew->setStatusTo(ModuleUser::USER_FRIEND_NULL);
 
         $bStateError = ($oFriend)
-            ? !$this->User_UpdateFriend($oFriendNew)
-            : !$this->User_AddFriend($oFriendNew);
+            ? !$this->User()->UpdateFriend($oFriendNew)
+            : !$this->User()->AddFriend($oFriendNew);
 
         if (!$bStateError) {
             Message::AddNoticeSingle(Lang::get('user_friend_offer_send'), Lang::get('attention'));
@@ -817,14 +817,14 @@ class ActionProfile extends Action
         /**
          * Если пользователь не авторизирован, возвращаем ошибку
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(
                 Lang::get('need_authorization'),
                 Lang::get('error')
             );
             return;
         }
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
         /**
          * При попытке добавить в друзья себя, возвращаем ошибку
          */
@@ -838,7 +838,7 @@ class ActionProfile extends Action
         /**
          * Если пользователь не найден, возвращаем ошибку
          */
-        if (!$oUser = $this->User_GetUserById($sUserId)) {
+        if (!$oUser = $this->User()->GetUserById($sUserId)) {
             Message::AddErrorSingle(
                 Lang::get('user_friend_del_no'),
                 Lang::get('error')
@@ -851,7 +851,7 @@ class ActionProfile extends Action
          * Если статус не определен, или отличается от принятой заявки,
          * возвращаем ошибку
          */
-        $oFriend = $this->User_GetFriend($oUser->getId(), $this->oUserCurrent->getId());
+        $oFriend = $this->User()->GetFriend($oUser->getId(), $this->oUserCurrent->getId());
         $aAllowedFriendStatus = array(ModuleUser::USER_FRIEND_ACCEPT + ModuleUser::USER_FRIEND_OFFER, ModuleUser::USER_FRIEND_ACCEPT + ModuleUser::USER_FRIEND_ACCEPT);
         if (!$oFriend || !in_array($oFriend->getFriendStatus(), $aAllowedFriendStatus)) {
             Message::AddErrorSingle(
@@ -863,7 +863,7 @@ class ActionProfile extends Action
         /**
          * Удаляем из друзей
          */
-        if ($this->User_DeleteFriend($oFriend)) {
+        if ($this->User()->DeleteFriend($oFriend)) {
             Message::AddNoticeSingle(Lang::get('user_friend_del_ok'), Lang::get('attention'));
 
             $oViewerLocal = $this->GetViewerLocal();
@@ -899,7 +899,7 @@ class ActionProfile extends Action
      */
     public function EventChangemailConfirmFrom()
     {
-        if (!($oChangemail = $this->User_GetUserChangemailByCodeFrom($this->GetParamEventMatch(1, 0)))) {
+        if (!($oChangemail = $this->User()->GetUserChangemailByCodeFrom($this->GetParamEventMatch(1, 0)))) {
             return parent::EventNotFound();
         }
 
@@ -908,12 +908,12 @@ class ActionProfile extends Action
         }
 
         $oChangemail->setConfirmFrom(1);
-        $this->User_UpdateUserChangemail($oChangemail);
+        $this->User()->UpdateUserChangemail($oChangemail);
 
         /**
          * Отправляем уведомление
          */
-        $oUser = $this->User_GetUserById($oChangemail->getUserId());
+        $oUser = $this->User()->GetUserById($oChangemail->getUserId());
         $this->Notify_Send($oChangemail->getMailTo(),
             'notify.user_changemail_to.tpl',
             Lang::get('notify_subject_user_changemail'),
@@ -931,7 +931,7 @@ class ActionProfile extends Action
      */
     public function EventChangemailConfirmTo()
     {
-        if (!($oChangemail = $this->User_GetUserChangemailByCodeTo($this->GetParamEventMatch(1, 0)))) {
+        if (!($oChangemail = $this->User()->GetUserChangemailByCodeTo($this->GetParamEventMatch(1, 0)))) {
             return parent::EventNotFound();
         }
 
@@ -941,11 +941,11 @@ class ActionProfile extends Action
 
         $oChangemail->setConfirmTo(1);
         $oChangemail->setDateUsed(date("Y-m-d H:i:s"));
-        $this->User_UpdateUserChangemail($oChangemail);
+        $this->User()->UpdateUserChangemail($oChangemail);
 
-        $oUser = $this->User_GetUserById($oChangemail->getUserId());
+        $oUser = $this->User()->GetUserById($oChangemail->getUserId());
         $oUser->setMail($oChangemail->getMailTo());
-        $this->User_Update($oUser);
+        $this->User()->Update($oUser);
 
         $this->Viewer()->Assign('sText', Lang::get('settings_profile_mail_change_ok', array('mail' => htmlspecialchars($oChangemail->getMailTo()))));
         $this->SetTemplateAction('changemail_confirm');
@@ -966,7 +966,7 @@ class ActionProfile extends Action
         $iCountTopicUser = $this->Topic_GetCountTopicsPersonalByUser($this->oUserProfile->getId(), 1);
         $iCountCommentUser = $this->Comment_GetCountCommentsByUserId($this->oUserProfile->getId(), 'topic');
         $iCountCommentFavourite = $this->Comment_GetCountCommentsFavouriteByUserId($this->oUserProfile->getId());
-        $iCountNoteUser = $this->User_GetCountUserNotesByUserId($this->oUserProfile->getId());
+        $iCountNoteUser = $this->User()->GetCountUserNotesByUserId($this->oUserProfile->getId());
 
         $this->Viewer()->Assign('oUserProfile', $this->oUserProfile);
         $this->Viewer()->Assign('iCountTopicUser', $iCountTopicUser);
@@ -986,7 +986,7 @@ class ActionProfile extends Action
         if ($this->oUserCurrent) {
             $this->Viewer()->Assign('oUserNote', $this->oUserProfile->getUserNote());
         }
-        $this->Viewer()->Assign('iCountFriendsUser', $this->User_GetCountUsersFriend($this->oUserProfile->getId()));
+        $this->Viewer()->Assign('iCountFriendsUser', $this->User()->GetCountUsersFriend($this->oUserProfile->getId()));
 
         $this->Viewer()->Assign('sMenuSubItemSelect', $this->sMenuSubItemSelect);
         $this->Viewer()->Assign('sMenuHeadItemSelect', $this->sMenuHeadItemSelect);
@@ -1070,7 +1070,7 @@ class ActionProfile extends Action
         /**
          * Получаем список комментов
          */
-        $aResult = $this->User_GetUsersFriend($this->oUserProfile->getId(), $iPage, Config::Get('module.user.per_page'));
+        $aResult = $this->User()->GetUsersFriend($this->oUserProfile->getId(), $iPage, Config::Get('module.user.per_page'));
         $aFriends = $aResult['collection'];
         /**
          * Формируем постраничность
@@ -1305,7 +1305,7 @@ class ActionProfile extends Action
         /**
          * Получаем список друзей
          */
-        $aUsersFriend = $this->User_GetUsersFriend($this->oUserProfile->getId(), 1, Config::Get('module.user.friend_on_profile'));
+        $aUsersFriend = $this->User()->GetUsersFriend($this->oUserProfile->getId(), 1, Config::Get('module.user.friend_on_profile'));
         /**
          * Если активен режим инвайтов, то прогружаем дополнительную информацию
          */
@@ -1313,12 +1313,12 @@ class ActionProfile extends Action
             /**
              * Получаем список тех кого пригласил юзер
              */
-            $aUsersInvite = $this->User_GetUsersInvite($this->oUserProfile->getId());
+            $aUsersInvite = $this->User()->GetUsersInvite($this->oUserProfile->getId());
             $this->Viewer()->Assign('aUsersInvite', $aUsersInvite);
             /**
              * Получаем того юзера, кто пригласил текущего
              */
-            $oUserInviteFrom = $this->User_GetUserInviteFrom($this->oUserProfile->getId());
+            $oUserInviteFrom = $this->User()->GetUserInviteFrom($this->oUserProfile->getId());
             $this->Viewer()->Assign('oUserInviteFrom', $oUserInviteFrom);
         }
         /**

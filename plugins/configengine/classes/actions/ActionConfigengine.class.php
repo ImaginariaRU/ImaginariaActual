@@ -23,7 +23,7 @@ class PluginConfigengine_ActionConfigengine extends ActionPlugin
 
     public function Init()
     {
-        if (!$this->oUserCurrent = $this->User_GetUserCurrent() or !$this->oUserCurrent->isAdministrator()) {
+        if (!$this->oUserCurrent = $this->User()->GetUserCurrent() or !$this->oUserCurrent->isAdministrator()) {
             return Router::Action('error');
         }
         $this->SetDefaultEvent('index');

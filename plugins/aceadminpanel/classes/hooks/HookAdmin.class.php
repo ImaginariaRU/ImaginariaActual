@@ -173,7 +173,7 @@ class PluginAceadminpanel_HookAdmin extends Hook
 
     protected function _getUser()
     {
-        if (is_null($this->oUser) AND $this->User_IsAuthorization()) {
+        if (is_null($this->oUser) AND $this->User()->IsAuthorization()) {
             if (($sUserId = $this->Session_Get('user_id'))) {
                 $this->oUser = $this->PluginAceadminpanel_Admin_GetUserById($sUserId);
             } elseif (isset($_REQUEST['submit_login']) AND isset($_REQUEST['login'])) {
@@ -193,9 +193,9 @@ class PluginAceadminpanel_HookAdmin extends Hook
             }
             Message::AddErrorSingle($sText, Lang::get('adm_denied_title'));
             $oUser->setKey(uniqid(time(), true));
-            $this->User_Update($oUser);
+            $this->User()->Update($oUser);
 
-            $this->User_Logout();
+            $this->User()->Logout();
         }
         $this->Session_DropSession();
         return Router::Action('error');

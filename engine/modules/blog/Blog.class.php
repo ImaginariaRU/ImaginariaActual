@@ -67,7 +67,7 @@ class ModuleBlog extends Module
     public function Init()
     {
         $this->oMapperBlog = Engine::GetMapper(__CLASS__);
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
     }
 
     /**
@@ -135,7 +135,7 @@ class ModuleBlog extends Module
          */
         $aBlogUsers = array();
         $aBlogsVote = array();
-        $aUsers = isset($aAllowData['owner']) && is_array($aAllowData['owner']) ? $this->User_GetUsersAdditionalData($aUserId, $aAllowData['owner']) : $this->User_GetUsersAdditionalData($aUserId);
+        $aUsers = isset($aAllowData['owner']) && is_array($aAllowData['owner']) ? $this->User()->GetUsersAdditionalData($aUserId, $aAllowData['owner']) : $this->User()->GetUsersAdditionalData($aUserId);
         if (isset($aAllowData['relation_user']) and $this->oUserCurrent) {
             $aBlogUsers = $this->GetBlogUsersByArrayBlog($aBlogId, $this->oUserCurrent->getId());
         }
@@ -512,7 +512,7 @@ class ModuleBlog extends Module
             foreach ($data['collection'] as $oBlogUser) {
                 $aUserId[] = $oBlogUser->getUserId();
             }
-            $aUsers = $this->User_GetUsersAdditionalData($aUserId);
+            $aUsers = $this->User()->GetUsersAdditionalData($aUserId);
             $aBlogs = $this->Blog_GetBlogsAdditionalData($sBlogId);
 
             $aResults = array();
@@ -722,7 +722,7 @@ class ModuleBlog extends Module
              * Если указано возвращать полные объекты
              */
             if (!$bReturnIdOnly) {
-                $aUsers = $this->User_GetUsersAdditionalData($sUserId);
+                $aUsers = $this->User()->GetUsersAdditionalData($sUserId);
                 $aBlogs = $this->Blog_GetBlogsAdditionalData($aBlogId);
                 foreach ($data as $oBlogUser) {
                     if (isset($aUsers[$oBlogUser->getUserId()])) {

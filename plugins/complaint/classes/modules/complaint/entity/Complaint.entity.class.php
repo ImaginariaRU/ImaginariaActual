@@ -34,7 +34,7 @@ class PluginComplaint_ModuleComplaint_EntityComplaint extends Entity
 
     public function getUser()
     {
-        return $this->User_GetUserById($this->getUserId());
+        return $this->User()->GetUserById($this->getUserId());
     }
 
     public function getUserId()

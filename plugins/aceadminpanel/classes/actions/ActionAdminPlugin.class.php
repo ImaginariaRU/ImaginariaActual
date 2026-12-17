@@ -30,8 +30,8 @@ class ActionAdminPlugin extends ActionPlugin
         parent::__construct($oEngin, $sAction);
         $this->Viewer()->Assign('tpl_content', '');
         $this->Viewer()->Assign('tpl_include', '');
-        if ($this->User_IsAuthorization())
-            $this->oUserCurrent = $this->User_GetUserCurrent();
+        if ($this->User()->IsAuthorization())
+            $this->oUserCurrent = $this->User()->GetUserCurrent();
         if (parent::GetParam(0) == 'ext') {
             $this->nParamsOffset = 2;
         } else {

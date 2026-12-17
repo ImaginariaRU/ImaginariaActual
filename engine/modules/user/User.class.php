@@ -1708,7 +1708,7 @@ class ModuleUser extends Module
              */
             if (!$oChangemail->getMailFrom()) {
                 $oChangemail->setConfirmFrom(1);
-                $this->User_UpdateUserChangemail($oChangemail);
+                $this->User()->UpdateUserChangemail($oChangemail);
                 /**
                  * Отправляем уведомление на новый емайл
                  */

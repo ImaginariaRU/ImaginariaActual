@@ -206,7 +206,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
 
                         // Отправляем уведомления
                         if ($sUserLogin != $this->oUserCurrent->getLogin() OR getRequest('send_copy_self')) {
-                            $oUserToMail = $this->User_GetUserById($iUserId);
+                            $oUserToMail = $this->User()->GetUserById($iUserId);
                             $this->Notify_SendTalkNew($oUserToMail, $this->oUserCurrent, $oTalk);
                         }
                     }
@@ -290,7 +290,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
                             $this->Talk_AddTalkUser($oTalkUser);
 
                             // Отправляем уведомления
-                            $oUserToMail = $this->User_GetUserById($iUserId);
+                            $oUserToMail = $this->User()->GetUserById($iUserId);
                             $this->Notify_SendTalkNew($oUserToMail, $this->oUserCurrent, $oTalk);
                         } else {
                             $bOk = false;
@@ -312,10 +312,10 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
     {
         $this->Security_ValidateSendForm();
         $sUserLogin = $this->GetParam(1);
-        $oUser = $this->User_GetUserByLogin($sUserLogin);
+        $oUser = $this->User()->GetUserByLogin($sUserLogin);
         $oUser->setActivate(1);
         $oUser->setDateActivate(date('Y-m-d H:i:s'));
-        $this->User_Update($oUser);
+        $this->User()->Update($oUser);
         if ($this->sPageRef) {
             ACE::HeaderLocation($this->sPageRef);
         }
@@ -428,14 +428,14 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
     protected function EventUsersProfileInfo($oUserProfile)
     {
         // * Получаем список друзей
-        $aUsersFriend = $this->User_GetUsersFriend($oUserProfile->getId());
+        $aUsersFriend = $this->User()->GetUsersFriend($oUserProfile->getId());
 
         if (Config::Get('general.reg.invite')) {
             // * Получаем список тех кого пригласил юзер
-            $aUsersInvite = $this->User_GetUsersInvite($oUserProfile->getId());
+            $aUsersInvite = $this->User()->GetUsersInvite($oUserProfile->getId());
             $this->Viewer()->Assign('aUsersInvite', $aUsersInvite);
             // * Получаем того юзера, кто пригласил текущего
-            $oUserInviteFrom = $this->User_GetUserInviteFrom($oUserProfile->getId());
+            $oUserInviteFrom = $this->User()->GetUserInviteFrom($oUserProfile->getId());
             $this->Viewer()->Assign('oUserInviteFrom', $oUserInviteFrom);
         }
         // * Получаем список блогов в которых состоит юзер
@@ -479,7 +479,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
                     $this->_messageError(Lang::get('adm_invaite_text_empty'));
                 } else {
                     for ($i = 0; $i < $iInviteCount; $i++) {
-                        $oInvite = $this->User_GenerateInvite($this->oUserCurrent);
+                        $oInvite = $this->User()->GenerateInvite($this->oUserCurrent);
                         $aNewInviteList[$i + 1] = $oInvite->GetCode();
                     }
                     $this->_messageNotice(Lang::get('adm_invaite_text_done', array('num' => $iInviteCount)));
@@ -494,7 +494,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
                 foreach ($aEmails as $sEmail) {
                     if ($sEmail) {
                         if (func_check($sEmail, 'mail')) {
-                            $oInvite = $this->User_GenerateInvite($this->oUserCurrent);
+                            $oInvite = $this->User()->GenerateInvite($this->oUserCurrent);
                             $this->Notify_SendInvite($this->oUserCurrent, $sEmail, $oInvite);
                             $aNewInviteList[$sEmail] = $oInvite->GetCode();
                             $iInviteCount += 1;
@@ -541,10 +541,10 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
         if ($this->oUserCurrent->isAdministrator()) {
             $iCountInviteAvailable = -1;
         } else {
-            $iCountInviteAvailable = $this->User_GetCountInviteAvailable($this->oUserCurrent);
+            $iCountInviteAvailable = $this->User()->GetCountInviteAvailable($this->oUserCurrent);
         }
         $this->Viewer()->Assign('iCountInviteAvailable', $iCountInviteAvailable);
-        $this->Viewer()->Assign('iCountInviteUsed', $this->User_GetCountInviteUsed($this->oUserCurrent->getId()));
+        $this->Viewer()->Assign('iCountInviteUsed', $this->User()->GetCountInviteUsed($this->oUserCurrent->getId()));
         $this->Viewer()->Assign('sInviteMode', $sInviteMode);
         $this->Viewer()->Assign('iInviteCount', $iInviteCount);
         $this->Viewer()->Assign('USER_USE_INVITE', Config::Get('general.reg.invite'));
@@ -717,7 +717,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
         } else {
             $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, $this->aConfig['items_per_page'], 4, Router::GetPath('admin') . 'users');
         }
-        $aStat = $this->User_GetStatUsers();
+        $aStat = $this->User()->GetStatUsers();
 
         // * Загружаем переменные в шаблон
         if ($aUserList) {

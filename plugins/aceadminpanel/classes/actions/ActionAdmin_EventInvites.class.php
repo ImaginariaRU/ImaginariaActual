@@ -38,10 +38,10 @@ class PluginAceadminpanel_ActionAdmin_EventInvites extends PluginAceadminpanel_I
         if ($this->oUserCurrent->isAdministrator()) {
             $iCountInviteAvailable = -1;
         } else {
-            $iCountInviteAvailable = $this->User_GetCountInviteAvailable($this->oUserCurrent);
+            $iCountInviteAvailable = $this->User()->GetCountInviteAvailable($this->oUserCurrent);
         }
         $this->Viewer()->Assign('iCountInviteAvailable', $iCountInviteAvailable);
-        $this->Viewer()->Assign('iCountInviteUsed', $this->User_GetCountInviteUsed($this->oUserCurrent->getId()));
+        $this->Viewer()->Assign('iCountInviteUsed', $this->User()->GetCountInviteUsed($this->oUserCurrent->getId()));
         $this->Viewer()->Assign('USER_USE_INVITE', Config::Get('general.reg.invite'));
         $this->Viewer()->Assign('sInviteOrder', getRequest('invite_order'));
         $this->Viewer()->Assign('sInviteSort', getRequest('invite_sort'));
@@ -63,7 +63,7 @@ class PluginAceadminpanel_ActionAdmin_EventInvites extends PluginAceadminpanel_I
                     $this->_MessageError(Lang::get('adm_invaite_text_empty'));
                 } else {
                     for ($i = 0; $i < $iInviteCount; $i++) {
-                        $oInvite = $this->User_GenerateInvite($this->oUserCurrent);
+                        $oInvite = $this->User()->GenerateInvite($this->oUserCurrent);
                         $aNewInviteList[$i + 1] = $oInvite->GetCode();
                     }
                     $this->_MessageNotice(Lang::get('adm_invaite_text_done', array('num' => $iInviteCount)));
@@ -78,7 +78,7 @@ class PluginAceadminpanel_ActionAdmin_EventInvites extends PluginAceadminpanel_I
                 foreach ($aEmails as $sEmail) {
                     if ($sEmail) {
                         if (func_check($sEmail, 'mail')) {
-                            $oInvite = $this->User_GenerateInvite($this->oUserCurrent);
+                            $oInvite = $this->User()->GenerateInvite($this->oUserCurrent);
                             $this->Notify_SendInvite($this->oUserCurrent, $sEmail, $oInvite);
                             $aNewInviteList[$sEmail] = $oInvite->GetCode();
                             $iInviteCount += 1;

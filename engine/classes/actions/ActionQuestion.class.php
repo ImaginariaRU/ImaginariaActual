@@ -60,11 +60,11 @@ class ActionQuestion extends Action
         /**
          * Проверяем авторизован ли юзер
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
         $this->SetDefaultEvent('add');
         /**
          * Устанавливаем title страницы

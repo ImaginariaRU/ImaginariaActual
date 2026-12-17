@@ -50,7 +50,7 @@ class ActionAdmin extends Action
         /**
          * Если нет прав доступа - перекидываем на 404 страницу
          */
-        if (!$this->User_IsAuthorization() or !$oUserCurrent = $this->User_GetUserCurrent() or !$oUserCurrent->isAdministrator()) {
+        if (!$this->User()->IsAuthorization() or !$oUserCurrent = $this->User()->GetUserCurrent() or !$oUserCurrent->isAdministrator()) {
             return parent::EventNotFound();
         }
         $this->SetDefaultEvent('index');
@@ -246,7 +246,7 @@ class ActionAdmin extends Action
                 $oField->setName(getRequestStr('name'));
                 $oField->setTitle(getRequestStr('title'));
                 $oField->setPattern(getRequestStr('pattern'));
-                if (in_array(getRequestStr('type'), $this->User_GetUserFieldTypes())) {
+                if (in_array(getRequestStr('type'), $this->User()->GetUserFieldTypes())) {
                     $oField->setType(getRequestStr('type'));
                 } else {
                     $oField->setType('');
@@ -304,7 +304,7 @@ class ActionAdmin extends Action
                 $oField->setName(getRequestStr('name'));
                 $oField->setTitle(getRequestStr('title'));
                 $oField->setPattern(getRequestStr('pattern'));
-                if (in_array(getRequestStr('type'), $this->User_GetUserFieldTypes())) {
+                if (in_array(getRequestStr('type'), $this->User()->GetUserFieldTypes())) {
                     $oField->setType(getRequestStr('type'));
                 } else {
                     $oField->setType('');
@@ -328,7 +328,7 @@ class ActionAdmin extends Action
                  * Получаем список всех полей
                  */
                 $this->Viewer()->Assign('aUserFields', $this->User_getUserFields());
-                $this->Viewer()->Assign('aUserFieldTypes', $this->User_GetUserFieldTypes());
+                $this->Viewer()->Assign('aUserFieldTypes', $this->User()->GetUserFieldTypes());
                 $this->SetTemplateAction('user_fields');
         }
     }

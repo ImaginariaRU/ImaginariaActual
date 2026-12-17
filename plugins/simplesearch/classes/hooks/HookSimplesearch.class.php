@@ -61,7 +61,7 @@ class PluginSimplesearch_HookSimplesearch extends Hook
         //
         // Check up user and get accessible blogs for this user
         $aBlogsData = $this->PluginSimplesearch_Simplesearch_GetOpenClosePersonalBlogsByUser(
-            $this->User_GetUserCurrent(),
+            $this->User()->GetUserCurrent(),
             array('open', 'close')
         );
         // set list of blogs for template

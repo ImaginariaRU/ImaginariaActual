@@ -35,7 +35,7 @@ class ActionRegistration extends Action
         /**
          * Проверяем авторизован ли юзер
          */
-        if ($this->User_IsAuthorization()) {
+        if ($this->User()->IsAuthorization()) {
             Message::AddErrorSingle(Lang::get('registration_is_authorization'), Lang::get('attention'));
             return Router::Action('error');
         }
@@ -52,7 +52,7 @@ class ActionRegistration extends Action
         /**
          * Если включены инвайты то перенаправляем на страницу регистрации по инвайтам
          */
-        if (!$this->User_IsAuthorization() and Config::Get('general.reg.invite') and !in_array(Router::GetActionEvent(), array('invite', 'activate', 'confirm')) and !$this->CheckInviteRegister()) {
+        if (!$this->User()->IsAuthorization() and Config::Get('general.reg.invite') and !in_array(Router::GetActionEvent(), array('invite', 'activate', 'confirm')) and !$this->CheckInviteRegister()) {
             return Router::Action('registration', 'invite');
         }
         $this->SetDefaultEvent('index');
@@ -206,7 +206,7 @@ class ActionRegistration extends Action
         if ($oUser->_Validate()) {
             $this->Hook_Run('registration_validate_after', array('oUser' => $oUser));
             $oUser->setPassword(md5($oUser->getPassword()));
-            if ($this->User_Add($oUser)) {
+            if ($this->User()->Add($oUser)) {
                 $this->Hook_Run('registration_after', array('oUser' => $oUser));
                 /**
                  * Убиваем каптчу
@@ -219,11 +219,11 @@ class ActionRegistration extends Action
                 /**
                  * Если юзер зарегистрировался по приглашению то обновляем инвайт
                  */
-                if (Config::Get('general.reg.invite') and $oInvite = $this->User_GetInviteByCode($this->GetInviteRegister())) {
+                if (Config::Get('general.reg.invite') and $oInvite = $this->User()->GetInviteByCode($this->GetInviteRegister())) {
                     $oInvite->setUserToId($oUser->getId());
                     $oInvite->setDateUsed(date("Y-m-d H:i:s"));
                     $oInvite->setUsed(1);
-                    $this->User_UpdateInvite($oInvite);
+                    $this->User()->UpdateInvite($oInvite);
                 }
                 /**
                  * Если стоит регистрация с активацией то проводим её
@@ -236,11 +236,11 @@ class ActionRegistration extends Action
                     $this->Viewer()->AssignAjax('sUrlRedirect', Router::GetPath('registration') . 'confirm/');
                 } else {
                     $this->Notify_SendRegistration($oUser, getRequestStr('password'));
-                    $oUser = $this->User_GetUserById($oUser->getId());
+                    $oUser = $this->User()->GetUserById($oUser->getId());
                     /**
                      * Сразу авторизуем
                      */
-                    $this->User_Authorization($oUser, false);
+                    $this->User()->Authorization($oUser, false);
                     $this->DropInviteRegister();
                     /**
                      * Определяем URL для редиректа после авторизации
@@ -309,7 +309,7 @@ class ActionRegistration extends Action
         /**
          * Проверяет верный ли код активации
          */
-        if (!($oUser = $this->User_GetUserByActivateKey($sActivateKey))) {
+        if (!($oUser = $this->User()->GetUserByActivateKey($sActivateKey))) {
             $bError = true;
         }
         /**
@@ -334,10 +334,10 @@ class ActionRegistration extends Action
         /**
          * Сохраняем юзера
          */
-        if ($this->User_Update($oUser)) {
+        if ($this->User()->Update($oUser)) {
             $this->DropInviteRegister();
             $this->Viewer()->Assign('bRefreshToHome', true);
-            $this->User_Authorization($oUser, false);
+            $this->User()->Authorization($oUser, false);
             return;
         } else {
             Message::AddErrorSingle(Lang::get('system_error'));
@@ -366,7 +366,7 @@ class ActionRegistration extends Action
             } else {
                 $sInviteId = getRequestStr('invite_code');
             }
-            $oInvate = $this->User_GetInviteByCode($sInviteId);
+            $oInvate = $this->User()->GetInviteByCode($sInviteId);
             if ($oInvate) {
                 if (!$this->CheckInviteRegister()) {
                     $this->Session_Set('invite_code', $oInvate->getCode());

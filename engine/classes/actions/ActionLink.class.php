@@ -60,7 +60,7 @@ class ActionLink extends Action
         /**
          * Получаем текущего пользователя
          */
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
         /**
          * Устанавливаем дефолтный евент
          */
@@ -138,7 +138,7 @@ class ActionLink extends Action
         /**
          * Проверяем авторизован ли юзер
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }
@@ -364,7 +364,7 @@ class ActionLink extends Action
         /**
          * Проверяем авторизован ли юзер
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }

@@ -18,8 +18,8 @@ class PluginAttachments_ActionAttachments extends ActionPlugin
      */
     public function Init()
     {
-        if ($this->User_IsAuthorization()) {
-            $this->oUserCurrent = $this->User_GetUserCurrent();
+        if ($this->User()->IsAuthorization()) {
+            $this->oUserCurrent = $this->User()->GetUserCurrent();
         }
         $this->SetDefaultEvent('receive');
 

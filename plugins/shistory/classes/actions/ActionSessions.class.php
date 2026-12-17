@@ -13,11 +13,11 @@ class PluginSHistory_ActionSessions extends ActionSettings
         /**
          * Проверяем авторизован ли юзер
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
         $this->Viewer()->Assign('sTemplateWebPathPlugin', Plugin::GetTemplateWebPath(__CLASS__));
         $this->SetDefaultEvent('index');
     }

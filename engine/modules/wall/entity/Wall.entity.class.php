@@ -53,7 +53,7 @@ class ModuleWall_EntityWall extends Entity
      */
     public function ValidateTimeLimit($sValue, $aParams)
     {
-        if ($oUser = $this->User_GetUserById($this->getUserId())) {
+        if ($oUser = $this->User()->GetUserById($this->getUserId())) {
             if ($this->ACL_CanAddWallTime($oUser, $this)) {
                 return true;
             }
@@ -104,7 +104,7 @@ class ModuleWall_EntityWall extends Entity
      */
     public function isAllowDelete()
     {
-        if ($oUserCurrent = $this->User_GetUserCurrent()) {
+        if ($oUserCurrent = $this->User()->GetUserCurrent()) {
             $author = $this->getUser();
 
             //@todo: непонятная доработка
@@ -135,7 +135,7 @@ class ModuleWall_EntityWall extends Entity
     public function getWallUser()
     {
         if (!$this->_getDataOne('wall_user')) {
-            $this->_aData['wall_user'] = $this->User_GetUserById($this->getWallUserId());
+            $this->_aData['wall_user'] = $this->User()->GetUserById($this->getWallUserId());
         }
         return $this->_getDataOne('wall_user');
     }

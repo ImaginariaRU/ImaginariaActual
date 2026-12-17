@@ -128,7 +128,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
                 foreach ($data['collection'] as $oUser) {
                     $aUserId[] = $oUser->getId();
                 }
-                $aSessions = $this->User_GetSessionsByArrayId($aUserId);
+                $aSessions = $this->User()->GetSessionsByArrayId($aUserId);
                 foreach ($data['collection'] as $oUser) {
                     if (isset($aSessions[$oUser->getId()])) {
                         $oUser->setSession($aSessions[$oUser->getId()]);
@@ -144,7 +144,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
 
     public function GetUserCurrent()
     {
-        $oUser = $this->User_GetUserCurrent();
+        $oUser = $this->User()->GetUserCurrent();
         if ($oUser AND ($oUserAdmin = $this->GetUserById($oUser->getId()))) {
             return $oUserAdmin;
         } else {
@@ -161,7 +161,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
         if ((($data = Cache::Get($sCacheKey)) === false) OR (strpos(get_class($data), 'PluginAceadminpanel_') === false)) {
             $data = $this->oMapper->GetUserById($nUserId);
             if ($data) {
-                $oSession = $this->User_GetSessionByUserId($data->GetId());
+                $oSession = $this->User()->GetSessionByUserId($data->GetId());
                 if ($oSession) {
                     $data->setSession($oSession);
                 } else {
@@ -210,7 +210,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
         $this->Session_Drop($nUserId);
         $bOk = $this->oMapper->SetBanUser($nUserId, $dDate, $nUnlim, $sComment);
         if (($oUser = $this->GetUserById($nUserId))) {
-            $this->User_Update($oUser); // для сброса кеша
+            $this->User()->Update($oUser); // для сброса кеша
         }
         return $bOk;
     }
@@ -219,7 +219,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
     {
         $bOk = $this->oMapper->DelBanUser($nUserId);
         if (($oUser = $this->GetUserById($nUserId))) {
-            $this->User_Update($oUser); // для сброса кеша
+            $this->User()->Update($oUser); // для сброса кеша
         }
         return $bOk;
     }
@@ -232,7 +232,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
         if (false === ($data = Cache::Get($sCacheKey))) {
             $aUsersData = $this->oMapper->GetBanList($iCount, $iCurrPage, $iPerPage, $aFilter, $aSort);
             if ($aUsersData) {
-                $aUsers = $this->User_GetUsersByArrayId(array_keys($aUsersData));
+                $aUsers = $this->User()->GetUsersByArrayId(array_keys($aUsersData));
                 foreach ($aUsers as $nId => $oUser) {
                     foreach ($aUsersData[$nId] as $sKey => $xVal) {
                         $oUser->SetProperty($sKey, $xVal);
@@ -324,7 +324,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
         $bOk = $this->oMapper->AddAdministrator($nUserId);
         if ($bOk) {
             $oUser = $this->GetUserById($nUserId);
-            if ($oUser) $this->User_Update($oUser);
+            if ($oUser) $this->User()->Update($oUser);
         }
         return $bOk;
     }
@@ -334,7 +334,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
         $bOk = $this->oMapper->DelAdministrator($nUserId);
         if ($bOk) {
             $oUser = $this->GetUserById($nUserId);
-            if ($oUser) $this->User_Update($oUser);
+            if ($oUser) $this->User()->Update($oUser);
         }
         return $bOk;
     }

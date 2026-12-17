@@ -123,7 +123,7 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
             return parent::EventVoteUser();
         }
 
-        if (!($oUser = $this->User_GetUserById(getRequest('idUser', null, 'post')))) {
+        if (!($oUser = $this->User()->GetUserById(getRequest('idUser', null, 'post')))) {
             Message::AddErrorSingle(Lang::get('user_not_found'), Lang::get('error'));
             return;
         }
@@ -142,7 +142,7 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
                 $iVal = (float)$this->Rating_VoteUser($this->oUserCurrent, $oUser, $iValue);
                 $oUserVote->setValue($iVal);
                 $oUser->setCountVote($oUser->getCountVote() + 1);
-                if ($this->Vote_AddVote($oUserVote) AND $this->User_Update($oUser)) {
+                if ($this->Vote_AddVote($oUserVote) AND $this->User()->Update($oUser)) {
                     Message::AddNoticeSingle(Lang::get('user_vote_ok'), Lang::get('attention'));
                     $this->Viewer()->AssignAjax('iRating', $oUser->getRating());
                     $this->Viewer()->AssignAjax('iSkill', $oUser->getSkill());
@@ -162,7 +162,7 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
                     $iVal = (float)$this->Rating_VoteUser($this->oUserCurrent, $oUser, $iValue);
                     $oUserVote->setValue($oUserVote->getValue() + $iVal);
                     $oUser->setCountVote($oUser->getCountVote() + 1);
-                    if ($this->Vote_UpdateVote($oUserVote) AND $this->User_Update($oUser)) {
+                    if ($this->Vote_UpdateVote($oUserVote) AND $this->User()->Update($oUser)) {
                         Message::AddNoticeSingle(Lang::get('user_vote_ok'), Lang::get('attention'));
                         $this->Viewer()->AssignAjax('iRating', $oUser->getRating());
                         $this->Viewer()->AssignAjax('iSkill', $oUser->getSkill());
@@ -183,19 +183,19 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
     protected function EventAdminSetprofile()
     {
         $nUserId = intval(getRequest('user_id'));
-        if (($oUser = $this->User_GetUserById($nUserId))) {
+        if (($oUser = $this->User()->GetUserById($nUserId))) {
             if (isset($_REQUEST['profile_about'])) $oUser->setProfileAbout(getRequest('profile_about'));
             if (isset($_REQUEST['profile_site'])) $oUser->setUserProfileSite(trim(getRequest('profile_site')));
             //if (isset($_REQUEST['profile_site_name'])) $oUser->setUserProfileSiteName(trim(getRequest('profile_site_name')));
             if (isset($_REQUEST['profile_email'])) $oUser->setMail(trim(getRequest('profile_email')));
             /* контроль не работает!!!
-            if ($this->User_Update($oUser) !== false) {
+            if ($this->User()->Update($oUser) !== false) {
                 Message::AddNoticeSingle(Lang::get('adm_saved_ok'), 'aceAdminPanel');
             } else {
                 Message::AddErrorSingle(Lang::get('adm_saved_err'), 'aceAdminPanel');
             }
             */
-            $this->User_Update($oUser); // контроль не работает, поэтому пока так
+            $this->User()->Update($oUser); // контроль не работает, поэтому пока так
             Message::AddNoticeSingle(Lang::get('adm_saved_ok'), 'aceAdminPanel');
         } else {
             Message::AddErrorSingle(Lang::get('user_not_found'), Lang::get('error'));

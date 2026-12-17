@@ -60,10 +60,10 @@ class ActionTopic extends Action
         /**
          * Проверяем авторизован ли юзер
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             return parent::EventNotFound();
         }
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
         /**
          * Усанавливаем дефолтный евент
          */

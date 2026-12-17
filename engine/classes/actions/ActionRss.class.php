@@ -413,7 +413,7 @@ class ActionRss extends Action
              * RSS-лента всех записей из персональных блогов
              */
             $aResult = $this->Topic_GetTopicsPersonal(1, Config::Get('module.topic.per_page') * 2);
-        } elseif (!$oUser = $this->User_GetUserByLogin($this->sUserLogin)) {
+        } elseif (!$oUser = $this->User()->GetUserByLogin($this->sUserLogin)) {
             return parent::EventNotFound();
         } else {
             /**

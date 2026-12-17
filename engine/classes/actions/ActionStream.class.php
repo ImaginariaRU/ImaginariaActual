@@ -274,7 +274,7 @@ class ActionStream extends Action
             Message::AddError(Lang::get('system_error'), Lang::get('error'));
             return;
         }
-        if (!($oUser = $this->User_GetUserById(getRequestStr('user_id')))) {
+        if (!($oUser = $this->User()->GetUserById(getRequestStr('user_id')))) {
             Message::AddError(Lang::get('system_error'), Lang::get('error'));
             return;
         }

@@ -61,7 +61,7 @@ class PluginAceadminpanel_ModuleLogger extends PluginAceadminpanel_Inherit_Modul
                     fclose($fp);
                     $this->aCheckedFiles[$sFile] = true;
                 } else {
-                    if (($this->oUserCurrent OR ($this->oUserCurrent = $this->User_GetUserCurrent())) AND $this->oUserCurrent->isAdministrator()) {
+                    if (($this->oUserCurrent OR ($this->oUserCurrent = $this->User()->GetUserCurrent())) AND $this->oUserCurrent->isAdministrator()) {
                         Message::AddError('Cannot write to log file "' . $sFile . '"', Lang::get('error'));
                         //Message::AddError('Cannot write to log file "' . $sFile . '"', Lang::get('error'), true);
                     }

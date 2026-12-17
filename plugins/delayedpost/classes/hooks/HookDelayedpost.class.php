@@ -58,8 +58,8 @@ class PluginDelayedpost_HookDelayedpost extends Hook
         $sTopicAddDate = $oTopic->getDateAdd();
 
         if (strtotime($sTopicAddDate) > strtotime($sDateNow)) {
-            if ($this->User_IsAuthorization()) {
-                $oUserCurrent = $this->User_GetUserCurrent();
+            if ($this->User()->IsAuthorization()) {
+                $oUserCurrent = $this->User()->GetUserCurrent();
                 if (($oUserCurrent->getId() !== $iAuthorId) and (!$oUserCurrent->isAdministrator())) {
                     $this->Error();
                 }
@@ -119,7 +119,7 @@ class PluginDelayedpost_HookDelayedpost extends Hook
             $this->Viewer()->Assign('aTopicDay', mb_substr($ThisTopicDate, 8, 2, 'utf-8'));
             $this->Viewer()->Assign('aTopicHour', mb_substr($ThisTopicDate, 11, 2, 'utf-8'));
             $this->Viewer()->Assign('aTopicMinute', mb_substr($ThisTopicDate, 14, 2, 'utf-8'));
-            $oViewer->Assign('oUserCurrent', $this->User_GetUserCurrent());
+            $oViewer->Assign('oUserCurrent', $this->User()->GetUserCurrent());
         }
         return $oViewer->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'delayedpost.form.tpl');
     }
@@ -131,8 +131,8 @@ class PluginDelayedpost_HookDelayedpost extends Hook
     {
         $bCan = false;
 
-        if ($this->User_IsAuthorization()) {
-            $oUserCurrent = $this->User_GetUserCurrent();
+        if ($this->User()->IsAuthorization()) {
+            $oUserCurrent = $this->User()->GetUserCurrent();
             $bCan = max($oUserCurrent->isAdministrator(),
                 Config::Get('plugin.delayedpost.UserAllowed')
             );
@@ -208,8 +208,8 @@ class PluginDelayedpost_HookDelayedpost extends Hook
      */
     public function MainMenu()
     {
-        if ($this->User_IsAuthorization()) {
-            $oUserCurrent = $this->User_GetUserCurrent();
+        if ($this->User()->IsAuthorization()) {
+            $oUserCurrent = $this->User()->GetUserCurrent();
             if ($oUserCurrent) {
 
                 $iByUserId = $oUserCurrent->getId();

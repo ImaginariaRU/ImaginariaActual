@@ -42,7 +42,7 @@ function smarty_function_date_format($aParams, &$oSmarty)
 {
     require_once(Config::Get('path.root.engine') . '/classes/Engine.class.php');
     $oEngine = Engine::getInstance();
-    $oUserCurrent = $oEngine->User_GetUserCurrent();
+    $oUserCurrent = $oEngine->GetModuleObject('User')->GetUserCurrent();
 
     $sFormatDefault = "d F Y, H:i";  //  формат даты по умолчанию
     $iDeclinationDefault = 1;       //  индекс склонения по умолчанию

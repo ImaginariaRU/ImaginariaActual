@@ -46,7 +46,7 @@ class ActionAjax extends Action
         /**
          * Получаем текущего пользователя
          */
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
     }
 
     /**
@@ -471,7 +471,7 @@ class ActionAjax extends Action
         /**
          * Пользователь существует?
          */
-        if (!($oUser = $this->User_GetUserById(getRequestStr('idUser', null, 'post')))) {
+        if (!($oUser = $this->User()->GetUserById(getRequestStr('idUser', null, 'post')))) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
@@ -517,7 +517,7 @@ class ActionAjax extends Action
         $oUserVote->setValue($iVal);
         //$oUser->setRating($oUser->getRating()+$iValue);
         $oUser->setCountVote($oUser->getCountVote() + 1);
-        if ($this->Vote_AddVote($oUserVote) and $this->User_Update($oUser)) {
+        if ($this->Vote_AddVote($oUserVote) and $this->User()->Update($oUser)) {
             Message::AddNoticeSingle(Lang::get('user_vote_ok'), Lang::get('attention'));
             $this->Viewer()->AssignAjax('iRating', $oUser->getRating());
             $this->Viewer()->AssignAjax('iSkill', $oUser->getSkill());
@@ -1186,7 +1186,7 @@ class ActionAjax extends Action
         /**
          * Формируем список пользователей
          */
-        $aUsers = $this->User_GetUsersByLoginLike($sValue, 10);
+        $aUsers = $this->User()->GetUsersByLoginLike($sValue, 10);
         foreach ($aUsers as $oUser) {
             $aItems[] = $oUser->getLogin();
         }

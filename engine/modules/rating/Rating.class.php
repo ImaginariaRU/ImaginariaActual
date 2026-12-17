@@ -71,11 +71,11 @@ class ModuleRating extends Module
         /**
          * Сохраняем силу
          */
-        $oUserComment = $this->User_GetUserById($oComment->getUserId());
+        $oUserComment = $this->User()->GetUserById($oComment->getUserId());
         $iSkillNew = $oUserComment->getSkill() + $iValue * $iDelta;
         $iSkillNew = ($iSkillNew < 0) ? 0 : $iSkillNew;
         $oUserComment->setSkill($iSkillNew);
-        $this->User_Update($oUserComment);
+        $this->User()->Update($oUserComment);
         return $iValue;
     }
 
@@ -125,12 +125,12 @@ class ModuleRating extends Module
         /**
          * Сохраняем силу и рейтинг
          */
-        $oUserTopic = $this->User_GetUserById($oTopic->getUserId());
+        $oUserTopic = $this->User()->GetUserById($oTopic->getUserId());
         $iSkillNew = $oUserTopic->getSkill() + $iValue * $iDelta;
         $iSkillNew = ($iSkillNew < 0) ? 0 : $iSkillNew;
         $oUserTopic->setSkill($iSkillNew);
         $oUserTopic->setRating($oUserTopic->getRating() + $iValue * $iDelta / 2.73);
-        $this->User_Update($oUserTopic);
+        $this->User()->Update($oUserTopic);
         return $iDeltaRating;
     }
 

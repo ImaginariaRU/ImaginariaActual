@@ -27,7 +27,7 @@ class PluginUsername_HookUsername extends Hook
         if (Config::Get('plugin.username.article')) {
             $sSelector = '.topic-content';
         }
-        if ($this->User_IsAuthorization()) {
+        if ($this->User()->IsAuthorization()) {
             $this->Viewer()->Assign('sSelector', $sSelector);
             return $this->Viewer()->Fetch(Plugin::GetTemplatePath(__CLASS__) . 'username.tpl');
         }

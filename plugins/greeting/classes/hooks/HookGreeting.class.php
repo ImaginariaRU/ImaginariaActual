@@ -53,7 +53,7 @@ class PluginGreeting_HookGreeting extends Hook
             return;
         }
 
-        if ($oUserFrom = $this->User_GetUserById(Config::Get('plugin.greeting.from_user_id'))) {
+        if ($oUserFrom = $this->User()->GetUserById(Config::Get('plugin.greeting.from_user_id'))) {
 
             // формируем заголовок и текст сообщения
             $sLogin = $oUserTo->getLogin();

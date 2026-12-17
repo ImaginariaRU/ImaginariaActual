@@ -46,13 +46,13 @@ class PluginAceadminpanel_ActionAdmin_Event extends PluginAceadminpanel_Inherit_
         if (($result = parent::Init())) {
             return $result;
         }
-        if ($this->User_IsAuthorization()) {
+        if ($this->User()->IsAuthorization()) {
             $this->oUserCurrent = $this->PluginAceadminpanel_Admin_GetUserCurrent();
         }
         if (!$this->oUserCurrent OR !$this->oUserCurrent->isAdministrator()) {
             return $this->EventDenied();
         }
-        if (!$this->oUserCurrent) $this->oUserCurrent = $this->User_GetUserCurrent();
+        if (!$this->oUserCurrent) $this->oUserCurrent = $this->User()->GetUserCurrent();
 
         $this->Viewer()->Assign('ROUTE_PAGE_ADMIN', ROUTE_PAGE_ADMIN);
         $this->Viewer()->Assign('sModuleVersion', $this->PluginAceadminpanel_Admin_getVersion(true));

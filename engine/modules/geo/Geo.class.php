@@ -65,7 +65,7 @@ class ModuleGeo extends Module
     public function Init()
     {
         $this->oMapper = Engine::GetMapper(__CLASS__);
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
     }
 
     /**
@@ -464,7 +464,7 @@ class ModuleGeo extends Module
      */
     public function CheckTargetUser($iTargetId)
     {
-        if ($oUser = $this->User_GetUserById($iTargetId)) {
+        if ($oUser = $this->User()->GetUserById($iTargetId)) {
             return true;
         }
         return false;

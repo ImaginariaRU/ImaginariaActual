@@ -469,7 +469,7 @@ class ModuleStream extends Module
     public function getUserSubscribes($iUserId)
     {
         $aIds = $this->oMapper->getUserSubscribes($iUserId);
-        return $this->User_GetUsersAdditionalData($aIds);
+        return $this->User()->GetUsersAdditionalData($aIds);
     }
 
     /**
@@ -586,6 +586,6 @@ class ModuleStream extends Module
      */
     protected function loadRelatedUser($aIds)
     {
-        return $this->User_GetUsersAdditionalData($aIds);
+        return $this->User()->GetUsersAdditionalData($aIds);
     }
 }

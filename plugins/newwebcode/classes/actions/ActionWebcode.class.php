@@ -20,7 +20,7 @@ class PluginNewwebcode_ActionWebcode extends ActionPlugin
 
     public function Init()
     {
-        $oUserCurrent = $this->User_GetUserCurrent();
+        $oUserCurrent = $this->User()->GetUserCurrent();
         if (!isset($oUserCurrent) || !$oUserCurrent->isAdministrator())
             Router::Action('error');
         else {

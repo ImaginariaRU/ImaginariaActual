@@ -33,8 +33,8 @@ abstract class AceAdminPlugin extends ActionPlugin
         parent::__construct($oEngin, $sAction);
         $this->Viewer()->Assign('tpl_content', '');
         $this->Viewer()->Assign('tpl_include', '');
-        if ($this->User_IsAuthorization())
-            $this->oUserCurrent = $this->User_GetUserCurrent();
+        if ($this->User()->IsAuthorization())
+            $this->oUserCurrent = $this->User()->GetUserCurrent();
     }
 
     public function SetPluginAddon($sPluginAddon)

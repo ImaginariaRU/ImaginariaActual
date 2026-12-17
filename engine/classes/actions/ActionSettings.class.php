@@ -54,14 +54,14 @@ class ActionSettings extends Action
         /**
          * Проверяем авторизован ли юзер
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }
         /**
          * Получаем текущего юзера
          */
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
         $this->SetDefaultEvent('profile');
         /**
          * Устанавливаем title страницы
@@ -79,7 +79,7 @@ class ActionSettings extends Action
         $iCountTopicUser = $this->Topic_GetCountTopicsPersonalByUser($this->oUserCurrent->getId(), 1);
         $iCountCommentUser = $this->Comment_GetCountCommentsByUserId($this->oUserCurrent->getId(), 'topic');
         $iCountCommentFavourite = $this->Comment_GetCountCommentsFavouriteByUserId($this->oUserCurrent->getId());
-        $iCountNoteUser = $this->User_GetCountUserNotesByUserId($this->oUserCurrent->getId());
+        $iCountNoteUser = $this->User()->GetCountUserNotesByUserId($this->oUserCurrent->getId());
 
         $this->Viewer()->Assign('oUserProfile', $this->oUserCurrent);
         $this->Viewer()->Assign('iCountWallUser', $this->Wall_GetCountWall(array('wall_user_id' => $this->oUserCurrent->getId(), 'pid' => null)));
@@ -88,7 +88,7 @@ class ActionSettings extends Action
          */
         $this->Viewer()->Assign('iCountCreated', $iCountNoteUser + $iCountTopicUser + $iCountCommentUser);
         $this->Viewer()->Assign('iCountFavourite', $iCountCommentFavourite + $iCountTopicFavourite);
-        $this->Viewer()->Assign('iCountFriendsUser', $this->User_GetCountUsersFriend($this->oUserCurrent->getId()));
+        $this->Viewer()->Assign('iCountFriendsUser', $this->User()->GetCountUsersFriend($this->oUserCurrent->getId()));
 
         /**
          * Загружаем в шаблон необходимые переменные
@@ -207,12 +207,12 @@ class ActionSettings extends Action
         /**
          * Вырезаем аватарку
          */
-        if ($sFileWeb = $this->User_UploadFoto($sFile, $this->oUserCurrent, $aSize)) {
+        if ($sFileWeb = $this->User()->UploadFoto($sFile, $this->oUserCurrent, $aSize)) {
             /**
              * Удаляем старые аватарки
              */
             $this->oUserCurrent->setProfileFoto($sFileWeb);
-            $this->User_Update($this->oUserCurrent);
+            $this->User()->Update($this->oUserCurrent);
 
             $this->Image_RemoveFile($sFilePreview);
             /**
@@ -239,9 +239,9 @@ class ActionSettings extends Action
         /**
          * Удаляем
          */
-        $this->User_DeleteFoto($this->oUserCurrent);
+        $this->User()->DeleteFoto($this->oUserCurrent);
         $this->oUserCurrent->setProfileFoto(null);
-        $this->User_Update($this->oUserCurrent);
+        $this->User()->Update($this->oUserCurrent);
         /**
          * Возвращает дефолтную аватарку
          */
@@ -340,16 +340,16 @@ class ActionSettings extends Action
         /**
          * Вырезаем аватарку
          */
-        if ($sFileWeb = $this->User_UploadAvatar($sFileAvatar, $this->oUserCurrent, $aSize)) {
+        if ($sFileWeb = $this->User()->UploadAvatar($sFileAvatar, $this->oUserCurrent, $aSize)) {
             /**
              * Удаляем старые аватарки
              */
             if ($sFileWeb != $this->oUserCurrent->getProfileAvatar()) {
-                $this->User_DeleteAvatar($this->oUserCurrent);
+                $this->User()->DeleteAvatar($this->oUserCurrent);
             }
             $this->oUserCurrent->setProfileAvatar($sFileWeb);
 
-            $this->User_Update($this->oUserCurrent);
+            $this->User()->Update($this->oUserCurrent);
             $this->Session_Drop('sAvatarFileTmp');
             $this->Viewer()->AssignAjax('sFile', $this->oUserCurrent->getProfileAvatarPath(100));
             $this->Viewer()->AssignAjax('sTitleUpload', Lang::get('settings_profile_avatar_change'));
@@ -370,9 +370,9 @@ class ActionSettings extends Action
         /**
          * Удаляем
          */
-        $this->User_DeleteAvatar($this->oUserCurrent);
+        $this->User()->DeleteAvatar($this->oUserCurrent);
         $this->oUserCurrent->setProfileAvatar(null);
-        $this->User_Update($this->oUserCurrent);
+        $this->User()->Update($this->oUserCurrent);
         /**
          * Возвращает дефолтную аватарку
          */
@@ -428,7 +428,7 @@ class ActionSettings extends Action
              * Запускаем выполнение хуков
              */
             $this->Hook_Run('settings_tuning_save_before', array('oUser' => $this->oUserCurrent));
-            if ($this->User_Update($this->oUserCurrent)) {
+            if ($this->User()->Update($this->oUserCurrent)) {
                 Message::AddNoticeSingle(Lang::get('settings_tuning_submit_ok'));
                 $this->Hook_Run('settings_tuning_save_after', array('oUser' => $this->oUserCurrent));
             } else {
@@ -488,15 +488,15 @@ class ActionSettings extends Action
              * Если нет ошибок, то отправляем инвайт
              */
             if (!$bError) {
-                $oInvite = $this->User_GenerateInvite($this->oUserCurrent);
+                $oInvite = $this->User()->GenerateInvite($this->oUserCurrent);
                 $this->Notify_SendInvite($this->oUserCurrent, getRequestStr('invite_mail'), $oInvite);
                 Message::AddNoticeSingle(Lang::get('settings_invite_submit_ok'));
                 $this->Hook_Run('settings_invate_send_after', array('oUser' => $this->oUserCurrent));
             }
         }
 
-        $this->Viewer()->Assign('iCountInviteAvailable', $this->User_GetCountInviteAvailable($this->oUserCurrent));
-        $this->Viewer()->Assign('iCountInviteUsed', $this->User_GetCountInviteUsed($this->oUserCurrent->getId()));
+        $this->Viewer()->Assign('iCountInviteAvailable', $this->User()->GetCountInviteAvailable($this->oUserCurrent));
+        $this->Viewer()->Assign('iCountInviteUsed', $this->User()->GetCountInviteUsed($this->oUserCurrent->getId()));
     }
 
     /**
@@ -520,7 +520,7 @@ class ActionSettings extends Action
              * Проверка мыла
              */
             if (func_check(getRequestStr('mail'), 'mail')) {
-                if ($oUserMail = $this->User_GetUserByMail(getRequestStr('mail')) and $oUserMail->getId() != $this->oUserCurrent->getId()) {
+                if ($oUserMail = $this->User()->GetUserByMail(getRequestStr('mail')) and $oUserMail->getId() != $this->oUserCurrent->getId()) {
                     Message::AddError(Lang::get('settings_profile_mail_error_used'), Lang::get('error'));
                     $bError = true;
                 }
@@ -561,13 +561,13 @@ class ActionSettings extends Action
              * Сохраняем изменения
              */
             if (!$bError) {
-                if ($this->User_Update($this->oUserCurrent)) {
+                if ($this->User()->Update($this->oUserCurrent)) {
                     Message::AddNoticeSingle(Lang::get('settings_account_submit_ok'));
                     /**
                      * Подтверждение смены емайла
                      */
                     if (getRequestStr('mail') and getRequestStr('mail') != $this->oUserCurrent->getMail()) {
-                        if ($oChangemail = $this->User_MakeUserChangemail($this->oUserCurrent, getRequestStr('mail'))) {
+                        if ($oChangemail = $this->User()->MakeUserChangemail($this->oUserCurrent, getRequestStr('mail'))) {
                             if ($oChangemail->getMailFrom()) {
                                 Message::AddNotice(Lang::get('settings_profile_mail_change_from_notice'));
                             } else {
@@ -668,7 +668,7 @@ class ActionSettings extends Action
              * Сохраняем изменения профиля
              */
             if (!$bError) {
-                if ($this->User_Update($this->oUserCurrent)) {
+                if ($this->User()->Update($this->oUserCurrent)) {
                     /**
                      * Создаем связь с гео-объектом
                      */
@@ -695,7 +695,7 @@ class ActionSettings extends Action
                         $this->oUserCurrent->setProfileRegion(null);
                         $this->oUserCurrent->setProfileCity(null);
                     }
-                    $this->User_Update($this->oUserCurrent);
+                    $this->User()->Update($this->oUserCurrent);
 
                     /**
                      * Обрабатываем дополнительные поля, type = ''
@@ -716,7 +716,7 @@ class ActionSettings extends Action
                     /**
                      * Удаляем все поля с этим типом
                      */
-                    $this->User_DeleteUserFieldValues($this->oUserCurrent->getId(), $aType);
+                    $this->User()->DeleteUserFieldValues($this->oUserCurrent->getId(), $aType);
                     $aFieldsContactType = getRequest('profile_user_field_type');
                     $aFieldsContactValue = getRequest('profile_user_field_value');
                     if (is_array($aFieldsContactType)) {

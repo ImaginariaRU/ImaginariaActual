@@ -57,7 +57,7 @@ class PluginCastuser_ModuleCast extends Module
     	    	
     	if (!$this->oMapper->castExist($sTarget,$oTarget->getId(),$oUser->getId())){
     		
-    		$this->oUserCurrent = $this->User_GetUserCurrent();    		
+    		$this->oUserCurrent = $this->User()->GetUserCurrent();    		
     		
     		$oViewerLocal = $this->Viewer()->GetLocalViewer();
 			$oViewerLocal->Assign('oUser', $this->oUserCurrent);

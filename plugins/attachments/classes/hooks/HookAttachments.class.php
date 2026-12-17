@@ -103,7 +103,7 @@ class PluginAttachments_HookAttachments extends Hook
         $oTopic = $aVars['oTopic'];
         $iTopicId = $oTopic->getId();
 
-        $oUser = $this->User_GetUserCurrent();
+        $oUser = $this->User()->GetUserCurrent();
         $iUserId = $oUser->getId();
 
         $iFormId = getRequest('form_id_topic');

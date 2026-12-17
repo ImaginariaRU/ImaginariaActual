@@ -102,7 +102,7 @@ class ActionBlog extends Action
         /**
          * Достаём текущего пользователя
          */
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
         /**
          * Подсчитываем новые топики
          */
@@ -210,7 +210,7 @@ class ActionBlog extends Action
         /**
          * Проверяем авторизован ли пользователь
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }
@@ -395,7 +395,7 @@ class ActionBlog extends Action
         /**
          * Проверям авторизован ли пользователь
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }
@@ -509,7 +509,7 @@ class ActionBlog extends Action
         /**
          * Проверям авторизован ли пользователь
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }
@@ -817,7 +817,7 @@ class ActionBlog extends Action
         /**
          * Проверям авторизован ли пользователь
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
@@ -939,7 +939,7 @@ class ActionBlog extends Action
              * Сохраняем дату последнего коммента для юзера
              */
             $this->oUserCurrent->setDateCommentLast(date("Y-m-d H:i:s"));
-            $this->User_Update($this->oUserCurrent);
+            $this->User()->Update($this->oUserCurrent);
 
             /**
              * Список емайлов на которые не нужно отправлять уведомление
@@ -1254,11 +1254,11 @@ class ActionBlog extends Action
         /**
          * Если пользователь не авторизирован, возвращаем ошибку
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
         /**
          * Проверяем существование блога
          */
@@ -1318,7 +1318,7 @@ class ActionBlog extends Action
              * Если пользователь не найден или неактивен,
              * возвращаем ошибку
              */
-            if (!$oUser = $this->User_GetUserByLogin($sUser) or $oUser->getActivate() != 1) {
+            if (!$oUser = $this->User()->GetUserByLogin($sUser) or $oUser->getActivate() != 1) {
                 $aResult[] = array(
                     'bStateError' => true,
                     'sMsgTitle' => Lang::get('error'),
@@ -1453,11 +1453,11 @@ class ActionBlog extends Action
         /**
          * Если пользователь не авторизирован, возвращаем ошибку
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
         /**
          * Проверяем существование блога
          */
@@ -1468,7 +1468,7 @@ class ActionBlog extends Action
         /**
          * Пользователь существует и активен?
          */
-        if (!$oUser = $this->User_GetUserById($sUserId) or $oUser->getActivate() != 1) {
+        if (!$oUser = $this->User()->GetUserById($sUserId) or $oUser->getActivate() != 1) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
@@ -1505,11 +1505,11 @@ class ActionBlog extends Action
         /**
          * Если пользователь не авторизирован, возвращаем ошибку
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
         /**
          * Проверяем существование блога
          */
@@ -1520,7 +1520,7 @@ class ActionBlog extends Action
         /**
          * Пользователь существует и активен?
          */
-        if (!$oUser = $this->User_GetUserById($sUserId) or $oUser->getActivate() != 1) {
+        if (!$oUser = $this->User()->GetUserById($sUserId) or $oUser->getActivate() != 1) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
@@ -1564,10 +1564,10 @@ class ActionBlog extends Action
         /**
          * Получаем текущего пользователя
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             return $this->EventNotFound();
         }
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
         /**
          * Если приглашенный пользователь не является авторизированным
          */
@@ -1645,7 +1645,7 @@ class ActionBlog extends Action
         /**
          * Проверям авторизован ли пользователь
          */
-        if (!$this->User_IsAuthorization()) {
+        if (!$this->User()->IsAuthorization()) {
             Message::AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return Router::Action('error');
         }

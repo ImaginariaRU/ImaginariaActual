@@ -30,7 +30,7 @@ class PluginMobiletpl_HookMain extends Hook
 
     public function InitAction()
     {
-        $oUserCurrent = $this->User_GetUserCurrent();
+        $oUserCurrent = $this->User()->GetUserCurrent();
         if (!$oUserCurrent) {
             return;
         }
@@ -44,7 +44,7 @@ class PluginMobiletpl_HookMain extends Hook
         $iCountTopicUser = $this->Topic_GetCountTopicsPersonalByUser($oUserCurrent->getId(), 1);
         $iCountCommentUser = $this->Comment_GetCountCommentsByUserId($oUserCurrent->getId(), 'topic');
         $iCountCommentFavourite = $this->Comment_GetCountCommentsFavouriteByUserId($oUserCurrent->getId());
-        $iCountNoteUser = $this->User_GetCountUserNotesByUserId($oUserCurrent->getId());
+        $iCountNoteUser = $this->User()->GetCountUserNotesByUserId($oUserCurrent->getId());
 
         $this->Viewer()->Assign('iCountWallUserCurrent', $this->Wall_GetCountWall(array('wall_user_id' => $oUserCurrent->getId(), 'pid' => null)));
         /**
@@ -52,7 +52,7 @@ class PluginMobiletpl_HookMain extends Hook
          */
         $this->Viewer()->Assign('iCountCreatedUserCurrent', $iCountNoteUser + $iCountTopicUser + $iCountCommentUser);
         $this->Viewer()->Assign('iCountFavouriteUserCurrent', $iCountCommentFavourite + $iCountTopicFavourite);
-        $this->Viewer()->Assign('iCountFriendsUserCurrent', $this->User_GetCountUsersFriend($oUserCurrent->getId()));
+        $this->Viewer()->Assign('iCountFriendsUserCurrent', $this->User()->GetCountUsersFriend($oUserCurrent->getId()));
     }
 
     /**
@@ -110,7 +110,7 @@ class PluginMobiletpl_HookMain extends Hook
         /**
          * Если топик просматривает его автор - пропускаем
          */
-        $oUserCurrent = $this->User_GetUserCurrent();
+        $oUserCurrent = $this->User()->GetUserCurrent();
         if ($oUserCurrent and $oUserCurrent->getId() == $oTopic->getUserId()) {
             return;
         }

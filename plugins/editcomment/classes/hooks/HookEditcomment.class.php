@@ -25,7 +25,7 @@ class PluginEditcomment_HookEditcomment extends Hook
 
     public function RegisterHook()
     {
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
         if (!$this->oUserCurrent)
             return;
 
@@ -42,7 +42,7 @@ class PluginEditcomment_HookEditcomment extends Hook
 
     public function InjectEditLink($aParam)
     {
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
 
         if (Config::Get('plugin.editcomment.template_check_edit_rights'))
             if ($this->ACL_UserCanEditComment($this->oUserCurrent, $aParam['comment'], Config::Get('plugin.editcomment.template_check_edit_rights')) !== true)
@@ -56,7 +56,7 @@ class PluginEditcomment_HookEditcomment extends Hook
     {
         $this->Viewer()->Assign('iTargetId', $aParam['iTargetId']);
         $this->Viewer()->Assign('sTargetType', $aParam['sTargetType']);
-        $this->Viewer()->Assign('oUserCurrent', $this->User_GetUserCurrent());
+        $this->Viewer()->Assign('oUserCurrent', $this->User()->GetUserCurrent());
         $sText = $this->Viewer()->Fetch($this->PluginEditcomment_Editcomment_GetTemplateFilePath(__CLASS__, 'inject_edit_button_code.tpl'));
         return $sText . $this->Viewer()->Fetch($this->PluginEditcomment_Editcomment_GetTemplateFilePath(__CLASS__, 'window_history.tpl'));
     }

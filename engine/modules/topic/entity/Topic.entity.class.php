@@ -407,7 +407,7 @@ class ModuleTopic_EntityTopic extends Entity
     public function getUser()
     {
         if (!$this->_getDataOne('user')) {
-            $this->_aData['user'] = $this->User_GetUserById($this->getUserId());
+            $this->_aData['user'] = $this->User()->GetUserById($this->getUserId());
         }
         return $this->_getDataOne('user');
     }
@@ -486,7 +486,7 @@ class ModuleTopic_EntityTopic extends Entity
      */
     public function getIsAllowAction()
     {
-        if ($this->User_GetUserCurrent()) {
+        if ($this->User()->GetUserCurrent()) {
             return $this->getIsAllowEdit() || $this->getIsAllowDelete();
         }
         return false;
@@ -499,7 +499,7 @@ class ModuleTopic_EntityTopic extends Entity
      */
     public function getIsAllowEdit()
     {
-        if ($oUser = $this->User_GetUserCurrent()) {
+        if ($oUser = $this->User()->GetUserCurrent()) {
             return $this->ACL_IsAllowEditTopic($this, $oUser);
         }
         return false;
@@ -512,7 +512,7 @@ class ModuleTopic_EntityTopic extends Entity
      */
     public function getIsAllowDelete()
     {
-        if ($oUser = $this->User_GetUserCurrent()) {
+        if ($oUser = $this->User()->GetUserCurrent()) {
             return $this->ACL_IsAllowDeleteTopic($this, $oUser);
         }
         return false;
@@ -535,7 +535,7 @@ class ModuleTopic_EntityTopic extends Entity
      */
     public function getSubscribeNewComment()
     {
-        if (!($oUserCurrent = $this->User_GetUserCurrent())) {
+        if (!($oUserCurrent = $this->User()->GetUserCurrent())) {
             return null;
         }
         return $this->Subscribe_GetSubscribeByTargetAndMail('topic_new_comment', $this->getId(), $oUserCurrent->getMail());

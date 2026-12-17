@@ -59,7 +59,7 @@ class ModuleTalk extends Module
     public function Init()
     {
         $this->oMapper = Engine::GetMapper(__CLASS__);
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
     }
 
     /**
@@ -114,8 +114,8 @@ class ModuleTalk extends Module
 
                     if ($bSendNotify) {
                         if ($iUserId != $iUserIdFrom) {
-                            $oUserFrom = $this->User_GetUserById($iUserIdFrom);
-                            $oUserToMail = $this->User_GetUserById($iUserId);
+                            $oUserFrom = $this->User()->GetUserById($iUserIdFrom);
+                            $oUserToMail = $this->User()->GetUserById($iUserId);
                             $this->Notify_SendTalkNew($oUserToMail, $oUserFrom, $oTalk);
                         }
                     }
@@ -250,7 +250,7 @@ class ModuleTalk extends Module
 
         $aTalkUsers = array();
         $aCommentLast = array();
-        $aUsers = isset($aAllowData['user']) && is_array($aAllowData['user']) ? $this->User_GetUsersAdditionalData($aUserId, $aAllowData['user']) : $this->User_GetUsersAdditionalData($aUserId);
+        $aUsers = isset($aAllowData['user']) && is_array($aAllowData['user']) ? $this->User()->GetUsersAdditionalData($aUserId, $aAllowData['user']) : $this->User()->GetUsersAdditionalData($aUserId);
 
         if (isset($aAllowData['talk_user']) and $this->oUserCurrent) {
             $aTalkUsers = $this->GetTalkUsersByArray($aTalkId, $this->oUserCurrent->getId());
@@ -462,7 +462,7 @@ class ModuleTalk extends Module
             foreach ($aTalkUsers as $oTalkUser) {
                 $aUserId[] = $oTalkUser->getUserId();
             }
-            $aUsers = $this->User_GetUsersAdditionalData($aUserId, isset($aAllowData['user']) && is_array($aAllowData['user']) ? $aAllowData['user'] : null);
+            $aUsers = $this->User()->GetUsersAdditionalData($aUserId, isset($aAllowData['user']) && is_array($aAllowData['user']) ? $aAllowData['user'] : null);
 
             foreach ($aTalkUsers as $oTalkUser) {
                 if (isset($aUsers[$oTalkUser->getUserId()])) {
@@ -571,7 +571,7 @@ class ModuleTalk extends Module
         if (!is_array($aActive)) $aActive = array($aActive);
 
         $data = $this->oMapper->GetUsersTalk($sTalkId, $aActive);
-        return $this->User_GetUsersAdditionalData($data);
+        return $this->User()->GetUsersAdditionalData($data);
     }
 
     /**
@@ -776,7 +776,7 @@ class ModuleTalk extends Module
     public function GetBlacklistByUserId($sUserId)
     {
         $data = $this->oMapper->GetBlacklistByUserId($sUserId);
-        return $this->User_GetUsersAdditionalData($data);
+        return $this->User()->GetUsersAdditionalData($data);
     }
 
     /**

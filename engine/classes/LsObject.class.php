@@ -34,4 +34,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Viewer');
     }
+
+    /**
+     * Явный аксессор модуля User.
+     * Замена магическому вызову $this->User()->Method().
+     *
+     * @return ModuleUser
+     */
+    protected function User(): ModuleUser
+    {
+        return Engine::getInstance()->GetModuleObject('User');
+    }
 }

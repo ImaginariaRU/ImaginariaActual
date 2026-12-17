@@ -1,3 +1,12 @@
+imaginaria (2.8.0) stable; urgency=medium
+
+  * [+] LsObject::User() — явный аксессор модуля User (ModuleUser)
+  * [*] 325 магических вызовов $this->User_Method() заменены на $this->User()->Method() в 79 файлах
+  * [*] function.date_format и LS::CurUsr() переведены на GetModuleObject('User')
+  * [*] модуль User остаётся в engine/modules/user: его наследуют 4 плагина (aceadminpanel, blacklist, changemail, rememberme)
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 08:15:37 +0300
+
 imaginaria (2.7.0) stable; urgency=medium
 
   * [-] модуль Message (ModuleMessage) удалён; engine/modules/message/ удалён

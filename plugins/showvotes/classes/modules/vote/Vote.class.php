@@ -30,7 +30,7 @@ class PluginShowvotes_ModuleVote extends Module
             $aVotes[$sDirection . '_overcount'] = (Config::Get('plugin.showvotes.' . $sDirection . '_display_limit') > -1 && $iCount > Config::Get('plugin.showvotes.' . $sDirection . '_display_limit'));
 
             array_map(function ($oVote) {
-                $oVote->setUser($this->User_GetUserById($oVote->getVoterId()));
+                $oVote->setUser($this->User()->GetUserById($oVote->getVoterId()));
             }, $aVotes[$sDirection]);
         }
 
@@ -39,7 +39,7 @@ class PluginShowvotes_ModuleVote extends Module
 
     public function IsAllowed()
     {
-        $oUserCurrent = $this->User_GetUserCurrent();
+        $oUserCurrent = $this->User()->GetUserCurrent();
         $bOk = true;
 
         switch (Config::Get('plugin.showvotes.can_see')) {

@@ -14,8 +14,8 @@ class PluginSHistory extends Plugin
 
     public function Init()
     {
-        if ($this->User_IsAuthorization()) {
-            $this->oUserCurrent = $this->User_GetUserCurrent();
+        if ($this->User()->IsAuthorization()) {
+            $this->oUserCurrent = $this->User()->GetUserCurrent();
             $this->PluginSHistory_Sessions_update($this->oUserCurrent);
         }
         return true;

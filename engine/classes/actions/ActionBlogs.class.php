@@ -82,7 +82,7 @@ class ActionBlogs extends Action
          */
         $oViewer = $this->Viewer()->GetLocalViewer();
         $oViewer->Assign('aBlogs', $aResult['collection']);
-        $oViewer->Assign('oUserCurrent', $this->User_GetUserCurrent());
+        $oViewer->Assign('oUserCurrent', $this->User()->GetUserCurrent());
         $oViewer->Assign('sBlogsEmptyList', Lang::get('blogs_search_empty'));
         $this->Viewer()->AssignAjax('sText', $oViewer->Fetch("blog_list.tpl"));
     }

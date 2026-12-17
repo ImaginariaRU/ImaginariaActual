@@ -117,13 +117,13 @@ class ActionPeople extends Action
         /**
          * Ищем пользователей
          */
-        $aResult = $this->User_GetUsersByFilter(array('activate' => 1, 'login' => $sTitle), array('user_rating' => 'desc'), 1, 50);
+        $aResult = $this->User()->GetUsersByFilter(array('activate' => 1, 'login' => $sTitle), array('user_rating' => 'desc'), 1, 50);
         /**
          * Формируем ответ
          */
         $oViewer = $this->Viewer()->GetLocalViewer();
         $oViewer->Assign('aUsersList', $aResult['collection']);
-        $oViewer->Assign('oUserCurrent', $this->User_GetUserCurrent());
+        $oViewer->Assign('oUserCurrent', $this->User()->GetUserCurrent());
         $oViewer->Assign('sUserListEmpty', Lang::get('user_search_empty'));
         $this->Viewer()->AssignAjax('sText', $oViewer->Fetch("user_list.tpl"));
     }
@@ -157,7 +157,7 @@ class ActionPeople extends Action
         foreach ($aResult['collection'] as $oTarget) {
             $aUsersId[] = $oTarget->getTargetId();
         }
-        $aUsersCountry = $this->User_GetUsersAdditionalData($aUsersId);
+        $aUsersCountry = $this->User()->GetUsersAdditionalData($aUsersId);
         /**
          * Формируем постраничность
          */
@@ -181,7 +181,7 @@ class ActionPeople extends Action
         /**
          * Статистика кто, где и т.п.
          */
-        $aStat = $this->User_GetStatUsers();
+        $aStat = $this->User()->GetStatUsers();
         /**
          * Загружаем переменные в шаблон
          */
@@ -217,7 +217,7 @@ class ActionPeople extends Action
         foreach ($aResult['collection'] as $oTarget) {
             $aUsersId[] = $oTarget->getTargetId();
         }
-        $aUsersCity = $this->User_GetUsersAdditionalData($aUsersId);
+        $aUsersCity = $this->User()->GetUsersAdditionalData($aUsersId);
         /**
          * Формируем постраничность
          */
@@ -242,7 +242,7 @@ class ActionPeople extends Action
         /**
          * Последние по визиту на сайт
          */
-        $aUsersLast = $this->User_GetUsersByDateLast(15);
+        $aUsersLast = $this->User()->GetUsersByDateLast(15);
         $this->Viewer()->Assign('aUsersLast', $aUsersLast);
         /**
          * Получаем статистику
@@ -260,7 +260,7 @@ class ActionPeople extends Action
         /**
          * Последние по регистрации
          */
-        $aUsersRegister = $this->User_GetUsersByDateRegister(15);
+        $aUsersRegister = $this->User()->GetUsersByDateRegister(15);
         $this->Viewer()->Assign('aUsersRegister', $aUsersRegister);
         /**
          * Получаем статистику
@@ -302,7 +302,7 @@ class ActionPeople extends Action
         /**
          * Получаем список юзеров
          */
-        $aResult = $this->User_GetUsersByFilter($aFilter, array($sOrder => $sOrderWay), $iPage, Config::Get('module.user.per_page'));
+        $aResult = $this->User()->GetUsersByFilter($aFilter, array($sOrder => $sOrderWay), $iPage, Config::Get('module.user.per_page'));
         $aUsers = $aResult['collection'];
         /**
          * Формируем постраничность
@@ -311,7 +311,7 @@ class ActionPeople extends Action
         /**
          * Получаем алфавитный указатель на список пользователей
          */
-        $aPrefixUser = $this->User_GetGroupPrefixUser(1);
+        $aPrefixUser = $this->User()->GetGroupPrefixUser(1);
         /**
          * Загружаем переменные в шаблон
          */

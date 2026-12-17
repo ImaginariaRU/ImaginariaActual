@@ -39,7 +39,7 @@ class HookMain extends Hook
         /**
          * Проверка на закрытый режим
          */
-        $oUserCurrent = $this->User_GetUserCurrent();
+        $oUserCurrent = $this->User()->GetUserCurrent();
         if (!$oUserCurrent and Config::Get('general.close') and Router::GetAction() != 'registration' and Router::GetAction() != 'login') {
             Router::Action('login');
         }

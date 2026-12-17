@@ -21,7 +21,7 @@ class PluginComplaint_ActionComplaint extends ActionPlugin
 
     public function Init()
     {
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
         $this->SetTemplateAction('index');
     }
 

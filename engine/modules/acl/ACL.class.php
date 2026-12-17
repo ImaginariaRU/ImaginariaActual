@@ -288,7 +288,7 @@ class ModuleACL extends Module
      */
     public function CanSendInvite(ModuleUser_EntityUser $oUser)
     {
-        if ($this->User_GetCountInviteAvailable($oUser) == 0) {
+        if ($this->User()->GetCountInviteAvailable($oUser) == 0) {
             return false;
         }
         return true;
@@ -343,7 +343,7 @@ class ModuleACL extends Module
         /**
          * Если модер или админ блога
          */
-        if ($this->User_GetUserCurrent() and $this->User_GetUserCurrent()->getId() == $oUser->getId()) {
+        if ($this->User()->GetUserCurrent() and $this->User()->GetUserCurrent()->getId() == $oUser->getId()) {
             /**
              * Для авторизованного пользователя данный код будет работать быстрее
              */
@@ -384,7 +384,7 @@ class ModuleACL extends Module
         /**
          * Если модер или админ блога
          */
-        if ($this->User_GetUserCurrent() and $this->User_GetUserCurrent()->getId() == $oUser->getId()) {
+        if ($this->User()->GetUserCurrent() and $this->User()->GetUserCurrent()->getId() == $oUser->getId()) {
             /**
              * Для авторизованного пользователя данный код будет работать быстрее
              */

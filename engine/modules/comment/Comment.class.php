@@ -45,7 +45,7 @@ class ModuleComment extends Module
     public function Init()
     {
         $this->oMapper = Engine::GetMapper(__CLASS__);
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
     }
 
     /**
@@ -118,7 +118,7 @@ class ModuleComment extends Module
         /**
          * Получаем дополнительные данные
          */
-        $aUsers = isset($aAllowData['user']) && is_array($aAllowData['user']) ? $this->User_GetUsersAdditionalData($aUserId, $aAllowData['user']) : $this->User_GetUsersAdditionalData($aUserId);
+        $aUsers = isset($aAllowData['user']) && is_array($aAllowData['user']) ? $this->User()->GetUsersAdditionalData($aUserId, $aAllowData['user']) : $this->User()->GetUsersAdditionalData($aUserId);
         /**
          * В зависимости от типа target_type достаем данные
          */
@@ -714,7 +714,7 @@ class ModuleComment extends Module
         $iMaxIdComment = max($aComments);
         $aCmts = $this->GetCommentsAdditionalData($aComments);
         $oViewerLocal = $this->Viewer()->GetLocalViewer();
-        $oViewerLocal->Assign('oUserCurrent', $this->User_GetUserCurrent());
+        $oViewerLocal->Assign('oUserCurrent', $this->User()->GetUserCurrent());
         $oViewerLocal->Assign('bOneComment', true);
         if ($sTargetType != 'topic') {
             $oViewerLocal->Assign('bNoCommentFavourites', true);

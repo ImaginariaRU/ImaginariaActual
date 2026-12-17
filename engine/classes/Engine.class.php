@@ -1259,7 +1259,7 @@ class LS extends LsObject
      */
     static public function CurUsr()
     {
-        return self::E()->User_GetUserCurrent();
+        return self::E()->GetModuleObject('User')->GetUserCurrent();
     }
 
     /**

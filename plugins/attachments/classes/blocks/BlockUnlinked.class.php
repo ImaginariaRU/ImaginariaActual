@@ -10,8 +10,8 @@ class PluginAttachments_BlockUnlinked extends Block
 {
     public function Exec()
     {
-        if ($this->User_IsAuthorization()) {
-            $oUserCurrent = $this->User_GetUserCurrent();
+        if ($this->User()->IsAuthorization()) {
+            $oUserCurrent = $this->User()->GetUserCurrent();
             $aFiles = $this->PluginAttachments_Attachments_GetUnlinkedAttachmentsByUserId($oUserCurrent->getId());
 
             $this->Viewer()->Assign('aFiles', $aFiles);

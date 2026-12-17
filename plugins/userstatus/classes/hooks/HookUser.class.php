@@ -38,7 +38,7 @@ class PluginUserstatus_HookUser extends Hook
     public function tplProfileTopBegin($aParams = array())
     {
         $oUserProfile = isset($aParams['oUserProfile']) ? $aParams['oUserProfile'] : null;
-        $oUserCurrent = $this->User_GetUserCurrent();
+        $oUserCurrent = $this->User()->GetUserCurrent();
         if ($oUserProfile) {
             $oUserStatus = $this->PluginUserstatus_User_GetStatusByUserId($oUserProfile->getId());
             $this->Viewer()->Assign('oUserProfile', $oUserCurrent);

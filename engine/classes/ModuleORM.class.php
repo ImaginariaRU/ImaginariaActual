@@ -21,7 +21,7 @@ use Imaginaria\Cache\Cache;
  * Абстракция модуля ORM
  * Предоставляет базовые методы для работы с EntityORM, например,
  * <pre>
- *    $aUsers=$this->User_GetUserItemsByAgeAndSex(18,'male');
+ *    $aUsers=$this->User()->GetUserItemsByAgeAndSex(18,'male');
  * </pre>
  *
  * @package engine.orm

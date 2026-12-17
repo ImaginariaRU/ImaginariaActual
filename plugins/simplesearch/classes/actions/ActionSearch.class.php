@@ -30,7 +30,7 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
 
     public function Init()
     {
-        $this->oUserCurrent = $this->User_GetUserCurrent();
+        $this->oUserCurrent = $this->User()->GetUserCurrent();
         $this->SetDefaultEvent('index');
     }
 
@@ -417,7 +417,7 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
             $this->iPerPage
         );
 
-        $aUsers = $this->User_GetUsersAdditionalData($aResult ['result']);
+        $aUsers = $this->User()->GetUsersAdditionalData($aResult ['result']);
 
         // highlight searched words in texts
         $RegexpForHighlight = $this->BuildPhpRegExpFromSQLExp();

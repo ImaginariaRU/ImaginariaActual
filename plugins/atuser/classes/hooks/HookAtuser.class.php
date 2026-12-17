@@ -37,7 +37,7 @@ class PluginAtuser_HookAtuser extends Hook
     public function correctComment($params)
     {
         $oComment = $params['oCommentNew'];
-        $oSender = $this->User_GetUserById($oComment->getUserId());
+        $oSender = $this->User()->GetUserById($oComment->getUserId());
         $oTopic = $this->Topic_GetTopicById($oComment->getTargetId());
 
         $sRes = $this->makeCorrection($oComment->getText(),
@@ -64,7 +64,7 @@ class PluginAtuser_HookAtuser extends Hook
             if (count($vals) > 0) {
                 foreach ($vals as $val) {
                     $login = substr(trim($val), 1);
-                    $oUser = $this->User_GetUserByLogin($login);
+                    $oUser = $this->User()->GetUserByLogin($login);
 
                     if ($oUser) {
 

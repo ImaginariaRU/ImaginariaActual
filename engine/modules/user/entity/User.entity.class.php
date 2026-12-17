@@ -62,7 +62,7 @@ class ModuleUser_EntityUser extends Entity
      */
     public function ValidateLogin($sValue, $aParams)
     {
-        if ($this->User_CheckLogin($sValue)) {
+        if ($this->User()->CheckLogin($sValue)) {
             return true;
         }
         return Lang::get('registration_login_error');
@@ -77,7 +77,7 @@ class ModuleUser_EntityUser extends Entity
      */
     public function ValidateLoginExists($sValue, $aParams)
     {
-        if (!$this->User_GetUserByLogin($sValue)) {
+        if (!$this->User()->GetUserByLogin($sValue)) {
             return true;
         }
         return Lang::get('registration_login_error_used');
@@ -92,7 +92,7 @@ class ModuleUser_EntityUser extends Entity
      */
     public function ValidateMailExists($sValue, $aParams)
     {
-        if (!$this->User_GetUserByMail($sValue)) {
+        if (!$this->User()->GetUserByMail($sValue)) {
             return true;
         }
         return Lang::get('registration_mail_error_used');
@@ -437,7 +437,7 @@ class ModuleUser_EntityUser extends Entity
     public function getSession()
     {
         if (!$this->_getDataOne('session')) {
-            $this->_aData['session'] = $this->User_GetSessionByUserId($this->getId());
+            $this->_aData['session'] = $this->User()->GetSessionByUserId($this->getId());
         }
         return $this->_getDataOne('session');
     }
@@ -532,7 +532,7 @@ class ModuleUser_EntityUser extends Entity
      */
     public function isFollow()
     {
-        if ($oUserCurrent = $this->User_GetUserCurrent()) {
+        if ($oUserCurrent = $this->User()->GetUserCurrent()) {
             return $this->Stream_IsSubscribe($oUserCurrent->getId(), $this->getId());
         }
     }
@@ -544,9 +544,9 @@ class ModuleUser_EntityUser extends Entity
      */
     public function getUserNote()
     {
-        $oUserCurrent = $this->User_GetUserCurrent();
+        $oUserCurrent = $this->User()->GetUserCurrent();
         if ($this->_getDataOne('user_note') === null and $oUserCurrent) {
-            $this->_aData['user_note'] = $this->User_GetUserNote($this->getId(), $oUserCurrent->getId());
+            $this->_aData['user_note'] = $this->User()->GetUserNote($this->getId(), $oUserCurrent->getId());
         }
         return $this->_getDataOne('user_note');
     }

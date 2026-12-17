@@ -43,7 +43,7 @@ class PluginAutocut_HookAutocut extends Hook
     {
 
         //Disables AutoCut for Admin
-        $oUser = $this->User_GetUserCurrent();
+        $oUser = $this->User()->GetUserCurrent();
         if ($oUser->isAdministrator() && !Config::Get('plugin.autocut.cut_admin_topics')) {
             return $var;
         }

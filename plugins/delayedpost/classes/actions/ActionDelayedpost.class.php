@@ -11,8 +11,8 @@ class PluginDelayedpost_ActionDelayedpost extends ActionPlugin
 
     public function Init()
     {
-        if ($this->User_IsAuthorization()) {
-            $this->oUserCurrent = $this->User_GetUserCurrent();
+        if ($this->User()->IsAuthorization()) {
+            $this->oUserCurrent = $this->User()->GetUserCurrent();
         } else return Router::Action('error');
 
         $this->SetDefaultEvent('delayed');

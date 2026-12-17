@@ -52,7 +52,7 @@ class ModuleUser_EntityNote extends Entity
      */
     public function ValidateTarget($sValue, $aParams)
     {
-        if ($oUserTarget = $this->User_GetUserById($sValue) and $this->getUserId() != $oUserTarget->getId()) {
+        if ($oUserTarget = $this->User()->GetUserById($sValue) and $this->getUserId() != $oUserTarget->getId()) {
             return true;
         }
         return Lang::get('user_note_target_error');
