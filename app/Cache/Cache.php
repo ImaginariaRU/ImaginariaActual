@@ -12,8 +12,8 @@ use Imaginaria\Cache\Backend\Redis as RedisBackend;
  * Кэш сайта: статический сервис (PSR-4, без модуля Engine).
  *
  * Три бэкенда: Imaginaria\Cache\Backend\File, Memory, Redis.
- * Значения сериализуются здесь (serialize/unserialize), теги реализованы
- * через ключи версий тегов (общие для всех бэкендов).
+ * Значения сериализуются здесь (serialize/unserialize), группы инвалидации (ранее tags) реализованы
+ * через ключи версий `invalidation:<тег>` (общие для всех бэкендов).
  *
  * Пример использования:
  * <pre>
@@ -43,8 +43,6 @@ final class Cache
     private static bool $bUseCache = false;
 
     private static string $sCacheType = self::TYPE_FILE;
-
-    private static string $sCachePrefix = '';
 
     /**
      * Статистика кеширования
@@ -83,7 +81,6 @@ final class Cache
 
         self::$bUseCache = (bool)\Config::Get('sys.cache.use');
         self::$sCacheType = (string)\Config::Get('sys.cache.type');
-        self::$sCachePrefix = (string)\Config::Get('sys.cache.prefix');
 
         if (!self::$bUseCache) {
             return;
@@ -320,7 +317,7 @@ final class Cache
                 }
                 foreach ($aTags as $sTag) {
                     if (is_string($sTag) && $sTag !== '') {
-                        self::$oBackendCache->delete(self::tagKey($sTag));
+                        self::$oBackendCache->delete(self::invalidationKey($sTag));
                     }
                 }
                 return true;
@@ -373,40 +370,40 @@ final class Cache
      */
     private static function valueKey($sName): string
     {
-        return 'v:' . md5(self::$sCachePrefix . $sName);
+        return (string)$sName;
     }
 
     /**
-     * Ключ версии тега в бэкенде
+     * Ключ версии группы инвалидации (ранее tag) в бэкенде
      *
      * @param string $sTag
      * @return string
      */
-    private static function tagKey($sTag): string
+    private static function invalidationKey($sTag): string
     {
-        return 't:' . md5(self::$sCachePrefix . 'tag:' . $sTag);
+        return 'invalidation:' . $sTag;
     }
 
     /**
-     * Текущая версия тега (или false, если тега ещё нет)
+     * Текущая версия группы инвалидации (или false, если группы ещё нет)
      *
      * @param string $sTag
      * @return string|false
      */
     private static function getTagVersion($sTag)
     {
-        return self::$oBackendCache->get(self::tagKey($sTag));
+        return self::$oBackendCache->get(self::invalidationKey($sTag));
     }
 
     /**
-     * Возвращает версию тега, создавая новую при отсутствии
+     * Возвращает версию группы инвалидации, создавая новую при отсутствии
      *
      * @param string $sTag
      * @return string
      */
     private static function ensureTagVersion($sTag)
     {
-        $sKey = self::tagKey($sTag);
+        $sKey = self::invalidationKey($sTag);
         $sVersion = self::$oBackendCache->get($sKey);
         if ($sVersion === false || $sVersion === '') {
             $sVersion = bin2hex(random_bytes(8));

@@ -114,7 +114,6 @@ $config['sys']['mail']['include_talk'] = true;                   // Включа
 $config['sys']['cache']['use'] = true;               // использовать кеширование или нет
 $config['sys']['cache']['type'] = 'file';             // тип кеширования: file, memory (in-process), redis
 $config['sys']['cache']['dir'] = '___path.root.server___/tmp/';       // каталог для файлового кеша, также используется для временных картинок. По умолчанию подставляем каталог для хранения сессий
-$config['sys']['cache']['prefix'] = 'livestreet_cache'; // префикс кеширования, чтоб можно было на одной машине держать несколько сайтов с общим кешевым хранилищем
 $config['sys']['cache']['directory_level'] = 1;         // уровень вложенности директорий файлового кеша
 $config['sys']['cache']['solid'] = true;               // Настройка использования раздельного и монолитного кеша для отдельных операций
 
@@ -388,7 +387,7 @@ $config['redis']['host'] = '127.0.0.1';
 $config['redis']['port'] = 6379;
 $config['redis']['database'] = 2;                  // отдельная БД под кэш сайта
 $config['redis']['password'] = null;               // если Redis с requirepass
-$config['redis']['key_prefix'] = 'imaginaria:cache:';
+$config['redis']['key_prefix'] = '';               // пусто: Redis DB 2 выделена под кэш; можно задать namespace при необходимости
 
 /**
  * Настройки роутинга

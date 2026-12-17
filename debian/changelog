@@ -1,3 +1,12 @@
+imaginaria (2.34.1) stable; urgency=medium
+
+  * [*] Cache: читаемые ключи Redis вместо md5 — значения хранятся под исходными именами (user_123, blog_12, topic_42, ...)
+  * [*] ключи версий групп инвалидации: invalidation:<имя> (ранее t:<md5>); tagKey() переименован в invalidationKey(), публичный API Clean(MATCHING_TAG) не изменён
+  * [-] config: redis.key_prefix = '' (Redis DB 2 выделена под кэш), убран неиспользуемый sys.cache.prefix
+  * [*] старый хэшированный кэш в Redis DB 2 и cache/filecache несовместим — требуется очистка после обновления
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 14:45:08 +0300
+
 imaginaria (2.34.0) stable; urgency=medium
 
   * [+] LsObject::Ls() — явный аксессор модуля Ls (ModuleLs)

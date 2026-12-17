@@ -12,7 +12,7 @@ use Throwable;
  * Redis-бэкенд кэша на Arris\Toolkit\RedisClient (nanoredis).
  *
  * Клиент создаётся один раз (на запрос/процесс) в Cache::init().
- * Сериализация и теги — в Imaginaria\Cache\Cache, здесь «сырой» транспорт строк.
+ * Сериализация и группы инвалидации — в Imaginaria\Cache\Cache, здесь «сырой» транспорт строк.
  */
 final class Redis implements BackendInterface
 {
