@@ -900,6 +900,21 @@ class ModuleComment_MapperComment extends Mapper
     }
 
     /**
+     * Возвращает количество владельцев комментариев указанного типа.
+     *
+     * @param string $sTargetType Тип владельца
+     * @return int
+     */
+    public function GetCountTargetsByType($sTargetType)
+    {
+        $sql = "SELECT COUNT(DISTINCT target_id) AS c FROM " . Config::Get('db.table.comment') . " WHERE target_type = ? ";
+        if ($aRow = $this->oDb->selectRow($sql, $sTargetType)) {
+            return (int)$aRow['c'];
+        }
+        return 0;
+    }
+
+    /**
      * Возвращает список ID владельцев
      *
      * @param string $sTargetType Тип владельца

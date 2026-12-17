@@ -83,11 +83,7 @@ class ActionAdmin extends Action
     {
         $this->AddEvent('index', 'EventIndex');
         $this->AddEvent('plugins', 'EventPlugins');
-        $this->AddEvent('restorecomment', 'EventRestoreComment');
         $this->AddEvent('userfields', 'EventUserfields');
-        $this->AddEvent('recalcfavourite', 'EventRecalculateFavourite');
-        $this->AddEvent('recalcvote', 'EventRecalculateVote');
-        $this->AddEvent('recalctopic', 'EventRecalculateTopic');
     }
 
     /**
@@ -97,65 +93,6 @@ class ActionAdmin extends Action
     protected function EventIndex()
     {
 
-    }
-
-    /**
-     * Перестроение дерева комментариев, актуально при $config['module']['comment']['use_nested'] = true;
-     *
-     */
-    protected function EventRestoreComment()
-    {
-        $this->Security()->ValidateSendForm();
-        set_time_limit(0);
-        $this->Comment()->RestoreTree();
-        Cache::Clean();
-
-        Message::AddNotice(Lang::get('admin_comment_restore_tree'), Lang::get('attention'));
-        $this->SetTemplateAction('index');
-    }
-
-    /**
-     * Пересчет счетчика избранных
-     *
-     */
-    protected function EventRecalculateFavourite()
-    {
-        $this->Security()->ValidateSendForm();
-        set_time_limit(0);
-        $this->Comment()->RecalculateFavourite();
-        $this->Topic()->RecalculateFavourite();
-        Cache::Clean();
-
-        Message::AddNotice(Lang::get('admin_favourites_recalculated'), Lang::get('attention'));
-        $this->SetTemplateAction('index');
-    }
-
-    /**
-     * Пересчет счетчика голосований
-     */
-    protected function EventRecalculateVote()
-    {
-        $this->Security()->ValidateSendForm();
-        set_time_limit(0);
-        $this->Topic()->RecalculateVote();
-        Cache::Clean();
-
-        Message::AddNotice(Lang::get('admin_votes_recalculated'), Lang::get('attention'));
-        $this->SetTemplateAction('index');
-    }
-
-    /**
-     * Пересчет количества топиков в блогах
-     */
-    protected function EventRecalculateTopic()
-    {
-        $this->Security()->ValidateSendForm();
-        set_time_limit(0);
-        $this->Blog()->RecalculateCountTopic();
-        Cache::Clean();
-
-        Message::AddNotice(Lang::get('admin_topics_recalculated'), Lang::get('attention'));
-        $this->SetTemplateAction('index');
     }
 
     /**

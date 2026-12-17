@@ -978,14 +978,18 @@ class ModuleComment extends Module
      * Перестраивает дерево комментариев
      * Восстанавливает значения left, right и level
      *
-     * @param int $aTargetId Список ID владельцев
-     * @param string $sTargetType Тип владельца
+     * @param int|null       $aTargetId   Список ID владельцев
+     * @param string|null    $sTargetType Тип владельца
+     * @param callable|null  $fnProgress  Колбэк прогресса: function($iDone, $iTotal, $sTargetType, $iTargetId)
      */
-    public function RestoreTree($aTargetId = null, $sTargetType = null)
+    public function RestoreTree($aTargetId = null, $sTargetType = null, ?callable $fnProgress = null)
     {
         // обработать конкретную сущность
         if (!is_null($aTargetId) and !is_null($sTargetType)) {
             $this->oMapper->RestoreTree(null, 0, -1, $aTargetId, $sTargetType);
+            if ($fnProgress !== null) {
+                $fnProgress(1, 1, $sTargetType, $aTargetId);
+            }
             return;
         }
         $aType = array();
@@ -996,6 +1000,13 @@ class ModuleComment extends Module
             // обработать все сущности всех типов
             $aType = $this->oMapper->GetCommentTypes();
         }
+
+        $iTotalTargets = 0;
+        foreach ($aType as $sType) {
+            $iTotalTargets += (int)$this->oMapper->GetCountTargetsByType($sType);
+        }
+        $iProcessed = 0;
+
         foreach ($aType as $sTargetType) {
             // для каждого типа получаем порциями ID сущностей
             $iPage = 1;
@@ -1003,6 +1014,10 @@ class ModuleComment extends Module
             while ($aResult = $this->oMapper->GetTargetIdByType($sTargetType, $iPage, $iPerPage)) {
                 foreach ($aResult as $Row) {
                     $this->oMapper->RestoreTree(null, 0, -1, $Row['target_id'], $sTargetType);
+                    $iProcessed++;
+                    if ($fnProgress !== null) {
+                        $fnProgress($iProcessed, $iTotalTargets, $sTargetType, (int)$Row['target_id']);
+                    }
                 }
                 $iPage++;
             }
