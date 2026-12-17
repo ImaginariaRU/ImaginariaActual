@@ -46,7 +46,7 @@ class HookMain extends Hook
         /**
          * Запуск обработки сборщика
          */
-        $this->Ls_SenderRun();
+        $this->Ls()->SenderRun();
     }
 }
 

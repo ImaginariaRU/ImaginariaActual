@@ -309,4 +309,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Sphinx');
     }
+
+    /**
+     * Явный аксессор модуля Ls.
+     * Замена магическому вызову $this->Ls()->Method().
+     *
+     * @return ModuleLs
+     */
+    protected function Ls(): ModuleLs
+    {
+        return Engine::getInstance()->GetModuleObject('Ls');
+    }
 }

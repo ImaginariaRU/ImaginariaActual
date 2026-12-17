@@ -1,3 +1,11 @@
+imaginaria (2.34.0) stable; urgency=medium
+
+  * [+] LsObject::Ls() — явный аксессор модуля Ls (ModuleLs)
+  * [*] 1 магических вызовов $this->Ls_Method() заменены на $this->Ls()->Method() в 1 файлах
+  * [*] модуль Ls остаётся в engine/modules/ls; HookMain переведён на $this->Ls()->SenderRun()
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 09:01:05 +0300
+
 imaginaria (2.33.0) stable; urgency=medium
 
   * [*] убраны 3 закомментированных вызова несуществующего ядрового модуля Admin ($this->Admin_GetValue → PluginAceadminpanel_Admin_GetValue)
