@@ -1,3 +1,11 @@
+imaginaria (2.25.0) stable; urgency=medium
+
+  * [+] LsObject::Mail() — явный аксессор модуля Mail (ModuleMail)
+  * [*] 12 магических вызовов $this->Mail_Method() заменены на $this->Mail()->Method() в 2 файлах
+  * [*] модуль Mail остаётся в engine/modules/mail
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 08:46:47 +0300
+
 imaginaria (2.24.0) stable; urgency=medium
 
   * [+] LsObject::Subscribe() — явный аксессор модуля Subscribe (ModuleSubscribe)

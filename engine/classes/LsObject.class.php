@@ -221,4 +221,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Subscribe');
     }
+
+    /**
+     * Явный аксессор модуля Mail.
+     * Замена магическому вызову $this->Mail()->Method().
+     *
+     * @return ModuleMail
+     */
+    protected function Mail(): ModuleMail
+    {
+        return Engine::getInstance()->GetModuleObject('Mail');
+    }
 }

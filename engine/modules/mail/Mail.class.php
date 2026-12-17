@@ -22,11 +22,11 @@ use PHPMailer\PHPMailer\PHPMailer;
 /**
  * Модуль для отправки почты(e-mail) через phpMailer
  * <pre>
- * $this->Mail_SetAdress('claus@mail.ru','Claus');
- * $this->Mail_SetSubject('Hi!');
- * $this->Mail_SetBody('How are you?');
+ * $this->Mail()->SetAdress('claus@mail.ru','Claus');
+ * $this->Mail()->SetSubject('Hi!');
+ * $this->Mail()->SetBody('How are you?');
  * $this->Mail_setHTML();
- * $this->Mail_Send();
+ * $this->Mail()->Send();
  * </pre>
  *
  * @package engine.modules

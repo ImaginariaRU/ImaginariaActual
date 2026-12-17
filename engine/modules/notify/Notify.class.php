@@ -145,11 +145,11 @@ class ModuleNotify extends Module
             /**
              * Отправляем мыло
              */
-            $this->Mail_SetAdress($sMail, $sName);
-            $this->Mail_SetSubject($sSubject);
-            $this->Mail_SetBody($sBody);
+            $this->Mail()->SetAdress($sMail, $sName);
+            $this->Mail()->SetSubject($sSubject);
+            $this->Mail()->SetBody($sBody);
             $this->Mail_setHTML();
-            $this->Mail_Send();
+            $this->Mail()->Send();
         }
     }
 
@@ -552,11 +552,11 @@ class ModuleNotify extends Module
      */
     public function SendTask($oTask)
     {
-        $this->Mail_SetAdress($oTask->getUserMail(), $oTask->getUserLogin());
-        $this->Mail_SetSubject($oTask->getNotifySubject());
-        $this->Mail_SetBody($oTask->getNotifyText());
+        $this->Mail()->SetAdress($oTask->getUserMail(), $oTask->getUserLogin());
+        $this->Mail()->SetSubject($oTask->getNotifySubject());
+        $this->Mail()->SetBody($oTask->getNotifyText());
         $this->Mail_setHTML();
-        $this->Mail_Send();
+        $this->Mail()->Send();
     }
 
     /**
