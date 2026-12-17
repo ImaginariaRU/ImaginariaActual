@@ -29,7 +29,9 @@ function smarty_function_cfg($aParams, &$oSmarty)
         trigger_error("Config: missing 'name' parametr", E_USER_WARNING);
         return;
     }
-    require_once(Config::Get('path.root.engine') . '/lib/ConfigSimple/Config.class.php');
+    if (!class_exists('Config', false)) {
+        require_once dirname(__DIR__, 4) . '/app/Config.php';
+    }
     if (!isset($aParams['instance'])) {
         $aParams['instance'] = Config::DEFAULT_CONFIG_INSTANCE;
     }

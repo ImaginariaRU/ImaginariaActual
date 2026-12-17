@@ -18,7 +18,9 @@
 /**
  * Operations with Config object
  */
-require_once(dirname(__FILE__, 2) . "/engine/lib/ConfigSimple/Config.class.php");
+$sRootDir = dirname(__DIR__);
+require_once $sRootDir . '/vendor/autoload.php';
+require_once $sRootDir . '/app/Config.php';
 
 Config::LoadFromFile(__DIR__ . '/config.php');
 
@@ -33,10 +35,12 @@ Config::Set("module.search", [
 ]);
 
 /**
- * Подгружаем файлы локального конфига
+ * Подгружаем локальный конфиг: YAML имеет приоритет, PHP — fallback если YAML нет
  */
-if (file_exists(Config::Get('path.root.server') . '/config/config.local.php')) {
-    Config::LoadFromFile(Config::Get('path.root.server') . '/config/config.local.php', false);
+if (file_exists(__DIR__ . '/config.local.yaml')) {
+    Config::LoadFromFile(__DIR__ . '/config.local.yaml', false);
+} elseif (file_exists(__DIR__ . '/config.local.php')) {
+    Config::LoadFromFile(__DIR__ . '/config.local.php', false);
 }
 
 /**

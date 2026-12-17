@@ -1,3 +1,13 @@
+imaginaria (2.35.2) unstable; urgency=medium
+
+  * [+] app/Config.php (Imaginaria\Config): новый конфиг-класс с dot-path, загрузкой PHP/YAML/JSON, рекурсивным мержем и раскрытием ___...___-плейсхолдеров с защитой от циклов; без eval()
+  * [*] удалён engine/lib/ConfigSimple/Config.class.php; сохранена совместимость Config::Get/Set/LoadFromFile/isExist/KeyReplace/getInstance/GetValue
+  * [*] config/loader.php и search.php: приоритетный локальный конфиг config/config.local.yaml, fallback на config/config.local.php если YAML не найден
+  * [+] composer.json: добавлен symfony/yaml ^7.0 для парсинга YAML-конфигов
+  * [*] function.cfg.php больше не подключает ConfigSimple напрямую
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 17:53:05 +0300
+
 imaginaria (2.35.1) unstable; urgency=medium
 
   * [*] config/loader.php: проверка и создание каталогов кэша (sys.cache.dir, path.smarty.compiled, path.smarty.cache) при sys.cache.tmpfs_cache перенесены из config.local.php

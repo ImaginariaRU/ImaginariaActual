@@ -7,12 +7,14 @@ use Monolog\Handler\StreamHandler;
 use Monolog\Logger;
 
 require_once __DIR__ . '/vendor/autoload.php';
-require_once __DIR__ . '/engine/lib/ConfigSimple/Config.class.php';
+require_once __DIR__ . '/app/Config.php';
 
 Config::LoadFromFile(__DIR__ . '/config/config.php');
 
-if (file_exists(Config::Get('path.root.server') . '/config/config.local.php')) {
-    Config::LoadFromFile(Config::Get('path.root.server') . '/config/config.local.php', false);
+if (file_exists(__DIR__ . '/config/config.local.yaml')) {
+    Config::LoadFromFile(__DIR__ . '/config/config.local.yaml', false);
+} elseif (file_exists(__DIR__ . '/config/config.local.php')) {
+    Config::LoadFromFile(__DIR__ . '/config/config.local.php', false);
 }
 
 $DATETIME_YMD = (new \DateTime())->format( 'Y-m-d' );
