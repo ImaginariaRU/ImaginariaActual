@@ -533,7 +533,7 @@ class ModuleUser_EntityUser extends Entity
     public function isFollow()
     {
         if ($oUserCurrent = $this->User()->GetUserCurrent()) {
-            return $this->Stream_IsSubscribe($oUserCurrent->getId(), $this->getId());
+            return $this->Stream()->IsSubscribe($oUserCurrent->getId(), $this->getId());
         }
     }
 

@@ -243,4 +243,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Logger');
     }
+
+    /**
+     * Явный аксессор модуля Stream.
+     * Замена магическому вызову $this->Stream()->Method().
+     *
+     * @return ModuleStream
+     */
+    protected function Stream(): ModuleStream
+    {
+        return Engine::getInstance()->GetModuleObject('Stream');
+    }
 }

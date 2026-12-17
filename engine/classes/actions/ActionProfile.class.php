@@ -147,7 +147,7 @@ class ActionProfile extends Action
                 /**
                  * Добавляем событие в ленту
                  */
-                $this->Stream_Write($oWall->getUserId(), 'add_wall', $oWall->getId());
+                $this->Stream()->Write($oWall->getUserId(), 'add_wall', $oWall->getId());
             } else {
                 Message::AddError(Lang::get('wall_add_error'), Lang::get('error'));
             }
@@ -1045,8 +1045,8 @@ class ActionProfile extends Action
         /**
          * Читаем события
          */
-        $aEvents = $this->Stream_ReadByUserId($this->oUserProfile->getId());
-        $this->Viewer()->Assign('bDisableGetMoreButton', $this->Stream_GetCountByUserId($this->oUserProfile->getId()) < Config::Get('module.stream.count_default'));
+        $aEvents = $this->Stream()->ReadByUserId($this->oUserProfile->getId());
+        $this->Viewer()->Assign('bDisableGetMoreButton', $this->Stream()->GetCountByUserId($this->oUserProfile->getId()) < Config::Get('module.stream.count_default'));
         $this->Viewer()->Assign('aStreamEvents', $aEvents);
         if (count($aEvents)) {
             $oEvenLast = end($aEvents);

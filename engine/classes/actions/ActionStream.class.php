@@ -110,8 +110,8 @@ class ActionStream extends Action
         /**
          * Читаем события
          */
-        $aEvents = $this->Stream_Read();
-        $this->Viewer()->Assign('bDisableGetMoreButton', $this->Stream_GetCountByReaderId($this->oUserCurrent->getId()) < Config::Get('module.stream.count_default'));
+        $aEvents = $this->Stream()->Read();
+        $this->Viewer()->Assign('bDisableGetMoreButton', $this->Stream()->GetCountByReaderId($this->oUserCurrent->getId()) < Config::Get('module.stream.count_default'));
         $this->Viewer()->Assign('aStreamEvents', $aEvents);
         if (count($aEvents)) {
             $oEvenLast = end($aEvents);
@@ -129,8 +129,8 @@ class ActionStream extends Action
         /**
          * Читаем события
          */
-        $aEvents = $this->Stream_ReadAll();
-        $this->Viewer()->Assign('bDisableGetMoreButton', $this->Stream_GetCountAll() < Config::Get('module.stream.count_default'));
+        $aEvents = $this->Stream()->ReadAll();
+        $this->Viewer()->Assign('bDisableGetMoreButton', $this->Stream()->GetCountAll() < Config::Get('module.stream.count_default'));
         $this->Viewer()->Assign('aStreamEvents', $aEvents);
         if (count($aEvents)) {
             $oEvenLast = end($aEvents);
@@ -191,7 +191,7 @@ class ActionStream extends Action
         /**
          * Получаем события
          */
-        $aEvents = $this->Stream_Read(null, $iFromId);
+        $aEvents = $this->Stream()->Read(null, $iFromId);
 
         $oViewer = $this->Viewer()->GetLocalViewer();
         $oViewer->Assign('aStreamEvents', $aEvents);
@@ -234,7 +234,7 @@ class ActionStream extends Action
         /**
          * Получаем события
          */
-        $aEvents = $this->Stream_ReadAll(null, $iFromId);
+        $aEvents = $this->Stream()->ReadAll(null, $iFromId);
 
         $oViewer = $this->Viewer()->GetLocalViewer();
         $oViewer->Assign('aStreamEvents', $aEvents);
@@ -281,7 +281,7 @@ class ActionStream extends Action
         /**
          * Получаем события
          */
-        $aEvents = $this->Stream_ReadByUserId($oUser->getId(), null, $iFromId);
+        $aEvents = $this->Stream()->ReadByUserId($oUser->getId(), null, $iFromId);
 
         $oViewer = $this->Viewer()->GetLocalViewer();
         $oViewer->Assign('aStreamEvents', $aEvents);

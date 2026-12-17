@@ -1,3 +1,11 @@
+imaginaria (2.27.0) stable; urgency=medium
+
+  * [+] LsObject::Stream() — явный аксессор модуля Stream (ModuleStream)
+  * [*] 12 магических вызовов $this->Stream_Method() заменены на $this->Stream()->Method() в 4 файлах
+  * [*] модуль Stream остаётся в engine/modules/stream: его наследуют плагины delayedpost, simplerating
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 08:47:18 +0300
+
 imaginaria (2.26.0) stable; urgency=medium
 
   * [+] LsObject::Logger() — явный аксессор модуля Logger (ModuleLogger)

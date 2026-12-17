@@ -103,7 +103,7 @@ class PluginExpwall_ActionWall extends ActionPlugin
                 /**
                  * Добавляем событие в ленту
                  */
-                $this->Stream_Write($oWall->getUserId(), 'add_wall', $oWall->getId());
+                $this->Stream()->Write($oWall->getUserId(), 'add_wall', $oWall->getId());
             } else {
                 Message::AddError(Lang::get('wall_add_error'), Lang::get('error'));
             }
