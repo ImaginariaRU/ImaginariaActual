@@ -39,7 +39,7 @@ class PluginMobiletpl_ModuleMain extends Module
 
     public function GetTopicLastbyUserId($iUserId)
     {
-        $aTopicTypes = $this->Topic_GetTopicTypes();
+        $aTopicTypes = $this->Topic()->GetTopicTypes();
         $aFilter = array(
             'blog_type' => array(
                 'personal',
@@ -51,7 +51,7 @@ class PluginMobiletpl_ModuleMain extends Module
         if ($aTopicTypes) {
             $aFilter['topic_type'] = $aTopicTypes;
         }
-        $aResult = $this->Topic_GetTopicsByFilter($aFilter, 1, 1);
+        $aResult = $this->Topic()->GetTopicsByFilter($aFilter, 1, 1);
         if ($aResult['collection']) {
             return array_shift($aResult['collection']);
         }

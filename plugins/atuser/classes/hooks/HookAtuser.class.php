@@ -38,7 +38,7 @@ class PluginAtuser_HookAtuser extends Hook
     {
         $oComment = $params['oCommentNew'];
         $oSender = $this->User()->GetUserById($oComment->getUserId());
-        $oTopic = $this->Topic_GetTopicById($oComment->getTargetId());
+        $oTopic = $this->Topic()->GetTopicById($oComment->getTargetId());
 
         $sRes = $this->makeCorrection($oComment->getText(),
             'notify.comment_mention.tpl',

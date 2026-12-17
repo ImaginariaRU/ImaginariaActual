@@ -120,7 +120,7 @@ class ActionAjax extends Action
             /**
              * Получаем последний топик
              */
-            $aResult = $this->Topic_GetTopicsByFilter(array('blog_id' => $oBlog->getId(), 'topic_publish' => 1), 1, 1);
+            $aResult = $this->Topic()->GetTopicsByFilter(array('blog_id' => $oBlog->getId(), 'topic_publish' => 1), 1, 1);
             $oViewer->Assign('oTopicLast', reset($aResult['collection']));
         }
         $oViewer->Assign('oUserCurrent', $this->oUserCurrent);
@@ -296,7 +296,7 @@ class ActionAjax extends Action
         /**
          * Топик существует?
          */
-        if (!($oTopic = $this->Topic_GetTopicById(getRequestStr('idTopic', null, 'post')))) {
+        if (!($oTopic = $this->Topic()->GetTopicById(getRequestStr('idTopic', null, 'post')))) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
@@ -358,7 +358,7 @@ class ActionAjax extends Action
         } elseif ($iValue == 0) {
             $oTopic->setCountVoteAbstain($oTopic->getCountVoteAbstain() + 1);
         }
-        if ($this->Vote_AddVote($oTopicVote) and $this->Topic_UpdateTopic($oTopic)) {
+        if ($this->Vote_AddVote($oTopicVote) and $this->Topic()->UpdateTopic($oTopic)) {
             if ($iValue) {
                 Message::AddNoticeSingle(Lang::get('topic_vote_ok'), Lang::get('attention'));
             } else {
@@ -555,7 +555,7 @@ class ActionAjax extends Action
         /**
          * Топик существует?
          */
-        if (!($oTopic = $this->Topic_GetTopicById($idTopic))) {
+        if (!($oTopic = $this->Topic()->GetTopicById($idTopic))) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
@@ -569,7 +569,7 @@ class ActionAjax extends Action
         /**
          * Уже голосовал?
          */
-        if ($oTopicQuestionVote = $this->Topic_GetTopicQuestionVote($oTopic->getId(), $this->oUserCurrent->getId())) {
+        if ($oTopicQuestionVote = $this->Topic()->GetTopicQuestionVote($oTopic->getId(), $this->oUserCurrent->getId())) {
             Message::AddErrorSingle(Lang::get('topic_question_vote_already'), Lang::get('error'));
             return;
         }
@@ -596,7 +596,7 @@ class ActionAjax extends Action
         $oTopicQuestionVote->setVoterId($this->oUserCurrent->getId());
         $oTopicQuestionVote->setAnswer($idAnswer);
 
-        if ($this->Topic_AddTopicQuestionVote($oTopicQuestionVote) and $this->Topic_updateTopic($oTopic)) {
+        if ($this->Topic()->AddTopicQuestionVote($oTopicQuestionVote) and $this->Topic_updateTopic($oTopic)) {
             Message::AddNoticeSingle(Lang::get('topic_question_vote_ok'), Lang::get('attention'));
             $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('oTopic', $oTopic);
@@ -679,7 +679,7 @@ class ActionAjax extends Action
         /**
          * Топик существует?
          */
-        if (!($oTopic = $this->Topic_GetTopicById(getRequestStr('idTopic', null, 'post')))) {
+        if (!($oTopic = $this->Topic()->GetTopicById(getRequestStr('idTopic', null, 'post')))) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
@@ -693,7 +693,7 @@ class ActionAjax extends Action
         /**
          * Топик уже в избранном?
          */
-        $oFavouriteTopic = $this->Topic_GetFavouriteTopic($oTopic->getId(), $this->oUserCurrent->getId());
+        $oFavouriteTopic = $this->Topic()->GetFavouriteTopic($oTopic->getId(), $this->oUserCurrent->getId());
         if (!$oFavouriteTopic and $iType) {
             $oFavouriteTopicNew = Engine::GetEntity('Favourite',
                 array(
@@ -704,7 +704,7 @@ class ActionAjax extends Action
                 )
             );
             $oTopic->setCountFavourite($oTopic->getCountFavourite() + 1);
-            if ($this->Topic_AddFavouriteTopic($oFavouriteTopicNew) and $this->Topic_UpdateTopic($oTopic)) {
+            if ($this->Topic()->AddFavouriteTopic($oFavouriteTopicNew) and $this->Topic()->UpdateTopic($oTopic)) {
                 Message::AddNoticeSingle(Lang::get('topic_favourite_add_ok'), Lang::get('attention'));
                 $this->Viewer()->AssignAjax('bState', true);
                 $this->Viewer()->AssignAjax('iCount', $oTopic->getCountFavourite());
@@ -723,7 +723,7 @@ class ActionAjax extends Action
         }
         if ($oFavouriteTopic and !$iType) {
             $oTopic->setCountFavourite($oTopic->getCountFavourite() - 1);
-            if ($this->Topic_DeleteFavouriteTopic($oFavouriteTopic) and $this->Topic_UpdateTopic($oTopic)) {
+            if ($this->Topic()->DeleteFavouriteTopic($oFavouriteTopic) and $this->Topic()->UpdateTopic($oTopic)) {
                 Message::AddNoticeSingle(Lang::get('topic_favourite_del_ok'), Lang::get('attention'));
                 $this->Viewer()->AssignAjax('bState', false);
                 $this->Viewer()->AssignAjax('iCount', $oTopic->getCountFavourite());
@@ -900,7 +900,7 @@ class ActionAjax extends Action
      */
     protected function EventStreamTopic()
     {
-        if ($oTopics = $this->Topic_GetTopicsLast(Config::Get('block.stream.row'))) {
+        if ($oTopics = $this->Topic()->GetTopicsLast(Config::Get('block.stream.row'))) {
             $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('oTopics', $oTopics);
             $sTextResult = $oViewer->Fetch("blocks/block.stream_topic.tpl");
@@ -1010,7 +1010,7 @@ class ActionAjax extends Action
         /**
          * Допустимый тип топика?
          */
-        if (!$this->Topic_IsAllowTopicType($sType = getRequestStr('topic_type'))) {
+        if (!$this->Topic()->IsAllowTopicType($sType = getRequestStr('topic_type'))) {
             Message::AddErrorSingle(Lang::get('topic_create_type_error'), Lang::get('error'));
             return;
         }
@@ -1103,7 +1103,7 @@ class ActionAjax extends Action
          * Был выбран файл с компьютера и он успешно зугрузился?
          */
         if (is_uploaded_file($_FILES['img_file']['tmp_name'])) {
-            if (!$sFile = $this->Topic_UploadTopicImageFile($_FILES['img_file'], $this->oUserCurrent)) {
+            if (!$sFile = $this->Topic()->UploadTopicImageFile($_FILES['img_file'], $this->oUserCurrent)) {
                 Message::AddErrorSingle(Lang::get('uploadimg_file_error'), Lang::get('error'));
                 return;
             }
@@ -1111,7 +1111,7 @@ class ActionAjax extends Action
             /**
              * Загрузка файла по URl
              */
-            $sFile = $this->Topic_UploadTopicImageUrl($_REQUEST['img_url'], $this->oUserCurrent);
+            $sFile = $this->Topic()->UploadTopicImageUrl($_REQUEST['img_url'], $this->oUserCurrent);
             switch (true) {
                 case is_string($sFile):
 
@@ -1160,7 +1160,7 @@ class ActionAjax extends Action
         /**
          * Формируем список тегов
          */
-        $aTags = $this->Topic_GetTopicTagsByLike($sValue, 10);
+        $aTags = $this->Topic()->GetTopicTagsByLike($sValue, 10);
         foreach ($aTags as $oTag) {
             $aItems[] = $oTag->getText();
         }

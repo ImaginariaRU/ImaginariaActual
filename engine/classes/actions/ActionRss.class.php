@@ -97,7 +97,7 @@ class ActionRss extends Action
         /**
          * Получаем топики
          */
-        // $aResult=$this->Topic_GetTopicsGood(1, Config::Get('module.topic.per_page')*2,false);
+        // $aResult=$this->Topic()->GetTopicsGood(1, Config::Get('module.topic.per_page')*2,false);
 
         $aResult = $this->Topic_getTopicsForRSS(1, Config::Get('module.topic.per_page') * 2);
 
@@ -150,7 +150,7 @@ class ActionRss extends Action
         /**
          * Получаем топики
          */
-        $aResult = $this->Topic_GetTopicsNew(1, Config::Get('module.topic.per_page') * 2, false);
+        $aResult = $this->Topic()->GetTopicsNew(1, Config::Get('module.topic.per_page') * 2, false);
         $aTopics = $aResult['collection'];
         /**
          * Формируем данные канала RSS
@@ -272,7 +272,7 @@ class ActionRss extends Action
         /**
          * Топик существует?
          */
-        if (!($oTopic = $this->Topic_GetTopicById($sTopicId)) or !$oTopic->getPublish() or $oTopic->getBlog()->getType() == 'close') {
+        if (!($oTopic = $this->Topic()->GetTopicById($sTopicId)) or !$oTopic->getPublish() or $oTopic->getBlog()->getType() == 'close') {
             return parent::EventNotFound();
         }
         /**
@@ -321,7 +321,7 @@ class ActionRss extends Action
         /**
          * Получаем топики
          */
-        $aResult = $this->Topic_GetTopicsByTag($sTag, 1, Config::Get('module.topic.per_page') * 2, false);
+        $aResult = $this->Topic()->GetTopicsByTag($sTag, 1, Config::Get('module.topic.per_page') * 2, false);
         $aTopics = $aResult['collection'];
         /**
          * Формируем данные канала RSS
@@ -367,7 +367,7 @@ class ActionRss extends Action
         if (!$sBlogUrl or !($oBlog = $this->Blog()->GetBlogByUrl($sBlogUrl)) or $oBlog->getType() == "close") {
             return parent::EventNotFound();
         } else {
-            $aResult = $this->Topic_GetTopicsByBlog($oBlog, 1, Config::Get('module.topic.per_page') * 2, 'good');
+            $aResult = $this->Topic()->GetTopicsByBlog($oBlog, 1, Config::Get('module.topic.per_page') * 2, 'good');
         }
         $aTopics = $aResult['collection'];
         /**
@@ -412,14 +412,14 @@ class ActionRss extends Action
             /**
              * RSS-лента всех записей из персональных блогов
              */
-            $aResult = $this->Topic_GetTopicsPersonal(1, Config::Get('module.topic.per_page') * 2);
+            $aResult = $this->Topic()->GetTopicsPersonal(1, Config::Get('module.topic.per_page') * 2);
         } elseif (!$oUser = $this->User()->GetUserByLogin($this->sUserLogin)) {
             return parent::EventNotFound();
         } else {
             /**
              * RSS-лента записей персонального блога указанного пользователя
              */
-            $aResult = $this->Topic_GetTopicsPersonalByUser($oUser->getId(), 1, 1, Config::Get('module.topic.per_page') * 2);
+            $aResult = $this->Topic()->GetTopicsPersonalByUser($oUser->getId(), 1, 1, Config::Get('module.topic.per_page') * 2);
         }
         $aTopics = $aResult['collection'];
         /**

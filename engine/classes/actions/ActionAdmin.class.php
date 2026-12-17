@@ -123,7 +123,7 @@ class ActionAdmin extends Action
         $this->Security_ValidateSendForm();
         set_time_limit(0);
         $this->Comment_RecalculateFavourite();
-        $this->Topic_RecalculateFavourite();
+        $this->Topic()->RecalculateFavourite();
         Cache::Clean();
 
         Message::AddNotice(Lang::get('admin_favourites_recalculated'), Lang::get('attention'));
@@ -137,7 +137,7 @@ class ActionAdmin extends Action
     {
         $this->Security_ValidateSendForm();
         set_time_limit(0);
-        $this->Topic_RecalculateVote();
+        $this->Topic()->RecalculateVote();
         Cache::Clean();
 
         Message::AddNotice(Lang::get('admin_votes_recalculated'), Lang::get('attention'));

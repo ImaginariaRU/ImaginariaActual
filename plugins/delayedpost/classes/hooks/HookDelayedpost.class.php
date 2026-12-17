@@ -101,7 +101,7 @@ class PluginDelayedpost_HookDelayedpost extends Hook
         $iTopicId = (int)Router::GetParam(0);
         $ThisTopicDate = '';
         if ($sActionEvent == 'edit' && $iTopicId) {
-            $oTopic = $this->Topic_GetTopicById($iTopicId);
+            $oTopic = $this->Topic()->GetTopicById($iTopicId);
             if ($oTopic) {
                 $ThisTopicDate = $oTopic->getDateAdd();
                 $_REQUEST ['topic_date_add'] = $ThisTopicDate;
@@ -167,7 +167,7 @@ class PluginDelayedpost_HookDelayedpost extends Hook
         }
         $oTopic = $GLOBALS['HOLD_OTOPIC'];
         unset($GLOBALS['HOLD_OTOPIC']);
-        $this->Topic_UpdateTopic($oTopic);
+        $this->Topic()->UpdateTopic($oTopic);
     }
 
     /**

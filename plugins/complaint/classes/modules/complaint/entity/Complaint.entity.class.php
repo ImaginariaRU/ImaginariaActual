@@ -44,7 +44,7 @@ class PluginComplaint_ModuleComplaint_EntityComplaint extends Entity
 
     public function getTopic()
     {
-        return $this->Topic_GetTopicById($this->getTopicId());
+        return $this->Topic()->GetTopicById($this->getTopicId());
     }
 
     public function getTopicId()

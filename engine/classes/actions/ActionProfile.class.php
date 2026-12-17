@@ -962,8 +962,8 @@ class ActionProfile extends Action
         /**
          * Загружаем в шаблон необходимые переменные
          */
-        $iCountTopicFavourite = $this->Topic_GetCountTopicsFavouriteByUserId($this->oUserProfile->getId());
-        $iCountTopicUser = $this->Topic_GetCountTopicsPersonalByUser($this->oUserProfile->getId(), 1);
+        $iCountTopicFavourite = $this->Topic()->GetCountTopicsFavouriteByUserId($this->oUserProfile->getId());
+        $iCountTopicUser = $this->Topic()->GetCountTopicsPersonalByUser($this->oUserProfile->getId(), 1);
         $iCountCommentUser = $this->Comment_GetCountCommentsByUserId($this->oUserProfile->getId(), 'topic');
         $iCountCommentFavourite = $this->Comment_GetCountCommentsFavouriteByUserId($this->oUserProfile->getId());
         $iCountNoteUser = $this->User()->GetCountUserNotesByUserId($this->oUserProfile->getId());
@@ -1106,7 +1106,7 @@ class ActionProfile extends Action
         /**
          * Получаем список топиков
          */
-        $aResult = $this->Topic_GetTopicsPersonalByUser($this->oUserProfile->getId(), 1, $iPage, Config::Get('module.topic.per_page'));
+        $aResult = $this->Topic()->GetTopicsPersonalByUser($this->oUserProfile->getId(), 1, $iPage, Config::Get('module.topic.per_page'));
         $aTopics = $aResult['collection'];
         /**
          * Вызов хуков
@@ -1186,7 +1186,7 @@ class ActionProfile extends Action
         /**
          * Получаем список избранных топиков
          */
-        $aResult = $this->Topic_GetTopicsFavouriteByUserId($this->oUserProfile->getId(), $iPage, Config::Get('module.topic.per_page'));
+        $aResult = $this->Topic()->GetTopicsFavouriteByUserId($this->oUserProfile->getId(), $iPage, Config::Get('module.topic.per_page'));
         $aTopics = $aResult['collection'];
         /**
          * Вызов хуков
@@ -1237,7 +1237,7 @@ class ActionProfile extends Action
         foreach ($aResult['collection'] as $oTag) {
             $aTopicId[] = $oTag->getTargetId();
         }
-        $aTopics = $this->Topic_GetTopicsAdditionalData($aTopicId);
+        $aTopics = $this->Topic()->GetTopicsAdditionalData($aTopicId);
         /**
          * Формируем постраничность
          */

@@ -822,7 +822,7 @@ class ModuleBlog extends Module
          * Получаем идентификаторы топиков блога. Удаляем топики блога.
          * При удалении топиков удаляются комментарии к ним и голоса.
          */
-        $aTopicIds = $this->Topic_GetTopicsByBlogId($iBlogId);
+        $aTopicIds = $this->Topic()->GetTopicsByBlogId($iBlogId);
         /**
          * Если блог не удален, возвращаем false
          */
@@ -848,9 +848,9 @@ class ModuleBlog extends Module
             foreach ($aTopicIds as $iTopicId) {
                 Cache::Delete("topic_{$iTopicId}");
                 if (Config::Get('db.tables.engine') == "InnoDB") {
-                    $this->Topic_DeleteTopicAdditionalData($iTopicId);
+                    $this->Topic()->DeleteTopicAdditionalData($iTopicId);
                 } else {
-                    $this->Topic_DeleteTopic($iTopicId);
+                    $this->Topic()->DeleteTopic($iTopicId);
                 }
             }
 

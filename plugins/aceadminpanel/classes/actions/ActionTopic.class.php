@@ -38,7 +38,7 @@ class PluginAceadminpanel_ActionTopic extends PluginAceadminpanel_Inherit_Action
         $this->Security_ValidateSendForm();
         // * Получаем номер топика из УРЛ и проверяем существует ли он
         $sTopicId = $this->GetParam(0);
-        if (!($oTopic = $this->Topic_GetTopicById($sTopicId))) {
+        if (!($oTopic = $this->Topic()->GetTopicById($sTopicId))) {
             return parent::EventNotFound();
         }
         // * проверяем есть ли право на удаление топика

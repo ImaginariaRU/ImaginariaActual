@@ -115,7 +115,7 @@ class ActionQuestion extends Action
          * Получаем номер топика из УРЛ и проверяем существует ли он
          */
         $sTopicId = $this->GetParam(0);
-        if (!($oTopic = $this->Topic_GetTopicById($sTopicId))) {
+        if (!($oTopic = $this->Topic()->GetTopicById($sTopicId))) {
             return parent::EventNotFound();
         }
         /**
@@ -283,7 +283,7 @@ class ActionQuestion extends Action
         /**
          * Сохраняем топик
          */
-        if ($this->Topic_UpdateTopic($oTopic)) {
+        if ($this->Topic()->UpdateTopic($oTopic)) {
             $this->Hook_Run('topic_edit_after', array('oTopic' => $oTopic, 'oBlog' => $oBlog, 'bSendNotify' => &$bSendNotify));
             /**
              * Обновляем данные в комментариях, если топик был перенесен в новый блог
@@ -307,7 +307,7 @@ class ActionQuestion extends Action
              * Рассылаем о новом топике подписчикам блога
              */
             if ($bSendNotify) {
-                $this->Topic_SendNotifyTopicNew($oBlog, $oTopic, $this->oUserCurrent);
+                $this->Topic()->SendNotifyTopicNew($oBlog, $oTopic, $this->oUserCurrent);
             }
             if (!$oTopic->getPublish() and !$this->oUserCurrent->isAdministrator() and $this->oUserCurrent->getId() != $oTopic->getUserId()) {
                 Router::Location($oBlog->getUrlFull());
@@ -506,12 +506,12 @@ class ActionQuestion extends Action
         /**
          * Добавляем топик
          */
-        if ($this->Topic_AddTopic($oTopic)) {
+        if ($this->Topic()->AddTopic($oTopic)) {
             $this->Hook_Run('topic_add_after', array('oTopic' => $oTopic, 'oBlog' => $oBlog));
             /**
              * Получаем топик, чтоб подцепить связанные данные
              */
-            $oTopic = $this->Topic_GetTopicById($oTopic->getId());
+            $oTopic = $this->Topic()->GetTopicById($oTopic->getId());
             /**
              * Обновляем количество топиков в блоге
              */
@@ -522,7 +522,7 @@ class ActionQuestion extends Action
             $this->Subscribe_AddSubscribeSimple('topic_new_comment', $oTopic->getId(), $this->oUserCurrent->getMail());
             //Делаем рассылку спама всем, кто состоит в этом блоге
             if ($oTopic->getPublish() == 1 and $oBlog->getType() != 'personal') {
-                $this->Topic_SendNotifyTopicNew($oBlog, $oTopic, $this->oUserCurrent);
+                $this->Topic()->SendNotifyTopicNew($oBlog, $oTopic, $this->oUserCurrent);
             }
             /**
              * Добавляем событие в ленту

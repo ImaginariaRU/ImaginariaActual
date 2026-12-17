@@ -18,7 +18,7 @@ class PluginDelayedpost_ModuleStream extends PluginDelayedpost_Inherit_ModuleStr
     {
 
         if ($sEventType == 'add_topic') {
-            $oTopic = $this->Topic_GetTopicById($iTargetId);
+            $oTopic = $this->Topic()->GetTopicById($iTargetId);
             $sDateAdd = $oTopic->getDateAdd();
         } else $sDateAdd = date("Y-m-d H:i:s");
 

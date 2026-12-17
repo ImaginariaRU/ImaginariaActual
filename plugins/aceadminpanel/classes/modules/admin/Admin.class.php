@@ -400,7 +400,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
         if (is_object($oBlogId)) $nBlogId = $oBlogId->getId();
         else $nBlogId = intval($oBlogId);
 
-        $aTopicsId = $this->Topic_GetTopicsByBlogId($nBlogId);
+        $aTopicsId = $this->Topic()->GetTopicsByBlogId($nBlogId);
         $bOk = $this->Blog()->DeleteBlog($nBlogId);
         if ($bOk) {
             $this->ClearStreamByBlog($nBlogId);
@@ -434,7 +434,7 @@ class PluginAceadminpanel_ModuleAdmin extends Module
      */
     public function DelTopic($oTopicId, $bClearCache = true)
     {
-        $bOk = $this->Topic_DeleteTopic($oTopicId);
+        $bOk = $this->Topic()->DeleteTopic($oTopicId);
         if ($bOk AND $bClearCache) Cache::Clean();
         return $bOk;
     }

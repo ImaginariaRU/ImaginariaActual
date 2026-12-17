@@ -49,9 +49,9 @@ class PluginAceadminpanel_ModuleTopic extends PluginAceadminpanel_Inherit_Module
 
         $this->DeleteTopicAdditionalData($nTopicId);
 
-        $this->Topic_DeleteTopicAdditionalData($nTopicId);
-        $this->Topic_DeleteTopicTagsByTopicId($nTopicId);
-        $this->Topic_DeleteTopicReadByArrayId($nTopicId);
+        $this->Topic()->DeleteTopicAdditionalData($nTopicId);
+        $this->Topic()->DeleteTopicTagsByTopicId($nTopicId);
+        $this->Topic()->DeleteTopicReadByArrayId($nTopicId);
 
         $this->Comment_DeleteCommentByTargetId($nTopicId, 'topic');
 

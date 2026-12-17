@@ -96,7 +96,7 @@ class ActionSearch extends Action
             /**
              * Получаем топик-объекты по списку идентификаторов
              */
-            $aTopics = $this->Topic_GetTopicsAdditionalData(array_keys($this->aSphinxRes['matches']));
+            $aTopics = $this->Topic()->GetTopicsAdditionalData(array_keys($this->aSphinxRes['matches']));
 
             if (Config::Get('module.search.mode') == 'legacy') {
                 /**

@@ -368,7 +368,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
             $iPage = 1;
         }
 
-        $aResult = $this->Topic_GetTopicsPersonalByUser($oUserProfile->getId(), 1, $iPage, $this->aConfig['items_per_page']);
+        $aResult = $this->Topic()->GetTopicsPersonalByUser($oUserProfile->getId(), 1, $iPage, $this->aConfig['items_per_page']);
         $aTopics = $aResult['collection'];
         $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, $this->aConfig['items_per_page'], 4,
             Config::Get('path.root.web') . '/' . ROUTE_PAGE_ADMIN . '/profile/' . $oUserProfile->getLogin() . '/topics/');
@@ -447,7 +447,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
         $aBlogsOwner = $this->Blog()->GetBlogsByOwnerId($oUserProfile->getId());
 
         $nUserTopicCount = 0;
-        $aLastTopics = $this->Topic_GetTopicsPersonalByUser($oUserProfile->getId(), 1, $nUserTopicCount, 1, 5);
+        $aLastTopics = $this->Topic()->GetTopicsPersonalByUser($oUserProfile->getId(), 1, $nUserTopicCount, 1, 5);
 
         // * Загружаем переменные в шаблон
         $this->Viewer()->Assign('aBlogsUser', $aBlogUsers);

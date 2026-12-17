@@ -21,7 +21,7 @@ class PluginDelayedpost_ModuleDelayedpost extends Module
             'delayed' => true
         );
 
-        return $this->Topic_GetTopicsByFilter($aFilter, 1, 100);
+        return $this->Topic()->GetTopicsByFilter($aFilter, 1, 100);
     }
 
 }

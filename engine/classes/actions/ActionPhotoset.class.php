@@ -164,7 +164,7 @@ class ActionPhotoset extends Action
                 /**
                  * Проверяем права на топик
                  */
-                if ($oTopic = $this->Topic_GetTopicById($oPhoto->getTopicId()) and $this->ACL_IsAllowEditTopic($oTopic, $this->oUserCurrent)) {
+                if ($oTopic = $this->Topic()->GetTopicById($oPhoto->getTopicId()) and $this->ACL_IsAllowEditTopic($oTopic, $this->oUserCurrent)) {
                     if ($oTopic->getPhotosetCount() > 1) {
                         $this->Topic_deleteTopicPhoto($oPhoto);
                         /**
@@ -175,7 +175,7 @@ class ActionPhotoset extends Action
                             $oTopic->setPhotosetMainPhotoId($aPhotos[0]->getId());
                         }
                         $oTopic->setPhotosetCount($oTopic->getPhotosetCount() - 1);
-                        $this->Topic_UpdateTopic($oTopic);
+                        $this->Topic()->UpdateTopic($oTopic);
                         Message::AddNotice(Lang::get('topic_photoset_photo_deleted'), Lang::get('attention'));
                     } else {
                         Message::AddError(Lang::get('topic_photoset_photo_deleted_error_last'), Lang::get('error'));
@@ -215,7 +215,7 @@ class ActionPhotoset extends Action
         if ($oPhoto) {
             if ($oPhoto->getTopicId()) {
                 // проверяем права на топик
-                if ($oTopic = $this->Topic_GetTopicById($oPhoto->getTopicId()) and $this->ACL_IsAllowEditTopic($oTopic, $this->oUserCurrent)) {
+                if ($oTopic = $this->Topic()->GetTopicById($oPhoto->getTopicId()) and $this->ACL_IsAllowEditTopic($oTopic, $this->oUserCurrent)) {
                     $oPhoto->setDescription(htmlspecialchars(strip_tags(getRequestStr('text'))));
                     $this->Topic_updateTopicPhoto($oPhoto);
                 }
@@ -296,7 +296,7 @@ class ActionPhotoset extends Action
         /**
          * Загружаем файл
          */
-        $sFile = $this->Topic_UploadTopicPhoto($_FILES['Filedata']);
+        $sFile = $this->Topic()->UploadTopicPhoto($_FILES['Filedata']);
         if ($sFile) {
             /**
              * Создаем фото
@@ -314,7 +314,7 @@ class ActionPhotoset extends Action
                  */
                 if (isset($oTopic)) {
                     $oTopic->setPhotosetCount($oTopic->getPhotosetCount() + 1);
-                    $this->Topic_UpdateTopic($oTopic);
+                    $this->Topic()->UpdateTopic($oTopic);
                 }
 
                 $this->Viewer()->AssignAjax('file', $oPhoto->getWebPath('100crop'));
@@ -345,7 +345,7 @@ class ActionPhotoset extends Action
          * Получаем номер топика из УРЛ и проверяем существует ли он
          */
         $sTopicId = $this->GetParam(0);
-        if (!($oTopic = $this->Topic_GetTopicById($sTopicId))) {
+        if (!($oTopic = $this->Topic()->GetTopicById($sTopicId))) {
             return parent::EventNotFound();
         }
         /**
@@ -512,7 +512,7 @@ class ActionPhotoset extends Action
         /**
          * Сохраняем топик
          */
-        if ($this->Topic_UpdateTopic($oTopic)) {
+        if ($this->Topic()->UpdateTopic($oTopic)) {
             $this->Hook_Run('topic_edit_after', array('oTopic' => $oTopic, 'oBlog' => $oBlog, 'bSendNotify' => &$bSendNotify));
             /**
              * Обновляем данные в комментариях, если топик был перенесен в новый блог
@@ -536,7 +536,7 @@ class ActionPhotoset extends Action
              * Рассылаем о новом топике подписчикам блога
              */
             if ($bSendNotify) {
-                $this->Topic_SendNotifyTopicNew($oBlog, $oTopic, $this->oUserCurrent);
+                $this->Topic()->SendNotifyTopicNew($oBlog, $oTopic, $this->oUserCurrent);
             }
             if (!$oTopic->getPublish() and !$this->oUserCurrent->isAdministrator() and $this->oUserCurrent->getId() != $oTopic->getUserId()) {
                 Router::Location($oBlog->getUrlFull());
@@ -756,12 +756,12 @@ class ActionPhotoset extends Action
         /**
          * Добавляем топик
          */
-        if ($this->Topic_AddTopic($oTopic)) {
+        if ($this->Topic()->AddTopic($oTopic)) {
             $this->Hook_Run('topic_add_after', array('oTopic' => $oTopic, 'oBlog' => $oBlog));
             /**
              * Получаем топик, чтоб подцепить связанные данные
              */
-            $oTopic = $this->Topic_GetTopicById($oTopic->getId());
+            $oTopic = $this->Topic()->GetTopicById($oTopic->getId());
             /**
              * Обновляем количество топиков в блоге
              */
@@ -774,7 +774,7 @@ class ActionPhotoset extends Action
              * Делаем рассылку спама всем, кто состоит в этом блоге
              */
             if ($oTopic->getPublish() == 1 and $oBlog->getType() != 'personal') {
-                $this->Topic_SendNotifyTopicNew($oBlog, $oTopic, $this->oUserCurrent);
+                $this->Topic()->SendNotifyTopicNew($oBlog, $oTopic, $this->oUserCurrent);
             }
             /**
              * Привязываем фото к id топика

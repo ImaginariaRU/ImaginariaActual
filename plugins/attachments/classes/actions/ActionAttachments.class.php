@@ -139,7 +139,7 @@ class PluginAttachments_ActionAttachments extends ActionPlugin
 
         $iFormId = getRequest('form_id');
         if (!empty($iTopicId)) {
-            if (!$oTopic = $this->Topic_GetTopicById($iTopicId)) {
+            if (!$oTopic = $this->Topic()->GetTopicById($iTopicId)) {
                 $this->SetError('t: ' . $iTopicId, 1, 1);
                 return false;
             }

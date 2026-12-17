@@ -69,8 +69,8 @@ class ActionIndex extends Action
         /**
          * Подсчитываем новые топики
          */
-        $this->iCountTopicsCollectiveNew = $this->Topic_GetCountTopicsCollectiveNew();
-        $this->iCountTopicsPersonalNew = $this->Topic_GetCountTopicsPersonalNew();
+        $this->iCountTopicsCollectiveNew = $this->Topic()->GetCountTopicsCollectiveNew();
+        $this->iCountTopicsPersonalNew = $this->Topic()->GetCountTopicsPersonalNew();
         $this->iCountTopicsNew = $this->iCountTopicsCollectiveNew + $this->iCountTopicsPersonalNew;
     }
 
@@ -130,13 +130,13 @@ class ActionIndex extends Action
         /**
          * Получаем список топиков
          */
-        $aResult = $this->Topic_GetTopicsTop($iPage, Config::Get('module.topic.per_page'), $sPeriod == 'all' ? null : $sPeriod * 60 * 60 * 24);
+        $aResult = $this->Topic()->GetTopicsTop($iPage, Config::Get('module.topic.per_page'), $sPeriod == 'all' ? null : $sPeriod * 60 * 60 * 24);
         /**
          * Если нет топиков за 1 день, то показываем за неделю (7)
          */
         if (!$aResult['count'] and $iPage == 1 and !getRequest('period')) {
             $sPeriod = 7;
-            $aResult = $this->Topic_GetTopicsTop($iPage, Config::Get('module.topic.per_page'), $sPeriod == 'all' ? null : $sPeriod * 60 * 60 * 24);
+            $aResult = $this->Topic()->GetTopicsTop($iPage, Config::Get('module.topic.per_page'), $sPeriod == 'all' ? null : $sPeriod * 60 * 60 * 24);
         }
         $aTopics = $aResult['collection'];
         /**
@@ -183,13 +183,13 @@ class ActionIndex extends Action
         /**
          * Получаем список топиков
          */
-        $aResult = $this->Topic_GetTopicsDiscussed($iPage, Config::Get('module.topic.per_page'), $sPeriod == 'all' ? null : $sPeriod * 60 * 60 * 24);
+        $aResult = $this->Topic()->GetTopicsDiscussed($iPage, Config::Get('module.topic.per_page'), $sPeriod == 'all' ? null : $sPeriod * 60 * 60 * 24);
         /**
          * Если нет топиков за 1 день, то показываем за неделю (7)
          */
         if (!$aResult['count'] and $iPage == 1 and !getRequest('period')) {
             $sPeriod = 7;
-            $aResult = $this->Topic_GetTopicsDiscussed($iPage, Config::Get('module.topic.per_page'), $sPeriod == 'all' ? null : $sPeriod * 60 * 60 * 24);
+            $aResult = $this->Topic()->GetTopicsDiscussed($iPage, Config::Get('module.topic.per_page'), $sPeriod == 'all' ? null : $sPeriod * 60 * 60 * 24);
         }
         $aTopics = $aResult['collection'];
         /**
@@ -230,7 +230,7 @@ class ActionIndex extends Action
         /**
          * Получаем список топиков
          */
-        $aResult = $this->Topic_GetTopicsNew($iPage, Config::Get('module.topic.per_page'));
+        $aResult = $this->Topic()->GetTopicsNew($iPage, Config::Get('module.topic.per_page'));
         $aTopics = $aResult['collection'];
         /**
          * Вызов хуков
@@ -268,7 +268,7 @@ class ActionIndex extends Action
         /**
          * Получаем список топиков
          */
-        $aResult = $this->Topic_GetTopicsNewAll($iPage, Config::Get('module.topic.per_page'));
+        $aResult = $this->Topic()->GetTopicsNewAll($iPage, Config::Get('module.topic.per_page'));
         $aTopics = $aResult['collection'];
         /**
          * Вызов хуков
@@ -313,7 +313,7 @@ class ActionIndex extends Action
         /**
          * Получаем список топиков
          */
-        $aResult = $this->Topic_GetTopicsGood($iPage, Config::Get('module.topic.per_page'));
+        $aResult = $this->Topic()->GetTopicsGood($iPage, Config::Get('module.topic.per_page'));
         $aTopics = $aResult['collection'];
         /**
          * Вызов хуков

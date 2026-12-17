@@ -60,8 +60,8 @@ class ActionPersonalBlog extends Action
         /**
          * Подсчитываем новые топики
          */
-        $iCountTopicsCollectiveNew = $this->Topic_GetCountTopicsCollectiveNew();
-        $iCountTopicsPersonalNew = $this->Topic_GetCountTopicsPersonalNew();
+        $iCountTopicsCollectiveNew = $this->Topic()->GetCountTopicsCollectiveNew();
+        $iCountTopicsPersonalNew = $this->Topic()->GetCountTopicsPersonalNew();
         $iCountTopicsNew = $iCountTopicsCollectiveNew + $iCountTopicsPersonalNew;
         /**
          * Загружаем переменные в шаблон
@@ -123,13 +123,13 @@ class ActionPersonalBlog extends Action
         /**
          * Получаем список топиков
          */
-        $aResult = $this->Topic_GetTopicsPersonal($iPage, Config::Get('module.topic.per_page'), $sShowType, $sPeriod == 'all' ? null : $sPeriod * 60 * 60 * 24);
+        $aResult = $this->Topic()->GetTopicsPersonal($iPage, Config::Get('module.topic.per_page'), $sShowType, $sPeriod == 'all' ? null : $sPeriod * 60 * 60 * 24);
         /**
          * Если нет топиков за 1 день, то показываем за неделю (7)
          */
         if (in_array($sShowType, array('discussed', 'top')) and !$aResult['count'] and $iPage == 1 and !getRequest('period')) {
             $sPeriod = 7;
-            $aResult = $this->Topic_GetTopicsPersonal($iPage, Config::Get('module.topic.per_page'), $sShowType, $sPeriod == 'all' ? null : $sPeriod * 60 * 60 * 24);
+            $aResult = $this->Topic()->GetTopicsPersonal($iPage, Config::Get('module.topic.per_page'), $sShowType, $sPeriod == 'all' ? null : $sPeriod * 60 * 60 * 24);
         }
         $aTopics = $aResult['collection'];
         /**

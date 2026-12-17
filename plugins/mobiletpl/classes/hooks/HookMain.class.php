@@ -40,8 +40,8 @@ class PluginMobiletpl_HookMain extends Hook
         /**
          * Загружаем в шаблон необходимые переменные
          */
-        $iCountTopicFavourite = $this->Topic_GetCountTopicsFavouriteByUserId($oUserCurrent->getId());
-        $iCountTopicUser = $this->Topic_GetCountTopicsPersonalByUser($oUserCurrent->getId(), 1);
+        $iCountTopicFavourite = $this->Topic()->GetCountTopicsFavouriteByUserId($oUserCurrent->getId());
+        $iCountTopicUser = $this->Topic()->GetCountTopicsPersonalByUser($oUserCurrent->getId(), 1);
         $iCountCommentUser = $this->Comment_GetCountCommentsByUserId($oUserCurrent->getId(), 'topic');
         $iCountCommentFavourite = $this->Comment_GetCountCommentsFavouriteByUserId($oUserCurrent->getId());
         $iCountNoteUser = $this->User()->GetCountUserNotesByUserId($oUserCurrent->getId());

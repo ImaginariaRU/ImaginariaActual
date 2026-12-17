@@ -63,7 +63,7 @@ class ModuleTopic_EntityTopic extends Entity
      */
     public function ValidateTopicType($sValue, $aParams)
     {
-        if ($this->Topic_IsAllowTopicType($sValue)) {
+        if ($this->Topic()->IsAllowTopicType($sValue)) {
             return true;
         }
         return Lang::get('topic_create_type_error');
@@ -79,7 +79,7 @@ class ModuleTopic_EntityTopic extends Entity
     public function ValidateTopicUnique($sValue, $aParams)
     {
         $this->setTextHash(md5($this->getType() . $sValue . $this->getTitle()));
-        if ($oTopicEquivalent = $this->Topic_GetTopicUnique($this->getUserId(), $this->getTextHash())) {
+        if ($oTopicEquivalent = $this->Topic()->GetTopicUnique($this->getUserId(), $this->getTextHash())) {
             if ($iId = $this->getId() and $oTopicEquivalent->getId() == $iId) {
                 return true;
             }

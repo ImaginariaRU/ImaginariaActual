@@ -56,4 +56,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Blog');
     }
+
+    /**
+     * Явный аксессор модуля Topic.
+     * Замена магическому вызову $this->Topic()->Method().
+     *
+     * @return ModuleTopic
+     */
+    protected function Topic(): ModuleTopic
+    {
+        return Engine::getInstance()->GetModuleObject('Topic');
+    }
 }

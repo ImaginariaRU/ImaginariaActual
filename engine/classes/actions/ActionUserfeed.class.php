@@ -60,8 +60,8 @@ class ActionUserfeed extends Action
         /**
          * Подсчитываем новые топики
          */
-        $iCountTopicsCollectiveNew = $this->Topic_GetCountTopicsCollectiveNew();
-        $iCountTopicsPersonalNew = $this->Topic_GetCountTopicsPersonalNew();
+        $iCountTopicsCollectiveNew = $this->Topic()->GetCountTopicsCollectiveNew();
+        $iCountTopicsPersonalNew = $this->Topic()->GetCountTopicsPersonalNew();
         $iCountTopicsNew = $iCountTopicsCollectiveNew + $iCountTopicsPersonalNew;
         /**
          * Загружаем переменные в шаблон

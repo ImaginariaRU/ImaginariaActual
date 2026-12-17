@@ -12,7 +12,7 @@ class PluginAttachments_BlockAttachments extends Block
     {
         $iTopicId = Router::GetParam(0);
         $aFiles = array();
-        if ($oTopic = $this->Topic_GetTopicById($iTopicId)) {
+        if ($oTopic = $this->Topic()->GetTopicById($iTopicId)) {
             $aFiles = $oTopic->getAttachments();
         }
 

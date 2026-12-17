@@ -545,8 +545,8 @@ class ActionTalk extends Action
         $iCountTalkFavourite = $this->Talk_GetCountTalksFavouriteByUserId($this->oUserCurrent->getId());
         $this->Viewer()->Assign('iCountTalkFavourite', $iCountTalkFavourite);
 
-        $iCountTopicFavourite = $this->Topic_GetCountTopicsFavouriteByUserId($this->oUserCurrent->getId());
-        $iCountTopicUser = $this->Topic_GetCountTopicsPersonalByUser($this->oUserCurrent->getId(), 1);
+        $iCountTopicFavourite = $this->Topic()->GetCountTopicsFavouriteByUserId($this->oUserCurrent->getId());
+        $iCountTopicUser = $this->Topic()->GetCountTopicsPersonalByUser($this->oUserCurrent->getId(), 1);
         $iCountCommentUser = $this->Comment_GetCountCommentsByUserId($this->oUserCurrent->getId(), 'topic');
         $iCountCommentFavourite = $this->Comment_GetCountCommentsFavouriteByUserId($this->oUserCurrent->getId());
         $iCountNoteUser = $this->User()->GetCountUserNotesByUserId($this->oUserCurrent->getId());

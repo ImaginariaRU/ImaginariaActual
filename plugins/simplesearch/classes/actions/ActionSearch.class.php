@@ -73,7 +73,7 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
             $this->iFavoriteUserId
         );
 
-        $aTopics = $this->Topic_GetTopicsAdditionalData($aResult ['result']);
+        $aTopics = $this->Topic()->GetTopicsAdditionalData($aResult ['result']);
 
         // highlight searched words in texts
         $RegexpForHighlight = $this->BuildPhpRegExpFromSQLExp();
@@ -517,7 +517,7 @@ class PluginSimplesearch_ActionSearch extends ActionPlugin
             $this->iFavoriteUserId
         );
 
-        $aTopics = $this->Topic_GetTopicsAdditionalData($aResult ['result']);
+        $aTopics = $this->Topic()->GetTopicsAdditionalData($aResult ['result']);
 
         // nothing to highlight
 

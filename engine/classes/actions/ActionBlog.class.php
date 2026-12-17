@@ -106,8 +106,8 @@ class ActionBlog extends Action
         /**
          * Подсчитываем новые топики
          */
-        $this->iCountTopicsCollectiveNew = $this->Topic_GetCountTopicsCollectiveNew();
-        $this->iCountTopicsPersonalNew = $this->Topic_GetCountTopicsPersonalNew();
+        $this->iCountTopicsCollectiveNew = $this->Topic()->GetCountTopicsCollectiveNew();
+        $this->iCountTopicsPersonalNew = $this->Topic()->GetCountTopicsPersonalNew();
         $this->iCountTopicsBlogNew = $this->iCountTopicsCollectiveNew;
         $this->iCountTopicsNew = $this->iCountTopicsCollectiveNew + $this->iCountTopicsPersonalNew;
         /**
@@ -639,13 +639,13 @@ class ActionBlog extends Action
         /**
          * Получаем список топиков
          */
-        $aResult = $this->Topic_GetTopicsCollective($iPage, Config::Get('module.topic.per_page'), $sShowType, $sPeriod == 'all' ? null : $sPeriod * 60 * 60 * 24);
+        $aResult = $this->Topic()->GetTopicsCollective($iPage, Config::Get('module.topic.per_page'), $sShowType, $sPeriod == 'all' ? null : $sPeriod * 60 * 60 * 24);
         /**
          * Если нет топиков за 1 день, то показываем за неделю (7)
          */
         if (in_array($sShowType, array('discussed', 'top')) and !$aResult['count'] and $iPage == 1 and !getRequest('period')) {
             $sPeriod = 7;
-            $aResult = $this->Topic_GetTopicsCollective($iPage, Config::Get('module.topic.per_page'), $sShowType, $sPeriod == 'all' ? null : $sPeriod * 60 * 60 * 24);
+            $aResult = $this->Topic()->GetTopicsCollective($iPage, Config::Get('module.topic.per_page'), $sShowType, $sPeriod == 'all' ? null : $sPeriod * 60 * 60 * 24);
         }
         $aTopics = $aResult['collection'];
         /**
@@ -696,7 +696,7 @@ class ActionBlog extends Action
         /**
          * Проверяем есть ли такой топик
          */
-        if (!($oTopic = $this->Topic_GetTopicById($iTopicId))) {
+        if (!($oTopic = $this->Topic()->GetTopicById($iTopicId))) {
             return parent::EventNotFound();
         }
         /**
@@ -777,7 +777,7 @@ class ActionBlog extends Action
             $oTopicRead->setCommentCountLast($oTopic->getCountComment());
             $oTopicRead->setCommentIdLast($iMaxIdComment);
             $oTopicRead->setDateRead(date("Y-m-d H:i:s"));
-            $this->Topic_SetTopicRead($oTopicRead);
+            $this->Topic()->SetTopicRead($oTopicRead);
         }
         /**
          * Выставляем SEO данные
@@ -824,7 +824,7 @@ class ActionBlog extends Action
         /**
          * Проверяем топик
          */
-        if (!($oTopic = $this->Topic_GetTopicById(getRequestStr('cmt_target_id')))) {
+        if (!($oTopic = $this->Topic()->GetTopicById(getRequestStr('cmt_target_id')))) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
@@ -1072,13 +1072,13 @@ class ActionBlog extends Action
             /**
              * Получаем список топиков
              */
-            $aResult = $this->Topic_GetTopicsByBlog($oBlog, $iPage, Config::Get('module.topic.per_page'), $sShowType, $sPeriod == 'all' ? null : $sPeriod * 60 * 60 * 24);
+            $aResult = $this->Topic()->GetTopicsByBlog($oBlog, $iPage, Config::Get('module.topic.per_page'), $sShowType, $sPeriod == 'all' ? null : $sPeriod * 60 * 60 * 24);
             /**
              * Если нет топиков за 1 день, то показываем за неделю (7)
              */
             if (in_array($sShowType, array('discussed', 'top')) and !$aResult['count'] and $iPage == 1 and !getRequest('period')) {
                 $sPeriod = 7;
-                $aResult = $this->Topic_GetTopicsByBlog($oBlog, $iPage, Config::Get('module.topic.per_page'), $sShowType, $sPeriod == 'all' ? null : $sPeriod * 60 * 60 * 24);
+                $aResult = $this->Topic()->GetTopicsByBlog($oBlog, $iPage, Config::Get('module.topic.per_page'), $sShowType, $sPeriod == 'all' ? null : $sPeriod * 60 * 60 * 24);
             }
             $aTopics = $aResult['collection'];
             /**
@@ -1090,7 +1090,7 @@ class ActionBlog extends Action
             /**
              * Получаем число новых топиков в текущем блоге
              */
-            $this->iCountTopicsBlogNew = $this->Topic_GetCountTopicsByBlogNew($oBlog);
+            $this->iCountTopicsBlogNew = $this->Topic()->GetCountTopicsByBlogNew($oBlog);
 
             $this->Viewer()->Assign('aPaging', $aPaging);
             $this->Viewer()->Assign('aTopics', $aTopics);
@@ -1182,7 +1182,7 @@ class ActionBlog extends Action
          * Топик существует?
          */
         $idTopic = getRequestStr('idTarget', null, 'post');
-        if (!($oTopic = $this->Topic_GetTopicById($idTopic))) {
+        if (!($oTopic = $this->Topic()->GetTopicById($idTopic))) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
@@ -1222,7 +1222,7 @@ class ActionBlog extends Action
         $oTopicRead->setCommentCountLast($oTopic->getCountComment());
         $oTopicRead->setCommentIdLast($iMaxIdComment);
         $oTopicRead->setDateRead(date("Y-m-d H:i:s"));
-        $this->Topic_SetTopicRead($oTopicRead);
+        $this->Topic()->SetTopicRead($oTopicRead);
 
         $aCmts = $aReturn['comments'];
         if ($aCmts and is_array($aCmts)) {
@@ -1655,7 +1655,7 @@ class ActionBlog extends Action
         if (!$bAccess = $this->ACL_IsAllowDeleteBlog($oBlog, $this->oUserCurrent)) {
             return parent::EventNotFound();
         }
-        $aTopics = $this->Topic_GetTopicsByBlogId($sBlogId);
+        $aTopics = $this->Topic()->GetTopicsByBlogId($sBlogId);
         switch ($bAccess) {
             case ModuleACL::CAN_DELETE_BLOG_EMPTY_ONLY :
                 if (is_array($aTopics) and count($aTopics)) {
@@ -1685,7 +1685,7 @@ class ActionBlog extends Action
                     /**
                      * Перемещаем топики
                      */
-                    $this->Topic_MoveTopics($sBlogId, $sBlogIdNew);
+                    $this->Topic()->MoveTopics($sBlogId, $sBlogIdNew);
                 }
                 break;
             default:

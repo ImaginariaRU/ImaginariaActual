@@ -141,7 +141,7 @@ final class WallToPost
         $this->oEngine->GetModuleObject('Blog')->RecalculateCountTopicByBlogId($oBlog->getId());
         Cache::Clean();
 
-        $oTopicFull = $this->oEngine->Topic_GetTopicById((int)$oTopic->getId());
+        $oTopicFull = $this->oEngine->GetModuleObject('Topic')->GetTopicById((int)$oTopic->getId());
         $sUrl = $oTopicFull
             ? $oTopicFull->getUrl()
             : Router::GetPath('blog') . $oTopic->getId() . '.html';
@@ -330,7 +330,7 @@ final class WallToPost
         $oTopic->setExtra([]);
         $oTopic->setTextHash(md5('topic' . $sText . $sTitle));
 
-        $oResult = $this->oEngine->Topic_AddTopic($oTopic);
+        $oResult = $this->oEngine->GetModuleObject('Topic')->AddTopic($oTopic);
         if (!$oResult) {
             throw new RuntimeException('Не удалось создать топик.');
         }
@@ -447,7 +447,7 @@ final class WallToPost
     private function removeExistingExport(array $aExisting): void
     {
         $iTopicId = (int)$aExisting['topic_id'];
-        $oExistingTopic = $this->oEngine->Topic_GetTopicById($iTopicId);
+        $oExistingTopic = $this->oEngine->GetModuleObject('Topic')->GetTopicById($iTopicId);
 
         if ($oExistingTopic) {
             if ((int)$oExistingTopic->getCountComment() > (int)$aExisting['comments_count']) {
@@ -461,7 +461,7 @@ final class WallToPost
                 );
             }
 
-            $this->oEngine->Topic_DeleteTopic($iTopicId);
+            $this->oEngine->GetModuleObject('Topic')->DeleteTopic($iTopicId);
         }
 
         $sExport = $this->tableName('wall_export');

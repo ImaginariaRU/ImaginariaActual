@@ -1,3 +1,12 @@
+imaginaria (2.10.0) stable; urgency=medium
+
+  * [+] LsObject::Topic() — явный аксессор модуля Topic (ModuleTopic)
+  * [*] 139 магических вызовов $this->Topic_Method() заменены на $this->Topic()->Method() в 44 файлах
+  * [*] BlockTags (ядро и sktc) и admin.wall_to_post переведены на GetModuleObject('Topic')
+  * [*] модуль Topic остаётся в engine/modules/topic: его наследуют плагины aceadminpanel, delayedpost, niceurl
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 08:24:59 +0300
+
 imaginaria (2.9.0) stable; urgency=medium
 
   * [+] LsObject::Blog() — явный аксессор модуля Blog (ModuleBlog)

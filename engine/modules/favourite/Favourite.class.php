@@ -505,7 +505,7 @@ class ModuleFavourite extends Module
      */
     public function GetTagsTargetTopic($iTargetId)
     {
-        if ($oTopic = $this->Topic_GetTopicById($iTargetId)) {
+        if ($oTopic = $this->Topic()->GetTopicById($iTargetId)) {
             return $oTopic->getTagsArray();
         }
         return false;

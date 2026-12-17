@@ -552,7 +552,7 @@ class ModuleStream extends Module
      */
     protected function loadRelatedTopic($aIds)
     {
-        return $this->Topic_GetTopicsAdditionalData($aIds);
+        return $this->Topic()->GetTopicsAdditionalData($aIds);
     }
 
     /**

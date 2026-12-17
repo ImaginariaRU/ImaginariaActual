@@ -114,7 +114,7 @@ class ActionTopic extends Action
          * Получаем номер топика из УРЛ и проверяем существует ли он
          */
         $sTopicId = $this->GetParam(0);
-        if (!($oTopic = $this->Topic_GetTopicById($sTopicId))) {
+        if (!($oTopic = $this->Topic()->GetTopicById($sTopicId))) {
             return parent::EventNotFound();
         }
         /**
@@ -266,7 +266,7 @@ class ActionTopic extends Action
         /**
          * Сохраняем топик
          */
-        if ($this->Topic_UpdateTopic($oTopic)) {
+        if ($this->Topic()->UpdateTopic($oTopic)) {
             $this->Hook_Run('topic_edit_after', array('oTopic' => $oTopic, 'oBlog' => $oBlog, 'bSendNotify' => &$bSendNotify));
             /**
              * Обновляем данные в комментариях, если топик был перенесен в новый блог
@@ -290,7 +290,7 @@ class ActionTopic extends Action
              * Рассылаем о новом топике подписчикам блога
              */
             if ($bSendNotify) {
-                $this->Topic_SendNotifyTopicNew($oBlog, $oTopic, $oTopic->getUser());
+                $this->Topic()->SendNotifyTopicNew($oBlog, $oTopic, $oTopic->getUser());
             }
             if (!$oTopic->getPublish() and !$this->oUserCurrent->isAdministrator() and $this->oUserCurrent->getId() != $oTopic->getUserId()) {
                 Router::Location($oBlog->getUrlFull());
@@ -338,7 +338,7 @@ class ActionTopic extends Action
          * Получаем номер топика из УРЛ и проверяем существует ли он
          */
         $sTopicId = $this->GetParam(0);
-        if (!($oTopic = $this->Topic_GetTopicById($sTopicId))) {
+        if (!($oTopic = $this->Topic()->GetTopicById($sTopicId))) {
             return parent::EventNotFound();
         }
         /**
@@ -351,7 +351,7 @@ class ActionTopic extends Action
          * Удаляем топик
          */
         $this->Hook_Run('topic_delete_before', array('oTopic' => $oTopic));
-        $this->Topic_DeleteTopic($oTopic);
+        $this->Topic()->DeleteTopic($oTopic);
         $this->Hook_Run('topic_delete_after', array('oTopic' => $oTopic));
         /**
          * Перенаправляем на страницу со списком топиков из блога этого топика
@@ -489,12 +489,12 @@ class ActionTopic extends Action
 
         //@todo: ПОЧЕМУ НЕ $this->Topic->AddTopic() ???
 
-        if ($this->Topic_AddTopic($oTopic)) {
+        if ($this->Topic()->AddTopic($oTopic)) {
             $this->Hook_Run('topic_add_after', array('oTopic' => $oTopic, 'oBlog' => $oBlog));
             /**
              * Получаем топик, чтоб подцепить связанные данные
              */
-            $oTopic = $this->Topic_GetTopicById($oTopic->getId());
+            $oTopic = $this->Topic()->GetTopicById($oTopic->getId());
             /**
              * Обновляем количество топиков в блоге
              */
@@ -507,7 +507,7 @@ class ActionTopic extends Action
              * Делаем рассылку спама всем, кто состоит в этом блоге
              */
             if ($oTopic->getPublish() == 1 and $oBlog->getType() != 'personal') {
-                $this->Topic_SendNotifyTopicNew($oBlog, $oTopic, $this->oUserCurrent);
+                $this->Topic()->SendNotifyTopicNew($oBlog, $oTopic, $this->oUserCurrent);
             }
             /**
              * Добавляем событие в ленту
@@ -537,7 +537,7 @@ class ActionTopic extends Action
         /**
          * Получаем список топиков
          */
-        $aResult = $this->Topic_GetTopicsPersonalByUser($this->oUserCurrent->getId(), $this->sCurrentEvent == 'published' ? 1 : 0, $iPage, Config::Get('module.topic.per_page'));
+        $aResult = $this->Topic()->GetTopicsPersonalByUser($this->oUserCurrent->getId(), $this->sCurrentEvent == 'published' ? 1 : 0, $iPage, Config::Get('module.topic.per_page'));
         $aTopics = $aResult['collection'];
         /**
          * Формируем постраничность

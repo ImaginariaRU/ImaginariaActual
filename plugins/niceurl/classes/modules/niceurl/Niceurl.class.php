@@ -37,7 +37,7 @@ class PluginNiceurl_ModuleNiceurl extends Module
      */
     public function GetTopicByTitleLat($sTitle)
     {
-        return $this->Topic_GetTopicById($this->oMapper->GetTopicByTitleLat($sTitle));
+        return $this->Topic()->GetTopicById($this->oMapper->GetTopicByTitleLat($sTitle));
     }
 
     /**

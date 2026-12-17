@@ -282,7 +282,7 @@ class ModuleSubscribe extends Module
      */
     public function CheckTargetTopicNewComment($iTargetId, $iStatus)
     {
-        if ($oTopic = $this->Topic_GetTopicById($iTargetId)) {
+        if ($oTopic = $this->Topic()->GetTopicById($iTargetId)) {
             /**
              * Топик может быть в закрытом блоге, поэтому необходимо разрешить подписку только если пользователь в нем состоит, или является автором блога
              * Отписываться разрешаем с любого топика
@@ -306,7 +306,7 @@ class ModuleSubscribe extends Module
      */
     public function GetUrlTargetTopicNewComment($iTargetId)
     {
-        if ($oTopic = $this->Topic_GetTopicById($iTargetId) and $oTopic->getPublish()) {
+        if ($oTopic = $this->Topic()->GetTopicById($iTargetId) and $oTopic->getPublish()) {
             return $oTopic->getUrl();
         }
         return false;

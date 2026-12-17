@@ -123,8 +123,8 @@ class ModuleComment extends Module
          * В зависимости от типа target_type достаем данные
          */
         $aTargets = array();
-        //$aTargets['topic']=isset($aAllowData['target']) && is_array($aAllowData['target']) ? $this->Topic_GetTopicsAdditionalData($aTargetId['topic'],$aAllowData['target']) : $this->Topic_GetTopicsAdditionalData($aTargetId['topic']);
-        $aTargets['topic'] = $this->Topic_GetTopicsAdditionalData($aTargetId['topic'], array('blog' => array('owner' => array()), 'user' => array()));
+        //$aTargets['topic']=isset($aAllowData['target']) && is_array($aAllowData['target']) ? $this->Topic()->GetTopicsAdditionalData($aTargetId['topic'],$aAllowData['target']) : $this->Topic()->GetTopicsAdditionalData($aTargetId['topic']);
+        $aTargets['topic'] = $this->Topic()->GetTopicsAdditionalData($aTargetId['topic'], array('blog' => array('owner' => array()), 'user' => array()));
         $aVote = array();
         if (isset($aAllowData['vote']) and $this->oUserCurrent) {
             $aVote = $this->Vote_GetVoteByArray($aCommentId, 'comment', $this->oUserCurrent->getId());

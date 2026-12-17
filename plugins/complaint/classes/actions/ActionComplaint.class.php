@@ -41,7 +41,7 @@ class PluginComplaint_ActionComplaint extends ActionPlugin
         /**
          * Топик существует?
          */
-        if (!($oTopic = $this->Topic_GetTopicById(getRequestStr('topic_id', null, 'post')))) {
+        if (!($oTopic = $this->Topic()->GetTopicById(getRequestStr('topic_id', null, 'post')))) {
             Message::AddErrorSingle(Lang::get('plugin.complaint.error.topic_not_found'), Lang::get('error'));
             return;
         }

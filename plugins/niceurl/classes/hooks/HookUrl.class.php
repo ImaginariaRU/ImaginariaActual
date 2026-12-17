@@ -87,7 +87,7 @@ class PluginNiceurl_HookUrl extends Hook
                  */
                 $oTopic = null;
                 if (isset($aRuleRequire['id'])) {
-                    $oTopic = $this->Topic_GetTopicById($aRuleRequire['id']);
+                    $oTopic = $this->Topic()->GetTopicById($aRuleRequire['id']);
                 } elseif (isset($aRuleRequire['title'])) {
                     $oTopic = $this->PluginNiceurl_Niceurl_GetTopicByTitleLat($aRuleRequire['title']);
                 }
