@@ -1,3 +1,12 @@
+imaginaria (2.38.1) stable; urgency=medium
+
+  * [+] app/Core/PluginRegistry.php, config/loader.php, Engine/ModulePlugin/Plugin: загрузка плагинов через plugins/plugins.yaml (legacy/psr4), runtime PSR-4 autoload для Imaginaria\Plugins\*, синхронизация enabled с plugins.dat
+  * [+] плагин niceurl переведён на PSR-4: plugins/niceurl/src (Imaginaria\Plugins\Niceurl\*), обновлена запись в plugins/plugins.yaml; удалены старые классы и каталог classes
+  * [*] niceurl: прямой NiceurlMapper вместо Engine::GetMapper(__CLASS__), убраны магические вызовы PluginNiceurl_Niceurl_*; func_translit перенесён в метод translit() модуля, удалён include/function.php
+  * [*] app/Action/Admin.php, app/Action/Ajax.php: типизация сигнатур/параметров, чистка комментариев и форматирования
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Fri, 18 Dec 2026 00:30:01 +0300
+
 imaginaria (2.38.0) stable; urgency=medium
 
   * [*] ядро переведено на PSR-4 (Imaginaria\Core\*, Action\*, Block\*, Hook\*, Profiler\*, Module\<Name>\*): 142 класса перенесены из engine/ в app/ по целевой карте

@@ -61,11 +61,14 @@ abstract class Plugin extends LsObject
      * @param string $sName
      * @return string
      */
+    static public function GetSlug($sName): string
+    {
+        return PluginRegistry::slugForName($sName);
+    }
+
     static public function GetPath($sName)
     {
-        $sName = preg_match('/^Plugin([\w]+)(_[\w]+)?$/Ui', $sName, $aMatches)
-            ? strtolower($aMatches[1])
-            : strtolower($sName);
+        $sName = self::GetSlug($sName);
 
         return Config::Get('path.root.server') . '/plugins/' . $sName . '/';
     }
@@ -78,9 +81,7 @@ abstract class Plugin extends LsObject
      */
     static public function GetWebPath($sName)
     {
-        $sName = preg_match('/^Plugin([\w]+)(_[\w]+)?$/Ui', $sName, $aMatches)
-            ? strtolower($aMatches[1])
-            : strtolower($sName);
+        $sName = self::GetSlug($sName);
 
         return Config::Get('path.root.web') . '/plugins/' . $sName . '/';
     }
@@ -94,9 +95,7 @@ abstract class Plugin extends LsObject
      */
     static public function GetTemplateWebPath($sName)
     {
-        $sName = preg_match('/^Plugin([\w]+)(_[\w]+)?$/Ui', $sName, $aMatches)
-            ? strtolower($aMatches[1])
-            : strtolower($sName);
+        $sName = self::GetSlug($sName);
         if (!isset(self::$aTemplateWebPath[$sName])) {
             $aPaths = glob(Config::Get('path.root.server') . '/plugins/' . $sName . '/templates/skin/*', GLOB_ONLYDIR);
             $sTemplateName = ($aPaths and in_array(Config::Get('view.skin'), array_map('basename', $aPaths)))
@@ -229,10 +228,18 @@ abstract class Plugin extends LsObject
                 $sTo = preg_replace("/^_/", $this->GetTemplatePath(get_class($this)), $sTo);
             }
         } else {
+            $sPluginClass = get_class($this);
             if (!$sTo) {
-                $sTo = get_class($this) . '_' . $sFrom;
+                $sInheritTarget = null;
+                if (strpos($sPluginClass, 'Imaginaria\\Plugins\\') === 0) {
+                    $sInheritTarget = PluginRegistry::inheritanceTarget($sPluginClass, $sFrom);
+                }
+                $sTo = $sInheritTarget ?: ($sPluginClass . '_' . $sFrom);
+            } elseif (strpos($sPluginClass, 'Imaginaria\\Plugins\\') === 0 && $sTo[0] === '_') {
+                $sInheritTarget = PluginRegistry::inheritanceTarget($sPluginClass, substr($sTo, 1));
+                $sTo = $sInheritTarget ?: $sTo;
             } else {
-                $sTo = preg_replace("/^_/", get_class($this) . '_', $sTo);
+                $sTo = preg_replace("/^_/", $sPluginClass . '_', $sTo);
             }
         }
         return array($sFrom, $sTo);
@@ -247,9 +254,7 @@ abstract class Plugin extends LsObject
      */
     static public function GetTemplatePath($sName)
     {
-        $sName = preg_match('/^Plugin([\w]+)(_[\w]+)?$/Ui', $sName, $aMatches)
-            ? strtolower($aMatches[1])
-            : strtolower($sName);
+        $sName = self::GetSlug($sName);
         if (!isset(self::$aTemplatePath[$sName])) {
             $aPaths = glob(Config::Get('path.root.server') . '/plugins/' . $sName . '/templates/skin/*', GLOB_ONLYDIR);
             $sTemplateName = ($aPaths and in_array(Config::Get('view.skin'), array_map('basename', $aPaths)))
@@ -314,8 +319,7 @@ abstract class Plugin extends LsObject
      */
     public function GetVersion()
     {
-        preg_match('/^Plugin([\w]+)$/i', get_class($this), $aMatches);
-        $sPluginXML = Config::Get('path.root.server') . '/plugins/' . strtolower($aMatches[1]) . '/' . ModulePlugin::PLUGIN_XML_FILE;
+        $sPluginXML = self::GetPath(get_class($this)) . ModulePlugin::PLUGIN_XML_FILE;
         if ($oXml = @simplexml_load_file($sPluginXML)) {
             return (string)$oXml->version;
         }

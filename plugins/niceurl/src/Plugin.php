@@ -1,36 +1,18 @@
 <?php
-/*-------------------------------------------------------
-*
-*   LiveStreet Engine Social Networking
-*   Copyright © 2008 Mzhelskiy Maxim
-*
-*--------------------------------------------------------
-*
-*   Official site: www.livestreet.ru
-*   Contact e-mail: rus.engine@gmail.com
-*
-*   GNU General Public License, version 2:
-*   http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
-*
----------------------------------------------------------
-*/
 
-/**
- * Запрещаем напрямую через браузер обращение к этому файлу.
- */
-if (!class_exists('Plugin')) {
-    die(__FILE__ . ' : Hacking attemp!');
-}
+namespace Imaginaria\Plugins\Niceurl;
 
+use Imaginaria\Config;
+use Imaginaria\Core\Engine;
+use Imaginaria\Core\Plugin as CorePlugin;
+use Imaginaria\Plugins\Niceurl\Module\Niceurl as NiceurlModule;
 
-class PluginNiceurl extends Plugin
+class Plugin extends CorePlugin
 {
-
     protected $aInherits = array(
         'module' => array('ModuleTopic'),
         'entity' => array('ModuleTopic_EntityTopic'),
     );
-
 
     /**
      * Активация плагина
@@ -41,18 +23,18 @@ class PluginNiceurl extends Plugin
             /**
              * При активации выполняем SQL дамп
              */
-            $this->ExportSQL(dirname(__FILE__) . '/dump.sql');
+            $this->ExportSQL(dirname(__DIR__) . '/dump.sql');
         }
         set_time_limit(0);
-        require_once(Config::Get('path.root.server') . '/plugins/niceurl/include/function.php');
         /**
          * Пересохраняем все топики
          * Получаем топики порциями
          */
+        $oNiceurl = Engine::getInstance()->GetModuleObject(NiceurlModule::class);
         $iCurrPage = 1;
-        while ($aTopics = $this->PluginNiceurl_Niceurl_GetTopicsHeadAll($iCurrPage, 20)) {
+        while ($aTopics = $oNiceurl->GetTopicsHeadAll($iCurrPage, 20)) {
             foreach ($aTopics as $oTopic) {
-                $this->PluginNiceurl_Niceurl_UpdateTopicUrl($oTopic);
+                $oNiceurl->UpdateTopicUrl($oTopic);
             }
             $iCurrPage++;
         }
@@ -121,5 +103,4 @@ class PluginNiceurl extends Plugin
         $sUrlEscape = strtr($sUrlEscape, $aPreg);
         return array('search' => $sUrlEscape, 'replace' => $sUrlEscapeReplace);
     }
-
 }

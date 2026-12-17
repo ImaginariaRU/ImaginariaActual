@@ -519,6 +519,12 @@ function func_camelize($sStr)
  */
 function func_list_plugins($bAll = false)
 {
+    if (class_exists(\Imaginaria\Core\PluginRegistry::class) && \Imaginaria\Core\PluginRegistry::hasRegistry()) {
+        return $bAll
+            ? \Imaginaria\Core\PluginRegistry::allSlugs()
+            : \Imaginaria\Core\PluginRegistry::activeSlugs();
+    }
+
     $sPluginsDir = Config::Get('path.root.server') . '/plugins';
     $sPluginsListFile = $sPluginsDir . '/' . Config::Get('sys.plugins.activation_file');
     $aPlugin = [];

@@ -6,6 +6,7 @@ use Imaginaria\Config;
 use Imaginaria\Core\Engine;
 use Imaginaria\Core\LS;
 use Imaginaria\Core\Module;
+use Imaginaria\Core\PluginRegistry;
 use Imaginaria\Core\Router;
 use SimpleXMLElement;
 use Smarty;
@@ -183,11 +184,20 @@ class Plugin extends Module
             case 'deactivate':
                 $sAction = ucfirst($sAction);
 
-                $sFile = "{$this->sPluginsDir}{$sPlugin}/Plugin{$sPluginName}.class.php";
-                if (is_file($sFile)) {
-                    require_once($sFile);
-
-                    $sClassName = "Plugin{$sPluginName}";
+                $sClassName = PluginRegistry::hasRegistry()
+                    ? PluginRegistry::loadPluginClass($sPlugin)
+                    : null;
+                if (!$sClassName) {
+                    $sFile = "{$this->sPluginsDir}{$sPlugin}/Plugin{$sPluginName}.class.php";
+                    if (is_file($sFile)) {
+                        require_once($sFile);
+                        $sClassName = "Plugin{$sPluginName}";
+                        if (!class_exists($sClassName)) {
+                            $sClassName = null;
+                        }
+                    }
+                }
+                if ($sClassName) {
                     $oPlugin = new $sClassName;
 
                     if ($sAction == 'Activate') {
@@ -356,6 +366,9 @@ class Plugin extends Module
      */
     public function GetActivePlugins()
     {
+        if (PluginRegistry::hasRegistry()) {
+            return PluginRegistry::activeSlugs();
+        }
         /**
          * Читаем данные из файла PLUGINS.DAT
          */
@@ -391,7 +404,10 @@ class Plugin extends Module
     public function SetActivePlugins($aPlugins)
     {
         if (!is_array($aPlugins)) $aPlugins = array($aPlugins);
-        $aPlugins = array_unique(array_map('trim', $aPlugins));
+        $aPlugins = array_values(array_unique(array_map('trim', $aPlugins)));
+        if (PluginRegistry::hasRegistry()) {
+            return PluginRegistry::setActive($aPlugins);
+        }
         /**
          * Записываем данные в файл PLUGINS.DAT
          */
@@ -525,6 +541,18 @@ class Plugin extends Module
      * @param  string $sFrom
      * @return string
      */
+    protected function canonicalClassName($sClass)
+    {
+        $sClass = \imaginaria_legacy_name((string)$sClass);
+        if (strpos(ltrim($sClass, '\\'), 'Imaginaria\\Plugins\\') === 0) {
+            $sLegacy = PluginRegistry::legacyName($sClass);
+            if ($sLegacy !== null) {
+                return $sLegacy;
+            }
+        }
+        return $sClass;
+    }
+
     protected function isClassTypeCompatible($sType, $sClassName)
     {
         switch ($sType) {
@@ -550,8 +578,13 @@ class Plugin extends Module
         $sOriginal = (string)$sFrom;
         $bNamespaced = strpos(ltrim($sOriginal, '\\'), 'Imaginaria\\') === 0;
         $sFrom = \imaginaria_legacy_name($sOriginal);
-        if ($bNamespaced && !$this->isClassTypeCompatible($sType, $sFrom)) {
-            return $sOriginal;
+        if ($bNamespaced) {
+            $sForType = strpos(ltrim($sOriginal, '\\'), 'Imaginaria\\Plugins\\') === 0
+                ? (PluginRegistry::legacyName($sOriginal) ?? $sFrom)
+                : $sFrom;
+            if (!$this->isClassTypeCompatible($sType, $sForType)) {
+                return $sOriginal;
+            }
         }
         if (isset($this->aDelegates[$sType][$sFrom]['delegate'])) {
             return $this->aDelegates[$sType][$sFrom]['delegate'];
@@ -645,13 +678,19 @@ class Plugin extends Module
     {
         $sOriginal = (string)$sTo;
         $bNamespaced = strpos(ltrim($sOriginal, '\\'), 'Imaginaria\\') === 0;
-        $sTo = \imaginaria_legacy_name($sOriginal);
-        if ($bNamespaced && !$this->isClassTypeCompatible($sType, $sTo)) {
+        $sCheck = $bNamespaced
+            ? (strpos(ltrim($sOriginal, '\\'), 'Imaginaria\\Plugins\\') === 0
+                ? (PluginRegistry::legacyName($sOriginal) ?? \imaginaria_legacy_name($sOriginal))
+                : \imaginaria_legacy_name($sOriginal))
+            : \imaginaria_legacy_name($sOriginal);
+        if ($bNamespaced && !$this->isClassTypeCompatible($sType, $sCheck)) {
             return $sOriginal;
         }
+        $sTo = \imaginaria_legacy_name($sOriginal);
+        $sCanonicalTo = $this->canonicalClassName($sOriginal);
         $aDelegateMapper = array();
         foreach ($this->aDelegates[$sType] as $kk => $vv) {
-            if ($vv['delegate'] == $sTo) {
+            if ($this->canonicalClassName($vv['delegate']) == $sCanonicalTo) {
                 $aDelegateMapper[$kk] = $vv;
             }
         }
@@ -662,7 +701,7 @@ class Plugin extends Module
         foreach ($this->aInherits as $k => $v) {
             $aInheritMapper = array();
             foreach ($v['items'] as $kk => $vv) {
-                if ($vv['inherit'] == $sTo) {
+                if ($this->canonicalClassName($vv['inherit']) == $sCanonicalTo) {
                     $aInheritMapper[$kk] = $vv;
                 }
             }

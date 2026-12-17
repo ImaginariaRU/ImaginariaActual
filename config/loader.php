@@ -17,6 +17,7 @@
 
 use Arris\Toolkit\RedisClient;
 use Imaginaria\Config;
+use Imaginaria\Core\PluginRegistry;
 
 /**
  * Operations with Config object
@@ -147,13 +148,8 @@ if (!$bCacheLoaded) {
         }
 
         foreach ($aPluginList as $sPluginName) {
-            $aPluginFiles = glob($sRootDir . '/plugins/' . $sPluginName . '/Plugin*.class.php');
-            if (empty($aPluginFiles)) {
-                continue;
-            }
-            require_once $aPluginFiles[0];
-            $sPluginClass = basename($aPluginFiles[0], '.class.php');
-            if (!class_exists($sPluginClass, false) || !method_exists($sPluginClass, 'GetConfig')) {
+            $sPluginClass = PluginRegistry::loadPluginClass($sPluginName);
+            if (!$sPluginClass || !method_exists($sPluginClass, 'GetConfig')) {
                 continue;
             }
 
@@ -206,13 +202,8 @@ if (!empty($aPluginList)) {
     }
 
     foreach ($aPluginList as $sPluginName) {
-        $aPluginFiles = glob($sRootDir . '/plugins/' . $sPluginName . '/Plugin*.class.php');
-        if (empty($aPluginFiles)) {
-            continue;
-        }
-        require_once $aPluginFiles[0];
-        $sPluginClass = basename($aPluginFiles[0], '.class.php');
-        if (class_exists($sPluginClass, false) && method_exists($sPluginClass, 'Configure')) {
+        $sPluginClass = PluginRegistry::loadPluginClass($sPluginName);
+        if ($sPluginClass && method_exists($sPluginClass, 'Configure')) {
             $sPluginClass::Configure();
         }
     }
@@ -242,15 +233,11 @@ if (array_key_exists('tmpfs_cache', $aSysCache) && $aSysCache['tmpfs_cache']) {
  * и применяются в config/loader.php до инициализации Router.
  */
 $sPluginsDir = Config::Get('path.root.server') . '/plugins';
-$sPluginsListFile = $sPluginsDir . '/' . Config::Get('sys.plugins.activation_file');
-if ($aPluginsList = @file($sPluginsListFile)) {
-    $aPluginsList = array_map('trim', $aPluginsList);
-    foreach ($aPluginsList as $sPlugin) {
-        $aIncludeFiles = glob($sPluginsDir . '/' . $sPlugin . '/include/*.php');
-        if ($aIncludeFiles and count($aIncludeFiles)) {
-            foreach ($aIncludeFiles as $sPath) {
-                require_once($sPath);
-            }
+foreach (PluginRegistry::activeSlugs() as $sPlugin) {
+    $aIncludeFiles = glob($sPluginsDir . '/' . $sPlugin . '/include/*.php');
+    if ($aIncludeFiles and count($aIncludeFiles)) {
+        foreach ($aIncludeFiles as $sPath) {
+            require_once($sPath);
         }
     }
 }

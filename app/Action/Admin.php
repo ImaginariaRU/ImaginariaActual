@@ -133,10 +133,10 @@ class Admin extends Action
      * @param string $sPlugin Имя плагина
      * @param string $sAction Действие
      */
-    protected function SubmitManagePlugin($sPlugin, $sAction)
+    protected function SubmitManagePlugin(string $sPlugin, string $sAction)
     {
         $this->Security()->ValidateSendForm();
-        if (!in_array($sAction, array('activate', 'deactivate'))) {
+        if (!in_array($sAction, ['activate', 'deactivate'])) {
             Message::AddError(Lang::get('plugins_unknown_action'), Lang::get('error'), true);
             Router::Location(Router::GetPath('plugins'));
         }

@@ -185,13 +185,18 @@ if (!function_exists('imaginaria_legacy_name')) {
 
 spl_autoload_register(static function (string $sClass): void {
     $aMap = imaginaria_legacy_class_map();
-    if (!isset($aMap[$sClass])) {
+    $sTarget = $aMap[$sClass] ?? null;
+    if ($sTarget === null && strpos($sClass, 'Plugin') === 0) {
+        if (class_exists(\Imaginaria\Core\PluginRegistry::class)) {
+            $sTarget = \Imaginaria\Core\PluginRegistry::resolveLegacyClass($sClass);
+        }
+    }
+    if ($sTarget === null || $sTarget === '') {
         return;
     }
     if (class_exists($sClass, false) || interface_exists($sClass, false) || trait_exists($sClass, false)) {
         return;
     }
-    $sTarget = $aMap[$sClass];
     if (class_exists($sTarget) || interface_exists($sTarget) || trait_exists($sTarget)) {
         class_alias($sTarget, $sClass);
     }

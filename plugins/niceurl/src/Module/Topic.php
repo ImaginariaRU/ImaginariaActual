@@ -1,25 +1,12 @@
 <?php
-/*-------------------------------------------------------
-*
-*   LiveStreet Engine Social Networking
-*   Copyright © 2008 Mzhelskiy Maxim
-*
-*--------------------------------------------------------
-*
-*   Official site: www.livestreet.ru
-*   Contact e-mail: rus.engine@gmail.com
-*
-*   GNU General Public License, version 2:
-*   http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
-*
----------------------------------------------------------
-*/
 
-/**
- * Добавляем в функционал в модуль "Topic"
- *
- */
-class PluginNiceurl_ModuleTopic extends PluginNiceurl_Inherit_ModuleTopic
+namespace Imaginaria\Plugins\Niceurl\Module;
+
+use Imaginaria\Core\Engine;
+use Imaginaria\Module\Topic\Entity\Topic as ModuleTopic_EntityTopic;
+use Imaginaria\Plugins\Niceurl\Module\Niceurl as NiceurlModule;
+
+class Topic extends \PluginNiceurl_Inherit_ModuleTopic
 {
     /**
      * Дополнительная обработка топиков
@@ -30,7 +17,7 @@ class PluginNiceurl_ModuleTopic extends PluginNiceurl_Inherit_ModuleTopic
     {
         $aTopics = parent::GetTopicsAdditionalData($aTopicId, $aAllowData);
 
-        $aNiceurlTopics = $this->PluginNiceurl_Niceurl_GetTopicsByArrayId($aTopicId);
+        $aNiceurlTopics = Engine::getInstance()->GetModuleObject(NiceurlModule::class)->GetTopicsByArrayId($aTopicId);
         foreach ($aTopics as $oTopic) {
             if (isset($aNiceurlTopics[$oTopic->getId()])) {
                 $oTopic->setTitleLat($aNiceurlTopics[$oTopic->getId()]->getTitleLat());
@@ -45,8 +32,8 @@ class PluginNiceurl_ModuleTopic extends PluginNiceurl_Inherit_ModuleTopic
     /**
      * Дополнительная обработка удаления топика
      *
-     * @param unknown_type $oTopicId
-     * @return unknown
+     * @param mixed $oTopicId
+     * @return mixed
      */
     public function DeleteTopic($oTopicId)
     {
@@ -59,9 +46,8 @@ class PluginNiceurl_ModuleTopic extends PluginNiceurl_Inherit_ModuleTopic
         }
 
         if ($bResult) {
-            $this->PluginNiceurl_Niceurl_DeleteTopicById($sTopicId);
+            Engine::getInstance()->GetModuleObject(NiceurlModule::class)->DeleteTopicById($sTopicId);
         }
         return $bResult;
     }
-
 }

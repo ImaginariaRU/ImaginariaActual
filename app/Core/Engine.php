@@ -223,7 +223,25 @@ class Engine extends LsObject
             }
             $sModuleSource = is_string($sClassName) ? ltrim($sClassName, '\\') : get_class($sClassName);
             $sLegacyMapper = 'Module' . $sModuleName . '_Mapper' . $sName;
-            if (strpos($sModuleSource, 'Imaginaria\\Module\\') === 0) {
+            if (strpos($sModuleSource, 'Imaginaria\\Plugins\\') === 0) {
+                $aParts = explode('\\', $sModuleSource);
+                $iModuleIdx = array_search('Module', $aParts, true);
+                if ($iModuleIdx !== false && isset($aParts[$iModuleIdx + 1])) {
+                    $sPluginNs = implode('\\', array_slice($aParts, 0, $iModuleIdx));
+                    $sModuleSeg = $aParts[$iModuleIdx + 1];
+                    $sClass = $sPluginNs . '\\Module\\' . $sModuleSeg . '\\Mapper\\' . $sName;
+                    $sLegacyKey = PluginRegistry::legacyName($sClass);
+                    if ($sLegacyKey !== null) {
+                        $sDelegate = self::getInstance()->GetModuleObject('Plugin')->GetDelegate('mapper', $sLegacyKey);
+                        if ($sDelegate !== $sLegacyKey) {
+                            $sClass = $sDelegate;
+                        }
+                    }
+                } else {
+                    $sClass = $sModuleSource . '_Mapper' . $sName;
+                    $sClass = self::getInstance()->GetModuleObject('Plugin')->GetDelegate('mapper', $sClass);
+                }
+            } elseif (str_starts_with($sModuleSource, 'Imaginaria\\Module\\')) {
                 $aParts = explode('\\', $sModuleSource);
                 $sClass = $aParts[0] . '\\' . $aParts[1] . '\\' . $aParts[2] . '\\Mapper\\' . $sName;
                 $sDelegate = self::getInstance()->GetModuleObject('Plugin')->GetDelegate('mapper', $sLegacyMapper);
@@ -398,10 +416,21 @@ class Engine extends LsObject
      * Автозагрузка классов
      *
      * @param string $sClassName Название класса
+     *
      * @return bool
+     * @throws Exception
      */
     public static function autoload($sClassName)
     {
+        if (strpos($sClassName, 'Plugin') === 0) {
+            $sPluginTarget = PluginRegistry::resolveLegacyClass($sClassName);
+            if ($sPluginTarget !== null) {
+                if (class_exists($sPluginTarget)) {
+                    return class_alias($sPluginTarget, $sClassName);
+                }
+                return false;
+            }
+        }
         if (function_exists('imaginaria_legacy_class_map')) {
             $aMap = imaginaria_legacy_class_map();
             if (isset($aMap[$sClassName])) {
@@ -487,7 +516,10 @@ class Engine extends LsObject
             $bDefaultsApplied = Config::arePluginDefaultsApplied();
             $bPluginsConfigured = Config::arePluginsConfigured();
             foreach ($aPluginList as $sPluginName) {
-                $sClassName = 'Plugin' . func_camelize($sPluginName);
+                $sClassName = PluginRegistry::loadPluginClass($sPluginName);
+                if (!$sClassName) {
+                    continue;
+                }
                 $oPlugin = new $sClassName;
 
                 if (!$bDefaultsApplied) {
@@ -552,13 +584,33 @@ class Engine extends LsObject
             $sDirHooks = Config::Get('path.root.server') . '/plugins/';
 
             foreach ($aPluginList as $sPluginName) {
+                $aEntry = PluginRegistry::get($sPluginName);
+                if ($aEntry && ($aEntry['loader'] ?? 'legacy') === 'psr4') {
+                    $sHookDir = Config::Get('path.root.server') . '/' . $aEntry['path'] . '/' . $aEntry['src'] . '/Hook';
+                    $aFiles = glob($sHookDir . '/*.php');
+                    if ($aFiles) {
+                        foreach ($aFiles as $sFile) {
+                            $sHookName = basename($sFile, '.php');
+                            if (!preg_match('/^[A-Za-z0-9_]+$/', $sHookName)) {
+                                continue;
+                            }
+                            $sClassName = rtrim($aEntry['namespace'], '\\') . '\\Hook\\' . $sHookName;
+                            if (!class_exists($sClassName)) {
+                                continue;
+                            }
+                            $oHook = new $sClassName;
+                            $oHook->RegisterHook();
+                        }
+                    }
+                    continue;
+                }
+
                 $aFiles = glob($sDirHooks . $sPluginName . '/classes/hooks/Hook*.class.php');
                 if ($aFiles and count($aFiles)) {
                     foreach ($aFiles as $sFile) {
                         if (preg_match("/Hook([^_]+)\.class\.php$/i", basename($sFile), $aMatch)) {
-                            //require_once($sFile);
-                            $sPluginName = func_camelize($sPluginName);
-                            $sClassName = "Plugin{$sPluginName}_Hook{$aMatch[1]}";
+                            $sPluginCamel = func_camelize($sPluginName);
+                            $sClassName = "Plugin{$sPluginCamel}_Hook{$aMatch[1]}";
                             $oHook = new $sClassName;
                             $oHook->RegisterHook();
                         }
@@ -712,7 +764,12 @@ class Engine extends LsObject
     public static function GetClassInfo($oObject, $iFlag = self::CI_DEFAULT, $bSingle = false)
     {
         $sClassName = is_string($oObject) ? $oObject : get_class($oObject);
-        if (function_exists('imaginaria_legacy_name')) {
+        if (strpos(ltrim($sClassName, '\\'), 'Imaginaria\\Plugins\\') === 0) {
+            $sPluginLegacy = PluginRegistry::legacyName($sClassName);
+            if ($sPluginLegacy !== null) {
+                $sClassName = $sPluginLegacy;
+            }
+        } elseif (function_exists('imaginaria_legacy_name')) {
             $sClassName = imaginaria_legacy_name($sClassName);
         }
         $aResult = array();
@@ -816,6 +873,12 @@ class Engine extends LsObject
                         return $sNewPath;
                     }
                 }
+            }
+        }
+        if (strpos($sObjectName, 'Imaginaria\\Plugins\\') === 0 || strpos($sObjectName, 'Plugin') === 0) {
+            $sPluginPath = PluginRegistry::pathForClass($sObjectName);
+            if ($sPluginPath !== null) {
+                return $sPluginPath;
             }
         }
         if (strpos($sObjectName, 'Imaginaria\\') === 0) {
@@ -1093,7 +1156,12 @@ class Engine extends LsObject
     protected function GetModuleInfo($sName, $bWithMethod = true)
     {
         $sName = (string)$sName;
-        if (function_exists('imaginaria_legacy_name')) {
+        if (strpos(ltrim($sName, '\\'), 'Imaginaria\\Plugins\\') === 0) {
+            $sPluginLegacy = PluginRegistry::legacyName($sName);
+            if ($sPluginLegacy !== null) {
+                $sName = $sPluginLegacy;
+            }
+        } elseif (function_exists('imaginaria_legacy_name')) {
             $sName = imaginaria_legacy_name($sName);
         }
 

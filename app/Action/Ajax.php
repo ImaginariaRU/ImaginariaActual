@@ -13,21 +13,6 @@ use Imaginaria\Module\User\Entity\User as ModuleUser_EntityUser;
 
 use Imaginaria\Lang;
 use Imaginaria\Message;
-/*-------------------------------------------------------
-*
-*   LiveStreet Engine Social Networking
-*   Copyright © 2008 Mzhelskiy Maxim
-*
-*--------------------------------------------------------
-*
-*   Official site: www.livestreet.ru
-*   Contact e-mail: rus.engine@gmail.com
-*
-*   GNU General Public License, version 2:
-*   http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
-*
----------------------------------------------------------
-*/
 
 /**
  * Экшен обработки ajax запросов
@@ -61,7 +46,9 @@ class Ajax extends Action
     }
 
     /**
-     * Регистрация евентов
+     * Регистрация эвентов
+     *
+     * @throws \Exception
      */
     protected function RegisterEvent()
     {
@@ -108,7 +95,7 @@ class Ajax extends Action
     /**
      * Вывод информации о блоге
      */
-    protected function EventInfoboxInfoBlog()
+    protected function EventInfoboxInfoBlog(): void
     {
         /**
          * Если блог существует и он не персональный
@@ -117,10 +104,12 @@ class Ajax extends Action
             Message::AddErrorSingle(Lang::get('system_error'));
             return;
         }
+
         if (!($oBlog = $this->Blog()->GetBlogById(getRequest('iBlogId'))) or $oBlog->getType() == 'personal') {
             Message::AddErrorSingle(Lang::get('system_error'));
             return;
         }
+
         /**
          * Получаем локальный вьюер для рендеринга шаблона
          */
@@ -128,23 +117,21 @@ class Ajax extends Action
 
         $oViewer->Assign('oBlog', $oBlog);
         if ($oBlog->getType() != 'close' or $oBlog->getUserIsJoin()) {
-            /**
-             * Получаем последний топик
-             */
-            $aResult = $this->Topic()->GetTopicsByFilter(array('blog_id' => $oBlog->getId(), 'topic_publish' => 1), 1, 1);
+
+            // Получаем последний топик
+            $aResult = $this->Topic()->GetTopicsByFilter(['blog_id' => $oBlog->getId(), 'topic_publish' => 1], 1, 1);
             $oViewer->Assign('oTopicLast', reset($aResult['collection']));
         }
         $oViewer->Assign('oUserCurrent', $this->oUserCurrent);
-        /**
-         * Устанавливаем переменные для ajax ответа
-         */
+
+        // Устанавливаем переменные для ajax ответа
         $this->Viewer()->AssignAjax('sText', $oViewer->Fetch("infobox.info.blog.tpl"));
     }
 
     /**
      * Получение списка регионов по стране
      */
-    protected function EventGeoGetRegions()
+    protected function EventGeoGetRegions(): void
     {
         $iCountryId = getRequestStr('country');
         $iLimit = 200;
@@ -178,7 +165,7 @@ class Ajax extends Action
     /**
      * Получение списка городов по региону
      */
-    protected function EventGeoGetCities()
+    protected function EventGeoGetCities(): void
     {
         $iRegionId = getRequestStr('region');
         $iLimit = 500;
@@ -213,7 +200,7 @@ class Ajax extends Action
      * Голосование за комментарий
      *
      */
-    protected function EventVoteComment()
+    protected function EventVoteComment(): void
     {
         /**
          * Пользователь авторизован?
@@ -222,6 +209,7 @@ class Ajax extends Action
             Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
+
         /**
          * Комментарий существует?
          */
@@ -229,6 +217,7 @@ class Ajax extends Action
             Message::AddErrorSingle(Lang::get('comment_vote_error_noexists'), Lang::get('error'));
             return;
         }
+
         /**
          * Голосует автор комментария?
          */
@@ -236,6 +225,7 @@ class Ajax extends Action
             Message::AddErrorSingle(Lang::get('comment_vote_error_self'), Lang::get('attention'));
             return;
         }
+
         /**
          * Пользователь уже голосовал?
          */
@@ -243,6 +233,7 @@ class Ajax extends Action
             Message::AddErrorSingle(Lang::get('comment_vote_error_already'), Lang::get('attention'));
             return;
         }
+
         /**
          * Время голосования истекло?
          */
@@ -250,6 +241,7 @@ class Ajax extends Action
             Message::AddErrorSingle(Lang::get('comment_vote_error_time'), Lang::get('attention'));
             return;
         }
+
         /**
          * Пользователь имеет право голоса?
          */
@@ -257,6 +249,7 @@ class Ajax extends Action
             Message::AddErrorSingle(Lang::get('comment_vote_error_acl'), Lang::get('attention'));
             return;
         }
+
         /**
          * Как именно голосует пользователь
          */
@@ -265,6 +258,7 @@ class Ajax extends Action
             Message::AddErrorSingle(Lang::get('comment_vote_error_value'), Lang::get('attention'));
             return;
         }
+
         /**
          * Голосуем
          */

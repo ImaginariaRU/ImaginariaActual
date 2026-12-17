@@ -1,21 +1,14 @@
 <?php
-/*-------------------------------------------------------
-*
-*   LiveStreet Engine Social Networking
-*   Copyright © 2008 Mzhelskiy Maxim
-*
-*--------------------------------------------------------
-*
-*   Official site: www.livestreet.ru
-*   Contact e-mail: rus.engine@gmail.com
-*
-*   GNU General Public License, version 2:
-*   http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
-*
----------------------------------------------------------
-*/
 
-class PluginNiceurl_HookUrl extends Hook
+namespace Imaginaria\Plugins\Niceurl\Hook;
+
+use Imaginaria\Config;
+use Imaginaria\Core\Engine;
+use Imaginaria\Core\Hook;
+use Imaginaria\Core\Router;
+use Imaginaria\Plugins\Niceurl\Module\Niceurl as NiceurlModule;
+
+class Url extends Hook
 {
     const ConfigKey = 'niceurl';
     const HooksArray = [
@@ -24,12 +17,18 @@ class PluginNiceurl_HookUrl extends Hook
         'module_topic_addtopic_after'           =>  'AddTopic'
     ];
 
+    protected $bNeedRedirect = false;
+
+    protected function getNiceurlModule(): \Imaginaria\Core\Module
+    {
+        return Engine::getInstance()->GetModuleObject(NiceurlModule::class);
+    }
+
     public function RegisterHook()
     {
         $plugin_config_key = $this::ConfigKey;
 
         foreach ($this::HooksArray as $hook => $callback) {
-
             $this->AddHook(
                 $hook,
                 $callback,
@@ -47,21 +46,16 @@ class PluginNiceurl_HookUrl extends Hook
         if (Router::GetAction() == 'error') {
             $sEvent = $sActionReal = Router::GetActionEvent();
 
-
             $aParamsNew = $aParamsReal = Router::GetParams();
             $sEventReal = array_shift($aParamsReal);
             $aParamsNew = array_pad($aParamsNew, -(count($aParamsNew) + 1), $sEvent);
             $sUrlRequest = implode('/', $aParamsNew);
 
-
             if (preg_match(Config::Get('plugin.niceurl.url_preg'), $sUrlRequest, $aMatch)) {
-
                 /**
                  * Проверяем корректность
                  */
-
                 $sUrlEscape = preg_quote(Config::Get('plugin.niceurl.url'));
-
 
                 $bError = true;
                 $aRule = array();
@@ -89,7 +83,7 @@ class PluginNiceurl_HookUrl extends Hook
                 if (isset($aRuleRequire['id'])) {
                     $oTopic = $this->Topic()->GetTopicById($aRuleRequire['id']);
                 } elseif (isset($aRuleRequire['title'])) {
-                    $oTopic = $this->PluginNiceurl_Niceurl_GetTopicByTitleLat($aRuleRequire['title']);
+                    $oTopic = $this->getNiceurlModule()->GetTopicByTitleLat($aRuleRequire['title']);
                 }
                 if (!$oTopic) {
                     Router::Action($sActionReal, $sEventReal, $aParamsReal);
@@ -129,62 +123,64 @@ class PluginNiceurl_HookUrl extends Hook
 
     protected function CheckRule($sRule, &$sValue, $oTopic)
     {
+        $ts_topic_add = strtotime($oTopic->GetDateAdd());
+
         switch ($sRule) {
             case 'year':
-                if ($sValue == date("Y", strtotime($oTopic->GetDateAdd()))) {
+                if ($sValue == date("Y", $ts_topic_add)) {
                     return true;
                 } else {
-                    $sValue = date("Y", strtotime($oTopic->GetDateAdd()));
+                    $sValue = date("Y", $ts_topic_add);
                     $this->bNeedRedirect = true;
                     return false;
                 }
                 break;
 
             case 'month':
-                if ($sValue == date("m", strtotime($oTopic->GetDateAdd()))) {
+                if ($sValue == date("m", $ts_topic_add)) {
                     return true;
                 } else {
-                    $sValue = date("m", strtotime($oTopic->GetDateAdd()));
+                    $sValue = date("m", $ts_topic_add);
                     $this->bNeedRedirect = true;
                     return false;
                 }
                 break;
 
             case 'day':
-                if ($sValue == date("d", strtotime($oTopic->GetDateAdd()))) {
+                if ($sValue == date("d", $ts_topic_add)) {
                     return true;
                 } else {
-                    $sValue = date("d", strtotime($oTopic->GetDateAdd()));
+                    $sValue = date("d", $ts_topic_add);
                     $this->bNeedRedirect = true;
                     return false;
                 }
                 break;
 
             case 'hour':
-                if ($sValue == date("H", strtotime($oTopic->GetDateAdd()))) {
+                if ($sValue == date("H", $ts_topic_add)) {
                     return true;
                 } else {
-                    $sValue = date("H", strtotime($oTopic->GetDateAdd()));
+                    $sValue = date("H", $ts_topic_add);
                     $this->bNeedRedirect = true;
                     return false;
                 }
                 break;
 
             case 'minute':
-                if ($sValue == date("i", strtotime($oTopic->GetDateAdd()))) {
+                if ($sValue == date("i", $ts_topic_add)) {
                     return true;
                 } else {
-                    $sValue = date("i", strtotime($oTopic->GetDateAdd()));
+                    $sValue = date("i", $ts_topic_add);
                     $this->bNeedRedirect = true;
                     return false;
                 }
                 break;
 
             case 'second':
-                if ($sValue == date("s", strtotime($oTopic->GetDateAdd()))) {
+                if ($sValue == date("s", $ts_topic_add)) {
                     return true;
                 } else {
-                    $sValue = date("s", strtotime($oTopic->GetDateAdd()));
+                    $sValue = date("s", $ts_topic_add);
                     $this->bNeedRedirect = true;
                     return false;
                 }
@@ -257,13 +253,13 @@ class PluginNiceurl_HookUrl extends Hook
 
     public function UpdateTopic($aParams)
     {
-        $this->PluginNiceurl_Niceurl_UpdateTopicUrl($aParams[0]);
+        $this->getNiceurlModule()->UpdateTopicUrl($aParams[0]);
     }
 
     public function AddTopic($aParams)
     {
         if ($oTopic = $aParams['result']) {
-            $this->PluginNiceurl_Niceurl_UpdateTopicUrl($oTopic);
+            $this->getNiceurlModule()->UpdateTopicUrl($oTopic);
         }
     }
 }

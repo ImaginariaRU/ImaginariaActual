@@ -1,24 +1,14 @@
 <?php
-/*-------------------------------------------------------
-*
-*   LiveStreet Engine Social Networking
-*   Copyright © 2008 Mzhelskiy Maxim
-*
-*--------------------------------------------------------
-*
-*   Official site: www.livestreet.ru
-*   Contact e-mail: rus.engine@gmail.com
-*
-*   GNU General Public License, version 2:
-*   http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
-*
----------------------------------------------------------
-*/
 
-class PluginNiceurl_ModuleNiceurl_MapperNiceurl extends Mapper
+namespace Imaginaria\Plugins\Niceurl\Module\Niceurl\Mapper;
+
+use Imaginaria\Config;
+use Imaginaria\Core\Engine;
+use Imaginaria\Core\Mapper;
+use Imaginaria\Plugins\Niceurl\Module\Niceurl\Entity\Topic as NiceurlTopic;
+
+class Niceurl extends Mapper
 {
-
-
     public function GetTopicByTitleLat($sTitle)
     {
         $niceurl_table_topic = Config::Get('plugin.niceurl.table.topic');
@@ -30,7 +20,7 @@ class PluginNiceurl_ModuleNiceurl_MapperNiceurl extends Mapper
         return null;
     }
 
-    public function UpdateTopic(PluginNiceurl_ModuleNiceurl_EntityTopic $oNiceurlTopic)
+    public function UpdateTopic(NiceurlTopic $oNiceurlTopic)
     {
         $niceurl_table_topic = Config::Get('plugin.niceurl.table.topic');
 
@@ -71,19 +61,17 @@ class PluginNiceurl_ModuleNiceurl_MapperNiceurl extends Mapper
         $aTopics = array();
         if ($aRows = $this->oDb->select($sql, $aArrayId, $aArrayId)) {
             foreach ($aRows as $aTopic) {
-                $aTopics[$aTopic['id']] = Engine::GetEntity('PluginNiceurl_Niceurl_Topic', $aTopic);
+                $aTopics[$aTopic['id']] = new NiceurlTopic($aTopic);
             }
         }
         return $aTopics;
     }
-
 
     public function GetTopicsHeadAll($iCurrPage, $iPerPage)
     {
         $niceurl_table_topic = Config::Get('plugin.niceurl.table.topic');
         $table_topic = Config::Get('db.table.topic');
         $table_topic_content = Config::Get('db.table.topic_content');
-
 
         $sql = "SELECT 
 					t.*,

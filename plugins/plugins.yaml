@@ -83,8 +83,10 @@ httpsdetect:
 niceurl:
   enabled: true
   path: plugins/niceurl
-  class: PluginNiceurl
-  loader: legacy
+  class: Imaginaria\Plugins\Niceurl\Plugin
+  loader: psr4
+  namespace: Imaginaria\Plugins\Niceurl
+  src: src
 
 onlyupvote:
   enabled: true
