@@ -139,6 +139,7 @@ class Topic extends Module
             //чистим зависимые кеши
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('topic_new', "topic_update_user_{$oTopic->getUserId()}", "topic_new_blog_{$oTopic->getBlogId()}"));
             $result = $oTopic;
+            $this->UpdateTopicUrl($oTopic);
         }
 
         $this->Hook()->Run('module_topic_addtopic_after', array('result' => &$result, 'params' => $aArgs));
@@ -220,6 +221,10 @@ class Topic extends Module
          * Удаляем контент топика
          */
         $this->DeleteTopicContentByTopicId($iTopicId);
+        /**
+         * Удаляем slug топика
+         */
+        $this->oMapperTopic->DeleteTopicTitleLatByTopicId($iTopicId);
         /**
          * Удаляем комментарии к топику.
          * При удалении комментариев они удаляются из избранного,прямого эфира и голоса за них
@@ -329,6 +334,7 @@ class Topic extends Module
     {
         $aArgs = array($oTopic);
         $this->Hook()->Run('module_topic_updatetopic_before', $aArgs);
+        $this->UpdateTopicUrl($oTopic);
 
         /**
          * Получаем топик ДО изменения
@@ -402,6 +408,47 @@ class Topic extends Module
     }
 
     /**
+     * Возвращает топик по его title_lat.
+     *
+     * @param string $sTitle
+     * @return ModuleTopic_EntityTopic|null
+     */
+    public function GetTopicByTitleLat($sTitle)
+    {
+        return $this->GetTopicById($this->oMapperTopic->GetTopicIdByTitleLat($sTitle));
+    }
+
+    /**
+     * Обновляет/создаёт title_lat топика.
+     *
+     * @param ModuleTopic_EntityTopic $oTopic
+     * @return bool
+     */
+    public function UpdateTopicUrl($oTopic)
+    {
+        $i = 2;
+        $sTitle = $sTitleSold = Slug::Translit($oTopic->getTitle());
+        while (($oTopicOld = $this->GetTopicByTitleLat($sTitle)) and $oTopicOld->getId() != $oTopic->getId()) {
+            $sTitle = $sTitleSold . '_' . $i;
+            $i++;
+        }
+        $oTopic->setTitleLat($sTitle);
+
+        return $this->oMapperTopic->SaveTopicTitleLat($oTopic->getId(), $sTitle);
+    }
+
+    /**
+     * Строит полный URL топика.
+     *
+     * @param ModuleTopic_EntityTopic $oTopic
+     * @return string
+     */
+    public function BuildUrlForTopic($oTopic)
+    {
+        return Slug::BuildUrlForTopic($oTopic);
+    }
+
+    /**
      * Получает дополнительные данные(объекты) для топиков по их ID
      *
      * @param array $aTopicId Список ID топиков
@@ -421,6 +468,7 @@ class Topic extends Module
          * Получаем "голые" топики
          */
         $aTopics = $this->GetTopicsByArrayId($aTopicId);
+        $aTopicTitleLat = $this->oMapperTopic->GetTopicTitleLatByArrayId($aTopicId);
         /**
          * Формируем ID дополнительных данных, которые нужно получить
          */
@@ -503,6 +551,7 @@ class Topic extends Module
             } else {
                 $oTopic->setPhotosetMainPhoto(null);
             }
+            $oTopic->setTitleLat($aTopicTitleLat[(int)$oTopic->getId()] ?? null);
         }
         return $aTopics;
     }

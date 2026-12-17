@@ -95,7 +95,7 @@ class Ajax extends Action
     /**
      * Вывод информации о блоге
      */
-    protected function EventInfoboxInfoBlog(): void
+    protected function EventInfoboxInfoBlog()
     {
         /**
          * Если блог существует и он не персональный
@@ -131,7 +131,7 @@ class Ajax extends Action
     /**
      * Получение списка регионов по стране
      */
-    protected function EventGeoGetRegions(): void
+    protected function EventGeoGetRegions()
     {
         $iCountryId = getRequestStr('country');
         $iLimit = 200;
@@ -165,7 +165,7 @@ class Ajax extends Action
     /**
      * Получение списка городов по региону
      */
-    protected function EventGeoGetCities(): void
+    protected function EventGeoGetCities()
     {
         $iRegionId = getRequestStr('region');
         $iLimit = 500;
@@ -200,7 +200,7 @@ class Ajax extends Action
      * Голосование за комментарий
      *
      */
-    protected function EventVoteComment(): void
+    protected function EventVoteComment()
     {
         /**
          * Пользователь авторизован?

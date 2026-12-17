@@ -1,3 +1,13 @@
+imaginaria (2.38.2) stable; urgency=medium
+
+  * [*] NiceURL перенесён в ядро: логика slug/URL топиков вынесена в Imaginaria\Module\Topic (Slug, Topic, Mapper\Topic, Entity\Topic), удалён плагин plugins/niceurl и запись niceurl из plugins/plugins.yaml
+  * [+] app/Module/Topic/Slug.php: конфиг module.topic.slug (с fallback на plugin.niceurl), ConfigureRouter(), BuildUrlForTopic(), Translit() из func_translit
+  * [+] app/Hook/NiceUrl.php: core-хук init_action для разбора niceurl-ссылок; обновление/создание/удаление title_lat выполняется в Module\Topic напрямую без plugin-наследования
+  * [*] app/Action/Ajax.php: убраны return type `: void` у event-методов (совместимость с плагинами, наследуемыми от ActionAjax; исправлен fatal onlyupvote)
+  * [*] plugins/sktc/PluginSktc.class.php: чистка GetConfig()/GetLangDictionary() (удалён дубликат $config = array(), short array синтаксис)
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Fri, 18 Dec 2026 00:55:13 +0300
+
 imaginaria (2.38.1) stable; urgency=medium
 
   * [+] app/Core/PluginRegistry.php, config/loader.php, Engine/ModulePlugin/Plugin: загрузка плагинов через plugins/plugins.yaml (legacy/psr4), runtime PSR-4 autoload для Imaginaria\Plugins\*, синхронизация enabled с plugins.dat

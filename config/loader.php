@@ -188,8 +188,8 @@ if (!$bCacheLoaded) {
 
 /**
  * Применяем побочные эффекты Configure() всех активных плагинов.
- * Это должно произойти до Router::getInstance()/ParseUrl(): niceurl и другие
- * плагины добавляют router.uri/router.page во время Configure(), а Router
+ * Это должно произойти до Router::getInstance()/ParseUrl(): плагины
+ * добавляют router.uri/router.page во время Configure(), а Router
  * читает конфиг ещё до Engine::Init().
  */
 $aPluginList = func_list_plugins();
@@ -208,6 +208,7 @@ if (!empty($aPluginList)) {
         }
     }
 }
+\Imaginaria\Module\Topic\Slug::ConfigureRouter();
 Config::setPluginsConfigured(true);
 
 /**

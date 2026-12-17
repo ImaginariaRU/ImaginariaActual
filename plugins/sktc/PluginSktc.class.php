@@ -52,19 +52,18 @@ class PluginSktc extends Plugin
      */
     public static function GetLangDictionary(): array
     {
-        return array (
+        return [
           'name' => 'text',
-        );
+        ];
     }
 
 
     public static function GetConfig(): array
     {
-        $config = array();
-        $config = array();
-        $config['min_count'] = 5; // в облако выводятся только те теги, частота использования которых выше этого значения
-
-        return $config;
+        // в облако выводятся только те теги, частота использования которых выше этого значения
+        return [
+            'min_count' =>  5
+        ];
     }
 
 }

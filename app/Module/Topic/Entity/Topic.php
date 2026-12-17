@@ -430,11 +430,7 @@ class Topic extends Entity
      */
     public function getUrl()
     {
-        if ($this->getBlog()->getType() == 'personal') {
-            return Router::GetPath('blog') . $this->getId() . '.html';
-        } else {
-            return Router::GetPath('blog') . $this->getBlog()->getUrl() . '/' . $this->getId() . '.html';
-        }
+        return $this->Topic()->BuildUrlForTopic($this);
     }
 
     /**

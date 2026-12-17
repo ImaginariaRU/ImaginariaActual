@@ -1,41 +1,19 @@
 <?php
 
-namespace Imaginaria\Plugins\Niceurl\Hook;
+namespace Imaginaria\Hook;
 
 use Imaginaria\Config;
-use Imaginaria\Core\Engine;
 use Imaginaria\Core\Hook;
 use Imaginaria\Core\Router;
-use Imaginaria\Plugins\Niceurl\Module\Niceurl as NiceurlModule;
+use Imaginaria\Module\Topic\Slug;
 
-class Url extends Hook
+class NiceUrl extends Hook
 {
-    const ConfigKey = 'niceurl';
-    const HooksArray = [
-        'init_action'                           =>  'InitAction',
-        'module_topic_updatetopic_before'       =>  'UpdateTopic',
-        'module_topic_addtopic_after'           =>  'AddTopic'
-    ];
-
     protected $bNeedRedirect = false;
-
-    protected function getNiceurlModule(): \Imaginaria\Core\Module
-    {
-        return Engine::getInstance()->GetModuleObject(NiceurlModule::class);
-    }
 
     public function RegisterHook()
     {
-        $plugin_config_key = $this::ConfigKey;
-
-        foreach ($this::HooksArray as $hook => $callback) {
-            $this->AddHook(
-                $hook,
-                $callback,
-                __CLASS__,
-                Config::Get("plugin.{$plugin_config_key}.hook_priority.{$hook}") ?? 1
-            );
-        }
+        $this->AddHook('init_action', 'InitAction', __CLASS__, (int)Slug::Get('hook_priority.init_action', 1));
     }
 
     public function InitAction()
@@ -51,11 +29,11 @@ class Url extends Hook
             $aParamsNew = array_pad($aParamsNew, -(count($aParamsNew) + 1), $sEvent);
             $sUrlRequest = implode('/', $aParamsNew);
 
-            if (preg_match(Config::Get('plugin.niceurl.url_preg'), $sUrlRequest, $aMatch)) {
+            if (preg_match(Slug::Get('url_preg'), $sUrlRequest, $aMatch)) {
                 /**
                  * Проверяем корректность
                  */
-                $sUrlEscape = preg_quote(Config::Get('plugin.niceurl.url'));
+                $sUrlEscape = preg_quote(Slug::Get('url', '/%blog%/%title%'));
 
                 $bError = true;
                 $aRule = array();
@@ -83,14 +61,14 @@ class Url extends Hook
                 if (isset($aRuleRequire['id'])) {
                     $oTopic = $this->Topic()->GetTopicById($aRuleRequire['id']);
                 } elseif (isset($aRuleRequire['title'])) {
-                    $oTopic = $this->getNiceurlModule()->GetTopicByTitleLat($aRuleRequire['title']);
+                    $oTopic = $this->Topic()->GetTopicByTitleLat($aRuleRequire['title']);
                 }
                 if (!$oTopic) {
                     Router::Action($sActionReal, $sEventReal, $aParamsReal);
                     return;
                 }
 
-                $sUrlForRedirect = Config::Get('plugin.niceurl.url') . Config::Get('plugin.niceurl.url_postfix');
+                $sUrlForRedirect = Slug::Get('url', '/%blog%/%title%') . Slug::Get('url_postfix', '.html');
                 $this->bNeedRedirect = false;
                 foreach ($aMatch as $k => $v) {
                     if ($k > 0) {
@@ -199,7 +177,7 @@ class Url extends Hook
             case 'blog':
                 $sBlogUrl = $oTopic->GetBlog()->getUrl();
                 if ($oTopic->GetBlog()->getType() == 'personal') {
-                    $sBlogUrl = Config::Get('plugin.niceurl.url_personal_blog');
+                    $sBlogUrl = Slug::Get('url_personal_blog', 'p');
                     // проверка на логин
                     if ($sBlogUrl == '%login%') {
                         $sBlogUrl = $oTopic->GetUser()->getLogin();
@@ -243,23 +221,11 @@ class Url extends Hook
 
     protected function AddBlocks()
     {
-        $aBlocks = Config::Get('plugin.niceurl.topic_blocks');
+        $aBlocks = Slug::Get('topic_blocks');
         if ($aBlocks) {
             foreach ($aBlocks as $aBlock) {
                 $this->Viewer()->AddBlock($aBlock['group'], $aBlock['name'], $aBlock['params'], $aBlock['priority']);
             }
-        }
-    }
-
-    public function UpdateTopic($aParams)
-    {
-        $this->getNiceurlModule()->UpdateTopicUrl($aParams[0]);
-    }
-
-    public function AddTopic($aParams)
-    {
-        if ($oTopic = $aParams['result']) {
-            $this->getNiceurlModule()->UpdateTopicUrl($oTopic);
         }
     }
 }

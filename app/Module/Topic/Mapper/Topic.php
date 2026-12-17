@@ -9,6 +9,7 @@ use Imaginaria\Module\Topic\Entity\TopicPhoto as ModuleTopic_EntityTopicPhoto;
 use Imaginaria\Module\Topic\Entity\TopicQuestionVote as ModuleTopic_EntityTopicQuestionVote;
 use Imaginaria\Module\Topic\Entity\TopicRead as ModuleTopic_EntityTopicRead;
 use Imaginaria\Module\Topic\Entity\TopicTag as ModuleTopic_EntityTopicTag;
+use Imaginaria\Module\Topic\Slug;
 
 /*-------------------------------------------------------
 *
@@ -1139,6 +1140,71 @@ class Topic extends Mapper
 
         $sql = "DELETE FROM {$table_topic_photo} WHERE id= ?d";
         $this->oDb->query($sql, $iPhotoId);
+    }
+
+    /**
+     * Возвращает ID топика по его title_lat.
+     *
+     * @param string $sTitle
+     * @return int|null
+     */
+    public function GetTopicIdByTitleLat($sTitle)
+    {
+        $sTable = Slug::Table();
+        $sql = "SELECT id FROM {$sTable} WHERE title_lat = ? LIMIT 0,1";
+        if ($aRow = $this->oDb->selectRow($sql, $sTitle)) {
+            return (int)$aRow['id'];
+        }
+        return null;
+    }
+
+    /**
+     * Возвращает map topic_id => title_lat для списка топиков.
+     *
+     * @param array $aTopicId
+     * @return array
+     */
+    public function GetTopicTitleLatByArrayId($aTopicId)
+    {
+        if (!is_array($aTopicId) || count($aTopicId) == 0) {
+            return array();
+        }
+        $sTable = Slug::Table();
+        $sql = "SELECT id, title_lat FROM {$sTable} WHERE id IN(?a)";
+        $aResult = array();
+        if ($aRows = $this->oDb->select($sql, $aTopicId)) {
+            foreach ($aRows as $aRow) {
+                $aResult[(int)$aRow['id']] = $aRow['title_lat'];
+            }
+        }
+        return $aResult;
+    }
+
+    /**
+     * Сохраняет/обновляет title_lat топика.
+     *
+     * @param int $iTopicId
+     * @param string $sTitleLat
+     * @return bool
+     */
+    public function SaveTopicTitleLat($iTopicId, $sTitleLat)
+    {
+        $sTable = Slug::Table();
+        $sql = "REPLACE INTO {$sTable} SET title_lat = ?, id = ?d";
+        return (bool)$this->oDb->query($sql, $sTitleLat, $iTopicId);
+    }
+
+    /**
+     * Удаляет title_lat топика.
+     *
+     * @param int $iTopicId
+     * @return bool
+     */
+    public function DeleteTopicTitleLatByTopicId($iTopicId)
+    {
+        $sTable = Slug::Table();
+        $sql = "DELETE FROM {$sTable} WHERE id = ?d";
+        return (bool)$this->oDb->query($sql, $iTopicId);
     }
 
     /**

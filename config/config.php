@@ -179,6 +179,11 @@ $config['module']['topic']['max_length'] = 50000;       // Максимальн�
 $config['module']['topic']['link_max_length'] = 1000;    // Максимальное количество символов в одном топике-ссылке
 $config['module']['topic']['question_max_length'] = 1000;// Максимальное количество символов в одном топике-опросе
 $config['module']['topic']['allow_empty_tags'] = false; // Разрешать или нет не заполнять теги
+// URL-слаги топиков (ранее плагин niceurl)
+$config['module']['topic']['slug']['table'] = '___db.table.prefix___niceurl_topic';
+$config['module']['topic']['slug']['url'] = '/%blog%/%title%';
+$config['module']['topic']['slug']['url_postfix'] = '.html';
+$config['module']['topic']['slug']['url_personal_blog'] = 'p';
 // Модуль User
 $config['module']['user']['per_page'] = 15;          // Число юзеров на страницу на странице статистики и в профиле пользователя
 $config['module']['user']['friend_on_profile'] = 15;          // Ограничение на вывод числа друзей пользователя на странице его профиля
