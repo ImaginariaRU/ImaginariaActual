@@ -1,3 +1,9 @@
+imaginaria (2.38.3) stable; urgency=medium
+
+  * [*] app/Cache/Cache.php: ключи длиннее 80 символов сокращаются до <префикс>:<sha256 исходного ключа>; префиксы Topic:, Blog:, Entity:, Plugins:<name>:, Misc:, Smart: и invalidation: сохраняются, короткие ключи не меняются
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Fri, 18 Dec 2026 01:24:25 +0300
+
 imaginaria (2.38.2) stable; urgency=medium
 
   * [*] NiceURL перенесён в ядро: логика slug/URL топиков вынесена в Imaginaria\Module\Topic (Slug, Topic, Mapper\Topic, Entity\Topic), удалён плагин plugins/niceurl и запись niceurl из plugins/plugins.yaml

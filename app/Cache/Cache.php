@@ -36,6 +36,13 @@ final class Cache
 
     private const SMART_PREFIX = 'for-smart-cache-';
 
+    /**
+     * Максимальная длина логического ключа кэша.
+     * Более длинные ключи сохраняют префикс группы, а остаток заменяется SHA-256.
+     */
+    private const MAX_KEY_LENGTH = 80;
+    private const HASH_ALGO = 'sha256';
+
     private static ?BackendInterface $oBackendCache = null;
 
     private static bool $bInitialized = false;
@@ -433,19 +440,57 @@ final class Cache
 
         // Служебный ключ "умного" кэша хранит группу исходного значения
         if (strpos($sKey, self::SMART_PREFIX) === 0) {
-            return 'Smart:' . self::valueKey(substr($sKey, strlen(self::SMART_PREFIX)));
+            $sInner = self::valueKey(substr($sKey, strlen(self::SMART_PREFIX)));
+            return self::shortKey('Smart:' . $sInner);
         }
 
         // Иерархия ключа: Group:rest или Plugins:<plugin_name>:rest.
         // Любые ':' внутри rest кодируются, чтобы не ломать структуру ключа.
         if (preg_match('/^(Plugins:[A-Za-z0-9_-]+):(.*)$/', $sKey, $aMatch)) {
-            return $aMatch[1] . ':' . str_replace(':', '%3A', $aMatch[2]);
+            return self::shortKey($aMatch[1] . ':' . str_replace(':', '%3A', $aMatch[2]));
         }
         if (preg_match('/^([A-Z][A-Za-z0-9]*):(.*)$/', $sKey, $aMatch)) {
-            return $aMatch[1] . ':' . str_replace(':', '%3A', $aMatch[2]);
+            return self::shortKey($aMatch[1] . ':' . str_replace(':', '%3A', $aMatch[2]));
         }
 
-        return 'Misc:' . str_replace(':', '%3A', $sKey);
+        return self::shortKey('Misc:' . str_replace(':', '%3A', $sKey));
+    }
+
+    /**
+     * Сокращает слишком длинный ключ, сохраняя его логический префикс.
+     *
+     * Например: Topic:count_blog_... -> Topic:<sha256(исходного ключа)>.
+     * Короткие ключи возвращаются без изменений.
+     */
+    private static function shortKey(string $sKey): string
+    {
+        if (strlen($sKey) <= self::MAX_KEY_LENGTH) {
+            return $sKey;
+        }
+
+        $sPrefix = self::keyPrefix($sKey);
+        return $sPrefix . hash(self::HASH_ALGO, $sKey);
+    }
+
+    /**
+     * Возвращает читаемый префикс ключа (включая двоеточие).
+     */
+    private static function keyPrefix(string $sKey): string
+    {
+        if (strpos($sKey, 'Smart:') === 0) {
+            $sRest = substr($sKey, strlen('Smart:'));
+            return 'Smart:' . self::keyPrefix($sRest);
+        }
+        if (preg_match('/^(Plugins:[A-Za-z0-9_-]+:)/', $sKey, $aMatch)) {
+            return $aMatch[1];
+        }
+        if (preg_match('/^(invalidation:)/', $sKey, $aMatch)) {
+            return $aMatch[1];
+        }
+        if (preg_match('/^([A-Z][A-Za-z0-9]*:)/', $sKey, $aMatch)) {
+            return $aMatch[1];
+        }
+        return '';
     }
 
     /**
@@ -456,7 +501,7 @@ final class Cache
      */
     private static function invalidationKey($sTag): string
     {
-        return 'invalidation:' . $sTag;
+        return self::shortKey('invalidation:' . $sTag);
     }
 
     /**
