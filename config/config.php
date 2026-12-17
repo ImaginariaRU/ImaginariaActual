@@ -1,19 +1,4 @@
 <?php
-/*-------------------------------------------------------
-*
-*   LiveStreet Engine Social Networking
-*   Copyright © 2008 Mzhelskiy Maxim
-*
-*--------------------------------------------------------
-*
-*   Official site: www.livestreet.ru
-*   Contact e-mail: rus.engine@gmail.com
-*
-*   GNU General Public License, version 2:
-*   http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
-*
----------------------------------------------------------
-*/
 
 /**
  * Настройки HTML вида
@@ -96,7 +81,7 @@ $config['sys']['session']['path'] = '___sys.cookie.path___'; // путь сес�
  * Настройки почтовых уведомлений
  */
 $config['sys']['mail']['type'] = 'mail';                 // Какой тип отправки использовать
-$config['sys']['mail']['from_email'] = 'noreply@imaginaria.ru';      // Мыло с которого отправляются все уведомления
+$config['sys']['mail']['from_email'] = 'noreply@example.com';      // Мыло с которого отправляются все уведомления
 $config['sys']['mail']['from_name'] = 'Почтовик Your Site';  // Имя с которого отправляются все уведомления
 $config['sys']['mail']['charset'] = 'UTF-8';                // Какую кодировку использовать в письмах
 $config['sys']['mail']['smtp']['host'] = 'localhost';            // Настройки SMTP - хост
@@ -142,6 +127,9 @@ $config['general']['reg']['activation'] = false; // использовать а�
 /**
  * Языковые настройки
  */
+$config['lang']['current'] = 'russian';
+$config['lang']['default'] = 'russian';
+
 /**
  * Настройки локализации
  *

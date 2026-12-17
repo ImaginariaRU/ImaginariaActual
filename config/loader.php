@@ -29,17 +29,17 @@ $bForceConfigReload = !empty($GLOBALS['LS_CONFIG_FORCE_RELOAD']);
 $sConfigCacheKey = 'Config:snapshot';
 
 /**
- * Локальный конфиг: YAML имеет приоритет, PHP — fallback если YAML нет.
+ * Локальный конфиг: PHP имеет приоритет, YAML — fallback если PHP нет.
  * Читаем его первым, чтобы получить Redis-креды для кэша конфига.
  */
-$sLocalYaml = __DIR__ . '/config.local.yaml';
 $sLocalPhp = __DIR__ . '/config.local.php';
+$sLocalYaml = __DIR__ . '/config.local.yaml';
 $aLocalConfig = array();
 
-if (is_file($sLocalYaml)) {
-    $aLocalConfig = Config::parseFile($sLocalYaml);
-} elseif (is_file($sLocalPhp)) {
+if (is_file($sLocalPhp)) {
     $aLocalConfig = Config::parseFile($sLocalPhp);
+} elseif (is_file($sLocalYaml)) {
+    $aLocalConfig = Config::parseFile($sLocalYaml);
 }
 
 /**
@@ -172,11 +172,6 @@ if (!$bCacheLoaded) {
             }
         }
     }
-    $sExportedConfig = __DIR__ . '/config_exported.yaml';
-    if (is_file($sExportedConfig)) {
-        Config::Load(Config::parseFile($sExportedConfig), false);
-    }
-
     Config::setPluginDefaultsApplied(true);
 
     if ($oRedis !== null) {

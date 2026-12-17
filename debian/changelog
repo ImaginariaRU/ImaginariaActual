@@ -1,3 +1,12 @@
+imaginaria (2.36.0) stable; urgency=medium
+
+  * [*] config: PHP-локальный конфиг снова приоритетен, config/config.local.yaml оставлен fallback если PHP-файла нет
+  * [*] config/config.php и config/config.local.php синхронизированы с настройками из ls_adminset; отдельный config_exported больше не используется
+  * [-] удалён admin.tools/admin.export_config.php и загрузка config_exported.php/yaml из config/loader.php; .gitignore очищен от config_exported.*
+  * [*] релиз 2.36.0 включает конфиг-рефакторинг 2.35.2–2.35.5: Imaginaria\Config, дефолты плагинов в классах, Redis-кэш конфига, удаление configengine и админских DB-настроек
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 19:41:13 +0300
+
 imaginaria (2.35.5) unstable; urgency=medium
 
   * [-] удалён плагин configengine (хранилище настроек в БД); таблица ls_plugins_settings не удаляется, помечена deprecated; будущая схема plugin_settings (id, plugin, key, serialized, dt_add, dt_update) зафиксирована в TODO_PLUGIN_SETTINGS.md

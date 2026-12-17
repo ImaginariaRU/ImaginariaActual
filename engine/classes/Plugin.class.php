@@ -129,7 +129,7 @@ abstract class Plugin extends LsObject
 
     /**
      * Дефолтные настройки плагина (размещаются в конфиге как plugin.<name>).
-     * Переопределяются config.local.yaml / config.local.php и config_exported.yaml.
+     * Переопределяются config.local.php / config.local.yaml.
      *
      * @return array
      */

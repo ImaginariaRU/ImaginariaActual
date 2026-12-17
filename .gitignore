@@ -3,8 +3,6 @@ vendor
 config/config.local.php
 config/config.local.yaml
 config/config.local.yml
-config/config_exported.yaml
-config/config_exported.yml
 config/config.local.yml
 uploads
 cache
