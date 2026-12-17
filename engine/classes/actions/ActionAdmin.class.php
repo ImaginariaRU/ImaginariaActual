@@ -105,7 +105,7 @@ class ActionAdmin extends Action
      */
     protected function EventRestoreComment()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
         set_time_limit(0);
         $this->Comment()->RestoreTree();
         Cache::Clean();
@@ -120,7 +120,7 @@ class ActionAdmin extends Action
      */
     protected function EventRecalculateFavourite()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
         set_time_limit(0);
         $this->Comment()->RecalculateFavourite();
         $this->Topic()->RecalculateFavourite();
@@ -135,7 +135,7 @@ class ActionAdmin extends Action
      */
     protected function EventRecalculateVote()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
         set_time_limit(0);
         $this->Topic()->RecalculateVote();
         Cache::Clean();
@@ -149,7 +149,7 @@ class ActionAdmin extends Action
      */
     protected function EventRecalculateTopic()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
         set_time_limit(0);
         $this->Blog()->RecalculateCountTopic();
         Cache::Clean();
@@ -169,7 +169,7 @@ class ActionAdmin extends Action
          * Обработка удаления плагинов
          */
         if (isPost('submit_plugins_del')) {
-            $this->Security_ValidateSendForm();
+            $this->Security()->ValidateSendForm();
 
             $aPluginsDelete = getRequest('plugin_del');
             if (is_array($aPluginsDelete)) {
@@ -205,7 +205,7 @@ class ActionAdmin extends Action
      */
     protected function SubmitManagePlugin($sPlugin, $sAction)
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
         if (!in_array($sAction, array('activate', 'deactivate'))) {
             Message::AddError(Lang::get('plugins_unknown_action'), Lang::get('error'), true);
             Router::Location(Router::GetPath('plugins'));

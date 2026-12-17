@@ -123,7 +123,7 @@ class PluginAceadminpanel_ActionAdmin_EventBanlist extends PluginAceadminpanel_I
 
     protected function _banlistIpDel()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
 
         $nId = $this->GetParam(2);
         if ($this->PluginAceadminpanel_Admin_ClearBanIp($nId)) {
@@ -170,7 +170,7 @@ class PluginAceadminpanel_ActionAdmin_EventBanlist extends PluginAceadminpanel_I
 
     protected function _banlistUserDel()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
 
         $sUserLogin = $this->GetParam(2);
         if ($sUserLogin AND ($nUserId = $this->PluginAceadminpanel_Admin_GetUserId($sUserLogin))) {

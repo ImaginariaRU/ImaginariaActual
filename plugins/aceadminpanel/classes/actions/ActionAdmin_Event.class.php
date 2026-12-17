@@ -286,7 +286,7 @@ class PluginAceadminpanel_ActionAdmin_Event extends PluginAceadminpanel_Inherit_
     {
         $result = getRequest($sName, $default, $sType);
 
-        if (!is_null($result)) $this->Security_ValidateSendForm();
+        if (!is_null($result)) $this->Security()->ValidateSendForm();
 
         return $result;
     }

@@ -137,7 +137,7 @@ class PluginAceadminpanel_ActionAdmin_EventPages extends PluginAceadminpanel_Inh
      */
     protected function EventPagesCheckFields()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
 
         $bOk = true;
 
@@ -224,7 +224,7 @@ class PluginAceadminpanel_ActionAdmin_EventPages extends PluginAceadminpanel_Inh
      */
     protected function EventPagesEditSubmit($oPageEdit)
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
         // * Проверяем корректность полей
         if (!$this->EventPagesCheckFields()) {
             return;
@@ -286,7 +286,7 @@ class PluginAceadminpanel_ActionAdmin_EventPages extends PluginAceadminpanel_Inh
 
     protected function EventPagesSort()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
         $oPage = $this->PluginPage_Page_GetPageById($this->GetParam(1));
         if ($oPage) {
             $sDirection = $this->GetParam(2) == 'down' ? 'down' : 'up';

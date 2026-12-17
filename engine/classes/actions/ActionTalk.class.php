@@ -594,7 +594,7 @@ class ActionTalk extends Action
      */
     protected function EventDelete()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
         /**
          * Получаем номер сообщения из УРЛ и проверяем существует ли оно
          */
@@ -624,7 +624,7 @@ class ActionTalk extends Action
          * Обработка удаления сообщений
          */
         if (getRequest('submit_talk_del')) {
-            $this->Security_ValidateSendForm();
+            $this->Security()->ValidateSendForm();
 
             $aTalksIdDel = getRequest('talk_select');
             if (is_array($aTalksIdDel)) {
@@ -635,7 +635,7 @@ class ActionTalk extends Action
          * Обработка отметки о прочтении
          */
         if (getRequest('submit_talk_read')) {
-            $this->Security_ValidateSendForm();
+            $this->Security()->ValidateSendForm();
 
             $aTalksIdDel = getRequest('talk_select');
             if (is_array($aTalksIdDel)) {
@@ -900,7 +900,7 @@ class ActionTalk extends Action
      */
     protected function checkTalkFields()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
 
         $bOk = true;
         /**

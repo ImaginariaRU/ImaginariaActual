@@ -35,7 +35,7 @@ class PluginAceadminpanel_ActionTopic extends PluginAceadminpanel_Inherit_Action
      */
     protected function EventDelete()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
         // * Получаем номер топика из УРЛ и проверяем существует ли он
         $sTopicId = $this->GetParam(0);
         if (!($oTopic = $this->Topic()->GetTopicById($sTopicId))) {

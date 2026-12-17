@@ -412,7 +412,7 @@ class ActionSettings extends Action
          * Если отправили форму с настройками - сохраняем
          */
         if (isPost('submit_settings_tuning')) {
-            $this->Security_ValidateSendForm();
+            $this->Security()->ValidateSendForm();
 
             if (in_array(getRequestStr('settings_general_timezone'), $aTimezoneList)) {
                 $this->oUserCurrent->setSettingsTimezone(getRequestStr('settings_general_timezone'));
@@ -463,7 +463,7 @@ class ActionSettings extends Action
          * Если отправили форму
          */
         if (isPost('submit_invite')) {
-            $this->Security_ValidateSendForm();
+            $this->Security()->ValidateSendForm();
 
             $bError = false;
             /**
@@ -513,7 +513,7 @@ class ActionSettings extends Action
          * Если нажали кнопку "Сохранить"
          */
         if (isPost('submit_account_edit')) {
-            $this->Security_ValidateSendForm();
+            $this->Security()->ValidateSendForm();
 
             $bError = false;
             /**
@@ -606,7 +606,7 @@ class ActionSettings extends Action
          * Если нажали кнопку "Сохранить"
          */
         if (isPost('submit_profile_edit')) {
-            $this->Security_ValidateSendForm();
+            $this->Security()->ValidateSendForm();
 
             $bError = false;
             /**

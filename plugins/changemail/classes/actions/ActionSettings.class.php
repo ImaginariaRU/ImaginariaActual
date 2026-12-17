@@ -20,7 +20,7 @@ class PluginChangemail_ActionSettings extends PluginChangemail_Inherit_ActionSet
     {
 
         if (isPost('submit_account_edit')) {
-            $this->Security_ValidateSendForm();
+            $this->Security()->ValidateSendForm();
             if (getRequest('mail') && $this->oUserCurrent->getMail() != getRequest('mail') && func_check(getRequest('mail'), 'mail')) {
                 $sChangeMailTo = getRequest('mail');
                 unset($_REQUEST['mail']);

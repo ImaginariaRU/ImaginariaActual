@@ -136,7 +136,7 @@ class PluginAceadminpanel_ActionAdmin_EventInvites extends PluginAceadminpanel_I
 
     protected function _inviteDelete()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
 
         $aIds = array();
         foreach ($_POST as $sKey => $sVal) {

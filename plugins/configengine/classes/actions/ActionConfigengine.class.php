@@ -64,7 +64,7 @@ class PluginConfigengine_ActionConfigengine extends ActionPlugin
 
     public function ExportEvent()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
         if (!$sPluginName = (string)$this->getParam(0)) return Router::Location(Router::GetPath('configengine'));
         $aPluginConfig = $this->PluginConfigengine_Config_GetConfig($sPluginName, true);
         $sFileExport = serialize($aPluginConfig [0]);
@@ -91,7 +91,7 @@ class PluginConfigengine_ActionConfigengine extends ActionPlugin
 
     public function ImportEvent()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
         $bReturnToReferer = getRequest('bReturnToReferer');
         $sThisPluginNameOnly = getRequest('sThisPluginNameOnly');
         if (!isset ($_FILES ['settings']) or

@@ -309,7 +309,7 @@ class ActionTopic extends Action
      */
     protected function checkTopicFields($oTopic)
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
 
         $bOk = true;
         /**
@@ -333,7 +333,7 @@ class ActionTopic extends Action
      */
     protected function EventDelete()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
         /**
          * Получаем номер топика из УРЛ и проверяем существует ли он
          */

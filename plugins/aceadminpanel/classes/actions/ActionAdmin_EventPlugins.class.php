@@ -127,7 +127,7 @@ class PluginAceadminpanel_ActionAdmin_EventPlugins extends PluginAceadminpanel_I
 
     protected function EventPluginsDelete()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
 
         $aPluginsDelete = getRequest('plugin_del');
         if (is_array($aPluginsDelete)) {

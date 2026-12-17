@@ -327,7 +327,7 @@ class ActionQuestion extends Action
      */
     protected function checkTopicFields($oTopic)
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
 
         $bOk = true;
         if (!$oTopic->_Validate()) {

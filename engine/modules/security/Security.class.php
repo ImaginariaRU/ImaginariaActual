@@ -20,7 +20,7 @@
  * Необходимо использовать перед обработкой отправленной формы:
  * <pre>
  * if (getRequest('submit_add')) {
- *    $this->Security_ValidateSendForm();
+ *    $this->Security()->ValidateSendForm();
  *    // далее код обработки формы
  *  ......
  * }

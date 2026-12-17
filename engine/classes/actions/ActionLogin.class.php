@@ -164,7 +164,7 @@ class ActionLogin extends Action
      */
     protected function EventExit()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
         $this->User()->Logout();
         $this->Viewer()->Assign('bRefreshToHome', true);
     }

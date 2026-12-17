@@ -133,4 +133,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Text');
     }
+
+    /**
+     * Явный аксессор модуля Security.
+     * Замена магическому вызову $this->Security()->Method().
+     *
+     * @return ModuleSecurity
+     */
+    protected function Security(): ModuleSecurity
+    {
+        return Engine::getInstance()->GetModuleObject('Security');
+    }
 }

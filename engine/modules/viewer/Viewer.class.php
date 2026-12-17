@@ -435,7 +435,7 @@ class ModuleViewer extends Module
     {
         // Для возможности кросс-доменных запросов
         if ($sResponseAjax != 'jsonp' && $bValidate) {
-            $this->Security_ValidateSendForm();
+            $this->Security()->ValidateSendForm();
         }
         $this->sResponseAjax = $sResponseAjax;
         $this->bResponseSpecificHeader = $bResponseSpecificHeader;

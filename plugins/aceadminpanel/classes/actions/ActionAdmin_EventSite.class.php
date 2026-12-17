@@ -442,7 +442,7 @@ class PluginAceadminpanel_ActionAdmin_EventSite extends PluginAceadminpanel_Inhe
 
     protected function _EventSiteResetSubmit()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
         if (isPost('adm_cache_clear_data')) Cache::Clean();
         if (isPost('adm_cache_clear_headfiles')) ACE::ClearHeadfilesCache();
         if (isPost('adm_cache_clear_smarty')) ACE::ClearSmartyCache();
@@ -479,7 +479,7 @@ class PluginAceadminpanel_ActionAdmin_EventSite extends PluginAceadminpanel_Inhe
 
     public function SaveConfig($sMode)
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
         $aConfigSet = array();
         $aConfigDel = array();
         foreach ($this->aFields[$sMode] as $sName => $aField) {

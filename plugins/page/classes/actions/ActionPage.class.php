@@ -146,7 +146,7 @@ class PluginPage_ActionPage extends ActionPlugin
          * Замечание: если используется тип таблиц MyISAM, а InnoDB то возможно некорректное удаление вложенных страниц
          */
         if ($this->GetParam(0) == 'delete') {
-            $this->Security_ValidateSendForm();
+            $this->Security()->ValidateSendForm();
             if ($this->PluginPage_Page_deletePageById($this->GetParam(1))) {
                 Message::AddNotice(Lang::get('plugin.page.admin_action_delete_ok'));
             } else {
@@ -157,7 +157,7 @@ class PluginPage_ActionPage extends ActionPlugin
          * Обработка изменения сортировки страницы
          */
         if ($this->GetParam(0) == 'sort' and $oPage = $this->PluginPage_Page_GetPageById($this->GetParam(1))) {
-            $this->Security_ValidateSendForm();
+            $this->Security()->ValidateSendForm();
             $sWay = $this->GetParam(2) == 'down' ? 'down' : 'up';
             $iSortOld = $oPage->getSort();
             if ($oPagePrev = $this->PluginPage_Page_GetNextPageBySort($iSortOld, $oPage->getPid(), $sWay)) {
@@ -244,7 +244,7 @@ class PluginPage_ActionPage extends ActionPlugin
      */
     protected function CheckPageFields()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
 
         $bOk = true;
         /**

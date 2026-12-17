@@ -126,7 +126,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
 
     protected function EventUsersDelete($aUsersLogin = null)
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
 
         if (!$aUsersLogin) $aUsersLogin = ACE::Str2Array(getRequest('adm_del_login'), ',', true);
         else $aUsersLogin = ACE::Str2Array($aUsersLogin, ',', true);
@@ -310,7 +310,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
 
     protected function EventUsersActivate()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
         $sUserLogin = $this->GetParam(1);
         $oUser = $this->User()->GetUserByLogin($sUserLogin);
         $oUser->setActivate(1);

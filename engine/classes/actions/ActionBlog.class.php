@@ -292,7 +292,7 @@ class ActionBlog extends Action
             $_REQUEST['blog_limit_rating_topic'] = 0;
             return false;
         }
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
 
         $bOk = true;
         /**
@@ -523,7 +523,7 @@ class ActionBlog extends Action
          * Обрабатываем сохранение формы
          */
         if (isPost('submit_blog_admin')) {
-            $this->Security_ValidateSendForm();
+            $this->Security()->ValidateSendForm();
 
             $aUserRank = getRequest('user_rank', array());
             if (!is_array($aUserRank)) {
@@ -1634,7 +1634,7 @@ class ActionBlog extends Action
      */
     protected function EventDeleteBlog()
     {
-        $this->Security_ValidateSendForm();
+        $this->Security()->ValidateSendForm();
         /**
          * Проверяем передан ли в УРЛе номер блога
          */
