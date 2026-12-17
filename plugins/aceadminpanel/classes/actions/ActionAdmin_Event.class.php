@@ -119,9 +119,9 @@ class PluginAceadminpanel_ActionAdmin_Event extends PluginAceadminpanel_Inherit_
         $this->aConfig['vote_value'] = $this->PluginAceadminpanel_Admin_GetValue('param_vote_value', $this->aConfig['vote_value']);
 
         //$this->bParamSiteClosed=defined('adm_SITE_CLOSED')?ADMIN_SITE_CLOSED:false;
-        //$this->sParamSiteClosedPage=$this->Admin_GetValue('param_site_closed_page', $this->sParamSiteClosedPage);
-        //$this->sParamSiteClosedText=$this->Admin_GetValue('param_site_closed_text', $this->sParamSiteClosedText);
-        //$this->sParamSiteClosedFile=$this->Admin_GetValue('param_site_closed_file', $this->sParamSiteClosedFile);
+        //$this->sParamSiteClosedPage=$this->PluginAceadminpanel_Admin_GetValue('param_site_closed_page', $this->sParamSiteClosedPage);
+        //$this->sParamSiteClosedText=$this->PluginAceadminpanel_Admin_GetValue('param_site_closed_text', $this->sParamSiteClosedText);
+        //$this->sParamSiteClosedFile=$this->PluginAceadminpanel_Admin_GetValue('param_site_closed_file', $this->sParamSiteClosedFile);
 
         //$this->sParamPathThemes=Config::Get('path.root.server').'/templates/skin';
         //$this->sParamPathLanguages=Config::Get('path.root.server').'/templates/language';
