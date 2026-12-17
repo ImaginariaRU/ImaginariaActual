@@ -92,7 +92,7 @@ class PluginDelayedpost extends Plugin
         );
     }
 
-    public function Configure(): void
+    public static function Configure(): void
     {
         Config::Set('block.rule_topic_delayedpost', array(
             'action' => array(

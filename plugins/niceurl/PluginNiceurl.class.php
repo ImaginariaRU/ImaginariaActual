@@ -78,7 +78,7 @@ class PluginNiceurl extends Plugin
         );
     }
 
-    public function Configure(): void
+    public static function Configure(): void
     {
         $aRouterUri = Config::Get('router.uri');
         unset($aRouterUri['~^(\d+)\.html~i']);

@@ -68,7 +68,7 @@ class PluginExpwall extends Plugin
         return array();
     }
 
-    public function Configure(): void
+    public static function Configure(): void
     {
         Config::Set('router.page.wall', 'PluginExpwall_ActionWall');
 

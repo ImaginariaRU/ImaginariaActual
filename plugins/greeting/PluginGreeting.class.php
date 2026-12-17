@@ -80,7 +80,7 @@ class PluginGreeting extends Plugin
         );
     }
 
-    public function Configure(): void
+    public static function Configure(): void
     {
         if (!Config::Get('IP_SENDER')) {
             Config::Set('IP_SENDER', '255.255.255.255');

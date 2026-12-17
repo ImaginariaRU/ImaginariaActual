@@ -138,7 +138,7 @@ class PluginUrlredirect extends Plugin
         return $config;
     }
 
-    public function Configure(): void
+    public static function Configure(): void
     {
         Config::Set('router.page.' . Config::Get('plugin.urlredirect.URL_For_Good_Sites'), 'PluginUrlredirect_ActionUrlredirect');
         Config::Set('router.page.' . Config::Get('plugin.urlredirect.URL_For_Bad_Sites'), 'PluginUrlredirect_ActionBadUrlredirect');

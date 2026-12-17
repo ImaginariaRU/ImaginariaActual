@@ -142,7 +142,7 @@ abstract class Plugin extends LsObject
      * Побочные эффекты конфигурации плагина (маршруты, блоки, таблицы и т.п.).
      * Вызывается Engine::LoadPlugins() после применения дефолтов и до Delegate().
      */
-    public function Configure(): void
+    public static function Configure(): void
     {
     }
 

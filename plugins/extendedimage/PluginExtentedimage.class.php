@@ -52,7 +52,7 @@ class PluginExtentedimage extends Plugin
         );
     }
 
-    public function Configure(): void
+    public static function Configure(): void
     {
         $acfgAllowTagParams = Config::Get('jevix.default.cfgAllowTagParams');
         foreach ($acfgAllowTagParams as $sKey => $aItem) {

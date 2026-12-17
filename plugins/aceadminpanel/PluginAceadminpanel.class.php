@@ -620,7 +620,7 @@ class PluginAceadminpanel extends Plugin
         );
     }
 
-    public function Configure(): void
+    public static function Configure(): void
     {
         if (!defined('ACEADMINPANEL_VERSION')) {
             define('ACEADMINPANEL_VERSION', '2.1');

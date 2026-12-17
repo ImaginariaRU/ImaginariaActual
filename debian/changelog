@@ -1,3 +1,11 @@
+imaginaria (2.36.1) unstable; urgency=medium
+
+  * [*] Plugin::Configure() переведён на статический вызов и выполняется в config/loader.php до Router::getInstance()/ParseUrl(): исправлен 404 для niceurl (/p/<title>.html) и маршруты router.uri/router.page плагинов
+  * [*] config/loader.php применяет Configure() активных плагинов на каждом запросе (cache hit и miss), но не пишет побочные эффекты в Redis-снапшот; Engine::LoadPlugins() пропускает повторный вызов по флагу Config
+  * [*] проверено: /p/dragon-age-rpg-obzor...html → 200 (включая #comment256368), работает при populated и hit Redis-кэша конфига
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 20:13:33 +0300
+
 imaginaria (2.36.0) stable; urgency=medium
 
   * [*] config: PHP-локальный конфиг снова приоритетен, config/config.local.yaml оставлен fallback если PHP-файла нет

@@ -158,7 +158,7 @@ class PluginBlacklist extends Plugin
         return $config;
     }
 
-    public function Configure(): void
+    public static function Configure(): void
     {
         Config::Set('db.table.blacklist', '___db.table.prefix___blacklist');
     }

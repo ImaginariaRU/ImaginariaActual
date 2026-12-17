@@ -110,7 +110,7 @@ class PluginHttpsdetect extends Plugin
         );
     }
 
-    public function Configure(): void
+    public static function Configure(): void
     {
         $bHttps = ((isset($_SERVER['HTTP_SCHEME']) && strtolower($_SERVER['HTTP_SCHEME']) == 'https') ||
             (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') ||

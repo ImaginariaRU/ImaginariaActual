@@ -59,7 +59,7 @@ class PluginSHistory extends Plugin
         );
     }
 
-    public function Configure(): void
+    public static function Configure(): void
     {
         Config::Set('shistoryLimit', 10);
 

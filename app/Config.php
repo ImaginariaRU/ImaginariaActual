@@ -26,6 +26,7 @@ final class Config
     private array $aConfig = array();
 
     private static bool $bPluginDefaultsApplied = false;
+    private static bool $bPluginsConfigured = false;
     private static string $sCacheStatus = 'none';
 
     private function __construct()
@@ -294,6 +295,19 @@ final class Config
     public static function arePluginDefaultsApplied(): bool
     {
         return self::$bPluginDefaultsApplied;
+    }
+
+    /**
+     * Флаг: побочные эффекты Plugin<Name>::Configure() уже применены в loader.
+     */
+    public static function setPluginsConfigured(bool $bConfigured): void
+    {
+        self::$bPluginsConfigured = $bConfigured;
+    }
+
+    public static function arePluginsConfigured(): bool
+    {
+        return self::$bPluginsConfigured;
     }
 
     /**

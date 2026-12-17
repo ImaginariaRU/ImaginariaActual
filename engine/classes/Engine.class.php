@@ -475,6 +475,7 @@ class Engine extends LsObject
     {
         if ($aPluginList = func_list_plugins()) {
             $bDefaultsApplied = Config::arePluginDefaultsApplied();
+            $bPluginsConfigured = Config::arePluginsConfigured();
             foreach ($aPluginList as $sPluginName) {
                 $sClassName = 'Plugin' . func_camelize($sPluginName);
                 $oPlugin = new $sClassName;
@@ -491,8 +492,8 @@ class Engine extends LsObject
                     }
                 }
 
-                if (method_exists($oPlugin, 'Configure')) {
-                    $oPlugin->Configure();
+                if (!$bPluginsConfigured && method_exists($oPlugin, 'Configure')) {
+                    $sClassName::Configure();
                 }
 
                 $oPlugin->Delegate();

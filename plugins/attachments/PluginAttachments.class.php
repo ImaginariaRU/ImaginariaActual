@@ -133,7 +133,7 @@ class PluginAttachments extends Plugin
         );
     }
 
-    public function Configure(): void
+    public static function Configure(): void
     {
         Config::Set('router.page.' . Config::Get('plugin.attachments.url'), 'PluginAttachments_ActionAttachments');
 

@@ -247,7 +247,7 @@ class PluginSimplesearch extends Plugin
         return $config;
     }
 
-    public function Configure(): void
+    public static function Configure(): void
     {
         if (Config::Get('plugin.simplesearch.Enable_People_Search')) {
             Config::Set('block.rule_peoplesearch_info', array(

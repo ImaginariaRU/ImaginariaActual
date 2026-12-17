@@ -89,7 +89,7 @@ class PluginComplaint extends Plugin
         );
     }
 
-    public function Configure(): void
+    public static function Configure(): void
     {
         Config::Set('db.table.complaint.complaint', '___db.table.prefix___complaint');
         Config::Set('router.page.complaint', 'PluginComplaint_ActionComplaint');

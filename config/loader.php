@@ -135,7 +135,7 @@ if (!$bCacheLoaded) {
 
     /**
      * Применяем дефолты активных плагинов из Plugin<Name>::GetConfig().
-     * Побочные эффекты Configure() выполняются позднее в Engine::LoadPlugins().
+     * Побочные эффекты Configure() выполняются ниже, до создания Router.
      */
     $aPluginList = func_list_plugins();
     if (!empty($aPluginList)) {
@@ -191,6 +191,35 @@ if (!$bCacheLoaded) {
 }
 
 /**
+ * Применяем побочные эффекты Configure() всех активных плагинов.
+ * Это должно произойти до Router::getInstance()/ParseUrl(): niceurl и другие
+ * плагины добавляют router.uri/router.page во время Configure(), а Router
+ * читает конфиг ещё до Engine::Init().
+ */
+$aPluginList = func_list_plugins();
+if (!empty($aPluginList)) {
+    if (!class_exists('LsObject', false)) {
+        require_once $sRootDir . '/engine/classes/LsObject.class.php';
+    }
+    if (!class_exists('Plugin', false)) {
+        require_once $sRootDir . '/engine/classes/Plugin.class.php';
+    }
+
+    foreach ($aPluginList as $sPluginName) {
+        $aPluginFiles = glob($sRootDir . '/plugins/' . $sPluginName . '/Plugin*.class.php');
+        if (empty($aPluginFiles)) {
+            continue;
+        }
+        require_once $aPluginFiles[0];
+        $sPluginClass = basename($aPluginFiles[0], '.class.php');
+        if (class_exists($sPluginClass, false) && method_exists($sPluginClass, 'Configure')) {
+            $sPluginClass::Configure();
+        }
+    }
+}
+Config::setPluginsConfigured(true);
+
+/**
  * Проверяем и создаём каталоги кэша при использовании tmpfs-кэша.
  * Config::Get() уже раскрывает плейсхолдеры ___path.root.server___ и т.п.
  */
@@ -210,7 +239,7 @@ if (array_key_exists('tmpfs_cache', $aSysCache) && $aSysCache['tmpfs_cache']) {
 /**
  * Подключаем include-файлы активных плагинов.
  * Дефолтные настройки плагинов живут в Plugin<Name>::GetConfig()/Configure()
- * и применяются в Engine::LoadPlugins().
+ * и применяются в config/loader.php до инициализации Router.
  */
 $sPluginsDir = Config::Get('path.root.server') . '/plugins';
 $sPluginsListFile = $sPluginsDir . '/' . Config::Get('sys.plugins.activation_file');
