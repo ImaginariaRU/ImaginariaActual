@@ -19,7 +19,7 @@
             {if $aTags}
                 <ul class="tag-cloud word-wrap">
                     {foreach from=$aTags item=oTag}
-                        {if $oTag->getCount() < Config::Get('plugin.sktc.min_count')}{continue}{/if}
+                        {if $oTag->getCount() < {cfg name='plugin.sktc.min_count'}}{continue}{/if}
                         <li{if $sAction=='tag' and $sEvent==$oTag->getText()} class="active"{/if}><a
                                     href="{router page='tag'}{$oTag->getText()|escape:'url'}/"><span
                                         class="sktc-tag-text">{$oTag->getText()|escape:'html'}</span> <span

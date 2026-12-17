@@ -1,3 +1,11 @@
+imaginaria (2.34.6) unstable; urgency=medium
+
+  * [*] шаблоны sktc и aceadminpanel: Config::Get(...) заменён штатным Smarty-плагином {cfg name='...'} — устранено deprecated-предупреждение Smarty 4.6.1
+  * [+] Viewer: Smarty::registerClass('Config', 'Config') — страховка для плагинных шаблонов с Config::Get("...")
+  * [*] ConfigSimple/цепочка конфигов не переписывались: предупреждение было только из-за статического вызова класса в шаблоне
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 16:45:29 +0300
+
 imaginaria (2.34.4) unstable; urgency=medium
 
   * [+] admin.tools/postinst.php: CLI-скрипт с ключом --redis:clear — загружает цепочку конфигов и очищает выбранную Redis DB целиком (FLUSHDB, все ключи)

@@ -227,6 +227,9 @@ class ModuleViewer extends Module
         $this->oSmarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'strtotime', 'strtotime');
         $this->oSmarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'trim', 'trim');
 
+        // Разрешаем статические вызовы Config::... в шаблонах (deprecated Smarty 4.6+ без registerClass)
+        $this->oSmarty->registerClass('Config', 'Config');
+
         $this->oSmarty->compile_check = Config::Get('smarty.compile_check');
 
         /**

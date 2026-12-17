@@ -154,7 +154,7 @@
 
         <div class="sidebar span3">
             {*<div class="widget-info well" style="text-align: center;">
-                {if Config::Get('plugin.aceadminpanel.altocms-logo') !== false}
+                {if {cfg name='plugin.aceadminpanel.altocms-logo'} !== false}
                     <a href="http://altocms.com" target="_blank"><img
                                 src="{$sWebPluginSkin}images/altocms-logo.png"></a>
                     <br/>
