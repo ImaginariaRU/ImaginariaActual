@@ -1,3 +1,11 @@
+imaginaria (2.32.0) stable; urgency=medium
+
+  * [+] LsObject::Sphinx() — явный аксессор модуля Sphinx (ModuleSphinx)
+  * [*] 4 магических вызовов $this->Sphinx_Method() заменены на $this->Sphinx()->Method() в 1 файлах
+  * [*] модуль Sphinx остаётся в engine/modules/sphinx
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 09:00:15 +0300
+
 imaginaria (2.31.0) stable; urgency=medium
 
   * [+] LsObject::Database() — явный аксессор модуля Database (ModuleDatabase)

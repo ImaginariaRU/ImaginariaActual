@@ -108,7 +108,7 @@ class ActionSearch extends Action
                  */
                 foreach ($aTopics AS $oTopic) {
                     // Т.к. текст в сниппетах небольшой, то можно прогнать через парсер
-                    $oTopic->setTextShort($this->Text()->JevixParser($this->Sphinx_GetSnippet(
+                    $oTopic->setTextShort($this->Text()->JevixParser($this->Sphinx()->GetSnippet(
                         $oTopic->getText(),
                         'topics',
                         $aReq['q'],
@@ -170,7 +170,7 @@ class ActionSearch extends Action
          *  Количество результатов по типам
          */
         foreach ($this->sTypesEnabled as $sType => $aExtra) {
-            $aRes['aCounts'][$sType] = intval($this->Sphinx_GetNumResultsByType($aReq['q'], $sType, $aExtra));
+            $aRes['aCounts'][$sType] = intval($this->Sphinx()->GetNumResultsByType($aReq['q'], $sType, $aExtra));
         }
 
         if ($aRes['aCounts'][$aReq['sType']] == 0) {
@@ -189,7 +189,7 @@ class ActionSearch extends Action
             /**
              * Ищем
              */
-            $this->aSphinxRes = $this->Sphinx_FindContent(
+            $this->aSphinxRes = $this->Sphinx()->FindContent(
                 $aReq['q'],
                 $aReq['sType'],
                 ($aReq['iPage'] - 1) * $iLimit,
@@ -259,7 +259,7 @@ class ActionSearch extends Action
                  * Делаем сниппеты
                  */
                 foreach ($aComments AS $oComment) {
-                    $oComment->setText($this->Text()->JevixParser($this->Sphinx_GetSnippet(
+                    $oComment->setText($this->Text()->JevixParser($this->Sphinx()->GetSnippet(
                         htmlspecialchars($oComment->getText()),
                         'comments',
                         $aReq['q'],

@@ -298,4 +298,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Database');
     }
+
+    /**
+     * Явный аксессор модуля Sphinx.
+     * Замена магическому вызову $this->Sphinx()->Method().
+     *
+     * @return ModuleSphinx
+     */
+    protected function Sphinx(): ModuleSphinx
+    {
+        return Engine::getInstance()->GetModuleObject('Sphinx');
+    }
 }
