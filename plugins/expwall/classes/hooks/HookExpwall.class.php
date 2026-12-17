@@ -38,7 +38,7 @@ class PluginExpwall_HookExpwall extends Hook
     public function ProfileWhois($aVars)
     {
         $oUserProfile = $aVars['oUserProfile'];
-        $aWall = $this->Wall_GetWall(array('wall_user_id' => $oUserProfile->getId(), 'pid' => null), array('id' => 'desc'), 1, Config::Get('module.wall.per_page'));
+        $aWall = $this->Wall()->GetWall(array('wall_user_id' => $oUserProfile->getId(), 'pid' => null), array('id' => 'desc'), 1, Config::Get('module.wall.per_page'));
         $this->Viewer()->Assign('aWall', $aWall['collection']);
         $this->Viewer()->Assign('iCountWall', $aWall['count']);
 

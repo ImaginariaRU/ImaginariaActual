@@ -18,7 +18,7 @@ class PluginExpwall_BlockWall extends Block
 {
     public function Exec()
     {
-        $aResult = $this->Wall_GetWall(array('pid' => null), array(), 1, Config::Get('module.wall.per_page'));
+        $aResult = $this->Wall()->GetWall(array('pid' => null), array(), 1, Config::Get('module.wall.per_page'));
         $aWall = $aResult['collection'];
         $this->Viewer()->Assign('aWall', $aWall);
     }

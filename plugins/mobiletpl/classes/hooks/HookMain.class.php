@@ -46,7 +46,7 @@ class PluginMobiletpl_HookMain extends Hook
         $iCountCommentFavourite = $this->Comment()->GetCountCommentsFavouriteByUserId($oUserCurrent->getId());
         $iCountNoteUser = $this->User()->GetCountUserNotesByUserId($oUserCurrent->getId());
 
-        $this->Viewer()->Assign('iCountWallUserCurrent', $this->Wall_GetCountWall(array('wall_user_id' => $oUserCurrent->getId(), 'pid' => null)));
+        $this->Viewer()->Assign('iCountWallUserCurrent', $this->Wall()->GetCountWall(array('wall_user_id' => $oUserCurrent->getId(), 'pid' => null)));
         /**
          * Общее число публикаций и избранного
          */

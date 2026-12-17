@@ -552,7 +552,7 @@ class ActionTalk extends Action
         $iCountNoteUser = $this->User()->GetCountUserNotesByUserId($this->oUserCurrent->getId());
 
         $this->Viewer()->Assign('oUserProfile', $this->oUserCurrent);
-        $this->Viewer()->Assign('iCountWallUser', $this->Wall_GetCountWall(array('wall_user_id' => $this->oUserCurrent->getId(), 'pid' => null)));
+        $this->Viewer()->Assign('iCountWallUser', $this->Wall()->GetCountWall(array('wall_user_id' => $this->oUserCurrent->getId(), 'pid' => null)));
         /**
          * Общее число публикация и избранного
          */

@@ -537,7 +537,7 @@ class ModuleACL extends Module
         /**
          * Получаем последнее сообщение
          */
-        $aWall = $this->Wall_GetWall(array('user_id' => $oWall->getUserId()), array('id' => 'desc'), 1, 1, array());
+        $aWall = $this->Wall()->GetWall(array('user_id' => $oWall->getUserId()), array('id' => 'desc'), 1, 1, array());
         /**
          * Если сообщений нет
          */

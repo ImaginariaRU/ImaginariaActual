@@ -60,7 +60,7 @@ final class WallToPost
     {
         $iLimit = max(1, min(100, $iLimit));
 
-        $aResult = $this->oEngine->Wall_GetWall(
+        $aResult = $this->oEngine->GetModuleObject('Wall')->GetWall(
             ['pid' => null],
             ['id' => 'desc'],
             1,
@@ -157,7 +157,7 @@ final class WallToPost
 
     private function loadWall(int $iWallId): ModuleWall_EntityWall
     {
-        $oWall = $this->oEngine->Wall_GetWallById($iWallId);
+        $oWall = $this->oEngine->GetModuleObject('Wall')->GetWallById($iWallId);
 
         if (!$oWall) {
             throw new RuntimeException("Запись стены #{$iWallId} не найдена.");
@@ -276,7 +276,7 @@ final class WallToPost
         $iTotal = 0;
 
         do {
-            $aPage = $this->oEngine->Wall_GetWall(
+            $aPage = $this->oEngine->GetModuleObject('Wall')->GetWall(
                 ['pid' => $iWallId],
                 ['id' => 'asc'],
                 $iPage,

@@ -72,7 +72,7 @@ class PluginExpwall_ActionWall extends ActionPlugin
              */
             $oWall->setText($this->Text()->Parser($oWall->getText()));
             $this->Hook()->Run('wall_add_before', array('oWall' => $oWall));
-            if ($this->Wall_AddWall($oWall)) {
+            if ($this->Wall()->AddWall($oWall)) {
                 $this->Hook()->Run('wall_add_after', array('oWall' => $oWall));
                 /**
                  * Отправляем уведомления
@@ -136,7 +136,7 @@ class PluginExpwall_ActionWall extends ActionPlugin
         /**
          * Получаем сообщения и формируем ответ
          */
-        $aWall = $this->Wall_GetWall($aFilter, array(), $iPage, Config::Get('module.wall.per_page'));
+        $aWall = $this->Wall()->GetWall($aFilter, array(), $iPage, Config::Get('module.wall.per_page'));
         $this->Viewer()->Assign('aWall', $aWall['collection']);
         $this->Viewer()->Assign('oUserCurrent', $this->oUserCurrent); // хак, т.к. к этому моменту текущий юзер не загружен в шаблон
         $this->Viewer()->AssignAjax('sText', $this->Viewer()->Fetch(Plugin::GetTemplatePath('expwall') . '/wall_items.tpl'));
@@ -170,14 +170,14 @@ class PluginExpwall_ActionWall extends ActionPlugin
          */
         $this->Viewer()->SetResponseAjax('json');
         $iId = getRequest('iId');
-        if (!($oWall = $this->Wall_GetWallById($iId)) or $oWall->getPid()) {
+        if (!($oWall = $this->Wall()->GetWallById($iId)) or $oWall->getPid()) {
             return parent::EventNotFound();
         }
 
         $aFilter = array(
             'pid' => $oWall->getId()
         );
-        $aWall = $this->Wall_GetWall($aFilter, array('id' => 'asc'), 1, 300);
+        $aWall = $this->Wall()->GetWall($aFilter, array('id' => 'asc'), 1, 300);
         $this->Viewer()->Assign('aReplyWall', $aWall['collection']);
 
         /**
@@ -194,7 +194,7 @@ class PluginExpwall_ActionWall extends ActionPlugin
     {
         $iPage = $this->GetEventMatch(2) ? $this->GetEventMatch(2) : 1;
 
-        $aResult = $this->Wall_GetWall(array('pid' => null), array(), $iPage, Config::Get('module.wall.per_page'));
+        $aResult = $this->Wall()->GetWall(array('pid' => null), array(), $iPage, Config::Get('module.wall.per_page'));
         $aWall = $aResult['collection'];
         $this->Viewer()->Assign('iCountWall', $aResult['count']);
         $this->Viewer()->Assign('iCountWallReturn', count($aResult['collection']));

@@ -188,4 +188,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Geo');
     }
+
+    /**
+     * Явный аксессор модуля Wall.
+     * Замена магическому вызову $this->Wall()->Method().
+     *
+     * @return ModuleWall
+     */
+    protected function Wall(): ModuleWall
+    {
+        return Engine::getInstance()->GetModuleObject('Wall');
+    }
 }

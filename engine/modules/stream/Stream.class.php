@@ -541,7 +541,7 @@ class ModuleStream extends Module
      */
     protected function loadRelatedWall($aIds)
     {
-        return $this->Wall_GetWallAdditionalData($aIds);
+        return $this->Wall()->GetWallAdditionalData($aIds);
     }
 
     /**

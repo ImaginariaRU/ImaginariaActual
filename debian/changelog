@@ -1,3 +1,12 @@
+imaginaria (2.22.0) stable; urgency=medium
+
+  * [+] LsObject::Wall() — явный аксессор модуля Wall (ModuleWall)
+  * [*] 21 магических вызовов $this->Wall_Method() заменены на $this->Wall()->Method() в 11 файлах
+  * [*] 3 вызовов через $oEngine/Engine переведены на GetModuleObject('Wall')
+  * [*] admin.wall_to_post переведён на GetModuleObject('Wall'); модуль наследует плагин httpsdetect
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 08:45:51 +0300
+
 imaginaria (2.21.0) stable; urgency=medium
 
   * [+] LsObject::Geo() — явный аксессор модуля Geo (ModuleGeo)

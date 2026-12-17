@@ -70,7 +70,7 @@ class ActionProfile extends Action
         /**
          * Получаем записи стены
          */
-        $aWall = $this->Wall_GetWall(array('wall_user_id' => $this->oUserProfile->getId(), 'pid' => null), array('id' => 'desc'), 1, Config::Get('module.wall.per_page'));
+        $aWall = $this->Wall()->GetWall(array('wall_user_id' => $this->oUserProfile->getId(), 'pid' => null), array('id' => 'desc'), 1, Config::Get('module.wall.per_page'));
         $this->Viewer()->Assign('aWall', $aWall['collection']);
         $this->Viewer()->Assign('iCountWall', $aWall['count']);
         /**
@@ -133,7 +133,7 @@ class ActionProfile extends Action
              */
             $oWall->setText($this->Text()->Parser($oWall->getText()));
             $this->Hook()->Run('wall_add_before', array('oWall' => $oWall));
-            if ($this->Wall_AddWall($oWall)) {
+            if ($this->Wall()->AddWall($oWall)) {
                 $this->Hook()->Run('wall_add_after', array('oWall' => $oWall));
                 /**
                  * Отправляем уведомления
@@ -177,14 +177,14 @@ class ActionProfile extends Action
         /**
          * Получаем запись
          */
-        if (!($oWall = $this->Wall_GetWallById(getRequestStr('iId')))) {
+        if (!($oWall = $this->Wall()->GetWallById(getRequestStr('iId')))) {
             return parent::EventNotFound();
         }
         /**
          * Если разрешено удаление - удаляем
          */
         if ($oWall->isAllowDelete()) {
-            $this->Wall_DeleteWall($oWall);
+            $this->Wall()->DeleteWall($oWall);
             return;
         }
         return parent::EventNotFound();
@@ -220,7 +220,7 @@ class ActionProfile extends Action
         /**
          * Получаем сообщения и формируем ответ
          */
-        $aWall = $this->Wall_GetWall($aFilter, array('id' => 'desc'), 1, Config::Get('module.wall.per_page'));
+        $aWall = $this->Wall()->GetWall($aFilter, array('id' => 'desc'), 1, Config::Get('module.wall.per_page'));
         $this->Viewer()->Assign('aWall', $aWall['collection']);
         $this->Viewer()->Assign('oUserCurrent', $this->oUserCurrent); // хак, т.к. к этому моменту текущий юзер не загружен в шаблон
         $this->Viewer()->AssignAjax('sText', $this->Viewer()->Fetch('actions/ActionProfile/wall_items.tpl'));
@@ -240,7 +240,7 @@ class ActionProfile extends Action
         if (!$this->CheckUserProfile()) {
             return parent::EventNotFound();
         }
-        if (!($oWall = $this->Wall_GetWallById(getRequestStr('iPid'))) or $oWall->getPid()) {
+        if (!($oWall = $this->Wall()->GetWallById(getRequestStr('iPid'))) or $oWall->getPid()) {
             return parent::EventNotFound();
         }
         /**
@@ -262,7 +262,7 @@ class ActionProfile extends Action
          * Получаем сообщения и формируем ответ
          * Необходимо вернуть все ответы, но ставим "разумное" ограничение
          */
-        $aWall = $this->Wall_GetWall($aFilter, array('id' => 'asc'), 1, 300);
+        $aWall = $this->Wall()->GetWall($aFilter, array('id' => 'asc'), 1, 300);
         $this->Viewer()->Assign('aReplyWall', $aWall['collection']);
         $this->Viewer()->AssignAjax('sText', $this->Viewer()->Fetch('actions/ActionProfile/wall_items_reply.tpl'));
         $this->Viewer()->AssignAjax('iCountWall', $aWall['count']);
@@ -974,7 +974,7 @@ class ActionProfile extends Action
         $this->Viewer()->Assign('iCountTopicFavourite', $iCountTopicFavourite);
         $this->Viewer()->Assign('iCountCommentFavourite', $iCountCommentFavourite);
         $this->Viewer()->Assign('iCountNoteUser', $iCountNoteUser);
-        $this->Viewer()->Assign('iCountWallUser', $this->Wall_GetCountWall(array('wall_user_id' => $this->oUserProfile->getId(), 'pid' => null)));
+        $this->Viewer()->Assign('iCountWallUser', $this->Wall()->GetCountWall(array('wall_user_id' => $this->oUserProfile->getId(), 'pid' => null)));
         /**
          * Общее число публикация и избранного
          */

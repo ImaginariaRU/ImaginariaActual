@@ -92,7 +92,7 @@ class ModuleWall_EntityWall extends Entity
     public function GetPidWall()
     {
         if ($this->getPid()) {
-            return $this->Wall_GetWallById($this->getPid());
+            return $this->Wall()->GetWallById($this->getPid());
         }
         return null;
     }
