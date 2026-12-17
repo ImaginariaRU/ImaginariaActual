@@ -54,7 +54,7 @@ class ModuleWall_EntityWall extends Entity
     public function ValidateTimeLimit($sValue, $aParams)
     {
         if ($oUser = $this->User()->GetUserById($this->getUserId())) {
-            if ($this->ACL_CanAddWallTime($oUser, $this)) {
+            if ($this->ACL()->CanAddWallTime($oUser, $this)) {
                 return true;
             }
         }

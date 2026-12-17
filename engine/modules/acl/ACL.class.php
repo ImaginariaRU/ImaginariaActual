@@ -312,7 +312,7 @@ class ModuleACL extends Module
             return true;
         }
         if ($oBlogUser = $this->Blog()->GetBlogUserByBlogIdAndUserId($oBlog->getId(), $oUser->getId())) {
-            if ($this->ACL_CanAddTopic($oUser, $oBlog) or $oBlogUser->getIsAdministrator() or $oBlogUser->getIsModerator()) {
+            if ($this->ACL()->CanAddTopic($oUser, $oBlog) or $oBlogUser->getIsAdministrator() or $oBlogUser->getIsModerator()) {
                 return true;
             }
         }

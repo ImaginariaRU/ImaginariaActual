@@ -1,3 +1,11 @@
+imaginaria (2.15.0) stable; urgency=medium
+
+  * [+] LsObject::ACL() — явный аксессор модуля ACL (ModuleACL)
+  * [*] 59 магических вызовов $this->ACL_Method() заменены на $this->ACL()->Method() в 16 файлах
+  * [*] модуль ACL остаётся в engine/modules/acl: его наследует плагин editcomment
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 08:43:42 +0300
+
 imaginaria (2.14.0) stable; urgency=medium
 
   * [+] LsObject::Image() — явный аксессор модуля Image (ModuleImage)

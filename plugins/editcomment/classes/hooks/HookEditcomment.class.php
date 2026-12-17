@@ -45,7 +45,7 @@ class PluginEditcomment_HookEditcomment extends Hook
         $this->oUserCurrent = $this->User()->GetUserCurrent();
 
         if (Config::Get('plugin.editcomment.template_check_edit_rights'))
-            if ($this->ACL_UserCanEditComment($this->oUserCurrent, $aParam['comment'], Config::Get('plugin.editcomment.template_check_edit_rights')) !== true)
+            if ($this->ACL()->UserCanEditComment($this->oUserCurrent, $aParam['comment'], Config::Get('plugin.editcomment.template_check_edit_rights')) !== true)
                 return;
 
         $this->Viewer()->Assign('iCommentId', $aParam['comment']->getId());

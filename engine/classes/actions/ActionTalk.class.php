@@ -878,7 +878,7 @@ class ActionTalk extends Action
         /**
          * Проверяем разрешено ли отправлять инбокс по времени
          */
-        if (!$this->ACL_CanSendTalkTime($this->oUserCurrent)) {
+        if (!$this->ACL()->CanSendTalkTime($this->oUserCurrent)) {
             Message::AddErrorSingle(Lang::get('talk_time_limit'), Lang::get('error'));
             return false;
         }
@@ -1068,7 +1068,7 @@ class ActionTalk extends Action
         /**
          * Проверяем разрешено ли отправлять инбокс по времени
          */
-        if (!$this->ACL_CanPostTalkCommentTime($this->oUserCurrent)) {
+        if (!$this->ACL()->CanPostTalkCommentTime($this->oUserCurrent)) {
             Message::AddErrorSingle(Lang::get('talk_time_limit'), Lang::get('error'));
             return false;
         }

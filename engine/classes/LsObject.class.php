@@ -111,4 +111,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Image');
     }
+
+    /**
+     * Явный аксессор модуля ACL.
+     * Замена магическому вызову $this->ACL()->Method().
+     *
+     * @return ModuleACL
+     */
+    protected function ACL(): ModuleACL
+    {
+        return Engine::getInstance()->GetModuleObject('ACL');
+    }
 }

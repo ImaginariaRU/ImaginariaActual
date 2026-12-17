@@ -164,7 +164,7 @@ class ActionPhotoset extends Action
                 /**
                  * Проверяем права на топик
                  */
-                if ($oTopic = $this->Topic()->GetTopicById($oPhoto->getTopicId()) and $this->ACL_IsAllowEditTopic($oTopic, $this->oUserCurrent)) {
+                if ($oTopic = $this->Topic()->GetTopicById($oPhoto->getTopicId()) and $this->ACL()->IsAllowEditTopic($oTopic, $this->oUserCurrent)) {
                     if ($oTopic->getPhotosetCount() > 1) {
                         $this->Topic_deleteTopicPhoto($oPhoto);
                         /**
@@ -215,7 +215,7 @@ class ActionPhotoset extends Action
         if ($oPhoto) {
             if ($oPhoto->getTopicId()) {
                 // проверяем права на топик
-                if ($oTopic = $this->Topic()->GetTopicById($oPhoto->getTopicId()) and $this->ACL_IsAllowEditTopic($oTopic, $this->oUserCurrent)) {
+                if ($oTopic = $this->Topic()->GetTopicById($oPhoto->getTopicId()) and $this->ACL()->IsAllowEditTopic($oTopic, $this->oUserCurrent)) {
                     $oPhoto->setDescription(htmlspecialchars(strip_tags(getRequestStr('text'))));
                     $this->Topic_updateTopicPhoto($oPhoto);
                 }
@@ -273,7 +273,7 @@ class ActionPhotoset extends Action
              * Загрузка фото к уже существующему топику
              */
             $oTopic = $this->Topic_getTopicById($iTopicId);
-            if (!$oTopic or !$this->ACL_IsAllowEditTopic($oTopic, $this->oUserCurrent)) {
+            if (!$oTopic or !$this->ACL()->IsAllowEditTopic($oTopic, $this->oUserCurrent)) {
                 Message::AddError(Lang::get('system_error'), Lang::get('error'));
                 return false;
             }
@@ -357,7 +357,7 @@ class ActionPhotoset extends Action
         /**
          * Если права на редактирование
          */
-        if (!$this->ACL_IsAllowEditTopic($oTopic, $this->oUserCurrent)) {
+        if (!$this->ACL()->IsAllowEditTopic($oTopic, $this->oUserCurrent)) {
             return parent::EventNotFound();
         }
         /**
@@ -448,14 +448,14 @@ class ActionPhotoset extends Action
         /**
          * Проверяем права на постинг в блог
          */
-        if (!$this->ACL_IsAllowBlog($oBlog, $this->oUserCurrent)) {
+        if (!$this->ACL()->IsAllowBlog($oBlog, $this->oUserCurrent)) {
             Message::AddErrorSingle(Lang::get('topic_create_blog_error_noallow'), Lang::get('error'));
             return false;
         }
         /**
          * Проверяем разрешено ли постить топик по времени
          */
-        if (isPost('submit_topic_publish') and !$oTopic->getPublishDraft() and !$this->ACL_CanPostTopicTime($this->oUserCurrent)) {
+        if (isPost('submit_topic_publish') and !$oTopic->getPublishDraft() and !$this->ACL()->CanPostTopicTime($this->oUserCurrent)) {
             Message::AddErrorSingle(Lang::get('topic_time_limit'), Lang::get('error'));
             return;
         }
@@ -494,7 +494,7 @@ class ActionPhotoset extends Action
         /**
          * Принудительный вывод на главную
          */
-        if ($this->ACL_IsAllowPublishIndex($this->oUserCurrent)) {
+        if ($this->ACL()->IsAllowPublishIndex($this->oUserCurrent)) {
             if (getRequest('topic_publish_index')) {
                 $oTopic->setPublishIndex(1);
             } else {
@@ -693,14 +693,14 @@ class ActionPhotoset extends Action
         /**
          * Проверяем права на постинг в блог
          */
-        if (!$this->ACL_IsAllowBlog($oBlog, $this->oUserCurrent)) {
+        if (!$this->ACL()->IsAllowBlog($oBlog, $this->oUserCurrent)) {
             Message::AddErrorSingle(Lang::get('topic_create_blog_error_noallow'), Lang::get('error'));
             return false;
         }
         /**
          * Проверяем разрешено ли постить топик по времени
          */
-        if (isPost('submit_topic_publish') and !$this->ACL_CanPostTopicTime($this->oUserCurrent)) {
+        if (isPost('submit_topic_publish') and !$this->ACL()->CanPostTopicTime($this->oUserCurrent)) {
             Message::AddErrorSingle(Lang::get('topic_time_limit'), Lang::get('error'));
             return;
         }
@@ -737,7 +737,7 @@ class ActionPhotoset extends Action
          * Принудительный вывод на главную
          */
         $oTopic->setPublishIndex(0);
-        if ($this->ACL_IsAllowPublishIndex($this->oUserCurrent)) {
+        if ($this->ACL()->IsAllowPublishIndex($this->oUserCurrent)) {
             if (getRequest('topic_publish_index')) {
                 $oTopic->setPublishIndex(1);
             }

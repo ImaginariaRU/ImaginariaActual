@@ -217,7 +217,7 @@ class ActionBlog extends Action
         /**
          * Проверяем хватает ли рейтинга юзеру чтоб создать блог
          */
-        if (!$this->ACL_CanCreateBlog($this->oUserCurrent) and !$this->oUserCurrent->isAdministrator()) {
+        if (!$this->ACL()->CanCreateBlog($this->oUserCurrent) and !$this->oUserCurrent->isAdministrator()) {
             Message::AddErrorSingle(Lang::get('blog_create_acl'), Lang::get('error'));
             return Router::Action('error');
         }
@@ -402,7 +402,7 @@ class ActionBlog extends Action
         /**
          * Проверка на право редактировать блог
          */
-        if (!$this->ACL_IsAllowEditBlog($oBlog, $this->oUserCurrent)) {
+        if (!$this->ACL()->IsAllowEditBlog($oBlog, $this->oUserCurrent)) {
             return parent::EventNotFound();
         }
 
@@ -516,7 +516,7 @@ class ActionBlog extends Action
         /**
          * Проверка на право управлением пользователями блога
          */
-        if (!$this->ACL_IsAllowAdminBlog($oBlog, $this->oUserCurrent)) {
+        if (!$this->ACL()->IsAllowAdminBlog($oBlog, $this->oUserCurrent)) {
             return parent::EventNotFound();
         }
         /**
@@ -838,14 +838,14 @@ class ActionBlog extends Action
         /**
          * Проверяем разрешено ли постить комменты
          */
-        if (!$this->ACL_CanPostComment($this->oUserCurrent) and !$this->oUserCurrent->isAdministrator()) {
+        if (!$this->ACL()->CanPostComment($this->oUserCurrent) and !$this->oUserCurrent->isAdministrator()) {
             Message::AddErrorSingle(Lang::get('topic_comment_acl'), Lang::get('error'));
             return;
         }
         /**
          * Проверяем разрешено ли постить комменты по времени
          */
-        if (!$this->ACL_CanPostCommentTime($this->oUserCurrent) and !$this->oUserCurrent->isAdministrator()) {
+        if (!$this->ACL()->CanPostCommentTime($this->oUserCurrent) and !$this->oUserCurrent->isAdministrator()) {
             Message::AddErrorSingle(Lang::get('topic_comment_limit'), Lang::get('error'));
             return;
         }
@@ -1652,7 +1652,7 @@ class ActionBlog extends Action
         /**
          * проверяем есть ли право на удаление топика
          */
-        if (!$bAccess = $this->ACL_IsAllowDeleteBlog($oBlog, $this->oUserCurrent)) {
+        if (!$bAccess = $this->ACL()->IsAllowDeleteBlog($oBlog, $this->oUserCurrent)) {
             return parent::EventNotFound();
         }
         $aTopics = $this->Topic()->GetTopicsByBlogId($sBlogId);

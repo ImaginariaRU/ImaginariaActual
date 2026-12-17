@@ -126,7 +126,7 @@ class ActionTopic extends Action
         /**
          * Если права на редактирование
          */
-        if (!$this->ACL_IsAllowEditTopic($oTopic, $this->oUserCurrent)) {
+        if (!$this->ACL()->IsAllowEditTopic($oTopic, $this->oUserCurrent)) {
             return parent::EventNotFound();
         }
         /**
@@ -211,14 +211,14 @@ class ActionTopic extends Action
         /**
          * Проверяем права на постинг в блог
          */
-        if (!$this->ACL_IsAllowBlog($oBlog, $this->oUserCurrent)) {
+        if (!$this->ACL()->IsAllowBlog($oBlog, $this->oUserCurrent)) {
             Message::AddErrorSingle(Lang::get('topic_create_blog_error_noallow'), Lang::get('error'));
             return false;
         }
         /**
          * Проверяем разрешено ли постить топик по времени
          */
-        if (isPost('submit_topic_publish') and !$oTopic->getPublishDraft() and !$this->ACL_CanPostTopicTime($this->oUserCurrent)) {
+        if (isPost('submit_topic_publish') and !$oTopic->getPublishDraft() and !$this->ACL()->CanPostTopicTime($this->oUserCurrent)) {
             Message::AddErrorSingle(Lang::get('topic_time_limit'), Lang::get('error'));
             return;
         }
@@ -248,7 +248,7 @@ class ActionTopic extends Action
         /**
          * Принудительный вывод на главную
          */
-        if ($this->ACL_IsAllowPublishIndex($this->oUserCurrent)) {
+        if ($this->ACL()->IsAllowPublishIndex($this->oUserCurrent)) {
             if (getRequest('topic_publish_index')) {
                 $oTopic->setPublishIndex(1);
             } else {
@@ -344,7 +344,7 @@ class ActionTopic extends Action
         /**
          * проверяем есть ли право на удаление топика
          */
-        if (!$this->ACL_IsAllowDeleteTopic($oTopic, $this->oUserCurrent)) {
+        if (!$this->ACL()->IsAllowDeleteTopic($oTopic, $this->oUserCurrent)) {
             return parent::EventNotFound();
         }
         /**
@@ -430,14 +430,14 @@ class ActionTopic extends Action
         /**
          * Проверяем права на постинг в блог
          */
-        if (!$this->ACL_IsAllowBlog($oBlog, $this->oUserCurrent)) {
+        if (!$this->ACL()->IsAllowBlog($oBlog, $this->oUserCurrent)) {
             Message::AddErrorSingle(Lang::get('topic_create_blog_error_noallow'), Lang::get('error'));
             return false;
         }
         /**
          * Проверяем разрешено ли постить топик по времени
          */
-        if (isPost('submit_topic_publish') and !$this->ACL_CanPostTopicTime($this->oUserCurrent)) {
+        if (isPost('submit_topic_publish') and !$this->ACL()->CanPostTopicTime($this->oUserCurrent)) {
             Message::AddErrorSingle(Lang::get('topic_time_limit'), Lang::get('error'));
             return;
         }
@@ -467,7 +467,7 @@ class ActionTopic extends Action
          * Принудительный вывод на главную
          */
         $oTopic->setPublishIndex(0);
-        if ($this->ACL_IsAllowPublishIndex($this->oUserCurrent)) {
+        if ($this->ACL()->IsAllowPublishIndex($this->oUserCurrent)) {
             if (getRequest('topic_publish_index')) {
                 $oTopic->setPublishIndex(1);
             }

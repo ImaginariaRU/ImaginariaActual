@@ -45,7 +45,7 @@ class PluginEditcomment_ActionAjax extends PluginEditcomment_Inherit_ActionAjax
             return;
         }
 
-        $sCheckResult = $this->ACL_UserCanEditComment($this->oUserCurrent, $oComment, PHP_INT_MAX);
+        $sCheckResult = $this->ACL()->UserCanEditComment($this->oUserCurrent, $oComment, PHP_INT_MAX);
         if ($sCheckResult !== true) {
             Message::AddErrorSingle($sCheckResult);
             return;
@@ -80,7 +80,7 @@ class PluginEditcomment_ActionAjax extends PluginEditcomment_Inherit_ActionAjax
             return;
         }
 
-        $sCheckResult = $this->ACL_UserCanEditComment($this->oUserCurrent, $oComment, PHP_INT_MAX);
+        $sCheckResult = $this->ACL()->UserCanEditComment($this->oUserCurrent, $oComment, PHP_INT_MAX);
         if ($sCheckResult !== true) {
             Message::AddErrorSingle($sCheckResult);
             return;
@@ -119,7 +119,7 @@ class PluginEditcomment_ActionAjax extends PluginEditcomment_Inherit_ActionAjax
             return;
         }
 
-        $sCheckResult = $this->ACL_UserCanEditComment($this->oUserCurrent, $oComment, PHP_INT_MAX);
+        $sCheckResult = $this->ACL()->UserCanEditComment($this->oUserCurrent, $oComment, PHP_INT_MAX);
         if ($sCheckResult !== true) {
             Message::AddErrorSingle($sCheckResult);
             return;
@@ -187,12 +187,12 @@ class PluginEditcomment_ActionAjax extends PluginEditcomment_Inherit_ActionAjax
                 }
 
                 $this->Viewer()->AssignAjax('bEdited', true);
-                $this->Viewer()->AssignAjax('bCanEditMore', $this->ACL_UserCanEditComment($this->oUserCurrent, $oComment, PHP_INT_MAX) === true);
+                $this->Viewer()->AssignAjax('bCanEditMore', $this->ACL()->UserCanEditComment($this->oUserCurrent, $oComment, PHP_INT_MAX) === true);
                 $this->Viewer()->AssignAjax('sCommentText', $oComment->getText());
             } else
                 Message::AddErrorSingle(Lang::get('error'));
         }
-        $this->Viewer()->AssignAjax('bCanEditMore', $this->ACL_UserCanEditComment($this->oUserCurrent, $oComment, PHP_INT_MAX) === true);
+        $this->Viewer()->AssignAjax('bCanEditMore', $this->ACL()->UserCanEditComment($this->oUserCurrent, $oComment, PHP_INT_MAX) === true);
     }
 }
 

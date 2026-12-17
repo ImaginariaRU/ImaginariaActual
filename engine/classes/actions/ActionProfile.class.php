@@ -733,7 +733,7 @@ class ActionProfile extends Action
         /**
          * Ограничения на добавления в друзья, т.к. приглашение отправляется в личку, то и ограничиваем по ней
          */
-        if (!$this->ACL_CanSendTalkTime($this->oUserCurrent)) {
+        if (!$this->ACL()->CanSendTalkTime($this->oUserCurrent)) {
             Message::AddErrorSingle(Lang::get('user_friend_add_time_limit'), Lang::get('error'));
             return false;
         }

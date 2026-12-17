@@ -500,7 +500,7 @@ class ModuleTopic_EntityTopic extends Entity
     public function getIsAllowEdit()
     {
         if ($oUser = $this->User()->GetUserCurrent()) {
-            return $this->ACL_IsAllowEditTopic($this, $oUser);
+            return $this->ACL()->IsAllowEditTopic($this, $oUser);
         }
         return false;
     }
@@ -513,7 +513,7 @@ class ModuleTopic_EntityTopic extends Entity
     public function getIsAllowDelete()
     {
         if ($oUser = $this->User()->GetUserCurrent()) {
-            return $this->ACL_IsAllowDeleteTopic($this, $oUser);
+            return $this->ACL()->IsAllowDeleteTopic($this, $oUser);
         }
         return false;
     }

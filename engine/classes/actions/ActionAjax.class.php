@@ -242,7 +242,7 @@ class ActionAjax extends Action
         /**
          * Пользователь имеет право голоса?
          */
-        if (!$this->ACL_CanVoteComment($this->oUserCurrent, $oComment)) {
+        if (!$this->ACL()->CanVoteComment($this->oUserCurrent, $oComment)) {
             Message::AddErrorSingle(Lang::get('comment_vote_error_acl'), Lang::get('attention'));
             return;
         }
@@ -332,7 +332,7 @@ class ActionAjax extends Action
         /**
          * Права на голосование
          */
-        if (!$this->ACL_CanVoteTopic($this->oUserCurrent, $oTopic) and $iValue) {
+        if (!$this->ACL()->CanVoteTopic($this->oUserCurrent, $oTopic) and $iValue) {
             Message::AddErrorSingle(Lang::get('topic_vote_error_acl'), Lang::get('attention'));
             return;
         }
@@ -412,7 +412,7 @@ class ActionAjax extends Action
         /**
          * Имеет право на голосование?
          */
-        switch ($this->ACL_CanVoteBlog($this->oUserCurrent, $oBlog)) {
+        switch ($this->ACL()->CanVoteBlog($this->oUserCurrent, $oBlog)) {
             case ModuleACL::CAN_VOTE_BLOG_TRUE:
                 $iValue = getRequestStr('value', null, 'post');
                 if (in_array($iValue, array('1', '-1'))) {
@@ -492,7 +492,7 @@ class ActionAjax extends Action
         /**
          * Имеет право на голосование?
          */
-        if (!$this->ACL_CanVoteUser($this->oUserCurrent, $oUser)) {
+        if (!$this->ACL()->CanVoteUser($this->oUserCurrent, $oUser)) {
             Message::AddErrorSingle(Lang::get('user_vote_error_acl'), Lang::get('attention'));
             return;
         }
@@ -1205,7 +1205,7 @@ class ActionAjax extends Action
         /**
          * Есть права на удаление комментария?
          */
-        if (!$this->ACL_CanDeleteComment($this->oUserCurrent)) {
+        if (!$this->ACL()->CanDeleteComment($this->oUserCurrent)) {
             Message::AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
             return;
         }

@@ -469,7 +469,7 @@ class ActionSettings extends Action
             /**
              * Есть права на отправку инфайтов?
              */
-            if (!$this->ACL_CanSendInvite($this->oUserCurrent) and !$this->oUserCurrent->isAdministrator()) {
+            if (!$this->ACL()->CanSendInvite($this->oUserCurrent) and !$this->oUserCurrent->isAdministrator()) {
                 Message::AddError(Lang::get('settings_invite_available_no'), Lang::get('error'));
                 $bError = true;
             }

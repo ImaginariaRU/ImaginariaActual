@@ -42,7 +42,7 @@ class PluginAceadminpanel_ActionTopic extends PluginAceadminpanel_Inherit_Action
             return parent::EventNotFound();
         }
         // * проверяем есть ли право на удаление топика
-        if (!$this->ACL_IsAllowDeleteTopic($oTopic, $this->oUserCurrent)) {
+        if (!$this->ACL()->IsAllowDeleteTopic($oTopic, $this->oUserCurrent)) {
             return parent::EventNotFound();
         }
         $oBlog = $oTopic->getBlog();
