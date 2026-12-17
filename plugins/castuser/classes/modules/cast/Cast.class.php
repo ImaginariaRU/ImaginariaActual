@@ -86,13 +86,13 @@ class PluginCastuser_ModuleCast extends Module
 			$aTitles = Lang::get('plugin.castuser.notify_title');
 			$sTitle = $aTitles[$sTarget];
 			
-			$oTalk = $this->Talk_SendTalk($sTitle, $sText, $this->oUserCurrent, array($oUser), false, false);
+			$oTalk = $this->Talk()->SendTalk($sTitle, $sText, $this->oUserCurrent, array($oUser), false, false);
 			
 			$this->Notify_Send(
 				$oUser, $sTemplateName , $sTitle, $aAssigin, 'castuser'
 			);
 						
-			$this->Talk_DeleteTalkUserByArray($oTalk->getId(), $this->oUserCurrent->getId());
+			$this->Talk()->DeleteTalkUserByArray($oTalk->getId(), $this->oUserCurrent->getId());
 			
 			$this->oMapper->saveExist($sTarget,$oTarget->getId(),$oUser->getId());
     	}

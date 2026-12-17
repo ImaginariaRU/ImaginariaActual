@@ -98,7 +98,7 @@ class PluginGreeting_HookGreeting extends Hook
         $oTalk->setUserIp(Config::Get('IP_SENDER'));
 
         // добавляем пользователей к разговору
-        if ($oTalk = $this->Talk_AddTalk($oTalk)) {
+        if ($oTalk = $this->Talk()->AddTalk($oTalk)) {
             foreach ($aUserIdTo as $iUserId) {
                 $oTalkUser = Engine::GetEntity('Talk_TalkUser');
                 $oTalkUser->setTalkId($oTalk->getId());
@@ -109,7 +109,7 @@ class PluginGreeting_HookGreeting extends Hook
                     $oTalkUser->setDateLast(null);
                 }
 
-                $this->Talk_AddTalkUser($oTalkUser);
+                $this->Talk()->AddTalkUser($oTalkUser);
             }
         }
     }

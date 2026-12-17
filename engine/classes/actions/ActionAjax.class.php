@@ -830,14 +830,14 @@ class ActionAjax extends Action
         /**
          *    Сообщение существует?
          */
-        if (!($oTalk = $this->Talk_GetTalkById(getRequestStr('idTalk', null, 'post')))) {
+        if (!($oTalk = $this->Talk()->GetTalkById(getRequestStr('idTalk', null, 'post')))) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
         /**
          * Сообщение уже в избранном?
          */
-        $oFavouriteTalk = $this->Talk_GetFavouriteTalk($oTalk->getId(), $this->oUserCurrent->getId());
+        $oFavouriteTalk = $this->Talk()->GetFavouriteTalk($oTalk->getId(), $this->oUserCurrent->getId());
         if (!$oFavouriteTalk and $iType) {
             $oFavouriteTalkNew = Engine::GetEntity('Favourite',
                 array(
@@ -847,7 +847,7 @@ class ActionAjax extends Action
                     'target_publish' => '1'
                 )
             );
-            if ($this->Talk_AddFavouriteTalk($oFavouriteTalkNew)) {
+            if ($this->Talk()->AddFavouriteTalk($oFavouriteTalkNew)) {
                 Message::AddNoticeSingle(Lang::get('talk_favourite_add_ok'), Lang::get('attention'));
                 $this->Viewer()->AssignAjax('bState', true);
             } else {
@@ -864,7 +864,7 @@ class ActionAjax extends Action
             return;
         }
         if ($oFavouriteTalk and !$iType) {
-            if ($this->Talk_DeleteFavouriteTalk($oFavouriteTalk)) {
+            if ($this->Talk()->DeleteFavouriteTalk($oFavouriteTalk)) {
                 Message::AddNoticeSingle(Lang::get('talk_favourite_del_ok'), Lang::get('attention'));
                 $this->Viewer()->AssignAjax('bState', false);
             } else {

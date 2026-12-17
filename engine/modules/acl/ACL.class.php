@@ -156,7 +156,7 @@ class ModuleACL extends Module
         /**
          * Проверяем, если топик опубликованный меньше чем acl.create.topic.limit_time секунд назад
          */
-        $aTalks = $this->Talk_GetLastTalksByUserId($oUser->getId(), Config::Get('acl.create.talk.limit_time'));
+        $aTalks = $this->Talk()->GetLastTalksByUserId($oUser->getId(), Config::Get('acl.create.talk.limit_time'));
         if (isset($aTalks['count']) and $aTalks['count'] > 0) {
             return false;
         }

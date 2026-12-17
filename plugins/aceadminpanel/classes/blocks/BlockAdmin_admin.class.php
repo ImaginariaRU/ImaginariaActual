@@ -21,7 +21,7 @@ class PluginAceadminpanel_BlockAdmin_Admin extends Block
         if (!$nAdminMsgCount) $nAdminMsgCount = $this->PluginAceadminpanel_Admin_GetValue('param_items_per_page', 15);
         $oUserCurrent = $this->User()->GetUserCurrent();
         if ($oUserCurrent) {
-            $aTalkList = $this->Talk_GetTalksByUserId($oUserCurrent->getId(), 1, $nAdminMsgCount);
+            $aTalkList = $this->Talk()->GetTalksByUserId($oUserCurrent->getId(), 1, $nAdminMsgCount);
             $this->Viewer()->Assign('aTalks', $aTalkList['collection']);
         }
     }

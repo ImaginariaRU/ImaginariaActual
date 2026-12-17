@@ -479,8 +479,8 @@ class ActionProfile extends Action
                 'login' => $this->oUserCurrent->getLogin(),
             )
         );
-        $oTalk = $this->Talk_SendTalk($sTitle, $sText, $this->oUserCurrent, array($oUser), false, false);
-        $this->Talk_DeleteTalkUserByArray($oTalk->getId(), $this->oUserCurrent->getId());
+        $oTalk = $this->Talk()->SendTalk($sTitle, $sText, $this->oUserCurrent, array($oUser), false, false);
+        $this->Talk()->DeleteTalkUserByArray($oTalk->getId(), $this->oUserCurrent->getId());
     }
 
     /**
@@ -783,7 +783,7 @@ class ActionProfile extends Action
                     'user_text' => $sUserText
                 )
             );
-            $oTalk = $this->Talk_SendTalk($sTitle, $sText, $this->oUserCurrent, array($oUser), false, false);
+            $oTalk = $this->Talk()->SendTalk($sTitle, $sText, $this->oUserCurrent, array($oUser), false, false);
             /**
              * Отправляем пользователю заявку
              */
@@ -794,7 +794,7 @@ class ActionProfile extends Action
             /**
              * Удаляем отправляющего юзера из переписки
              */
-            $this->Talk_DeleteTalkUserByArray($oTalk->getId(), $this->oUserCurrent->getId());
+            $this->Talk()->DeleteTalkUserByArray($oTalk->getId(), $this->oUserCurrent->getId());
         } else {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
         }
@@ -880,12 +880,12 @@ class ActionProfile extends Action
                         'login' => $this->oUserCurrent->getLogin(),
                     )
                 );
-                $oTalk = $this->Talk_SendTalk(
+                $oTalk = $this->Talk()->SendTalk(
                     Lang::get('user_friend_del_notice_title'),
                     $sText, $this->oUserCurrent,
                     array($oUser), false, false
                 );
-                $this->Talk_DeleteTalkUserByArray($oTalk->getId(), $this->oUserCurrent->getId());
+                $this->Talk()->DeleteTalkUserByArray($oTalk->getId(), $this->oUserCurrent->getId());
             }
             return;
         } else {

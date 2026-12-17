@@ -487,14 +487,14 @@ class ModuleTalk extends Module
             $aTalkId = array($aTalkId);
         }
         foreach ($aTalkId as $sTalkId) {
-            if ($oTalk = $this->Talk_GetTalkById((string)$sTalkId)) {
-                if ($oTalkUser = $this->Talk_GetTalkUser($oTalk->getId(), $iUserId)) {
+            if ($oTalk = $this->Talk()->GetTalkById((string)$sTalkId)) {
+                if ($oTalkUser = $this->Talk()->GetTalkUser($oTalk->getId(), $iUserId)) {
                     $oTalkUser->setDateLast(date("Y-m-d H:i:s"));
                     if ($oTalk->getCommentIdLast()) {
                         $oTalkUser->setCommentIdLast($oTalk->getCommentIdLast());
                     }
                     $oTalkUser->setCommentCountNew(0);
-                    $this->Talk_UpdateTalkUser($oTalkUser);
+                    $this->Talk()->UpdateTalkUser($oTalkUser);
                 }
             }
         }

@@ -205,7 +205,7 @@ class PluginAceadminpanel_ActionAjax extends PluginAceadminpanel_Inherit_ActionA
     protected function EventAdminGettalk()
     {
         $sTalkId = getRequest('talk_id');
-        if ($oTalk = $this->Talk_GetTalkById($sTalkId)) {
+        if ($oTalk = $this->Talk()->GetTalkById($sTalkId)) {
             $bStateError = false;
             $sTitle = $oTalk->GetTitle();
             $sText = $oTalk->GetText();

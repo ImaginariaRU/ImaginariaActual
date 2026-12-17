@@ -187,7 +187,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
                 $oTalk->setDate($sDate);
                 $oTalk->setDateLast($sDate);
                 $oTalk->setUserIp($sIp);
-                $oTalk = $this->Talk_AddTalk($oTalk);
+                $oTalk = $this->Talk()->AddTalk($oTalk);
 
                 // добавляем себя в общий список
                 $aUsers[] = $this->oUserCurrent->getLogin();
@@ -202,7 +202,7 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
                         } else {
                             $oTalkUser->setDateLast($sDate);
                         }
-                        $this->Talk_AddTalkUser($oTalkUser);
+                        $this->Talk()->AddTalkUser($oTalkUser);
 
                         // Отправляем уведомления
                         if ($sUserLogin != $this->oUserCurrent->getLogin() OR getRequest('send_copy_self')) {
@@ -248,12 +248,12 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
                 $oSelfTalk->setDate($sDate);
                 $oSelfTalk->setDateLast($sDate);
                 $oSelfTalk->setUserIp($sIp);
-                if (($oSelfTalk = $this->Talk_AddTalk($oSelfTalk))) {
+                if (($oSelfTalk = $this->Talk()->AddTalk($oSelfTalk))) {
                     $oTalkUser = Engine::GetEntity('Talk_TalkUser');
                     $oTalkUser->setTalkId($oSelfTalk->getId());
                     $oTalkUser->setUserId($this->oUserCurrent->getId());
                     $oTalkUser->setDateLast($sDate);
-                    $this->Talk_AddTalkUser($oTalkUser);
+                    $this->Talk()->AddTalkUser($oTalkUser);
 
                     // уведомление по e-mail
                     $oUserToMail = $this->oUserCurrent;
@@ -275,19 +275,19 @@ class PluginAceadminpanel_ActionAdmin_EventUsers extends PluginAceadminpanel_Inh
                         $oTalk->setDate($sDate);
                         $oTalk->setDateLast($sDate);
                         $oTalk->setUserIp($sIp);
-                        if (($oTalk = $this->Talk_AddTalk($oTalk))) {
+                        if (($oTalk = $this->Talk()->AddTalk($oTalk))) {
                             $oTalkUser = Engine::GetEntity('Talk_TalkUser');
                             $oTalkUser->setTalkId($oTalk->getId());
                             $oTalkUser->setUserId($iUserId);
                             $oTalkUser->setDateLast(null);
-                            $this->Talk_AddTalkUser($oTalkUser);
+                            $this->Talk()->AddTalkUser($oTalkUser);
 
                             // Отправка самому себе, чтобы можно было читать ответ
                             $oTalkUser = Engine::GetEntity('Talk_TalkUser');
                             $oTalkUser->setTalkId($oTalk->getId());
                             $oTalkUser->setUserId($this->oUserCurrent->getId());
                             $oTalkUser->setDateLast($sDate);
-                            $this->Talk_AddTalkUser($oTalkUser);
+                            $this->Talk()->AddTalkUser($oTalkUser);
 
                             // Отправляем уведомления
                             $oUserToMail = $this->User()->GetUserById($iUserId);

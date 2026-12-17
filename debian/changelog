@@ -1,3 +1,11 @@
+imaginaria (2.13.0) stable; urgency=medium
+
+  * [+] LsObject::Talk() — явный аксессор модуля Talk (ModuleTalk)
+  * [*] 64 магических вызова $this->Talk_Method() заменены на $this->Talk()->Method() в 13 файлах
+  * [*] модуль Talk остаётся в engine/modules/talk (870 строк, mapper/userCurrent), плагинами не наследуется
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 17 Dec 2026 08:37:27 +0300
+
 imaginaria (2.12.0) stable; urgency=medium
 
   * [+] LsObject::Comment() — явный аксессор модуля Comment (ModuleComment)

@@ -95,7 +95,7 @@ class ActionTalk extends Action
         /**
          * Получаем блекслист пользователя
          */
-        $aUserBlacklist = $this->Talk_GetBlacklistByUserId($this->oUserCurrent->getId());
+        $aUserBlacklist = $this->Talk()->GetBlacklistByUserId($this->oUserCurrent->getId());
 
         $aResult = array();
         /**
@@ -123,7 +123,7 @@ class ActionTalk extends Action
              */
             if ($oUser = $this->User()->GetUserByLogin($sUser) and $oUser->getActivate() == 1) {
                 if (!isset($aUserBlacklist[$oUser->getId()])) {
-                    if ($this->Talk_AddUserToBlackList($oUser->getId(), $this->oUserCurrent->getId())) {
+                    if ($this->Talk()->AddUserToBlackList($oUser->getId(), $this->oUserCurrent->getId())) {
                         $aResult[] = array(
                             'bStateError' => false,
                             'sMsgTitle' => Lang::get('attention'),
@@ -208,7 +208,7 @@ class ActionTalk extends Action
         /**
          * Получаем блеклист пользователя
          */
-        $aBlacklist = $this->Talk_GetBlacklistByUserId($this->oUserCurrent->getId());
+        $aBlacklist = $this->Talk()->GetBlacklistByUserId($this->oUserCurrent->getId());
         /**
          * Если указанный пользователь не найден в блекслисте, возвращаем ошибку
          */
@@ -225,7 +225,7 @@ class ActionTalk extends Action
         /**
          * Производим удаление пользователя из блекслиста
          */
-        if (!$this->Talk_DeleteUserFromBlacklist($idTarget, $this->oUserCurrent->getId())) {
+        if (!$this->Talk()->DeleteUserFromBlacklist($idTarget, $this->oUserCurrent->getId())) {
             Message::AddErrorSingle(
                 Lang::get('system_error'),
                 Lang::get('error')
@@ -276,7 +276,7 @@ class ActionTalk extends Action
         /**
          * Если разговор не найден, или пользователь не является его автором (либо админом), возвращаем ошибку
          */
-        if ((!$oTalk = $this->Talk_GetTalkById($idTalk))
+        if ((!$oTalk = $this->Talk()->GetTalkById($idTalk))
             || (($oTalk->getUserId() != $this->oUserCurrent->getId()) && !$this->oUserCurrent->isAdministrator())) {
             Message::AddErrorSingle(
                 Lang::get('talk_not_found'),
@@ -305,7 +305,7 @@ class ActionTalk extends Action
         /**
          * Удаляем пользователя из разговора,  если удаление прошло неудачно - возвращаем системную ошибку
          */
-        if (!$this->Talk_DeleteTalkUserByArray($idTalk, $idTarget, ModuleTalk::TALK_USER_DELETE_BY_AUTHOR)) {
+        if (!$this->Talk()->DeleteTalkUserByArray($idTalk, $idTarget, ModuleTalk::TALK_USER_DELETE_BY_AUTHOR)) {
             Message::AddErrorSingle(
                 Lang::get('system_error'),
                 Lang::get('error')
@@ -346,7 +346,7 @@ class ActionTalk extends Action
         /**
          * Если разговор не найден, или пользователь не является его автором (или админом), возвращаем ошибку
          */
-        if ((!$oTalk = $this->Talk_GetTalkById($idTalk))
+        if ((!$oTalk = $this->Talk()->GetTalkById($idTalk))
             || (($oTalk->getUserId() != $this->oUserCurrent->getId()) && !$this->oUserCurrent->isAdministrator())) {
             Message::AddErrorSingle(
                 Lang::get('talk_not_found'),
@@ -362,7 +362,7 @@ class ActionTalk extends Action
         /**
          * Получаем список пользователей, которые не принимают письма
          */
-        $aUserInBlacklist = $this->Talk_GetBlacklistByTargetId($this->oUserCurrent->getId());
+        $aUserInBlacklist = $this->Talk()->GetBlacklistByTargetId($this->oUserCurrent->getId());
         /**
          * Ограничения на максимальное число участников разговора
          */
@@ -399,7 +399,7 @@ class ActionTalk extends Action
                              */
                             case ModuleTalk::TALK_USER_DELETE_BY_AUTHOR:
                                 if (
-                                $this->Talk_AddTalkUser(
+                                $this->Talk()->AddTalkUser(
                                     Engine::GetEntity('Talk_TalkUser',
                                         array(
                                             'talk_id' => $idTalk,
@@ -459,7 +459,7 @@ class ActionTalk extends Action
                                 );
                         }
                     } elseif (
-                    $this->Talk_AddTalkUser(
+                    $this->Talk()->AddTalkUser(
                         Engine::GetEntity('Talk_TalkUser',
                             array(
                                 'talk_id' => $idTalk,
@@ -530,7 +530,7 @@ class ActionTalk extends Action
             Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
-        $iCountTalkNew = $this->Talk_GetCountTalkNew($this->oUserCurrent->getId());
+        $iCountTalkNew = $this->Talk()->GetCountTalkNew($this->oUserCurrent->getId());
         $this->Viewer()->AssignAjax('iCountTalkNew', $iCountTalkNew);
     }
 
@@ -542,7 +542,7 @@ class ActionTalk extends Action
         if (!$this->oUserCurrent) {
             return;
         }
-        $iCountTalkFavourite = $this->Talk_GetCountTalksFavouriteByUserId($this->oUserCurrent->getId());
+        $iCountTalkFavourite = $this->Talk()->GetCountTalksFavouriteByUserId($this->oUserCurrent->getId());
         $this->Viewer()->Assign('iCountTalkFavourite', $iCountTalkFavourite);
 
         $iCountTopicFavourite = $this->Topic()->GetCountTopicsFavouriteByUserId($this->oUserCurrent->getId());
@@ -599,19 +599,19 @@ class ActionTalk extends Action
          * Получаем номер сообщения из УРЛ и проверяем существует ли оно
          */
         $sTalkId = $this->GetParam(0);
-        if (!($oTalk = $this->Talk_GetTalkById($sTalkId))) {
+        if (!($oTalk = $this->Talk()->GetTalkById($sTalkId))) {
             return parent::EventNotFound();
         }
         /**
          * Пользователь входит в переписку?
          */
-        if (!($oTalkUser = $this->Talk_GetTalkUser($oTalk->getId(), $this->oUserCurrent->getId()))) {
+        if (!($oTalkUser = $this->Talk()->GetTalkUser($oTalk->getId(), $this->oUserCurrent->getId()))) {
             return parent::EventNotFound();
         }
         /**
          * Обработка удаления сообщения
          */
-        $this->Talk_DeleteTalkUserByArray($sTalkId, $this->oUserCurrent->getId());
+        $this->Talk()->DeleteTalkUserByArray($sTalkId, $this->oUserCurrent->getId());
         Router::Location(Router::GetPath('talk'));
     }
 
@@ -628,7 +628,7 @@ class ActionTalk extends Action
 
             $aTalksIdDel = getRequest('talk_select');
             if (is_array($aTalksIdDel)) {
-                $this->Talk_DeleteTalkUserByArray(array_keys($aTalksIdDel), $this->oUserCurrent->getId());
+                $this->Talk()->DeleteTalkUserByArray(array_keys($aTalksIdDel), $this->oUserCurrent->getId());
             }
         }
         /**
@@ -639,7 +639,7 @@ class ActionTalk extends Action
 
             $aTalksIdDel = getRequest('talk_select');
             if (is_array($aTalksIdDel)) {
-                $this->Talk_MarkReadTalkUserByArray(array_keys($aTalksIdDel), $this->oUserCurrent->getId());
+                $this->Talk()->MarkReadTalkUserByArray(array_keys($aTalksIdDel), $this->oUserCurrent->getId());
             }
         }
         $this->sMenuSubItemSelect = 'inbox';
@@ -666,7 +666,7 @@ class ActionTalk extends Action
         /**
          * Получаем список писем
          */
-        $aResult = $this->Talk_GetTalksByFilter(
+        $aResult = $this->Talk()->GetTalksByFilter(
             $aFilter, $iPage, $iPerPage
         );
 
@@ -812,7 +812,7 @@ class ActionTalk extends Action
     protected function EventBlacklist()
     {
         $this->sMenuSubItemSelect = 'blacklist';
-        $aUsersBlacklist = $this->Talk_GetBlacklistByUserId($this->oUserCurrent->getId());
+        $aUsersBlacklist = $this->Talk()->GetBlacklistByUserId($this->oUserCurrent->getId());
         $this->Viewer()->Assign('aUsersBlacklist', $aUsersBlacklist);
     }
 
@@ -829,7 +829,7 @@ class ActionTalk extends Action
         /**
          * Получаем список писем
          */
-        $aResult = $this->Talk_GetTalksFavouriteByUserId(
+        $aResult = $this->Talk()->GetTalksFavouriteByUserId(
             $this->oUserCurrent->getId(),
             $iPage, Config::Get('module.talk.per_page')
         );
@@ -885,7 +885,7 @@ class ActionTalk extends Action
         /**
          * Отправляем письмо
          */
-        if ($oTalk = $this->Talk_SendTalk($this->Text_Parser(strip_tags(getRequestStr('talk_title'))), $this->Text_Parser(getRequestStr('talk_text')), $this->oUserCurrent, $this->aUsersId)) {
+        if ($oTalk = $this->Talk()->SendTalk($this->Text_Parser(strip_tags(getRequestStr('talk_title'))), $this->Text_Parser(getRequestStr('talk_text')), $this->oUserCurrent, $this->aUsersId)) {
             Router::Location(Router::GetPath('talk') . 'read/' . $oTalk->getId() . '/');
         } else {
             Message::AddErrorSingle(Lang::get('system_error'));
@@ -923,7 +923,7 @@ class ActionTalk extends Action
         $sUsers = getRequest('talk_users');
         $aUsers = explode(',', (string)$sUsers);
         $aUsersNew = array();
-        $aUserInBlacklist = $this->Talk_GetBlacklistByTargetId($this->oUserCurrent->getId());
+        $aUserInBlacklist = $this->Talk()->GetBlacklistByTargetId($this->oUserCurrent->getId());
 
         $this->aUsersId = array();
         foreach ($aUsers as $sUser) {
@@ -982,13 +982,13 @@ class ActionTalk extends Action
          * Получаем номер сообщения из УРЛ и проверяем существует ли оно
          */
         $sTalkId = $this->GetParam(0);
-        if (!($oTalk = $this->Talk_GetTalkById($sTalkId))) {
+        if (!($oTalk = $this->Talk()->GetTalkById($sTalkId))) {
             return parent::EventNotFound();
         }
         /**
          * Пользователь есть в переписке?
          */
-        if (!($oTalkUser = $this->Talk_GetTalkUser($oTalk->getId(), $this->oUserCurrent->getId()))) {
+        if (!($oTalkUser = $this->Talk()->GetTalkUser($oTalk->getId(), $this->oUserCurrent->getId()))) {
             return parent::EventNotFound();
         }
         /**
@@ -1015,7 +1015,7 @@ class ActionTalk extends Action
         $oTalkUser->setDateLast(date("Y-m-d H:i:s"));
         $oTalkUser->setCommentIdLast($iMaxIdComment);
         $oTalkUser->setCommentCountNew(0);
-        $this->Talk_UpdateTalkUser($oTalkUser);
+        $this->Talk()->UpdateTalkUser($oTalkUser);
 
         $this->Viewer()->AddHtmlTitle($oTalk->getTitle());
         $this->Viewer()->Assign('oTalk', $oTalk);
@@ -1057,11 +1057,11 @@ class ActionTalk extends Action
         /**
          * Проверяем разговор
          */
-        if (!($oTalk = $this->Talk_GetTalkById(getRequestStr('cmt_target_id')))) {
+        if (!($oTalk = $this->Talk()->GetTalkById(getRequestStr('cmt_target_id')))) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
-        if (!($oTalkUser = $this->Talk_GetTalkUser($oTalk->getId(), $this->oUserCurrent->getId()))) {
+        if (!($oTalkUser = $this->Talk()->GetTalkUser($oTalk->getId(), $this->oUserCurrent->getId()))) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
@@ -1142,11 +1142,11 @@ class ActionTalk extends Action
             $oTalk->setUserIdLast($oCommentNew->getUserId());
             $oTalk->setCommentIdLast($oCommentNew->getId());
             $oTalk->setCountComment($oTalk->getCountComment() + 1);
-            $this->Talk_UpdateTalk($oTalk);
+            $this->Talk()->UpdateTalk($oTalk);
             /**
              * Отсылаем уведомления всем адресатам
              */
-            $aUsersTalk = $this->Talk_GetUsersTalk($oTalk->getId(), ModuleTalk::TALK_USER_ACTIVE);
+            $aUsersTalk = $this->Talk()->GetUsersTalk($oTalk->getId(), ModuleTalk::TALK_USER_ACTIVE);
 
             foreach ($aUsersTalk as $oUserTalk) {
                 if ($oUserTalk->getId() != $oCommentNew->getUserId()) {
@@ -1183,11 +1183,11 @@ class ActionTalk extends Action
         /**
          * Проверяем разговор
          */
-        if (!($oTalk = $this->Talk_GetTalkById(getRequestStr('idTarget')))) {
+        if (!($oTalk = $this->Talk()->GetTalkById(getRequestStr('idTarget')))) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
-        if (!($oTalkUser = $this->Talk_GetTalkUser($oTalk->getId(), $this->oUserCurrent->getId()))) {
+        if (!($oTalkUser = $this->Talk()->GetTalkUser($oTalk->getId(), $this->oUserCurrent->getId()))) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
         }
@@ -1204,7 +1204,7 @@ class ActionTalk extends Action
             $oTalkUser->setCommentIdLast($iMaxIdComment);
         }
         $oTalkUser->setCommentCountNew(0);
-        $this->Talk_UpdateTalkUser($oTalkUser);
+        $this->Talk()->UpdateTalkUser($oTalkUser);
 
         $aComments = array();
         $aCmts = $aReturn['comments'];

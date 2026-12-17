@@ -89,4 +89,15 @@ abstract class LsObject
     {
         return Engine::getInstance()->GetModuleObject('Comment');
     }
+
+    /**
+     * Явный аксессор модуля Talk.
+     * Замена магическому вызову $this->Talk()->Method().
+     *
+     * @return ModuleTalk
+     */
+    protected function Talk(): ModuleTalk
+    {
+        return Engine::getInstance()->GetModuleObject('Talk');
+    }
 }

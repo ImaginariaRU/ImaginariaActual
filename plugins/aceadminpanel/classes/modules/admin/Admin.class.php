@@ -368,13 +368,13 @@ class PluginAceadminpanel_ModuleAdmin extends Module
         // Удаляем переписку
         $iPerPage = 10000;
         do {
-            $aTalks = $this->Talk_GetTalksByFilter(array('user_id' => $nUserId), 1, $iPerPage);
+            $aTalks = $this->Talk()->GetTalksByFilter(array('user_id' => $nUserId), 1, $iPerPage);
             if ($aTalks['count']) {
                 $aTalksId = array();
                 foreach ($aTalks['collection'] as $oTalk) {
                     $aTalksId[] = $oTalk->getId();
                 }
-                if ($aTalksId) $this->Talk_DeleteTalkUserByArray($aTalksId, $nUserId);
+                if ($aTalksId) $this->Talk()->DeleteTalkUserByArray($aTalksId, $nUserId);
             }
         } while ($aTalks['count'] > $iPerPage);
 

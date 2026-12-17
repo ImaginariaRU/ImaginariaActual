@@ -1424,7 +1424,7 @@ class ActionBlog extends Action
                 'blog_title' => $oBlog->getTitle()
             )
         );
-        $oTalk = $this->Talk_SendTalk($sTitle, $sText, $this->oUserCurrent, array($oUser), false, false);
+        $oTalk = $this->Talk()->SendTalk($sTitle, $sText, $this->oUserCurrent, array($oUser), false, false);
         /**
          * Отправляем пользователю заявку
          */
@@ -1435,7 +1435,7 @@ class ActionBlog extends Action
         /**
          * Удаляем отправляющего юзера из переписки
          */
-        $this->Talk_DeleteTalkUserByArray($oTalk->getId(), $this->oUserCurrent->getId());
+        $this->Talk()->DeleteTalkUserByArray($oTalk->getId(), $this->oUserCurrent->getId());
     }
 
     /**
