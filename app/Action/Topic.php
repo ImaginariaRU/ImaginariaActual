@@ -77,6 +77,7 @@ class Topic extends Action
         /**
          * Усанавливаем дефолтный евент
          */
+        $this->Viewer()->Assign('sEditorPostType', 'topic');
         $this->SetDefaultEvent('add');
         /**
          * Устанавливаем title страницы
@@ -152,7 +153,7 @@ class Topic extends Action
         /**
          * Устанавливаем шаблон вывода
          */
-        $this->SetTemplateAction('add');
+        $this->SetTemplate('editor/post.tpl');
         /**
          * Проверяем отправлена ли форма с данными(хотяб одна кнопка)
          */
@@ -414,6 +415,7 @@ class Topic extends Action
         /**
          * Обрабатываем отправку формы
          */
+        $this->SetTemplate('editor/post.tpl');
         return $this->SubmitAdd();
     }
 

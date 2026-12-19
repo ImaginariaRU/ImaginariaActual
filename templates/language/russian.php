@@ -774,6 +774,8 @@ return array(
 	 */
 	'search' => 'Поиск',
 	'search_submit' => 'Найти',
+	'editor_go_to_site' => 'На сайт',
+	'editor_search' => 'Поиск',
 	'search_results' => 'Результаты поиска',
 	'search_results_empty' => 'Удивительно, но поиск не дал результатов',
 	'search_results_count_topics' => 'публикаций',

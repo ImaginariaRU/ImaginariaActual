@@ -1,0 +1,16 @@
+</main>
+<script type="text/javascript">
+window.ImaginariaEditor = {
+	mode: '{$sEditorMode}',
+	previewUrl: '{router page='ajax'}preview/topic/',
+	contentCss: '{cfg name='path.root.web'}/engine/assets/editor/css/editor-content.css'
+};
+</script>
+{if $sEditorMode == 'medium'}
+	<script src="{cfg name='path.root.web'}/engine/assets/editor/vendor/medium-editor/medium-editor.min.js"></script>
+{elseif $sEditorMode == 'tinymce'}
+	<script src="{cfg name='path.root.web'}/engine/assets/tinymce-jq/tiny_mce.js"></script>
+{/if}
+<script src="{cfg name='path.root.web'}/engine/assets/editor/js/editor.js?v=1"></script>
+</body>
+</html>

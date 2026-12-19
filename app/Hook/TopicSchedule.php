@@ -58,7 +58,7 @@ class TopicSchedule extends Hook
         $oViewer->Assign('sScheduleAt', $sScheduleAtInput);
         $oViewer->Assign('sScheduleMin', date('Y-m-d\TH:i'));
         $oViewer->Assign('sScheduleNow', date('Y-m-d H:i'));
-        return $oViewer->Fetch('topic_schedule.form.tpl');
+        return $oViewer->Fetch('editor/schedule.form.tpl');
     }
 
     public function ScheduledNotice($aParams)

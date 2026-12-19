@@ -788,6 +788,8 @@ return array(
 	 */
 	'search' => 'Search',
 	'search_submit' => 'Find now',
+	'editor_go_to_site' => 'Go to site',
+	'editor_search' => 'Search',
 	'search_results' => 'Search result',
 	'search_results_empty' => 'Thats strange. No results found.',
 	'search_results_count_topics' => 'topics',

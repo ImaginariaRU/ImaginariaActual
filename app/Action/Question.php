@@ -74,6 +74,7 @@ class Question extends Action
             return Router::Action('error');
         }
         $this->oUserCurrent = $this->User()->GetUserCurrent();
+        $this->Viewer()->Assign('sEditorPostType', 'question');
         $this->SetDefaultEvent('add');
         /**
          * Устанавливаем title страницы
@@ -152,7 +153,7 @@ class Question extends Action
         /**
          * Устанавливаем шаблон вывода
          */
-        $this->SetTemplateAction('add');
+        $this->SetTemplate('editor/post.tpl');
         /**
          * Проверяем отправлена ли форма с данными(хотяб одна кнопка)
          */
@@ -429,6 +430,7 @@ class Question extends Action
         /**
          * Обрабатываем отправку формы
          */
+        $this->SetTemplate('editor/post.tpl');
         return $this->SubmitAdd();
     }
 
