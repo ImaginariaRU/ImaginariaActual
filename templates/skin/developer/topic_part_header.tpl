@@ -3,6 +3,7 @@
 {assign var="oVote" value=$oTopic->getVote()}
 
 
+{hook run='topic_scheduled_notice' topic=$oTopic}
 <article class="topic topic-type-{$oTopic->getType()} js-topic">
 	<header class="topic-header">
 		<h1 class="topic-title word-wrap">

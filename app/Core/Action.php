@@ -2,6 +2,8 @@
 namespace Imaginaria\Core;
 
 use Exception;
+use Imaginaria\Lang;
+use Imaginaria\Message;
 
 /*-------------------------------------------------------
 *
@@ -388,6 +390,28 @@ abstract class Action extends LsObject
                 return null;
             }
         }
+    }
+
+    /**
+     * Разбирает запрос отложенной публикации топика.
+     *
+     * @return string|false|null null — отложенная публикация не запрошена,
+     *                           false — дата некорректна (ошибка уже добавлена),
+     *                           string — нормализованная дата в формате БД
+     */
+    protected function GetTopicScheduleAt()
+    {
+        if (!isPost('submit_topic_publish') || !getRequest('topic_schedule_publish', '', 'post')) {
+            return null;
+        }
+        $sRunAt = $this->Topic()->NormalizeScheduledPublishAt(
+            getRequestStr('topic_schedule_at', '', 'post')
+        );
+        if (!$sRunAt) {
+            Message::AddErrorSingle(Lang::get('topic_schedule_error_date'), Lang::get('error'));
+            return false;
+        }
+        return $sRunAt;
     }
 
     /**

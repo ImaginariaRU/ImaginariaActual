@@ -234,6 +234,7 @@ class Question extends Action
             Message::AddErrorSingle(Lang::get('topic_create_blog_error_noallow'), Lang::get('error'));
             return false;
         }
+        $bWasPublished = (int)$oTopic->getPublish() === 1;
         /**
          * Проверяем разрешено ли постить топик по времени
          */
@@ -241,6 +242,11 @@ class Question extends Action
             Message::AddErrorSingle(Lang::get('topic_time_limit'), Lang::get('error'));
             return;
         }
+        $mScheduleAt = $bWasPublished ? null : $this->GetTopicScheduleAt();
+        if ($mScheduleAt === false) {
+            return false;
+        }
+        $bScheduled = is_string($mScheduleAt);
 
         /**
          * Теперь можно смело редактировать топик
@@ -262,11 +268,16 @@ class Question extends Action
          */
         $bSendNotify = false;
         if (isset($_REQUEST['submit_topic_publish'])) {
-            $oTopic->setPublish(1);
-            if ($oTopic->getPublishDraft() == 0) {
-                $oTopic->setPublishDraft(1);
-                $oTopic->setDateAdd(date("Y-m-d H:i:s"));
-                $bSendNotify = true;
+            if ($bScheduled) {
+                $oTopic->setPublish(0);
+                $oTopic->setPublishDraft(0);
+            } else {
+                $oTopic->setPublish(1);
+                if ($oTopic->getPublishDraft() == 0) {
+                    $oTopic->setPublishDraft(1);
+                    $oTopic->setDateAdd(date("Y-m-d H:i:s"));
+                    $bSendNotify = true;
+                }
             }
         } else {
             $oTopic->setPublish(0);
@@ -293,6 +304,14 @@ class Question extends Action
          * Сохраняем топик
          */
         if ($this->Topic()->UpdateTopic($oTopic)) {
+            if ($bScheduled) {
+                if (!$this->Topic()->SchedulePublishTopic($oTopic, $mScheduleAt, $oTopic->getUserId())) {
+                    Message::AddErrorSingle(Lang::get('system_error'));
+                    return Router::Action('error');
+                }
+            } else {
+                $this->Topic()->CancelScheduledTopic($oTopic->getId(), $oTopic->getUserId());
+            }
             $this->Hook()->Run('topic_edit_after', array('oTopic' => $oTopic, 'oBlog' => $oBlog, 'bSendNotify' => &$bSendNotify));
             /**
              * Обновляем данные в комментариях, если топик был перенесен в новый блог
@@ -317,6 +336,10 @@ class Question extends Action
              */
             if ($bSendNotify) {
                 $this->Topic()->SendNotifyTopicNew($oBlog, $oTopic, $this->oUserCurrent);
+            }
+            if ($bScheduled) {
+                Message::AddNoticeSingle(Lang::get('topic_scheduled_added'), null, true);
+                Router::Location(Router::GetPath('topic') . 'scheduled/');
             }
             if (!$oTopic->getPublish() and !$this->oUserCurrent->isAdministrator() and $this->oUserCurrent->getId() != $oTopic->getUserId()) {
                 Router::Location($oBlog->getUrlFull());
@@ -468,6 +491,11 @@ class Question extends Action
             Message::AddErrorSingle(Lang::get('topic_time_limit'), Lang::get('error'));
             return;
         }
+        $mScheduleAt = $this->GetTopicScheduleAt();
+        if ($mScheduleAt === false) {
+            return false;
+        }
+        $bScheduled = is_string($mScheduleAt);
         /**
          * Теперь можно смело добавлять топик к блогу
          */
@@ -486,8 +514,13 @@ class Question extends Action
          * Публикуем или сохраняем
          */
         if (isset($_REQUEST['submit_topic_publish'])) {
-            $oTopic->setPublish(1);
-            $oTopic->setPublishDraft(1);
+            if ($bScheduled) {
+                $oTopic->setPublish(0);
+                $oTopic->setPublishDraft(0);
+            } else {
+                $oTopic->setPublish(1);
+                $oTopic->setPublishDraft(1);
+            }
         } else {
             $oTopic->setPublish(0);
             $oTopic->setPublishDraft(0);
@@ -516,6 +549,13 @@ class Question extends Action
          * Добавляем топик
          */
         if ($this->Topic()->AddTopic($oTopic)) {
+            if ($bScheduled) {
+                if (!$this->Topic()->SchedulePublishTopic($oTopic, $mScheduleAt, $this->oUserCurrent->getId())) {
+                    $this->Topic()->DeleteTopic($oTopic);
+                    Message::AddErrorSingle(Lang::get('system_error'));
+                    return Router::Action('error');
+                }
+            }
             $this->Hook()->Run('topic_add_after', array('oTopic' => $oTopic, 'oBlog' => $oBlog));
             /**
              * Получаем топик, чтоб подцепить связанные данные
@@ -537,6 +577,10 @@ class Question extends Action
              * Добавляем событие в ленту
              */
             $this->Stream_write($oTopic->getUserId(), 'add_topic', $oTopic->getId(), $oTopic->getPublish() && $oBlog->getType() != 'close');
+            if ($bScheduled) {
+                Message::AddNoticeSingle(Lang::get('topic_scheduled_added'), null, true);
+                Router::Location(Router::GetPath('topic') . 'scheduled/');
+            }
             Router::Location($oTopic->getUrl());
         } else {
             Message::AddErrorSingle(Lang::get('system_error'));

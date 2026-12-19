@@ -38,12 +38,6 @@ complaint:
   class: PluginComplaint
   loader: legacy
 
-delayedpost:
-  enabled: true
-  path: plugins/delayedpost
-  class: PluginDelayedpost
-  loader: legacy
-
 editcomment:
   enabled: true
   path: plugins/editcomment

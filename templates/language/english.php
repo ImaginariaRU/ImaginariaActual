@@ -228,6 +228,23 @@ return array(
 	'topic_menu_add_link' => 'Link',
 	'topic_menu_add_photoset' => 'Photoset',
 	'topic_menu_saved' => 'Drafts',
+
+	'topic_menu_scheduled' => 'Scheduled',
+	'topic_scheduled_title' => 'Scheduled publications',
+	'topic_scheduled_at' => 'Publish time',
+	'topic_scheduled_publish_now' => 'Publish now',
+	'topic_scheduled_cancel' => 'Cancel scheduled publication',
+	'topic_scheduled_edit' => 'Edit',
+	'topic_scheduled_empty' => 'No scheduled publications.',
+	'topic_scheduled_added' => 'Publication scheduled.',
+	'topic_scheduled_published' => 'Publication published.',
+	'topic_scheduled_cancelled' => 'Scheduled publication cancelled, topic moved back to drafts.',
+	'topic_scheduled_notice' => 'Publication is scheduled for %%date%%.',
+	'topic_schedule_label' => 'Publish later',
+	'topic_schedule_at' => 'Publication date and time',
+	'topic_schedule_hint' => 'Server time:',
+	'topic_schedule_submit_schedule' => 'Schedule',
+	'topic_schedule_error_date' => 'Please specify a valid future publication date and time.',
 	'topic_menu_published' => 'Published',
 	/**
 	 * Topic Creation

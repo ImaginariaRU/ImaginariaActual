@@ -366,6 +366,18 @@ class Topic extends Mapper
             }
             $sWhere .= " AND t.topic_type IN (" . join(",", array_map(array($this->oDb, 'escape'), $aFilter['topic_type'])) . ")";
         }
+
+        if (!empty($aFilter['exclude_scheduled'])) {
+            $sTableScheduler = Config::Get('db.table.scheduler_task');
+            $sWhere .= " AND NOT EXISTS (
+                SELECT 1 FROM {$sTableScheduler} st
+                WHERE st.entity_type = 'topic'
+                  AND st.entity_id = t.topic_id
+                  AND st.task_action = 'topic.publish'
+                  AND st.status = 'pending'
+            )";
+        }
+
         return $sWhere;
     }
 

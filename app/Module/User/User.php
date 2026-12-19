@@ -738,6 +738,7 @@ class User extends Module
         if ($this->oUserCurrent) {
             $this->Viewer()->Assign('iUserCurrentCountTalkNew', $this->Talk()->GetCountTalkNew($this->oUserCurrent->getId()));
             $this->Viewer()->Assign('iUserCurrentCountTopicDraft', $this->Topic()->GetCountDraftTopicsByUserId($this->oUserCurrent->getId()));
+            $this->Viewer()->Assign('iUserCurrentCountTopicScheduled', $this->Topic()->GetCountScheduledTopicsByUserId($this->oUserCurrent->getId()));
         }
         $this->Viewer()->Assign('oUserCurrent', $this->oUserCurrent);
     }

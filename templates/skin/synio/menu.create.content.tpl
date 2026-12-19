@@ -62,6 +62,10 @@
 	{if $iUserCurrentCountTopicDraft}
 		<a href="{router page='topic'}saved/" class="drafts">{$aLang.topic_menu_saved} ({$iUserCurrentCountTopicDraft})</a>
 	{/if}
+
+	{if $iUserCurrentCountTopicScheduled}
+		<a href="{router page='topic'}scheduled/" class="drafts">{$aLang.topic_menu_scheduled} ({$iUserCurrentCountTopicScheduled})</a>
+	{/if}
 	<ul class="nav nav-pills mb-30">
 		<li {if $sMenuSubItemSelect=='topic'}class="active"{/if}><a href="{router page='topic'}add/">{$aLang.topic_menu_add_topic}</a></li>
 		<li {if $sMenuSubItemSelect=='question'}class="active"{/if}><a href="{router page='question'}add/">{$aLang.topic_menu_add_question}</a></li>

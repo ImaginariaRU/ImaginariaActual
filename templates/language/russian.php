@@ -212,6 +212,23 @@ return array(
 	'topic_menu_add_link' => 'Ссылка',
 	'topic_menu_add_photoset' => 'Фотосет',
 	'topic_menu_saved' => 'Черновики',
+
+	'topic_menu_scheduled' => 'Отложенные',
+	'topic_scheduled_title' => 'Отложенные публикации',
+	'topic_scheduled_at' => 'Время публикации',
+	'topic_scheduled_publish_now' => 'Опубликовать сейчас',
+	'topic_scheduled_cancel' => 'Отменить отложенную публикацию',
+	'topic_scheduled_edit' => 'Редактировать',
+	'topic_scheduled_empty' => 'Отложенных публикаций нет.',
+	'topic_scheduled_added' => 'Публикация отложена.',
+	'topic_scheduled_published' => 'Публикация опубликована.',
+	'topic_scheduled_cancelled' => 'Отложенная публикация отменена, топик возвращён в черновики.',
+	'topic_scheduled_notice' => 'Публикация запланирована на %%date%%.',
+	'topic_schedule_label' => 'Опубликовать позже',
+	'topic_schedule_at' => 'Дата и время публикации',
+	'topic_schedule_hint' => 'Время сервера:',
+	'topic_schedule_submit_schedule' => 'Запланировать',
+	'topic_schedule_error_date' => 'Укажите корректную будущую дату и время публикации.',
 	'topic_menu_published' => 'Опубликованные',
 	/**
 	 * Создание публикации

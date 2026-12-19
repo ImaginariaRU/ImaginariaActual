@@ -9,6 +9,8 @@ use Imaginaria\Core\Module;
 use Imaginaria\Module\Blog\Entity\Blog as ModuleBlog_EntityBlog;
 use Imaginaria\Module\Favourite\Entity\Favourite as ModuleFavourite_EntityFavourite;
 use Imaginaria\Module\Image\Image as ModuleImage;
+use Imaginaria\Module\Scheduler\Entity\Task as ModuleScheduler_EntityTask;
+use Imaginaria\Module\Scheduler\Scheduler as ModuleScheduler;
 use Imaginaria\Module\Topic\Entity\Topic as ModuleTopic_EntityTopic;
 use Imaginaria\Module\Topic\Entity\TopicPhoto as ModuleTopic_EntityTopicPhoto;
 use Imaginaria\Module\Topic\Entity\TopicQuestionVote as ModuleTopic_EntityTopicQuestionVote;
@@ -182,6 +184,11 @@ class Topic extends Module
          * Список изображений
          */
         $aPhotos = $this->getPhotosByTopicId($sTopicId);
+        $this->Scheduler()->CancelPending(
+            ModuleScheduler::ACTION_TOPIC_PUBLISH,
+            'topic',
+            (int)$sTopicId
+        );
         /**
          * Если топик успешно удален, удаляем связанные данные
          */
@@ -328,6 +335,263 @@ class Topic extends Module
     }
 
     /**
+     * Нормализует дату отложенной публикации из формы (datetime-local) в формат БД.
+     *
+     * @param mixed $sValue
+     * @return string|null
+     */
+    public function NormalizeScheduledPublishAt($sValue)
+    {
+        $sValue = trim(str_replace('T', ' ', (string)$sValue));
+        if ($sValue === '') {
+            return null;
+        }
+        if (preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/', $sValue)) {
+            $sValue .= ':00';
+        }
+        if (!preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/', $sValue)) {
+            return null;
+        }
+        $oDate = \DateTime::createFromFormat('Y-m-d H:i:s', $sValue);
+        if (!$oDate || $oDate->format('Y-m-d H:i:s') !== $sValue) {
+            return null;
+        }
+        $iTimestamp = $oDate->getTimestamp();
+        if ($iTimestamp <= time()) {
+            return null;
+        }
+        return date('Y-m-d H:i:00', $iTimestamp);
+    }
+
+    /**
+     * Планирует публикацию топика на указанное время.
+     *
+     * @param ModuleTopic_EntityTopic $oTopic
+     * @param string $sRunAt
+     * @param int|null $iUserId
+     * @return bool
+     */
+    public function SchedulePublishTopic(ModuleTopic_EntityTopic $oTopic, $sRunAt, $iUserId = null)
+    {
+        $sRunAt = $this->NormalizeScheduledPublishAt($sRunAt);
+        if (!$sRunAt) {
+            return false;
+        }
+        $iUserId = $iUserId !== null ? (int)$iUserId : (int)$oTopic->getUserId();
+        $bResult = $this->Scheduler()->Schedule(
+            ModuleScheduler::ACTION_TOPIC_PUBLISH,
+            'topic',
+            (int)$oTopic->getId(),
+            $sRunAt,
+            $iUserId,
+            array(
+                'type' => $oTopic->getType(),
+                'blog_id' => (int)$oTopic->getBlogId(),
+            )
+        );
+        if ($bResult) {
+            $this->CleanScheduledTopicCaches($iUserId);
+        }
+        return $bResult;
+    }
+
+    /**
+     * Отменяет запланированную публикацию топика (топик остаётся черновиком).
+     *
+     * @param int $iTopicId
+     * @param int|null $iUserId
+     * @return bool
+     */
+    public function CancelScheduledTopic($iTopicId, $iUserId = null)
+    {
+        $bResult = $this->Scheduler()->CancelPending(
+            ModuleScheduler::ACTION_TOPIC_PUBLISH,
+            'topic',
+            (int)$iTopicId
+        );
+        $this->CleanScheduledTopicCaches($iUserId !== null ? (int)$iUserId : null);
+        return $bResult;
+    }
+
+    /**
+     * Возвращает дату запланированной публикации топика или null.
+     *
+     * @param int $iTopicId
+     * @return string|null
+     */
+    public function GetScheduledPublishAt($iTopicId)
+    {
+        $oTask = $this->Scheduler()->GetPendingTask(
+            ModuleScheduler::ACTION_TOPIC_PUBLISH,
+            'topic',
+            (int)$iTopicId
+        );
+        return $oTask ? $oTask->getRunAt() : null;
+    }
+
+    /**
+     * Карта topic_id => run_at для списка топиков.
+     *
+     * @param array $aTopicId
+     * @return array
+     */
+    public function GetScheduledPublishDatesByTopicIds(array $aTopicId)
+    {
+        $aTasks = $this->Scheduler()->GetPendingTasksByEntityIds(
+            ModuleScheduler::ACTION_TOPIC_PUBLISH,
+            'topic',
+            $aTopicId
+        );
+        $aResult = array();
+        foreach ($aTasks as $iTopicId => $oTask) {
+            $aResult[(int)$iTopicId] = $oTask->getRunAt();
+        }
+        return $aResult;
+    }
+
+    /**
+     * Список отложенных топиков пользователя, упорядоченный по времени публикации.
+     *
+     * @param int $iUserId
+     * @param int $iPage
+     * @param int $iPerPage
+     * @return array
+     */
+    public function GetScheduledTopicsByUserId($iUserId, $iPage = 1, $iPerPage = 10)
+    {
+        $aTasksResult = $this->Scheduler()->GetPendingTasksByUser(
+            (int)$iUserId,
+            ModuleScheduler::ACTION_TOPIC_PUBLISH,
+            'topic',
+            (int)$iPage,
+            (int)$iPerPage
+        );
+        $aTopicId = array();
+        $aSchedule = array();
+        foreach ($aTasksResult['collection'] as $oTask) {
+            $iTopicId = (int)$oTask->getEntityId();
+            $aTopicId[] = $iTopicId;
+            $aSchedule[$iTopicId] = $oTask->getRunAt();
+        }
+
+        $aTopics = array();
+        if (!empty($aTopicId)) {
+            $aTopicsMap = $this->GetTopicsAdditionalData($aTopicId);
+            foreach ($aTopicId as $iTopicId) {
+                if (isset($aTopicsMap[$iTopicId])) {
+                    $aTopics[] = $aTopicsMap[$iTopicId];
+                }
+            }
+        }
+
+        return array(
+            'collection' => $aTopics,
+            'count' => $aTopicsResult['count'],
+            'schedule' => $aSchedule,
+        );
+    }
+
+    /**
+     * Количество отложенных топиков пользователя.
+     *
+     * @param int $iUserId
+     * @return int
+     */
+    public function GetCountScheduledTopicsByUserId($iUserId)
+    {
+        return $this->Scheduler()->GetCountPendingTasksByUser(
+            (int)$iUserId,
+            ModuleScheduler::ACTION_TOPIC_PUBLISH,
+            'topic'
+        );
+    }
+
+    /**
+     * Публикует отложенный топик (вызывается из крона).
+     *
+     * @param ModuleScheduler_EntityTask $oTask
+     * @return bool
+     */
+    public function PublishScheduledTopic(ModuleScheduler_EntityTask $oTask)
+    {
+        if ($oTask->getTaskAction() !== ModuleScheduler::ACTION_TOPIC_PUBLISH
+            || $oTask->getEntityType() !== 'topic') {
+            return true;
+        }
+        $oTopic = $this->GetTopicById((int)$oTask->getEntityId());
+        if (!$oTopic) {
+            return true;
+        }
+        if ((int)$oTopic->getPublish() === 1) {
+            return true;
+        }
+        return $this->PublishTopic($oTopic);
+    }
+
+    /**
+     * Публикует отложенный топик немедленно (кнопка «Опубликовать сейчас»).
+     *
+     * @param ModuleTopic_EntityTopic $oTopic
+     * @return bool
+     */
+    public function PublishScheduledTopicNow(ModuleTopic_EntityTopic $oTopic)
+    {
+        $this->CancelScheduledTopic((int)$oTopic->getId(), (int)$oTopic->getUserId());
+        return $this->PublishTopic($oTopic);
+    }
+
+    /**
+     * Публикует скрытый/черновой топик со всеми побочными эффектами публикации.
+     *
+     * @param ModuleTopic_EntityTopic $oTopic
+     * @return bool
+     */
+    public function PublishTopic(ModuleTopic_EntityTopic $oTopic)
+    {
+        if ((int)$oTopic->getPublish() === 1) {
+            return true;
+        }
+        $oTopic->setPublish(1);
+        if ((int)$oTopic->getPublishDraft() === 0) {
+            $oTopic->setPublishDraft(1);
+            $oTopic->setDateAdd(date('Y-m-d H:i:s'));
+        }
+        if (!$this->UpdateTopic($oTopic)) {
+            return false;
+        }
+
+        $oBlog = $oTopic->getBlog();
+        if (!$oBlog) {
+            $oBlog = $this->Blog()->GetBlogById($oTopic->getBlogId());
+        }
+        if ($oBlog) {
+            $this->Blog()->RecalculateCountTopicByBlogId($oBlog->getId());
+            $this->Stream()->Write(
+                $oTopic->getUserId(),
+                'add_topic',
+                $oTopic->getId(),
+                $oBlog->getType() !== 'close'
+            );
+            if ($oBlog->getType() !== 'personal') {
+                $oAuthor = $this->User()->GetUserById($oTopic->getUserId());
+                if ($oAuthor) {
+                    $this->SendNotifyTopicNew($oBlog, $oTopic, $oAuthor);
+                }
+            }
+        }
+        return true;
+    }
+
+    protected function CleanScheduledTopicCaches($iUserId = null): void
+    {
+        $aTags = array('topic_update', 'topic_new');
+        if ($iUserId) {
+            $aTags[] = "topic_update_user_{$iUserId}";
+        }
+        Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, $aTags);
+    }
+
+    /**
      * Обновляет топик
      *
      * @param ModuleTopic_EntityTopic $oTopic Объект топика
@@ -386,6 +650,14 @@ class Topic extends Module
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('topic_update', "topic_update_user_{$oTopic->getUserId()}"));
             Cache::Delete("Topic:{$oTopic->getId()}");
             $result = true;
+
+            if ((int)$oTopic->getPublish() === 1) {
+                $this->Scheduler()->CancelPending(
+                    ModuleScheduler::ACTION_TOPIC_PUBLISH,
+                    'topic',
+                    (int)$oTopic->getId()
+                );
+            }
 
             $this->Searchd()->UpdateTopicIndex($oTopic->getId());
             if (!$oTopicOld
@@ -947,7 +1219,8 @@ class Topic extends Module
     {
         return $this->GetCountTopicsByFilter(array(
             'user_id' => $iUserId,
-            'topic_publish' => 0
+            'topic_publish' => 0,
+            'exclude_scheduled' => true
         ));
     }
 
@@ -1316,6 +1589,9 @@ class Topic extends Module
             'user_id' => $sUserId,
             'blog_type' => array('open', 'personal'),
         );
+        if ((int)$iPublish === 0) {
+            $aFilter['exclude_scheduled'] = true;
+        }
         /**
          * Если пользователь смотрит свой профиль, то добавляем в выдачу
          * закрытые блоги в которых он состоит
