@@ -671,13 +671,14 @@ class Admin extends Mapper
         return $aResult;
     }
 
-    public function DeleteUserComments(int $iUserId): void
+    public function DeleteUserComments(int $iUserId): array
     {
         $sComment = Config::Get('db.table.comment');
         $sTopic = Config::Get('db.table.topic');
         $sTalk = Config::Get('db.table.talk');
 
         $aTargets = array();
+        $aDeletedTopicCommentIds = array();
         while (true) {
             $aComments = $this->oDb->select(
                 "SELECT comment_id, comment_pid, target_type, target_id FROM {$sComment} WHERE user_id = ?d LIMIT 100",
@@ -693,6 +694,9 @@ class Admin extends Mapper
                     (int)$aComment['comment_id']
                 );
                 $this->oDb->query("DELETE FROM {$sComment} WHERE comment_id = ?d", (int)$aComment['comment_id']);
+                if (($aComment['target_type'] ?? '') === 'topic') {
+                    $aDeletedTopicCommentIds[] = (int)$aComment['comment_id'];
+                }
                 $aTargets[$aComment['target_type'] . '_' . $aComment['target_id']] = $aComment;
             }
         }
@@ -711,6 +715,7 @@ class Admin extends Mapper
                 );
             }
         }
+        return $aDeletedTopicCommentIds;
     }
 
     public function DeleteUserResidualData(int $iUserId): bool

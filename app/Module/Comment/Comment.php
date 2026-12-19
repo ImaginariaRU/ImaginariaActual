@@ -461,6 +461,9 @@ class Comment extends Module
             //чистим зависимые кеши
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_new_{$oComment->getTargetType()}", "comment_new_user_{$oComment->getUserId()}_{$oComment->getTargetType()}", "comment_new_{$oComment->getTargetType()}_{$oComment->getTargetId()}"));
             $oComment->setId($sId);
+            if ($oComment->getTargetType() == 'topic') {
+                $this->Searchd()->UpdateCommentIndex($oComment->getId());
+            }
             return $oComment;
         }
         return false;
@@ -478,6 +481,9 @@ class Comment extends Module
             //чистим зависимые кеши
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_update", "comment_update_{$oComment->getTargetType()}_{$oComment->getTargetId()}"));
             Cache::Delete("Comment:{$oComment->getId()}");
+            if ($oComment->getTargetType() == 'topic') {
+                $this->Searchd()->UpdateCommentIndex($oComment->getId());
+            }
             return true;
         }
         return false;
@@ -525,6 +531,9 @@ class Comment extends Module
             }
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("comment_update_status_{$oComment->getTargetType()}"));
             Cache::Delete("Comment:{$oComment->getId()}");
+            if ($oComment->getTargetType() == 'topic') {
+                $this->Searchd()->UpdateCommentIndex($oComment->getId());
+            }
             return true;
         }
         return false;
@@ -907,6 +916,9 @@ class Comment extends Module
              * Удаляем голосование за комментарии
              */
             $this->Vote()->DeleteVoteByTarget($aCommentsId, 'comment');
+            if ($sTargetType === 'topic') {
+                $this->Searchd()->DeleteCommentsByIds($aCommentsId);
+            }
             return true;
         }
         return false;

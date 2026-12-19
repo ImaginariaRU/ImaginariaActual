@@ -636,7 +636,10 @@ class Admin extends Module
             $this->Topic()->DeleteTopic($iTopicId);
         }
         // Удаляем комментарии с переподвязкой детей и пересчётом счётчиков.
-        $this->oMapper->DeleteUserComments($iUserId);
+        $aDeletedCommentIds = $this->oMapper->DeleteUserComments($iUserId);
+        if (!empty($aDeletedCommentIds)) {
+            $this->Searchd()->DeleteCommentsByIds($aDeletedCommentIds);
+        }
         // Удаляем остальные связанные записи и самого пользователя.
         $this->oMapper->DeleteUserResidualData($iUserId);
         Cache::Clean(CleanMode::ALL);

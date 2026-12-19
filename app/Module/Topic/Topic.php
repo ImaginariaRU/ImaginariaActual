@@ -140,6 +140,7 @@ class Topic extends Module
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('topic_new', "topic_update_user_{$oTopic->getUserId()}", "topic_new_blog_{$oTopic->getBlogId()}"));
             $result = $oTopic;
             $this->UpdateTopicUrl($oTopic);
+            $this->Searchd()->UpdateTopicIndex($oTopic->getId());
         }
 
         $this->Hook()->Run('module_topic_addtopic_after', array('result' => &$result, 'params' => $aArgs));
@@ -185,7 +186,9 @@ class Topic extends Module
          * Если топик успешно удален, удаляем связанные данные
          */
         if ($bResult = $this->oMapperTopic->DeleteTopic($sTopicId)) {
-            return $this->DeleteTopicAdditionalData($sTopicId, $aPhotos);
+            $bResult = $this->DeleteTopicAdditionalData($sTopicId, $aPhotos);
+            $this->Searchd()->DeleteTopicIndex($sTopicId);
+            return $bResult;
         }
 
         return false;
@@ -383,6 +386,13 @@ class Topic extends Module
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('topic_update', "topic_update_user_{$oTopic->getUserId()}"));
             Cache::Delete("Topic:{$oTopic->getId()}");
             $result = true;
+
+            $this->Searchd()->UpdateTopicIndex($oTopic->getId());
+            if (!$oTopicOld
+                || $oTopic->getPublish() != $oTopicOld->getPublish()
+                || $oTopic->getTitle() != $oTopicOld->getTitle()) {
+                $this->Searchd()->SyncTopicComments($oTopic->getId());
+            }
         }
 
         $this->Hook()->Run('module_topic_updatetopic_after', array('result' => &$result, 'params' => $aArgs));
