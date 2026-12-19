@@ -153,11 +153,7 @@ class Topic extends Action
         /**
          * Устанавливаем шаблон вывода
          */
-        if ($this->UseStandalonePostEditor()) {
-            $this->SetTemplate('editor/post.tpl');
-        } else {
-            $this->SetTemplateAction('add');
-        }
+        $this->SetTemplate('editor/post.tpl');
         /**
          * Проверяем отправлена ли форма с данными(хотяб одна кнопка)
          */
@@ -419,11 +415,7 @@ class Topic extends Action
         /**
          * Обрабатываем отправку формы
          */
-        if ($this->UseStandalonePostEditor()) {
-            $this->SetTemplate('editor/post.tpl');
-        } else {
-            $this->SetTemplateAction('add');
-        }
+        $this->SetTemplate('editor/post.tpl');
         return $this->SubmitAdd();
     }
 

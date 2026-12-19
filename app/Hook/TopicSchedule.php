@@ -2,7 +2,6 @@
 
 namespace Imaginaria\Hook;
 
-use Imaginaria\Config;
 use Imaginaria\Core\Hook;
 use Imaginaria\Core\Router;
 use Imaginaria\Lang;
@@ -59,9 +58,7 @@ class TopicSchedule extends Hook
         $oViewer->Assign('sScheduleAt', $sScheduleAtInput);
         $oViewer->Assign('sScheduleMin', date('Y-m-d\TH:i'));
         $oViewer->Assign('sScheduleNow', date('Y-m-d H:i'));
-        $bStandalone = (bool)Config::Get('editor.wysiwyg.enabled')
-            && in_array((string)Config::Get('editor.wysiwyg.editor'), array('medium', 'tinymce'), true);
-        return $oViewer->Fetch($bStandalone ? 'editor/schedule.form.tpl' : 'topic_schedule.form.tpl');
+        return $oViewer->Fetch('editor/schedule.form.tpl');
     }
 
     public function ScheduledNotice($aParams)
