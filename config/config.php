@@ -295,6 +295,7 @@ $config['module']['wall']['text_min'] = 1;              // Ограничени�
  * Настройка топика-фотосета
  */
 $config['module']['image']['photoset']['jpg_quality'] = 100;        // настройка модуля Image, качество обработки фото
+$config['module']['topic']['photoset']['enabled'] = false;         // создание/редактирование фотосетов отключено; старые фотосеты продолжают отображаться
 $config['module']['topic']['photoset']['photo_max_size'] = 6 * 1024;  // максимально допустимый размер фото, Kb
 $config['module']['topic']['photoset']['count_photos_min'] = 2;     // минимальное количество фоток
 $config['module']['topic']['photoset']['count_photos_max'] = 30;    // максимальное количество фоток
