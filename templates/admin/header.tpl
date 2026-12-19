@@ -38,17 +38,3 @@
             </div>
         </header>
         <div class="adm-content">
-            {if $aMsgError}
-                <div class="adm-messages adm-messages-error">
-                    {foreach from=$aMsgError item=aMsg}
-                        <div>{if $aMsg.title}<strong>{$aMsg.title|escape:'html'}:</strong> {/if}{$aMsg.msg}</div>
-                    {/foreach}
-                </div>
-            {/if}
-            {if $aMsgNotice}
-                <div class="adm-messages adm-messages-notice">
-                    {foreach from=$aMsgNotice item=aMsg}
-                        <div>{if $aMsg.title}<strong>{$aMsg.title|escape:'html'}:</strong> {/if}{$aMsg.msg}</div>
-                    {/foreach}
-                </div>
-            {/if}

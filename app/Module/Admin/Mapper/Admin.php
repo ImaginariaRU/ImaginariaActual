@@ -38,7 +38,8 @@ class Admin extends Mapper
         $sql = "INSERT INTO {$sTable} (domain, is_allowed, comment, date_add)
                 VALUES (?, ?d, ?, ?)
                 ON DUPLICATE KEY UPDATE is_allowed = VALUES(is_allowed), comment = VALUES(comment), date_add = VALUES(date_add)";
-        return $this->oDb->query($sql, $sDomain, $iAllowed, $sComment, date('Y-m-d H:i:s'));
+        $mResult = $this->oDb->query($sql, $sDomain, $iAllowed, $sComment, date('Y-m-d H:i:s'));
+        return $mResult !== false;
     }
 
     public function DeleteEmailDomain(string $sDomain)

@@ -26,5 +26,12 @@ document.addEventListener('change', function (e) {
     });
 });
 </script>
+<script>
+window.ADMIN_FLASH_MESSAGES = {
+    notice: {json var=$aMsgNotice},
+    error: {json var=$aMsgError}
+};
+</script>
+<script src="{cfg name='path.root.web'}/templates/admin/assets/admin-notify.js"></script>
 </body>
 </html>

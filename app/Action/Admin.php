@@ -85,25 +85,25 @@ class Admin extends Action
                 if ($sAction === 'redis') {
                     $aResult = CacheCleaner::ClearRedisCache();
                     if ($aResult['redis_enabled']) {
-                        Message::AddNotice(sprintf(
+                        $this->AdminNotice(sprintf(
                             'Кэш приложения и Redis DB #%d очищены (ключей удалено: %d).',
                             $aResult['database'],
                             $aResult['keys']
                         ));
                     } else {
-                        Message::AddNotice('Кэш приложения очищен. Redis в конфиге отключён.');
+                        $this->AdminNotice('Кэш приложения очищен. Redis в конфиге отключён.');
                     }
                 } elseif ($sAction === 'smarty') {
                     $iRemoved = CacheCleaner::ClearSmartyCompiled();
-                    Message::AddNotice(sprintf('Smarty compiled очищен (удалено элементов: %d).', $iRemoved));
+                    $this->AdminNotice(sprintf('Smarty compiled очищен (удалено элементов: %d).', $iRemoved));
                 } elseif ($sAction === 'assets') {
                     $iRemoved = CacheCleaner::ClearAssetsCache();
-                    Message::AddNotice(sprintf('Кэш минификации CSS/JS очищен (удалено элементов: %d).', $iRemoved));
+                    $this->AdminNotice(sprintf('Кэш минификации CSS/JS очищен (удалено элементов: %d).', $iRemoved));
                 } else {
-                    Message::AddError('Неизвестное действие.');
+                    $this->AdminError('Неизвестное действие.');
                 }
             } catch (\Throwable $e) {
-                Message::AddError('Ошибка очистки: ' . $e->getMessage());
+                $this->AdminError('Ошибка очистки: ' . $e->getMessage());
             }
             $this->Redirect('cache');
         }
@@ -190,7 +190,7 @@ class Admin extends Action
         }
         $aIds = array_values(array_unique(array_filter(array_map('intval', $aIds))));
         if (!$aIds) {
-            Message::AddError('Не выбрано ни одного пользователя.');
+            $this->AdminError('Не выбрано ни одного пользователя.');
             $this->Redirect('users');
         }
 
@@ -201,6 +201,7 @@ class Admin extends Action
         $aErrors = array();
         $aAffectedIds = array();
         $aDeletedIds = array();
+        $aAffectedLogins = array();
 
         foreach ($aIds as $iUserId) {
             $oUser = $this->User()->GetUserById($iUserId);
@@ -216,18 +217,21 @@ class Admin extends Action
                     if ($this->Admin()->SetUserBan($iUserId, $iDays, $sComment)) {
                         $iDone++;
                         $aAffectedIds[] = $iUserId;
+                        $aAffectedLogins[] = $oUser->getLogin();
                     }
                     break;
                 case 'unban':
                     if ($this->Admin()->ClearUserBan($iUserId)) {
                         $iDone++;
                         $aAffectedIds[] = $iUserId;
+                        $aAffectedLogins[] = $oUser->getLogin();
                     }
                     break;
                 case 'activate':
                     if ($this->Admin()->ActivateUser($iUserId)) {
                         $iDone++;
                         $aAffectedIds[] = $iUserId;
+                        $aAffectedLogins[] = $oUser->getLogin();
                     }
                     break;
                 case 'admin_add':
@@ -238,6 +242,7 @@ class Admin extends Action
                     if ($this->Admin()->SetAdministrator($iUserId, true, $iSelfId)) {
                         $iDone++;
                         $aAffectedIds[] = $iUserId;
+                        $aAffectedLogins[] = $oUser->getLogin();
                     }
                     break;
                 case 'admin_remove':
@@ -248,6 +253,7 @@ class Admin extends Action
                     if ($this->Admin()->SetAdministrator($iUserId, false, $iSelfId)) {
                         $iDone++;
                         $aAffectedIds[] = $iUserId;
+                        $aAffectedLogins[] = $oUser->getLogin();
                     } else {
                         $aErrors[] = "Не удалось снять права администратора ({$oUser->getLogin()}); возможно, это последний администратор.";
                     }
@@ -261,16 +267,42 @@ class Admin extends Action
                         $iDone++;
                         $aAffectedIds[] = $iUserId;
                         $aDeletedIds[] = $iUserId;
+                        $aAffectedLogins[] = $oUser->getLogin();
                     }
                     break;
             }
         }
 
-        if ($iDone > 0) {
-            Message::AddNotice("Выполнено действий: {$iDone}.");
+        if ($aAffectedLogins) {
+            $iAffected = count($aAffectedLogins);
+            $sLogins = implode(', ', $aAffectedLogins);
+            switch ($sAction) {
+                case 'ban':
+                    $sMessage = $iAffected === 1 ? "Забанен пользователь {$sLogins}" : "Забанены пользователи: {$sLogins}";
+                    break;
+                case 'unban':
+                    $sMessage = $iAffected === 1 ? "Разбанен пользователь {$sLogins}" : "Разбанены пользователи: {$sLogins}";
+                    break;
+                case 'activate':
+                    $sMessage = $iAffected === 1 ? "Активирован пользователь {$sLogins}" : "Активированы пользователи: {$sLogins}";
+                    break;
+                case 'admin_add':
+                    $sMessage = "Выданы права администратора: {$sLogins}";
+                    break;
+                case 'admin_remove':
+                    $sMessage = "Сняты права администратора: {$sLogins}";
+                    break;
+                case 'delete':
+                    $sMessage = $iAffected === 1 ? "Удалён пользователь {$sLogins}" : "Удалены пользователи: {$sLogins}";
+                    break;
+                default:
+                    $sMessage = "Выполнено действий: {$iAffected}.";
+                    break;
+            }
+            $this->AdminNotice($sMessage);
         }
         foreach ($aErrors as $sError) {
-            Message::AddError($sError);
+            $this->AdminError($sError);
         }
 
         $iPerPage = $this->GetAdminPerPage();
@@ -380,56 +412,56 @@ class Admin extends Action
 
         if ($sAction === 'ban') {
             if ($iUserId === $iSelfId || $oUser->isAdministrator()) {
-                Message::AddError('Нельзя банить администратора или себя.');
+                $this->AdminError('Нельзя банить администратора или себя.');
             } else {
                 $iDays = max(0, (int)getRequestStr('ban_days', '0', 'post'));
                 $sComment = trim((string)getRequestStr('ban_comment', '', 'post'));
                 if ($this->Admin()->SetUserBan($iUserId, $iDays, $sComment)) {
-                    Message::AddNotice('Пользователь забанен.');
+                    $this->AdminNotice('Пользователь забанен.');
                 } else {
-                    Message::AddError('Не удалось забанить пользователя.');
+                    $this->AdminError('Не удалось забанить пользователя.');
                 }
             }
             $this->Redirect('users', $iUserId . '/');
         } elseif ($sAction === 'unban') {
             if ($this->Admin()->ClearUserBan($iUserId)) {
-                Message::AddNotice('Бан снят.');
+                $this->AdminNotice('Бан снят.');
             }
             $this->Redirect('users', $iUserId . '/');
         } elseif ($sAction === 'admin_add') {
             if ($this->Admin()->IsUserBanned($iUserId)) {
-                Message::AddError('Нельзя выдать права администратора забаненному пользователю.');
+                $this->AdminError('Нельзя выдать права администратора забаненному пользователю.');
             } elseif ($this->Admin()->SetAdministrator($iUserId, true, $iSelfId)) {
-                Message::AddNotice('Права администратора выданы.');
+                $this->AdminNotice('Права администратора выданы.');
             } else {
-                Message::AddError('Не удалось выдать права администратора.');
+                $this->AdminError('Не удалось выдать права администратора.');
             }
             $this->Redirect('users', $iUserId . '/');
         } elseif ($sAction === 'admin_remove') {
             if ($this->Admin()->SetAdministrator($iUserId, false, $iSelfId)) {
-                Message::AddNotice('Права администратора сняты.');
+                $this->AdminNotice('Права администратора сняты.');
             } else {
-                Message::AddError('Не удалось снять права администратора.');
+                $this->AdminError('Не удалось снять права администратора.');
             }
             $this->Redirect('users', $iUserId . '/');
         } elseif ($sAction === 'activate') {
             if ($this->Admin()->ActivateUser($iUserId)) {
-                Message::AddNotice('Пользователь активирован.');
+                $this->AdminNotice('Пользователь активирован.');
             } else {
-                Message::AddError('Не удалось активировать пользователя.');
+                $this->AdminError('Не удалось активировать пользователя.');
             }
             $this->Redirect('users', $iUserId . '/');
         } elseif ($sAction === 'reset_password') {
             if ($this->Admin()->SendPasswordReset($oUser)) {
-                Message::AddNotice('Письмо со ссылкой для сброса пароля отправлено.');
+                $this->AdminNotice('Письмо со ссылкой для сброса пароля отправлено.');
             } else {
-                Message::AddError('Не удалось создать сброс пароля.');
+                $this->AdminError('Не удалось создать сброс пароля.');
             }
             $this->Redirect('users', $iUserId . '/');
         } elseif ($sAction === 'set_password') {
             $sPassword = (string)getRequestStr('new_password', '', 'post');
             if (mb_strlen($sPassword, 'UTF-8') < 5) {
-                Message::AddError('Пароль должен быть не короче 5 символов.');
+                $this->AdminError('Пароль должен быть не короче 5 символов.');
                 $this->Redirect('users', $iUserId . '/');
             }
             $oUser->setPassword(func_encrypt($sPassword));
@@ -437,20 +469,20 @@ class Admin extends Action
                 if ($iUserId !== $iSelfId) {
                     $this->Admin()->DropUserSessions($iUserId);
                 }
-                Message::AddNotice('Пароль установлен.');
+                $this->AdminNotice('Пароль установлен.');
             } else {
-                Message::AddError('Не удалось установить пароль.');
+                $this->AdminError('Не удалось установить пароль.');
             }
             $this->Redirect('users', $iUserId . '/');
         } elseif ($sAction === 'send_message') {
             $sTitle = trim((string)getRequestStr('message_title', '', 'post'));
             $sText = trim((string)getRequestStr('message_text', '', 'post'));
             if ($sTitle === '' || $sText === '') {
-                Message::AddError('Укажите тему и текст сообщения.');
+                $this->AdminError('Укажите тему и текст сообщения.');
             } elseif ($this->Talk()->SendTalk($sTitle, $sText, $this->oUserCurrent, array($oUser), true, false)) {
-                Message::AddNotice('Сообщение отправлено.');
+                $this->AdminNotice('Сообщение отправлено.');
             } else {
-                Message::AddError('Не удалось отправить сообщение.');
+                $this->AdminError('Не удалось отправить сообщение.');
             }
             $this->Redirect('users', $iUserId . '/');
         } elseif ($sAction === 'save_profile') {
@@ -458,12 +490,12 @@ class Admin extends Action
             $this->Redirect('users', $iUserId . '/');
         } elseif ($sAction === 'delete') {
             if ($this->Admin()->DeleteUser($iUserId, $iSelfId)) {
-                Message::AddNotice('Пользователь удалён.');
+                $this->AdminNotice('Пользователь удалён.');
                 $iPrevId = $this->Admin()->GetPreviousUserId($iUserId);
                 $iTargetPage = $iPrevId ? $this->Admin()->GetUsersPageByUserId($iPrevId, $this->GetAdminPerPage()) : 1;
                 $this->Redirect('users', $iTargetPage > 1 ? '?page=' . $iTargetPage : '');
             }
-            Message::AddError('Нельзя удалить администратора, себя или пользователя не удалось удалить.');
+            $this->AdminError('Нельзя удалить администратора, себя или пользователя не удалось удалить.');
             $this->Redirect('users', $iUserId . '/');
         }
 
@@ -477,21 +509,21 @@ class Admin extends Action
         $sMail = trim((string)getRequestStr('mail', '', 'post'));
 
         if ($sLogin === '' || !$this->User()->CheckLogin($sLogin)) {
-            Message::AddError('Некорректный логин.');
+            $this->AdminError('Некорректный логин.');
             return;
         }
         $oLoginUser = $this->User()->GetUserByLogin($sLogin);
         if ($oLoginUser && (int)$oLoginUser->getId() !== $iUserId) {
-            Message::AddError('Логин уже занят.');
+            $this->AdminError('Логин уже занят.');
             return;
         }
         if ($sMail === '' || !filter_var($sMail, FILTER_VALIDATE_EMAIL)) {
-            Message::AddError('Некорректный email.');
+            $this->AdminError('Некорректный email.');
             return;
         }
         $oMailUser = $this->User()->GetUserByMail($sMail);
         if ($oMailUser && (int)$oMailUser->getId() !== $iUserId) {
-            Message::AddError('Email уже используется.');
+            $this->AdminError('Email уже используется.');
             return;
         }
         $sOldLogin = (string)$oUser->getLogin();
@@ -508,7 +540,7 @@ class Admin extends Action
         $oUser->setProfileDate(date('Y-m-d H:i:s'));
 
         if (!$this->User()->Update($oUser)) {
-            Message::AddError('Не удалось сохранить профиль.');
+            $this->AdminError('Не удалось сохранить профиль.');
             return;
         }
         if ($sLogin !== $sOldLogin) {
@@ -522,7 +554,7 @@ class Admin extends Action
         if ($aData) {
             $this->User()->setUserFieldsValues($iUserId, $aData);
         }
-        Message::AddNotice('Профиль сохранён.');
+        $this->AdminNotice('Профиль сохранён.');
     }
 
     /* ---------------------------------------------------------------------
@@ -584,29 +616,29 @@ class Admin extends Action
                 $sIdentity = trim((string)getRequestStr('identity', '', 'post'));
                 $oUser = $this->FindUserByIdentity($sIdentity);
                 if (!$oUser) {
-                    Message::AddError('Пользователь не найден по логину или email.');
+                    $this->AdminError('Пользователь не найден по логину или email.');
                 } elseif ((int)$oUser->getId() === (int)$this->oUserCurrent->getId()) {
-                    Message::AddError('Нельзя забанить себя.');
+                    $this->AdminError('Нельзя забанить себя.');
                 } elseif ($oUser->isAdministrator()) {
-                    Message::AddError('Нельзя забанить администратора.');
+                    $this->AdminError('Нельзя забанить администратора.');
                 } else {
                     $sPeriod = getRequestStr('ban_period', 'unlim', 'post');
                     $iDays = $sPeriod === 'days' ? max(0, (int)getRequestStr('ban_days', '0', 'post')) : 0;
                     $sComment = trim((string)getRequestStr('ban_comment', '', 'post'));
                     if ($sPeriod === 'days' && $iDays <= 0) {
-                        Message::AddError('Укажите количество дней или выберите бессрочный бан.');
+                        $this->AdminError('Укажите количество дней или выберите бессрочный бан.');
                     } elseif ($this->Admin()->SetUserBan($oUser->getId(), $iDays, $sComment)) {
-                        Message::AddNotice('Пользователь забанен.');
+                        $this->AdminNotice('Пользователь забанен.');
                     } else {
-                        Message::AddError('Не удалось забанить пользователя.');
+                        $this->AdminError('Не удалось забанить пользователя.');
                     }
                 }
             } elseif ($sAction === 'unban') {
                 $iUserId = (int)getRequestStr('user_id', '0', 'post');
                 if ($iUserId > 0 && $this->Admin()->ClearUserBan($iUserId)) {
-                    Message::AddNotice('Бан снят.');
+                    $this->AdminNotice('Бан снят.');
                 } else {
-                    Message::AddError('Не удалось снять бан.');
+                    $this->AdminError('Не удалось снять бан.');
                 }
             }
             $this->Redirect('bans');
@@ -640,16 +672,16 @@ class Admin extends Action
                 $sMode = getRequestStr('mode', 'allowed', 'post') === 'denied' ? 'denied' : 'allowed';
                 $sComment = trim((string)getRequestStr('comment', '', 'post'));
                 if ($this->Admin()->SaveEmailDomain($sDomain, $sMode === 'allowed', $sComment)) {
-                    Message::AddNotice('Домен сохранён.');
+                    $this->AdminNotice('Домен сохранён.');
                 } else {
-                    Message::AddError('Некорректный домен. Укажите домен после @, например mail.ru.');
+                    $this->AdminError('Некорректный домен. Укажите домен после @, например mail.ru.');
                 }
             } elseif ($sAction === 'delete') {
                 $sDomain = (string)getRequestStr('domain', '', 'post');
                 if ($this->Admin()->DeleteEmailDomain($sDomain)) {
-                    Message::AddNotice('Домен удалён.');
+                    $this->AdminNotice('Домен удалён.');
                 } else {
-                    Message::AddError('Не удалось удалить домен.');
+                    $this->AdminError('Не удалось удалить домен.');
                 }
             }
             $this->Redirect('emails');
@@ -737,7 +769,7 @@ class Admin extends Action
                     $aIds = array();
                 }
                 $iDeleted = $this->Admin()->DeleteInvites($aIds);
-                Message::AddNotice("Удалено неиспользованных инвайтов: {$iDeleted}.");
+                $this->AdminNotice("Удалено неиспользованных инвайтов: {$iDeleted}.");
                 $this->Redirect('invites');
             } elseif ($sAction === 'create') {
                 $sMode = getRequestStr('mode', 'count', 'post');
@@ -752,7 +784,7 @@ class Admin extends Action
                             continue;
                         }
                         if (!filter_var($sEmail, FILTER_VALIDATE_EMAIL)) {
-                            Message::AddError("Некорректный email: " . htmlspecialchars($sEmail, ENT_QUOTES, 'UTF-8'));
+                            $this->AdminError("Некорректный email: " . htmlspecialchars($sEmail, ENT_QUOTES, 'UTF-8'));
                             continue;
                         }
                         $oInvite = $this->User()->GenerateInvite($this->oUserCurrent);
@@ -763,7 +795,7 @@ class Admin extends Action
                         }
                     }
                     if ($iSent > 0) {
-                        Message::AddNotice("Отправлено инвайтов: {$iSent}.");
+                        $this->AdminNotice("Отправлено инвайтов: {$iSent}.");
                     }
                 } else {
                     $iCount = max(1, min(100, (int)getRequestStr('count', '1', 'post')));
@@ -774,7 +806,7 @@ class Admin extends Action
                         }
                     }
                     if ($aCreated) {
-                        Message::AddNotice(sprintf('Создано инвайтов: %d.', count($aCreated)));
+                        $this->AdminNotice(sprintf('Создано инвайтов: %d.', count($aCreated)));
                     }
                 }
                 $this->Session()->Set('admin_new_invites', $aCreated);
@@ -843,9 +875,9 @@ class Admin extends Action
             } elseif ($sAction === 'delete') {
                 $iPageId = (int)getRequestStr('page_id', '0', 'post');
                 if ($iPageId > 0 && $this->Page()->deletePageById($iPageId)) {
-                    Message::AddNotice('Страница удалена.');
+                    $this->AdminNotice('Страница удалена.');
                 } else {
-                    Message::AddError('Не удалось удалить страницу.');
+                    $this->AdminError('Не удалось удалить страницу.');
                 }
                 $this->Redirect('pages');
             } elseif ($sAction === 'sort') {
@@ -869,7 +901,7 @@ class Admin extends Action
                 $iPageId = (int)$this->GetParam(1);
                 $oPageEdit = $this->Page()->GetPageById($iPageId);
                 if (!$oPageEdit) {
-                    Message::AddError('Страница не найдена.');
+                    $this->AdminError('Страница не найдена.');
                     $this->Redirect('pages');
                 }
             }
@@ -895,19 +927,19 @@ class Admin extends Action
         $sSort = trim((string)getRequestStr('page_sort', '', 'post'));
 
         if (!func_check($sTitle, 'text', 2, 200)) {
-            Message::AddError('Название страницы должно быть от 2 до 200 символов.');
+            $this->AdminError('Название страницы должно быть от 2 до 200 символов.');
             return;
         }
         if (!func_check($sUrl, 'login', 1, 50) || $sUrl === 'admin') {
-            Message::AddError('URL должен быть от 1 до 50 символов, латиница/цифры/-/_ и не равен admin.');
+            $this->AdminError('URL должен быть от 1 до 50 символов, латиница/цифры/-/_ и не равен admin.');
             return;
         }
         if (!func_check($sText, 'text', 1, 50000)) {
-            Message::AddError('Текст страницы должен быть от 1 до 50000 символов.');
+            $this->AdminError('Текст страницы должен быть от 1 до 50000 символов.');
             return;
         }
         if ($sSort !== '' && !is_numeric($sSort)) {
-            Message::AddError('Сортировка должна быть числом.');
+            $this->AdminError('Сортировка должна быть числом.');
             return;
         }
 
@@ -915,11 +947,11 @@ class Admin extends Action
         if ($iPid > 0) {
             $oParent = $this->Page()->GetPageById($iPid);
             if (!$oParent) {
-                Message::AddError('Неверно выбрана родительская страница.');
+                $this->AdminError('Неверно выбрана родительская страница.');
                 return;
             }
             if ($iPageId > 0 && $this->PageParentCreatesCycle($iPageId, $iPid)) {
-                Message::AddError('Нельзя вложить страницу в саму себя или в собственный подраздел.');
+                $this->AdminError('Нельзя вложить страницу в саму себя или в собственный подраздел.');
                 return;
             }
         }
@@ -928,7 +960,7 @@ class Admin extends Action
         if ($iPageId > 0) {
             $oPage = $this->Page()->GetPageById($iPageId);
             if (!$oPage) {
-                Message::AddError('Страница не найдена.');
+                $this->AdminError('Страница не найдена.');
                 return;
             }
             $oPage->setDateEdit(date('Y-m-d H:i:s'));
@@ -959,15 +991,15 @@ class Admin extends Action
         if ($iPageId > 0) {
             if ($this->Page()->UpdatePage($oPage)) {
                 $this->Page()->RebuildUrlFull($oPage);
-                Message::AddNotice('Страница обновлена.');
+                $this->AdminNotice('Страница обновлена.');
             } else {
-                Message::AddError('Не удалось обновить страницу.');
+                $this->AdminError('Не удалось обновить страницу.');
             }
         } else {
             if ($this->Page()->AddPage($oPage)) {
-                Message::AddNotice('Страница добавлена.');
+                $this->AdminNotice('Страница добавлена.');
             } else {
-                Message::AddError('Не удалось добавить страницу.');
+                $this->AdminError('Не удалось добавить страницу.');
             }
         }
     }
@@ -1028,11 +1060,11 @@ class Admin extends Action
                 $sPattern = trim((string)getRequestStr('pattern', '', 'post'));
                 $sType = (string)getRequestStr('type', '', 'post');
                 if ($sTitle === '') {
-                    Message::AddError('Необходимо указать заголовок поля.');
+                    $this->AdminError('Необходимо указать заголовок поля.');
                 } elseif ($sName === '') {
-                    Message::AddError('Необходимо указать название поля.');
+                    $this->AdminError('Необходимо указать название поля.');
                 } elseif ($this->User()->userFieldExistsByName($sName, $iId ?: null)) {
-                    Message::AddError('Поле с таким названием уже существует.');
+                    $this->AdminError('Поле с таким названием уже существует.');
                 } else {
                     if (!in_array($sType, $this->User()->GetUserFieldTypes(), true)) {
                         $sType = '';
@@ -1045,10 +1077,10 @@ class Admin extends Action
                     if ($iId > 0) {
                         $oField->setId($iId);
                         $this->User()->updateUserField($oField);
-                        Message::AddNotice('Поле обновлено.');
+                        $this->AdminNotice('Поле обновлено.');
                     } else {
                         $this->User()->addUserField($oField);
-                        Message::AddNotice('Поле добавлено.');
+                        $this->AdminNotice('Поле добавлено.');
                     }
                 }
                 $this->Redirect('userfields');
@@ -1056,7 +1088,7 @@ class Admin extends Action
                 $iId = (int)getRequestStr('id', '0', 'post');
                 if ($iId > 0) {
                     $this->User()->deleteUserField($iId);
-                    Message::AddNotice('Поле удалено.');
+                    $this->AdminNotice('Поле удалено.');
                 }
                 $this->Redirect('userfields');
             }
@@ -1097,6 +1129,16 @@ class Admin extends Action
             $oUser = $this->User()->GetUserByMail($sIdentity);
         }
         return $oUser;
+    }
+
+    protected function AdminNotice(string $sMessage): void
+    {
+        Message::AddNotice($sMessage, null, true);
+    }
+
+    protected function AdminError(string $sMessage): void
+    {
+        Message::AddError($sMessage, null, true);
     }
 
     protected function Redirect($sSection = '', $sSuffix = ''): void
