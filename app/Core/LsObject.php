@@ -16,6 +16,7 @@ use Imaginaria\Module\Ls\Ls as ModuleLs;
 use Imaginaria\Module\Mail\Mail as ModuleMail;
 use Imaginaria\Module\Notify\Notify as ModuleNotify;
 use Imaginaria\Module\Page\Page as ModulePage;
+use Imaginaria\Module\PluginSettings\PluginSettings as ModulePluginSettings;
 use Imaginaria\Module\Plugin\Plugin as ModulePlugin;
 use Imaginaria\Module\Rating\Rating as ModuleRating;
 use Imaginaria\Module\Security\Security as ModuleSecurity;
@@ -57,6 +58,16 @@ use Imaginaria\Module\Wall\Wall as ModuleWall;
 #[AllowDynamicProperties]
 abstract class LsObject
 {
+    /**
+     * Явный аксессор модуля PluginSettings.
+     *
+     * @return ModulePluginSettings
+     */
+    protected function PluginSettings(): ModulePluginSettings
+    {
+        return Engine::getInstance()->GetModuleObject('PluginSettings');
+    }
+
     /**
      * Явный аксессор модуля Page.
      *

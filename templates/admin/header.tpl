@@ -21,6 +21,7 @@
             <a class="adm-nav-item{if $sAdminSection == 'invites'} is-active{/if}" href="{router page='admin'}invites/">Инвайты</a>
             <div class="adm-nav-sep"></div>
             <a class="adm-nav-item{if $sAdminSection == 'pages'} is-active{/if}" href="{router page='admin'}pages/">Статические страницы</a>
+            <a class="adm-nav-item{if $sAdminSection == 'webcodes'} is-active{/if}" href="{router page='admin'}webcodes/">Веб-коды</a>
             <a class="adm-nav-item{if $sAdminSection == 'userfields'} is-active{/if}" href="{router page='admin'}userfields/">Поля контактов</a>
             <a class="adm-nav-item{if $sAdminSection == 'emails'} is-active{/if}" href="{router page='admin'}emails/">Домены регистрации</a>
             <div class="adm-nav-sep"></div>

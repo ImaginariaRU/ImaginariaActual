@@ -59,6 +59,7 @@ class Admin extends Action
         $this->AddEvent('blogs', 'EventBlogs');
         $this->AddEvent('invites', 'EventInvites');
         $this->AddEvent('pages', 'EventPages');
+        $this->AddEvent('webcodes', 'EventWebcodes');
         $this->AddEvent('userfields', 'EventUserFields');
     }
 
@@ -1107,6 +1108,55 @@ class Admin extends Action
         }
         $oPage->setSort($iSortNew);
         $this->Page()->UpdatePage($oPage);
+    }
+
+    /* ---------------------------------------------------------------------
+     * Веб-коды
+     * ------------------------------------------------------------------- */
+
+    protected function EventWebcodes()
+    {
+        $this->sAdminSection = 'webcodes';
+        $this->sAdminTitle = 'Веб-коды';
+        $this->Viewer()->AddHtmlTitle('Веб-коды');
+
+        $aFields = array(
+            'html_head_begin',
+            'html_head_end',
+            'body_begin',
+            'body_end',
+            'copyright',
+            'footer_end',
+        );
+
+        if (isPost('action')) {
+            $this->Security()->ValidateSendForm();
+            if (getRequestStr('action', '', 'post') === 'save_code') {
+                $sField = getRequestStr('field', '', 'post');
+                if (!in_array($sField, $aFields, true)) {
+                    $this->AdminError('Неизвестный хук для веб-кода.');
+                } else {
+                    $mCode = $_POST['code'] ?? '';
+                    $sCode = is_string($mCode) ? $mCode : '';
+                    if ($this->PluginSettings()->Set('newwebcode', $sField, $sCode, $this->oUserCurrent->getId())) {
+                        $this->AdminNotice("Код для хука {$sField} сохранён.");
+                    } else {
+                        $this->AdminError("Не удалось сохранить код для хука {$sField}.");
+                    }
+                }
+            }
+            $this->Redirect('webcodes');
+        }
+
+        $aValues = $this->PluginSettings()->GetAll('newwebcode');
+        $aWebcodeFields = array();
+        foreach ($aFields as $sField) {
+            $aWebcodeFields[$sField] = isset($aValues[$sField]) && is_string($aValues[$sField])
+                ? $aValues[$sField]
+                : '';
+        }
+        $this->Viewer()->Assign('aWebcodeFields', $aWebcodeFields);
+        $this->SetTemplate('admin/webcodes.tpl');
     }
 
     /* ---------------------------------------------------------------------

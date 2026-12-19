@@ -371,6 +371,7 @@ $config['db']['table']['geo_region'] = '___db.table.prefix___geo_region';
 $config['db']['table']['geo_city'] = '___db.table.prefix___geo_city';
 $config['db']['table']['geo_target'] = '___db.table.prefix___geo_target';
 $config['db']['table']['user_changemail'] = '___db.table.prefix___user_changemail';
+$config['db']['table']['plugins_settings'] = '___db.table.prefix___plugins_settings';
 
 $config['db']['tables']['engine'] = 'InnoDB';  // InnoDB или MyISAM
 

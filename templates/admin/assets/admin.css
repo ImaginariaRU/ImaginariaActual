@@ -202,3 +202,43 @@ table.adm-table { width: 100%; border-collapse: collapse; background: var(--adm-
     .adm-nav-item { border-left: none; border-bottom: 3px solid transparent; }
     .adm-nav-item.is-active { border-bottom-color: #60a5fa; }
 }
+
+.adm-code-field {
+    border: 1px solid var(--adm-border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin: 0 0 16px;
+    background: var(--adm-panel);
+}
+.adm-code-field legend {
+    padding: 0 6px;
+    color: var(--adm-muted);
+    font-size: 13px;
+}
+.adm-code-field legend code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.adm-code-field.is-editing {
+    border-color: var(--adm-accent);
+    box-shadow: 0 0 0 1px rgba(37, 99, 235, .15);
+}
+.adm-code-textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 9px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.45;
+    resize: vertical;
+}
+.adm-code-textarea[readonly] {
+    background: #f8fafc;
+    color: #334155;
+}
+.adm-code-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}

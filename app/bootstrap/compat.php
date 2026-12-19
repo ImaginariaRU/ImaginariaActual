@@ -109,6 +109,8 @@ if (!function_exists('imaginaria_legacy_class_map')) {
             'ModulePage_EntityPage' => 'Imaginaria\Module\Page\Entity\Page',
             'ModulePage_MapperPage' => 'Imaginaria\Module\Page\Mapper\Page',
             'ModulePlugin' => 'Imaginaria\Module\Plugin\Plugin',
+            'ModulePluginSettings' => 'Imaginaria\Module\PluginSettings\PluginSettings',
+            'ModulePluginSettings_MapperPluginSettings' => 'Imaginaria\Module\PluginSettings\Mapper\PluginSettings',
             'ModuleRating' => 'Imaginaria\Module\Rating\Rating',
             'ModuleSecurity' => 'Imaginaria\Module\Security\Security',
             'ModuleSession' => 'Imaginaria\Module\Session\Session',

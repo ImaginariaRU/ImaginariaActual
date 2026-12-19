@@ -11,6 +11,27 @@ document.addEventListener('submit', function (e) {
     }
 }, true);
 document.addEventListener('click', function (e) {
+    var codeBtn = e.target.closest ? e.target.closest('.js-code-edit') : null;
+    if (codeBtn) {
+        var codeForm = codeBtn.closest('form');
+        var codeArea = codeForm ? codeForm.querySelector('textarea[name="code"]') : null;
+        if (!codeArea) {
+            return;
+        }
+        if (codeArea.readOnly) {
+            codeArea.readOnly = false;
+            codeArea.focus();
+            codeBtn.textContent = 'Сохранить';
+            codeBtn.classList.add('adm-btn-primary');
+            var codeField = codeForm.closest('fieldset');
+            if (codeField) {
+                codeField.classList.add('is-editing');
+            }
+        } else {
+            codeForm.submit();
+        }
+        return;
+    }
     var preset = e.target.closest ? e.target.closest('.js-date-preset') : null;
     if (preset) {
         var presetForm = preset.closest('form');
