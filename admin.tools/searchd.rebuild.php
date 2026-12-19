@@ -17,13 +17,15 @@ $_SERVER['REMOTE_ADDR'] = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
 
 $sRoot = dirname(__DIR__);
 chdir($sRoot);
+$GLOBALS['LS_CONFIG_FORCE_RELOAD'] = true;
 require_once $sRoot . '/vendor/autoload.php';
 require_once $sRoot . '/config/loader.php';
 
+use Arris\Toolkit\CLIConsole;
 use Arris\Toolkit\SphinxQL\PDOWrapper;
 use Imaginaria\Module\Searchd\Client;
 
-$aOptions = getopt('', array('index::', 'chunk::', 'sleep::', 'create', 'help'));
+$aOptions = getopt('v', array('index::', 'chunk::', 'sleep::', 'create', 'verbose', 'help'));
 
 if (isset($aOptions['help'])) {
     echo "Usage: php admin.tools/searchd.rebuild.php [options]\n";
@@ -31,6 +33,7 @@ if (isset($aOptions['help'])) {
     echo "  --chunk=500                   rows per chunk\n";
     echo "  --sleep=0                     sleep seconds after each chunk\n";
     echo "  --create                      create RT indexes dynamically (for test stand)\n";
+    echo "  -v, --verbose                 verbose per-chunk output\n";
     exit(0);
 }
 
@@ -38,6 +41,7 @@ $sRequested = strtolower((string)($aOptions['index'] ?? 'all'));
 $iChunk = max(1, (int)($aOptions['chunk'] ?? 500));
 $iSleep = max(0, (int)($aOptions['sleep'] ?? 0));
 $bCreate = array_key_exists('create', $aOptions);
+$bVerbose = array_key_exists('verbose', $aOptions) || array_key_exists('v', $aOptions);
 
 $aIndexMap = array(
     'topics' => Client::GetIndexName('topics'),
@@ -57,15 +61,32 @@ if ($sRequested === 'all') {
 $aDb = (array)\Config::Get('db.params');
 $aSearchd = (array)\Config::Get('searchd.params');
 
+function searchd_cli_error(string $sMessage): void
+{
+    fwrite(STDERR, CLIConsole::get_message("<font color='red'>" . htmlspecialchars($sMessage, ENT_QUOTES) . "</font>"));
+}
+
+$sDbHost = (string)($aDb['host'] ?? 'localhost');
+$sDbPort = (string)($aDb['port'] ?? 3306);
+$sDbName = (string)($aDb['dbname'] ?? '');
+$sDbUser = (string)($aDb['user'] ?? '');
+$sSearchdHost = (string)($aSearchd['host'] ?? 'localhost');
+// PDO MySQL трактует host=localhost как Unix-сокет и игнорирует порт 9306.
+if ($sSearchdHost === 'localhost') {
+    $sSearchdHost = '127.0.0.1';
+}
+$sSearchdPort = (string)($aSearchd['port'] ?? 9306);
+$sSearchdUser = (string)($aSearchd['user'] ?? 'root');
+
 try {
     $oMysql = new PDO(
         sprintf(
             'mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',
-            $aDb['host'] ?? 'localhost',
-            $aDb['port'] ?? 3306,
-            $aDb['dbname'] ?? ''
+            $sDbHost,
+            $sDbPort,
+            $sDbName
         ),
-        (string)($aDb['user'] ?? ''),
+        $sDbUser,
         (string)($aDb['pass'] ?? ''),
         array(
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -73,14 +94,19 @@ try {
             PDO::ATTR_EMULATE_PREPARES => true,
         )
     );
+} catch (Throwable $e) {
+    searchd_cli_error("MySQL connection failed (host={$sDbHost}:{$sDbPort}, db={$sDbName}, user={$sDbUser}): " . $e->getMessage());
+    exit(1);
+}
 
+try {
     $oSearchd = new PDO(
         sprintf(
             'mysql:host=%s;port=%s;charset=utf8',
-            $aSearchd['host'] ?? 'localhost',
-            $aSearchd['port'] ?? 9306
+            $sSearchdHost,
+            $sSearchdPort
         ),
-        (string)($aSearchd['user'] ?? 'root'),
+        $sSearchdUser,
         (string)($aSearchd['password'] ?? ''),
         array(
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -88,7 +114,17 @@ try {
             PDO::ATTR_EMULATE_PREPARES => true,
         )
     );
+} catch (Throwable $e) {
+    searchd_cli_error("Manticore connection failed (host={$sSearchdHost}:{$sSearchdPort}, user={$sSearchdUser}): " . $e->getMessage());
+    exit(1);
+}
 
+if ($bVerbose) {
+    CLIConsole::say("<font color='cyan'>MySQL:</font> {$sDbHost}:{$sDbPort} db={$sDbName} user={$sDbUser}");
+    CLIConsole::say("<font color='cyan'>Manticore:</font> {$sSearchdHost}:{$sSearchdPort} user={$sSearchdUser}");
+}
+
+try {
     $fnIndexExists = static function (PDO $oSearchd, string $sIndex): bool {
         if (!preg_match('/^[A-Za-z0-9_]+$/', $sIndex)) {
             throw new InvalidArgumentException('Invalid index name: ' . $sIndex);
@@ -234,15 +270,23 @@ try {
 
     $oWrapper = new PDOWrapper($oMysql, $oSearchd, array(
         'chunk_length' => $iChunk,
-        'log_rows_inside_chunk' => false,
+        'log_rows_inside_chunk' => $bVerbose,
         'log_total_rows_found' => true,
-        'log_before_chunk' => true,
-        'log_after_chunk' => true,
+        'log_before_chunk' => $bVerbose,
+        'log_after_chunk' => $bVerbose,
         'sleep_after_chunk' => $iSleep > 0,
         'sleep_time' => $iSleep,
         'log_before_index' => true,
         'log_after_index' => true,
     ));
+    $oWrapper->setConsoleMessenger(static function ($message = '', $linebreak = true) use ($bVerbose): void {
+        $sMessage = (string)$message;
+        // PDOWrapper печатает <strong>Ok</strong> после каждого чанка даже без логов чанков.
+        if (!$bVerbose && trim($sMessage) === '<strong>Ok</strong>') {
+            return;
+        }
+        CLIConsole::say($sMessage, (bool)$linebreak);
+    });
 
     foreach ($aSelected as $sType) {
         if ($sType === 'topics') {
@@ -262,9 +306,9 @@ try {
                 ''
             );
         }
-        echo "Rebuilt {$aIndexMap[$sType]}: {$iCount} row(s).", PHP_EOL;
+        CLIConsole::say("<font color='green'>Rebuilt {$aIndexMap[$sType]}: {$iCount} row(s).</font>");
     }
 } catch (Throwable $e) {
-    fwrite(STDERR, 'Searchd rebuild failed: ' . $e->getMessage() . PHP_EOL);
+    searchd_cli_error('Searchd rebuild failed: ' . $e->getMessage());
     exit(1);
 }

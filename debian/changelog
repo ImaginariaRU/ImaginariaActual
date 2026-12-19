@@ -1,3 +1,10 @@
+imaginaria (2.39.6) stable; urgency=medium
+
+  * [*] admin.tools/searchd.rebuild.php: вывод переведён на Arris\Toolkit\CLIConsole (ANSI вместо сырого HTML от PDOWrapper), добавлен -v/--verbose, ошибки подключения MySQL и Manticore разделены, host=localhost для Manticore PDO заменяется на 127.0.0.1, CLI принудительно перечитывает конфиг (LS_CONFIG_FORCE_RELOAD)
+  * [*] config/searchd/indexes.rt: конфиги RT-индексов перенесены из config/searchd/conf.d/indexes.rt; makefile раскладывает их в /etc/manticonf/conf.d/imaginaria/indexes.rt/ и убирает старые conf.d/indexes.plain/source-конфиги
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sat, 19 Dec 2026 22:41:44 +0300
+
 imaginaria (2.39.5) stable; urgency=medium
 
   * [*] app/Module/Searchd вместо Module\Sphinx: поиск, счётчики и highlight() через Foolz SphinxQL wrapper (Arris\Toolkit\SphinxQL\FoolzWrapper); SphinxAPI/SphinxClient и legacy-режим удалены

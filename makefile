@@ -33,8 +33,11 @@ install: 	##@system Install package. Don't run it manually!!!
 	if [ -f composer.lock ]; then cp composer.lock $(PROJECT_PATH)/; fi
 	cd $(PROJECT_PATH)/ && COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --prefer-dist && rm -f composer.lock
 	cp makefile.production-toolkit $(PROJECT_PATH)/makefile
-	mkdir -p $(DESTDIR)$(PATH_MANTICONF_INDEXES)
-	cp -r config/searchd/* $(DESTDIR)$(PATH_MANTICONF_INDEXES)/
+	mkdir -p $(DESTDIR)$(PATH_MANTICONF_INDEXES)/indexes.rt
+	cp config/searchd/indexes.rt/*.conf $(DESTDIR)$(PATH_MANTICONF_INDEXES)/indexes.rt/
+	cp config/searchd/credentials.imaginaria $(DESTDIR)$(PATH_MANTICONF_INDEXES)/
+	rm -rf $(DESTDIR)$(PATH_MANTICONF_INDEXES)/conf.d $(DESTDIR)$(PATH_MANTICONF_INDEXES)/indexes.plain
+	rm -f $(DESTDIR)$(PATH_MANTICONF_INDEXES)/source.imaginaria.conf $(DESTDIR)$(PATH_MANTICONF_INDEXES)/source.conf
 	install -d $(PROJECT_PATH)/logs
 	install -d $(PROJECT_PATH)/cache
 	install -d $(PROJECT_PATH)/tmp
