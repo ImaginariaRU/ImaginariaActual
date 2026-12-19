@@ -53,6 +53,7 @@ class Admin extends Action
         $this->AddEvent('users', 'EventUsers');
         $this->AddEvent('topics', 'EventTopics');
         $this->AddEvent('wall', 'EventWall');
+        $this->AddEvent('tags', 'EventTags');
         $this->AddEvent('bans', 'EventBans');
         $this->AddEvent('emails', 'EventEmailDomains');
         $this->AddEvent('blogs', 'EventBlogs');
@@ -597,6 +598,37 @@ class Admin extends Action
         $this->Viewer()->Assign('iCount', $iCount);
         $this->Viewer()->Assign('aPaging', $this->MakePaging($iCount, $iPage, $iPerPage, Router::GetPath('admin') . 'wall/', array(), true));
         $this->SetTemplate('admin/wall.tpl');
+    }
+
+    /* ---------------------------------------------------------------------
+     * Теги
+     * ------------------------------------------------------------------- */
+
+    protected function EventTags()
+    {
+        $this->sAdminSection = 'tags';
+        $this->sAdminTitle = 'Теги';
+        $this->Viewer()->AddHtmlTitle('Теги');
+
+        $sMode = (string)getRequestStr('mode', 'most', 'get');
+        $sMode = $sMode === 'latest' ? 'latest' : 'most';
+        $iPage = $this->GetPage();
+        $iPerPage = $this->GetAdminPerPage('tags_per_page', 30);
+        $iCount = 0;
+        $aTags = $this->Admin()->GetTagsAdmin($iCount, $sMode, $iPage, $iPerPage);
+
+        $this->Viewer()->Assign('aTags', $aTags);
+        $this->Viewer()->Assign('iCount', $iCount);
+        $this->Viewer()->Assign('sMode', $sMode);
+        $this->Viewer()->Assign('aPaging', $this->MakePaging(
+            $iCount,
+            $iPage,
+            $iPerPage,
+            Router::GetPath('admin') . 'tags/',
+            array('mode' => $sMode),
+            true
+        ));
+        $this->SetTemplate('admin/tags.tpl');
     }
 
     /* ---------------------------------------------------------------------

@@ -14,7 +14,7 @@
             <a class="adm-nav-item{if $sAdminSection == 'blogs'} is-active{/if}" href="{router page='admin'}blogs/">Блоги</a>
             <a class="adm-nav-item{if $sAdminSection == 'topics'} is-active{/if}" href="{router page='admin'}topics/">Посты</a>
             <a class="adm-nav-item{if $sAdminSection == 'wall'} is-active{/if}" href="{router page='admin'}wall/">Стена</a>
-            <span class="adm-nav-item adm-nav-item-disabled" title="Раздел появится позже">Тэги</span>
+            <a class="adm-nav-item{if $sAdminSection == 'tags'} is-active{/if}" href="{router page='admin'}tags/">Теги</a>
             <div class="adm-nav-sep"></div>
             <a class="adm-nav-item{if $sAdminSection == 'users'} is-active{/if}" href="{router page='admin'}users/">Пользователи</a>
             <a class="adm-nav-item{if $sAdminSection == 'bans'} is-active{/if}" href="{router page='admin'}bans/">Бан-лист</a>

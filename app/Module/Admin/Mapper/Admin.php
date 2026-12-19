@@ -319,6 +319,36 @@ class Admin extends Mapper
         return $aResult;
     }
 
+    public function GetTagsAdmin(&$iCount, string $sMode, int $iPage, int $iPerPage): array
+    {
+        $sTag = Config::Get('db.table.topic_tag');
+        $sTopic = Config::Get('db.table.topic');
+
+        $iCount = (int)$this->oDb->selectCell(
+            "SELECT COUNT(DISTINCT tt.topic_tag_text)
+             FROM {$sTag} tt
+             INNER JOIN {$sTopic} t ON t.topic_id = tt.topic_id
+             WHERE t.topic_publish = 1"
+        );
+
+        $bLatest = $sMode === 'latest';
+        $sOrder = $bLatest
+            ? 'last_used DESC, usage_count DESC, tag ASC'
+            : 'usage_count DESC, last_used DESC, tag ASC';
+
+        $sql = "SELECT MIN(tt.topic_tag_text) AS tag,
+                       COUNT(*) AS usage_count,
+                       MAX(t.topic_date_add) AS last_used
+                FROM {$sTag} tt
+                INNER JOIN {$sTopic} t ON t.topic_id = tt.topic_id
+                WHERE t.topic_publish = 1
+                GROUP BY tt.topic_tag_text
+                ORDER BY {$sOrder}
+                LIMIT ?d, ?d";
+        $aRows = $this->oDb->select($sql, max(0, ($iPage - 1) * $iPerPage), $iPerPage);
+        return is_array($aRows) ? $aRows : array();
+    }
+
     public function GetWallPostsAdmin(int $iPage, int $iPerPage): array
     {
         $sWall = Config::Get('db.table.wall');
