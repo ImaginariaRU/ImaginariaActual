@@ -26,7 +26,10 @@ $sRootDir = dirname(__DIR__);
 require_once $sRootDir . '/vendor/autoload.php';
 require_once $sRootDir . '/app/Config.php';
 
+$bIsCli = PHP_SAPI === 'cli';
 $bForceConfigReload = !empty($GLOBALS['LS_CONFIG_FORCE_RELOAD']);
+$bAllowCliRedis = !empty($GLOBALS['LS_CONFIG_ALLOW_CLI_REDIS']);
+$bInvalidateSnapshot = !empty($GLOBALS['LS_CONFIG_INVALIDATE_SNAPSHOT']);
 $sConfigCacheKey = 'Config:snapshot';
 
 /**
@@ -60,6 +63,11 @@ $aRedisBoot = isset($aLocalConfig['redis']) && is_array($aLocalConfig['redis'])
     : $aRedisDefaults;
 
 $bRedisEnabled = (bool)($aRedisBoot['enabled'] ?? false);
+if ($bIsCli && !$bAllowCliRedis) {
+    // В CLI Redis не используем по умолчанию: конфиг всегда читается из файлов,
+    // чтобы консольные скрипты не могли перезаписать веб-снапшот (например, с HTTP_HOST=localhost).
+    $bRedisEnabled = false;
+}
 $oRedis = null;
 
 if ($bRedisEnabled) {
@@ -91,10 +99,13 @@ if ($oRedis !== null) {
 
 $bCacheLoaded = false;
 
+$bSnapshotInvalidated = false;
+
 if ($oRedis !== null) {
     try {
-        if ($bForceConfigReload) {
+        if ($bForceConfigReload || $bInvalidateSnapshot) {
             $oRedis->getClient()->del($sConfigCacheKey);
+            $bSnapshotInvalidated = true;
         } else {
             $sRawSnapshot = $oRedis->getClient()->get($sConfigCacheKey);
             if (is_string($sRawSnapshot) && $sRawSnapshot !== '') {
@@ -161,15 +172,21 @@ if (!$bCacheLoaded) {
     Config::setPluginDefaultsApplied(true);
 
     if ($oRedis !== null) {
-        try {
-            $sEnvelope = serialize(array(
-                'format' => 1,
-                'config' => Config::Get(''),
-            ));
-            $oRedis->getClient()->set($sConfigCacheKey, $sEnvelope);
-            Config::setCacheStatus($bForceConfigReload ? 'rebuilt' : 'populated');
-        } catch (Throwable $e) {
-            Config::setCacheStatus('fallback');
+        if ($bInvalidateSnapshot) {
+            // CLI-режим перезагрузки конфига только инвалидирует снапшот:
+            // новый снапшот соберёт веб-запрос с корректным HTTP_HOST.
+            Config::setCacheStatus($bSnapshotInvalidated ? 'invalidated' : 'fallback');
+        } else {
+            try {
+                $sEnvelope = serialize(array(
+                    'format' => 1,
+                    'config' => Config::Get(''),
+                ));
+                $oRedis->getClient()->set($sConfigCacheKey, $sEnvelope);
+                Config::setCacheStatus($bForceConfigReload ? 'rebuilt' : 'populated');
+            } catch (Throwable $e) {
+                Config::setCacheStatus('fallback');
+            }
         }
     } else {
         Config::setCacheStatus($bRedisEnabled ? 'fallback' : 'disabled');

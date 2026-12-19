@@ -44,19 +44,22 @@ if (count($aActions) !== 1) {
 $sAction = $aActions[0];
 
 if ($sAction === '--reload:config') {
-    $GLOBALS['LS_CONFIG_FORCE_RELOAD'] = true;
+    // Явное исключение для CLI: этому режиму разрешён Redis только для
+    // удаления устаревшего Config:snapshot (сам снапшот создаст веб-запрос).
+    $GLOBALS['LS_CONFIG_ALLOW_CLI_REDIS'] = true;
+    $GLOBALS['LS_CONFIG_INVALIDATE_SNAPSHOT'] = true;
 }
 
 require_once $sRoot . '/config/loader.php';
 
 if ($sAction === '--reload:config') {
     $sStatus = Config::getCacheStatus();
-    if ($sStatus === 'rebuilt') {
-        echo 'Config cache reloaded in Redis (key Config:snapshot).', PHP_EOL;
+    if ($sStatus === 'invalidated') {
+        echo 'Config snapshot invalidated in Redis (key Config:snapshot); it will be rebuilt on the next web request.', PHP_EOL;
         exit(0);
     }
     fwrite(STDERR, sprintf(
-        'Config cache was not reloaded in Redis (status: %s).',
+        'Config snapshot was not invalidated in Redis (status: %s).',
         $sStatus
     ) . PHP_EOL);
     exit(1);

@@ -17,7 +17,6 @@ $_SERVER['REMOTE_ADDR'] = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
 
 $sRoot = dirname(__DIR__);
 chdir($sRoot);
-$GLOBALS['LS_CONFIG_FORCE_RELOAD'] = true;
 require_once $sRoot . '/vendor/autoload.php';
 require_once $sRoot . '/config/loader.php';
 

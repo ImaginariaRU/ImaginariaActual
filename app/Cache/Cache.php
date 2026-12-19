@@ -93,6 +93,11 @@ final class Cache
             return;
         }
 
+        // CLI-скрипты не должны ходить в общий Redis: используем процессный MemoryBackend.
+        if (PHP_SAPI === 'cli' && self::$sCacheType === self::TYPE_REDIS) {
+            self::$sCacheType = self::TYPE_MEMORY;
+        }
+
         $aFileConfig = array(
             'dir' => (string)\Config::Get('sys.cache.dir'),
         );
