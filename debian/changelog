@@ -1,3 +1,17 @@
+imaginaria (2.39.0) stable; urgency=medium
+
+  * [*] новая core-админка /admin/ (Imaginaria\Action\Admin, Module\Admin, templates/admin) вместо aceadminpanel: dashboard, сброс кэшей, пользователи и профиль, баны, домены регистрации, инвайты, блоги, посты, стена, теги, статические страницы, поля контактов, веб-коды
+  * [+] app/Module/Page, app/Action/Page, app/Hook/Page: плагин page перенесён в ядро; публичные /page/..., меню и управление /admin/pages/
+  * [+] app/Module/PluginSettings, app/Hook/Webcode, ls_plugins_settings: versioned-хранилище настроек и веб-коды newwebcode (html_head_begin, html_head_end, body_begin, body_end, copyright, footer_end)
+  * [+] xz-notify флеш-уведомления в админке; компактная пагинация, фильтры пользователей, предохранение удаления тегов, фиксированные ширины колонок
+  * [+] ls_admin_emails, Admin:emails_allowed/Admin:emails_denied, general.reg.open: проверка доменов email при регистрации и управление списками в админке
+  * [+] app/Cache/CacheCleaner: общий сброс Redis/приложения, Smarty compiled и кэша минификации для админки и postinst; Redis info в dashboard
+  * [*] оптимизация списка пользователей: отдельный COUNT(*) без SQL_CALC_FOUND_ROWS и батч-выборка сессий/топиков/комментов/голосов; лимиты module.admin.users_per_page/blogs_per_page/topics_per_page/walls_per_page/tags_per_page
+  * [+] admin.tools/migrate_admin_emails.php, admin.tools/migrate_db_2_38_3_to_2_39_0.php: идемпотентные миграции БД; требуется индекс ls_session(user_id, session_date_last)
+  * [-] удалены plugins/aceadminpanel, plugins/blacklist, plugins/page, plugins/newwebcode; IP-баны не используются, проверка доменов email только при регистрации
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sat, 19 Dec 2026 19:37:16 +0300
+
 imaginaria (2.38.3) stable; urgency=medium
 
   * [*] app/Cache/Cache.php: ключи длиннее 80 символов сокращаются до <префикс>:<sha256 исходного ключа>; префиксы Topic:, Blog:, Entity:, Plugins:<name>:, Misc:, Smart: и invalidation: сохраняются, короткие ключи не меняются
