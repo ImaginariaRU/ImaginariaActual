@@ -39,6 +39,8 @@
         <div class="adm-toolbar">
             <button type="submit" class="adm-btn adm-btn-danger">Удалить отмеченные</button>
         </div>
+        {include file='admin/paging.tpl'}
+
         <div class="adm-table-wrap">
             <table class="adm-table">
                 <thead>

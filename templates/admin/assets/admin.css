@@ -120,6 +120,12 @@ table.adm-table { width: 100%; border-collapse: collapse; background: var(--adm-
 .adm-mark-no { color: var(--adm-danger); font-weight: 700; }
 .adm-cell-center { text-align: center !important; }
 .adm-table td.nowrap, .adm-table th.nowrap { white-space: nowrap; }
+.adm-table-tags { table-layout: fixed; }
+.adm-table-topics, .adm-table-blogs { table-layout: fixed; }
+.adm-table-users { table-layout: fixed; }
+.adm-col-wrap { overflow-wrap: anywhere; word-break: break-word; }
+.adm-col-title { overflow-wrap: anywhere; word-break: break-word; }
+.adm-tag-cell { overflow-wrap: anywhere; word-break: break-word; }
 
 .adm-btn {
     display: inline-block;
@@ -158,6 +164,11 @@ table.adm-table { width: 100%; border-collapse: collapse; background: var(--adm-
 .adm-filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
 .adm-filters .adm-form-row { margin: 0; }
 .adm-filters .adm-input, .adm-filters .adm-select { max-width: 180px; }
+.adm-filters-stacked { display: block; }
+.adm-filters-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.adm-filters-row + .adm-filters-row { margin-top: 12px; }
+.adm-date-presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.adm-filters-actions { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
 .adm-badge { display: inline-block; padding: 1px 6px; border-radius: 10px; font-size: 12px; background: #e5e7eb; color: #374151; }
 .adm-badge-danger { background: #fee2e2; color: #991b1b; }
@@ -168,7 +179,7 @@ table.adm-table { width: 100%; border-collapse: collapse; background: var(--adm-
 .adm-tab { padding: 7px 12px; border: 1px solid transparent; border-bottom: none; border-radius: 4px 4px 0 0; color: var(--adm-muted); }
 .adm-tab.is-active { background: var(--adm-panel); border-color: var(--adm-border); color: var(--adm-text); margin-bottom: -1px; }
 
-.adm-pagination { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.adm-pagination { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
 .adm-pagination a, .adm-pagination span { padding: 4px 9px; border: 1px solid var(--adm-border); border-radius: 4px; background: #fff; }
 .adm-pagination .is-current { background: var(--adm-accent); border-color: var(--adm-accent); color: #fff; }
 .adm-pagination .is-disabled { opacity: .45; }
@@ -180,6 +191,8 @@ table.adm-table { width: 100%; border-collapse: collapse; background: var(--adm-
 .adm-table input[type="checkbox"] { width: 20px; height: 20px; margin: 0; cursor: pointer; }
 .adm-checkbox-hit { display: flex; align-items: center; justify-content: center; min-height: 38px; padding: 8px 10px; cursor: pointer; }
 .adm-toolbar input[type="checkbox"] { width: 18px; height: 18px; vertical-align: middle; cursor: pointer; }
+.adm-tag-confirm { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; font-size: 12px; color: var(--adm-muted); cursor: pointer; vertical-align: middle; }
+.adm-tag-confirm input[type="checkbox"] { width: 18px; height: 18px; margin: 0; cursor: pointer; }
 .adm-empty { color: var(--adm-muted); padding: 18px 0; }
 
 @media (max-width: 800px) {

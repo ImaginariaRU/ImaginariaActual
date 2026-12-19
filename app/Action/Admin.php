@@ -171,6 +171,14 @@ class Admin extends Action
             $aSortUrls[$sKey] = Router::GetPath('admin') . 'users/?' . http_build_query($aQ);
         }
 
+        $iNow = time();
+        $aDatePresets = array(
+            'today' => array('label' => 'За сегодня', 'from' => date('Y-m-d', $iNow), 'to' => date('Y-m-d', $iNow)),
+            '3d' => array('label' => 'За 3 дня', 'from' => date('Y-m-d', $iNow - 86400 * 2), 'to' => date('Y-m-d', $iNow)),
+            'week' => array('label' => 'За неделю', 'from' => date('Y-m-d', $iNow - 86400 * 6), 'to' => date('Y-m-d', $iNow)),
+            'month' => array('label' => 'За месяц', 'from' => date('Y-m-d', $iNow - 86400 * 29), 'to' => date('Y-m-d', $iNow)),
+        );
+        $this->Viewer()->Assign('aDatePresets', $aDatePresets);
         $this->Viewer()->Assign('aSortUrls', $aSortUrls);
         $this->Viewer()->Assign('aUsers', $aUsers);
         $this->Viewer()->Assign('iCount', $iCount);

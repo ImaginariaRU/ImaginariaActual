@@ -27,6 +27,8 @@
     <div class="adm-toolbar">
         <span class="adm-muted">Активных банов: {$iCount}</span>
     </div>
+    {include file='admin/paging.tpl'}
+
     <div class="adm-table-wrap">
         <table class="adm-table">
             <thead>

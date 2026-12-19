@@ -4,6 +4,8 @@
     <div class="adm-toolbar">
         <span class="adm-muted">Всего записей на стене: {$iCount}</span>
     </div>
+    {include file='admin/paging.tpl'}
+
     <div class="adm-table-wrap">
         <table class="adm-table">
             <thead>
