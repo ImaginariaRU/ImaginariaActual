@@ -154,7 +154,7 @@ class Admin extends Action
         }
         $sOrder = strtolower((string)getRequestStr('order', 'asc', 'get')) === 'desc' ? 'desc' : 'asc';
         $iPage = $this->GetPage();
-        $iPerPage = max(10, (int)(Config::Get('module.admin.per_page') ?: 30));
+        $iPerPage = $this->GetAdminPerPage();
 
         $iCount = 0;
         $aUsers = $this->Admin()->GetUsersAdmin($iCount, $aFilter, $sSort, $sOrder, $iPage, $iPerPage);
@@ -305,7 +305,7 @@ class Admin extends Action
             $sTab = 'info';
         }
         $iPage = $this->GetPage();
-        $iPerPage = max(10, (int)(Config::Get('module.admin.per_page') ?: 30));
+        $iPerPage = $this->GetAdminPerPage();
 
         $this->Viewer()->Assign('oUserProfile', $oUser);
         $this->Viewer()->Assign('aUserBan', $this->Admin()->GetUserBan($iUserId));
@@ -591,7 +591,7 @@ class Admin extends Action
         }
 
         $iPage = $this->GetPage();
-        $iPerPage = max(10, (int)(Config::Get('module.admin.per_page') ?: 30));
+        $iPerPage = $this->GetAdminPerPage();
         $iCount = 0;
         $aBans = $this->Admin()->GetBanList($iCount, $iPage, $iPerPage);
         $this->Viewer()->Assign('aBans', $aBans);
@@ -667,7 +667,7 @@ class Admin extends Action
         }
         $sOrder = strtolower((string)getRequestStr('order', 'desc', 'get')) === 'asc' ? 'asc' : 'desc';
         $iPage = $this->GetPage();
-        $iPerPage = max(10, (int)(Config::Get('module.admin.per_page') ?: 30));
+        $iPerPage = $this->GetAdminPerPage('blogs_per_page');
         $iCount = 0;
         $aBlogs = $this->Admin()->GetBlogsAdmin($iCount, $sType, $bNonEmpty, $sSort, $sOrder, $iPage, $iPerPage);
 
@@ -781,7 +781,7 @@ class Admin extends Action
         }
         $sOrder = strtolower((string)getRequestStr('order', 'desc', 'get')) === 'asc' ? 'asc' : 'desc';
         $iPage = $this->GetPage();
-        $iPerPage = max(10, (int)(Config::Get('module.admin.per_page') ?: 30));
+        $iPerPage = $this->GetAdminPerPage();
         $iCount = 0;
         $aInvites = $this->Admin()->GetInvitesAdmin($iCount, $aFilter, $sSort, $sOrder, $iPage, $iPerPage);
         $aQuery = array_filter($aFilter, static fn($v) => $v !== '' && $v !== null);
@@ -1089,9 +1089,10 @@ class Admin extends Action
         Router::Location($sUrl);
     }
 
-    protected function GetAdminPerPage(): int
+    protected function GetAdminPerPage(string $sKey = 'users_per_page', int $iDefault = 30): int
     {
-        return max(10, (int)(Config::Get('module.admin.per_page') ?: 30));
+        $iValue = (int)(Config::Get('module.admin.' . $sKey) ?: $iDefault);
+        return max(10, $iValue);
     }
 
     protected function GetPage(): int

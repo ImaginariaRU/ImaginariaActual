@@ -43,7 +43,7 @@
                             <td><a href="{router page='admin'}users/{$aBlog.user_owner_id}/">{$aBlog.user_login|escape:'html'}</a></td>
                             <td>
                                 {if $aBlog.blog_type == 'personal'}
-                                    {$aBlog.blog_title|escape:'html'}
+                                    <a href="{router page='profile'}{$aBlog.user_login|escape:'url'}/created/topics/">{$aBlog.blog_title|escape:'html'}</a>
                                 {else}
                                     <a href="{router page='blog'}{$aBlog.blog_url|escape:'url'}/">{$aBlog.blog_title|escape:'html'}</a>
                                 {/if}

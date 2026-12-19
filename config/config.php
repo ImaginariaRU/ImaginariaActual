@@ -164,6 +164,12 @@ $config['acl']['vote']['comment']['limit_time'] = 60 * 60 * 24 * 7;  // огра
 /**
  * Настройки модулей
  */
+// Модуль "админка"
+$config['module']['admin']['users_per_page'] = 30; // число пользователей на страницу в админке
+$config['module']['admin']['blogs_per_page'] = 30; // число блогов на страницу в админке
+$config['module']['admin']['topics_per_page'] = 20; // число топиков на страницу в админке
+$config['module']['admin']['tags_per_page'] = 30; // число тегов на страницу в админке
+
 // Модуль Blog
 $config['module']['blog']['per_page'] = 20;   // Число блогов на страницу
 $config['module']['blog']['users_per_page'] = 20;   // Число пользователей блога на страницу
@@ -186,8 +192,6 @@ $config['module']['topic']['slug']['url'] = '/%blog%/%title%';
 $config['module']['topic']['slug']['url_postfix'] = '.html';
 $config['module']['topic']['slug']['url_personal_blog'] = 'p';
 // Модуль User
-$config['module']['admin']['per_page'] = 30; // число записей на страницу в админке
-$config['module']['admin']['topics_per_page'] = 20; // число топиков на страницу в админке
 $config['module']['user']['per_page'] = 15;          // Число юзеров на страницу на странице статистики и в профиле пользователя
 $config['module']['user']['friend_on_profile'] = 15;          // Ограничение на вывод числа друзей пользователя на странице его профиля
 $config['module']['user']['friend_notice']['delete'] = false; // Отправить talk-сообщение в случае удаления пользователя из друзей
