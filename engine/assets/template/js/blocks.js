@@ -11,12 +11,6 @@ ls.blocks = (function ($) {
         active: 'active',
         loader: DIR_STATIC_SKIN + '/images/loader.gif',
         type: {
-            stream_comment: {
-                url: aRouter['ajax'] + 'stream/comment/'
-            },
-            stream_topic: {
-                url: aRouter['ajax'] + 'stream/topic/'
-            },
             blogs_top: {
                 url: aRouter['ajax'] + 'blogs/top/'
             },

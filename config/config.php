@@ -17,6 +17,10 @@ $config['view']['img_max_size_url'] = 500;    // максимальный раз
 // Левая панель «Наверх» (бывший плагин up)
 $config['view']['scroll_up']['enabled'] = false;
 
+// Автообновление блока «Прямой эфир»
+$config['view']['broadcast']['live'] = false;
+$config['view']['broadcast']['interval'] = 60;
+
 /**
  * Настройки СЕО для вывода топиков
  */
@@ -572,6 +576,7 @@ $config['head']['default']['js'] = array(
     "___path.root.engine___/assets/template/js/main.js",
     "___path.root.engine___/assets/template/js/favourite.js",
     "___path.root.engine___/assets/template/js/blocks.js",
+    "___path.root.engine___/assets/template/js/broadcast.js",
     "___path.root.engine___/assets/template/js/talk.js",
     "___path.root.engine___/assets/template/js/vote.js",
     "___path.root.engine___/assets/template/js/poll.js",
