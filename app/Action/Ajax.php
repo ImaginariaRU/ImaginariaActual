@@ -77,6 +77,7 @@ class Ajax extends Action
 
         $this->AddEventPreg('/^autocompleter$/i', '/^tag$/', 'EventAutocompleterTag');
         $this->AddEventPreg('/^autocompleter$/i', '/^user$/', 'EventAutocompleterUser');
+        $this->AddEventPreg('/^render$/i', '/^users$/', 'EventRenderUsers');
 
         $this->AddEventPreg('/^comment$/i', '/^delete$/', 'EventCommentDelete');
 
@@ -1199,6 +1200,51 @@ class Ajax extends Action
          * Передаем результат в ajax ответ
          */
         $this->Viewer()->AssignAjax('aItems', $aItems);
+    }
+
+    /**
+     * Разрешение @username в ссылки на профили существующих пользователей.
+     */
+    protected function EventRenderUsers()
+    {
+        $mLogins = getRequest('logins', null, 'post');
+        if (is_string($mLogins)) {
+            $aLogins = json_decode($mLogins, true);
+        } elseif (is_array($mLogins)) {
+            $aLogins = $mLogins;
+        } else {
+            $aLogins = array();
+        }
+
+        $aClean = array();
+        if (is_array($aLogins)) {
+            foreach ($aLogins as $sLogin) {
+                if (!is_string($sLogin)) {
+                    continue;
+                }
+                $sLogin = trim($sLogin);
+                if ($sLogin === '' || strlen($sLogin) > 30 || !preg_match('/^[A-Za-z0-9_-]+$/', $sLogin)) {
+                    continue;
+                }
+                $aClean[strtolower($sLogin)] = $sLogin;
+                if (count($aClean) >= 50) {
+                    break;
+                }
+            }
+        }
+
+        $aUsers = array();
+        foreach ($aClean as $sLogin) {
+            $oUser = $this->User()->GetUserByLogin($sLogin);
+            if ($oUser) {
+                $aUsers[strtolower((string)$oUser->getLogin())] = array(
+                    'login' => (string)$oUser->getLogin(),
+                    'url' => (string)$oUser->getUserWebPath(),
+                );
+            }
+        }
+
+        $this->Viewer()->AssignAjax('aUsers', $aUsers);
     }
 
     /**

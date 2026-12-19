@@ -1,3 +1,11 @@
+imaginaria (2.40.3) stable; urgency=medium
+
+  * [+] engine/assets/template/js/render.js, app/Hook/TextRender.php: базовый клиентский рендер текста — @username преобразуется в ссылку на профиль существующего пользователя, %username% — в логин/профиль текущего пользователя; работает для динамически добавляемого контента
+  * [+] app/Action/Ajax.php: endpoint /ajax/render/users/ для проверки существования логинов без писем-уведомлений
+  * [-] удалены плагины atuser и username (plugins/atuser, plugins/username) и их записи из plugins/plugins.yaml
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sat, 19 Dec 2026 23:52:05 +0300
+
 imaginaria (2.40.2) stable; urgency=medium
 
   * [*] monolog/monolog заменён на karelwintersky/arris.logger ^2.2: обновлены composer.json и зависимости (psr/log 3.x, cli-console 1.8.0, sphinxql-foolz-wrapper 1.0.1)

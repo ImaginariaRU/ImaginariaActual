@@ -8,12 +8,6 @@ attachments:
   class: PluginAttachments
   loader: legacy
 
-atuser:
-  enabled: true
-  path: plugins/atuser
-  class: PluginAtuser
-  loader: legacy
-
 autocut:
   enabled: true
   path: plugins/autocut
@@ -176,8 +170,3 @@ simplesearch:
   class: PluginSimplesearch
   loader: legacy
 
-username:
-  enabled: false
-  path: plugins/username
-  class: PluginUsername
-  loader: legacy

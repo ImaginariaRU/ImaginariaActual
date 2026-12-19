@@ -588,6 +588,7 @@ $config['head']['default']['js'] = array(
     "___path.root.engine___/assets/template/js/settings.js",
     "___path.root.engine___/assets/template/js/topic.js",
     "___path.root.engine___/assets/template/js/hook.js",
+    "___path.root.engine___/assets/template/js/render.js",
     "http://yandex.st/share/share.js" => array('merge' => false),
 );
 $config['head']['default']['css'] = array(
