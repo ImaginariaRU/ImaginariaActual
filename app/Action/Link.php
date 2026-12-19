@@ -183,7 +183,11 @@ class Link extends Action
         /**
          * Устанавливаем шаблон вывода
          */
-        $this->SetTemplate('editor/post.tpl');
+        if ($this->UseStandalonePostEditor()) {
+            $this->SetTemplate('editor/post.tpl');
+        } else {
+            $this->SetTemplateAction('add');
+        }
         /**
          * Проверяем отправлена ли форма с данными(хотяб одна кнопка)
          */
@@ -416,7 +420,11 @@ class Link extends Action
         /**
          * Обрабатываем отправку формы
          */
-        $this->SetTemplate('editor/post.tpl');
+        if ($this->UseStandalonePostEditor()) {
+            $this->SetTemplate('editor/post.tpl');
+        } else {
+            $this->SetTemplateAction('add');
+        }
         return $this->SubmitAdd();
     }
 

@@ -2,6 +2,7 @@
 namespace Imaginaria\Core;
 
 use Exception;
+use Imaginaria\Config;
 use Imaginaria\Lang;
 use Imaginaria\Message;
 
@@ -390,6 +391,18 @@ abstract class Action extends LsObject
                 return null;
             }
         }
+    }
+
+    /**
+     * Использовать ли отдельную core-страницу редактора постов.
+     * Если кастомный WYSIWYG-редактор не подключён — используется прежняя страница скина с markItUp.
+     *
+     * @return bool
+     */
+    protected function UseStandalonePostEditor(): bool
+    {
+        return (bool)Config::Get('editor.wysiwyg.enabled')
+            && in_array((string)Config::Get('editor.wysiwyg.editor'), array('medium', 'tinymce'), true);
     }
 
     /**
