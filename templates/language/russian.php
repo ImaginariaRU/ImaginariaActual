@@ -225,6 +225,7 @@ return array(
 	'topic_scheduled_cancelled' => 'Отложенная публикация отменена, топик возвращён в черновики.',
 	'topic_scheduled_notice' => 'Публикация запланирована на %%date%%.',
 	'topic_schedule_label' => 'Опубликовать позже',
+	'topic_options_title' => 'Настройки публикации',
 	'topic_schedule_at' => 'Дата и время публикации',
 	'topic_schedule_hint' => 'Время сервера:',
 	'topic_schedule_submit_schedule' => 'Запланировать',

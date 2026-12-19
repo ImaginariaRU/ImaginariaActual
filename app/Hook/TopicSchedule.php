@@ -14,9 +14,7 @@ class TopicSchedule extends Hook
 {
     public function RegisterHook()
     {
-        foreach (array('topic', 'link', 'question', 'photoset') as $sType) {
-            $this->AddHook('template_form_add_topic_' . $sType . '_end', 'ScheduleForm', __CLASS__, 10);
-        }
+        $this->AddHook('template_topic_schedule_form', 'ScheduleForm', __CLASS__, 10);
         $this->AddHook('template_topic_scheduled_notice', 'ScheduledNotice', __CLASS__, 10);
     }
 
