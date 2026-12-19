@@ -2,12 +2,6 @@
 # Top-level key is plugin slug (directory in plugins/).
 # loader: legacy | psr4
 
-aceadminpanel:
-  enabled: false
-  path: plugins/aceadminpanel
-  class: PluginAceadminpanel
-  loader: legacy
-
 attachments:
   enabled: true
   path: plugins/attachments
@@ -24,12 +18,6 @@ autocut:
   enabled: true
   path: plugins/autocut
   class: PluginAutocut
-  loader: legacy
-
-blacklist:
-  enabled: false
-  path: plugins/blacklist
-  class: PluginBlacklist
   loader: legacy
 
 bspoiler:
@@ -84,12 +72,6 @@ onlyupvote:
   enabled: true
   path: plugins/onlyupvote
   class: PluginOnlyupvote
-  loader: legacy
-
-page:
-  enabled: false
-  path: plugins/page
-  class: PluginPage
   loader: legacy
 
 rememberme:
@@ -174,12 +156,6 @@ mobiletpl:
   enabled: false
   path: plugins/mobiletpl
   class: PluginMobiletpl
-  loader: legacy
-
-newwebcode:
-  enabled: false
-  path: plugins/newwebcode
-  class: PluginNewwebcode
   loader: legacy
 
 recaptcha:
