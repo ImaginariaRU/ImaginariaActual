@@ -462,6 +462,28 @@ class Admin extends Module
     /**
      * Список тегов топиков для обзорной таблицы админки.
      */
+    /**
+     * Удаляет тег глобально и сбрасывает связанные кеши.
+     * Возвращает количество затронутых топиков или -1 при ошибке.
+     */
+    public function DeleteTag(string $sTag): int
+    {
+        $sTag = trim($sTag);
+        if ($sTag === '') {
+            return -1;
+        }
+        $aResult = $this->oMapper->DeleteTag($sTag);
+        $iAffected = (int)($aResult['affected'] ?? -1);
+        if ($iAffected < 0) {
+            return -1;
+        }
+        Cache::Clean(CleanMode::MATCHING_TAG, array('topic_update', 'topic_new'));
+        foreach (($aResult['topic_ids'] ?? array()) as $iTopicId) {
+            Cache::Delete('Topic:' . (int)$iTopicId);
+        }
+        return $iAffected;
+    }
+
     public function GetTagsAdmin(&$iCount, string $sMode = 'most', $iPage = 1, $iPerPage = 30): array
     {
         $iPage = max(1, (int)$iPage);

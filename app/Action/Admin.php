@@ -610,6 +610,34 @@ class Admin extends Action
         $this->sAdminTitle = 'Теги';
         $this->Viewer()->AddHtmlTitle('Теги');
 
+        if (isPost('action')) {
+            $this->Security()->ValidateSendForm();
+            $sAction = getRequestStr('action', '', 'post');
+            if ($sAction === 'delete') {
+                $sTag = trim((string)getRequestStr('tag', '', 'post'));
+                if ($sTag === '') {
+                    $this->AdminError('Не указан тег для удаления.');
+                } else {
+                    $iAffected = $this->Admin()->DeleteTag($sTag);
+                    if ($iAffected < 0) {
+                        $this->AdminError("Не удалось удалить тег «{$sTag}».");
+                    } elseif ($iAffected > 0) {
+                        $this->AdminNotice("Тег «{$sTag}» удалён (очищен у {$iAffected} топиков).");
+                    } else {
+                        $this->AdminNotice("Тег «{$sTag}» удалён.");
+                    }
+                }
+            }
+
+            $sBackMode = getRequestStr('mode', 'most', 'post') === 'latest' ? 'latest' : 'most';
+            $iBackPage = max(1, (int)getRequestStr('page', '1', 'post'));
+            $aQuery = array('mode' => $sBackMode);
+            if ($iBackPage > 1) {
+                $aQuery['page'] = $iBackPage;
+            }
+            Router::Location(Router::GetPath('admin') . 'tags/?' . http_build_query($aQuery));
+        }
+
         $sMode = (string)getRequestStr('mode', 'most', 'get');
         $sMode = $sMode === 'latest' ? 'latest' : 'most';
         $iPage = $this->GetPage();
@@ -620,6 +648,7 @@ class Admin extends Action
         $this->Viewer()->Assign('aTags', $aTags);
         $this->Viewer()->Assign('iCount', $iCount);
         $this->Viewer()->Assign('sMode', $sMode);
+        $this->Viewer()->Assign('iPage', $iPage);
         $this->Viewer()->Assign('aPaging', $this->MakePaging(
             $iCount,
             $iPage,

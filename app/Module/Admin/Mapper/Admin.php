@@ -319,6 +319,85 @@ class Admin extends Mapper
         return $aResult;
     }
 
+    /**
+     * Удаляет тег из всех топиков и из таблицы тегов.
+     *
+     * @return array{affected:int,topic_ids:array<int,int>}
+     */
+    public function DeleteTag(string $sTag): array
+    {
+        $sTag = trim($sTag);
+        if ($sTag === '') {
+            return array('affected' => -1, 'topic_ids' => array());
+        }
+
+        $sTopicTag = Config::Get('db.table.topic_tag');
+        $sTopic = Config::Get('db.table.topic');
+        $sTagNorm = mb_strtolower($sTag, 'UTF-8');
+        $aTopicIds = array();
+        $aUpdates = array();
+
+        $aRows = $this->oDb->select(
+            "SELECT topic_id, topic_tags FROM {$sTopic}
+             WHERE topic_tags IS NOT NULL AND topic_tags <> ''"
+        );
+        if (is_array($aRows)) {
+            foreach ($aRows as $aRow) {
+                $aParts = explode(',', (string)$aRow['topic_tags']);
+                $aRemain = array();
+                $bMatched = false;
+                foreach ($aParts as $sPart) {
+                    $sPart = trim($sPart);
+                    if ($sPart === '') {
+                        continue;
+                    }
+                    if (mb_strtolower($sPart, 'UTF-8') === $sTagNorm) {
+                        $bMatched = true;
+                        continue;
+                    }
+                    $aRemain[] = $sPart;
+                }
+                if (!$bMatched) {
+                    continue;
+                }
+                $sNewTags = $aRemain ? implode(',', $aRemain) : '_untagged_';
+                $iTopicId = (int)$aRow['topic_id'];
+                $aTopicIds[] = $iTopicId;
+                $aUpdates[$iTopicId] = $sNewTags;
+            }
+        }
+
+        try {
+            $this->oDb->transaction();
+            foreach ($aUpdates as $iTopicId => $sNewTags) {
+                $mResult = $this->oDb->query(
+                    "UPDATE {$sTopic} SET topic_tags = ? WHERE topic_id = ?d",
+                    $sNewTags,
+                    $iTopicId
+                );
+                if ($mResult === false) {
+                    throw new \RuntimeException('Failed to update topic tags');
+                }
+            }
+            $mDelete = $this->oDb->query(
+                "DELETE FROM {$sTopicTag} WHERE topic_tag_text = ?",
+                $sTag
+            );
+            if ($mDelete === false) {
+                throw new \RuntimeException('Failed to delete tag rows');
+            }
+            $this->oDb->commit();
+        } catch (\Throwable $e) {
+            $this->oDb->rollback();
+            return array('affected' => -1, 'topic_ids' => array());
+        }
+
+        return array(
+            'affected' => count($aUpdates),
+            'topic_ids' => $aTopicIds,
+        );
+    }
+
     public function GetTagsAdmin(&$iCount, string $sMode, int $iPage, int $iPerPage): array
     {
         $sTag = Config::Get('db.table.topic_tag');
