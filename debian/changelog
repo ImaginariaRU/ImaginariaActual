@@ -1,3 +1,13 @@
+imaginaria (2.40.0) stable; urgency=medium
+
+  * [*] config/loader.php: CLI-скрипты не используют Redis и Config:snapshot — конфиг читается из config.php + config.local; веб-снапшот больше не может быть перезаписан CLI с HTTP_HOST=localhost
+  * [*] app/Cache/Cache.php: в CLI Redis-бэкенд заменён на MemoryBackend
+  * [*] admin.tools/postinst.php --reload:config: только удаляет Config:snapshot в Redis, свежий снапшот собирает следующий веб-запрос; --redis:clear по-прежнему очищает Redis напрямую
+  * [-] admin.tools/searchd.rebuild.php: убран LS_CONFIG_FORCE_RELOAD
+  * [*] composer.json: karelwintersky/arris.toolkit.cli-console ^1.6 -> ^1.8
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sat, 19 Dec 2026 23:05:00 +0300
+
 imaginaria (2.39.6) stable; urgency=medium
 
   * [*] admin.tools/searchd.rebuild.php: вывод переведён на Arris\Toolkit\CLIConsole (ANSI вместо сырого HTML от PDOWrapper), добавлен -v/--verbose, ошибки подключения MySQL и Manticore разделены, host=localhost для Manticore PDO заменяется на 127.0.0.1, CLI принудительно перечитывает конфиг (LS_CONFIG_FORCE_RELOAD)

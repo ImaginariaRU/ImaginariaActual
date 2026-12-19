@@ -29,7 +29,7 @@
         "karelwintersky/arris.entity.path": "^1.0",
         "karelwintersky/arris.toolkit.sphinxql-foolz-wrapper": "^1.0",
         "karelwintersky/arris.toolkit.sphinxql-pdo-wrapper": "^1.0",
-        "karelwintersky/arris.toolkit.cli-console": "^1.6",
+        "karelwintersky/arris.toolkit.cli-console": "^1.8",
         "imaginaria/liveimage": "^1.0",
         "imaginaria/jevix": "^3",
         "imaginaria/datetimeparser": "^2.0",
