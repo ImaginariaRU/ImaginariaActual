@@ -194,6 +194,11 @@ if (!$bCacheLoaded) {
 }
 
 /**
+ * Инициализируем файловый логгер приложения (Arris\AppLogger).
+ */
+\Imaginaria\Core\AppLoggerInit::Init();
+
+/**
  * Применяем побочные эффекты Configure() всех активных плагинов.
  * Это должно произойти до Router::getInstance()/ParseUrl(): плагины
  * добавляют router.uri/router.page во время Configure(), а Router

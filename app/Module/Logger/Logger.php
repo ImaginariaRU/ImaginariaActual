@@ -1,11 +1,12 @@
 <?php
 namespace Imaginaria\Module\Logger;
 
+use Arris\AppLogger\Monolog\Handler\RotatingFileHandler;
+use Arris\AppLogger\Monolog\Handler\StreamHandler;
+use Arris\AppLogger\Monolog\Logger as MonologLogger;
 use Imaginaria\Config;
-use Imaginaria\Core\Engine;
-use Error;
-use Exception;
 use Imaginaria\Core\Module;
+use Psr\Log\LoggerInterface;
 
 /*-------------------------------------------------------
 *
@@ -24,236 +25,163 @@ use Imaginaria\Core\Module;
 */
 
 /**
- * Модуль логирования
- * Имеет 3 уровня логирования: 'DEBUG','NOTICE','ERROR'
- * <pre>
- * $this->Logger()->Debug('Debug message');
- * </pre>
+ * Модуль логирования (PSR-3 / Arris\AppLogger\Monolog).
+ *
+ * Совместимый интерфейс: Debug(), Notice(), Error(), SetFileName(), GetFileName().
+ * Внутри используется встроенный в karelwintersky/arris.logger Monolog-форк.
  *
  * @package engine.modules
  * @since 1.0
  */
-class Logger extends Module
+class Logger extends Module implements LoggerInterface
 {
     /**
-     * Уровни логгирования
+     * Уровни логгирования (legacy API SetWriteLevel)
      *
      * @var array
      */
     protected $logLevel = array('DEBUG', 'NOTICE', 'ERROR');
+
     /**
-     * Текущий уровень логирования
+     * Текущий уровень логирования (индекс в $logLevel)
      *
      * @var int
      */
     protected $writeLevel = 0;
+
+    protected bool $bUseTrace = false;
+    protected ?string $sFileName = null;
+    protected string $sPathLogs = '';
+    protected bool $bUseRotate = false;
+    protected int $iSizeForRotate = 1000000;
+    protected int $iRandom;
+
     /**
-     * Использовать или нет трассировку
-     *
-     * @var bool
+     * @var array<string, MonologLogger>
      */
-    protected $bUseTrace = false;
-    /**
-     * Имя файла куда писать лог
-     *
-     * @var string
-     */
-    protected $sFileName = null;
-    /**
-     * Путь до каталога с логами
-     *
-     * @var string
-     */
-    protected $sPathLogs = null;
-    /**
-     * Использовать автоматическую ротация логов
-     *
-     * @var bool
-     */
-    protected $bUseRotate = false;
-    /**
-     * Максимальный размер файла при ротации логов в байтах
-     *
-     * @var int
-     */
-    protected $iSizeForRotate = 1000000;
-    /**
-     * Случайное число
-     *
-     * @var int
-     */
-    protected $iRandom;
+    protected array $aLoggers = array();
 
     /**
      * Инициализация, устанавливает имя файла лога
-     *
      */
     public function Init()
     {
-        $this->sPathLogs = Config::Get('path.root.server') . '/logs/';
-        $this->SetFileName(Config::Get('sys.logs.file'));
+        $this->sPathLogs = rtrim((string)Config::Get('path.root.server'), '/\\') . '/logs/';
+        $this->SetFileName((string)Config::Get('sys.logs.file'));
         $this->iRandom = rand(1000, 9999);
     }
 
     /**
-     * Уставливает текущий уровень лога, тот уровень при котором будет производиться запись в файл лога
+     * Устанавливает текущий уровень лога.
      *
-     * @param int, string('DEBUG','NOTICE','ERROR') $level    Уровень логирования
+     * @param int|string $level 0/DEBUG, 1/NOTICE, 2/ERROR
      * @return bool
      */
     public function SetWriteLevel($level)
     {
-        if (preg_match("/^\d$/", $level) and isset($this->logLevel[$level])) {
-            $this->writeLevel = $level;
+        if (preg_match("/^\d$/", (string)$level) and isset($this->logLevel[(int)$level])) {
+            $this->writeLevel = (int)$level;
             return true;
         }
-        $level = strtoupper($level);
-        if ($key = array_search($level, $this->logLevel)) {
-            $this->writeLevel = $key;
+        $sLevel = strtoupper((string)$level);
+        $iKey = array_search($sLevel, $this->logLevel, true);
+        if ($iKey !== false) {
+            $this->writeLevel = (int)$iKey;
             return true;
         }
         return false;
     }
 
-    /**
-     * Возвращает текущий уровень лога
-     *
-     * @return int
-     */
     public function GetWriteLevel()
     {
         return $this->writeLevel;
     }
 
-    /**
-     * Использовать трассировку или нет
-     *
-     * @param bool $bool Использовать или нет троссировку в логах
-     */
     public function SetUseTrace($bool)
     {
         $this->bUseTrace = (bool)$bool;
     }
 
-    /**
-     * Использует трассировку или нет
-     *
-     * @return bool
-     */
     public function GetUseTrace()
     {
         return $this->bUseTrace;
     }
 
-    /**
-     * Использовать ротацию логов или нет
-     *
-     * @param bool $bool
-     */
     public function SetUseRotate($bool)
     {
         $this->bUseRotate = (bool)$bool;
+        $this->aLoggers = array();
     }
 
-    /**
-     * Использует ротацию логов или нет
-     *
-     * @return bool
-     */
     public function GetUseRotate()
     {
         return $this->bUseRotate;
     }
 
-    /**
-     * Устанавливает имя файла лога
-     *
-     * @param string $sFile
-     */
     public function SetFileName($sFile)
     {
-        $this->sFileName = $sFile;
+        $this->sFileName = (string)$sFile;
     }
 
-    /**
-     * Получает имя файла лога
-     *
-     * @return string
-     */
     public function GetFileName()
     {
         return $this->sFileName;
     }
 
     /**
-     * Запись в лог с уровнем логирования 'DEBUG'
-     *
-     * @param string $msg Сообщение для записи в лог
+     * Порог по уровню из legacy SetWriteLevel().
      */
-    public function Debug($msg)
+    protected function GetThreshold(): int
     {
-        $this->log($msg, 'DEBUG');
+        $aThresholds = array(
+            0 => MonologLogger::DEBUG,
+            1 => MonologLogger::NOTICE,
+            2 => MonologLogger::ERROR,
+        );
+        return $aThresholds[$this->writeLevel] ?? MonologLogger::DEBUG;
     }
 
     /**
-     * Запись в лог с уровнем логирования 'ERROR'
-     *
-     * @param string $msg Сообщение для записи в лог
+     * Возвращает (и при необходимости создаёт) логгер для текущего файла.
      */
-    public function Error($msg)
+    protected function GetMonolog(): MonologLogger
     {
-        $this->log($msg, 'ERROR');
-    }
-
-    /**
-     * Запись в лог с уровнем логирования 'NOTICE'
-     *
-     * @param string $msg Сообщение для записи в лог
-     */
-    public function Notice($msg)
-    {
-        $this->log($msg, 'NOTICE');
-    }
-
-    /**
-     * Записывает лог
-     *
-     * @param string $msg Сообщение для записи в лог
-     * @param string $sLevel Уровень логирования
-     */
-    protected function log($msg, $sLevel)
-    {
-        /**
-         * Если уровень записи в лог больше либо равен текущему уровню то пишем в лог
-         */
-        if (($key = array_search(strtoupper($sLevel), $this->logLevel)) !== false and $key >= $this->writeLevel) {
-            /**
-             * Формируем текст лога
-             */
-            $msgOut = '[' . date("Y-m-d H:i:s") . ']';
-            $msgOut .= '[' . getmypid() . ']';
-            $msgOut .= '[' . $this->iRandom . ']';
-            $msgOut .= '[' . $this->logLevel[$key] . ']';
-            $msgOut .= '[' . $msg . ']';
-            /**
-             * Если нужно то трассируем
-             */
-            if ($this->getUseTrace()) {
-                $msgOut .= '[' . $this->parserTrace(debug_backtrace()) . ']';
+        $sFile = (string)$this->sFileName;
+        if (!isset($this->aLoggers[$sFile])) {
+            $sTarget = $sFile === '-'
+                ? 'php://stdout'
+                : $this->sPathLogs . $sFile;
+            $oLogger = new MonologLogger('imaginaria.' . ($sFile === '' ? 'default' : $sFile));
+            if ($this->bUseRotate) {
+                $oHandler = new RotatingFileHandler($sTarget, 0, MonologLogger::DEBUG);
+            } else {
+                $oHandler = new StreamHandler($sTarget, MonologLogger::DEBUG);
             }
-            /**
-             * Записываем
-             */
-            $this->write($msgOut);
+            $oLogger->pushHandler($oHandler);
+            $this->aLoggers[$sFile] = $oLogger;
         }
+        return $this->aLoggers[$sFile];
     }
 
-    /**
-     * Выполняет форматирование трассировки
-     *
-     * @param array $aTrace
-     * @return string
-     */
+    protected function NormalizeLevel($level): int
+    {
+        if (is_int($level)) {
+            return $level;
+        }
+        $aLevels = array(
+            'debug' => MonologLogger::DEBUG,
+            'info' => MonologLogger::INFO,
+            'notice' => MonologLogger::NOTICE,
+            'warning' => MonologLogger::WARNING,
+            'warn' => MonologLogger::WARNING,
+            'error' => MonologLogger::ERROR,
+            'critical' => MonologLogger::CRITICAL,
+            'alert' => MonologLogger::ALERT,
+            'emergency' => MonologLogger::EMERGENCY,
+        );
+        return $aLevels[strtolower((string)$level)] ?? MonologLogger::DEBUG;
+    }
+
     protected function parserTrace($aTrace)
     {
         $msg = '';
@@ -261,9 +189,9 @@ class Logger extends Module
             if (isset($aTrace[$i]['class'])) {
                 $funct = $aTrace[$i]['class'] . $aTrace[$i]['type'] . $aTrace[$i]['function'] . '()';
             } else {
-                $funct = $aTrace[$i]['function'] . '()';
+                $funct = ($aTrace[$i]['function'] ?? '') . '()';
             }
-            $msg .= $aTrace[$i]['file'] . '(line:' . $aTrace[$i]['line'] . '){' . $funct . '}';
+            $msg .= ($aTrace[$i]['file'] ?? '') . '(line:' . ($aTrace[$i]['line'] ?? 0) . '){' . $funct . '}';
             if ($i != 0) {
                 $msg .= ' => ';
             }
@@ -271,85 +199,62 @@ class Logger extends Module
         return $msg;
     }
 
-    /**
-     * Производит сохранение в файл
-     *
-     * @param string $msg Сообщение
-     * @return bool
-     */
-    protected function write($msg)
+    /* ---------------------------------------------------------------------
+     * PSR-3
+     * ------------------------------------------------------------------- */
+
+    public function emergency(string|\Stringable $message, array $context = []): void
     {
-        /**
-         * Если имя файла не задано то ничего не делаем
-         */
-        if (is_null($this->sFileName) or $this->sFileName == '') {
-            //throw new Exception("Empty file name for log!");
-            return false;
-        }
-        /**
-         * Если имя файла равно '-' то выводим сообщение лога на экран(браузер)
-         */
-        if ($this->sFileName == '-') {
-            echo($msg . "<br>\n");
-        } else {
-            /**
-             * Запись в файл
-             */
-            if ($fp = fopen($this->sPathLogs . $this->sFileName, "a")) {
-                fwrite($fp, $msg . "\n");
-                fclose($fp);
-                /**
-                 * Если нужно то делаем ротацию
-                 */
-                if ($this->bUseRotate) {
-                    $this->rotate();
-                }
-            }
-        }
-        return true;
+        $this->log('emergency', $message, $context);
     }
 
-    /**
-     * Производит ротацию логов
-     *
-     */
-    protected function rotate()
+    public function alert(string|\Stringable $message, array $context = []): void
     {
-        clearstatcache();
-        /**
-         * Если размер файла лога привысил максимальный то сохраняем текущий файл в архивный, а текущий становится пустым
-         */
-        if (filesize($this->sPathLogs . $this->sFileName) >= $this->iSizeForRotate) {
-            $pathinfo = pathinfo($this->sPathLogs . $this->getFileName());
-            $name = $pathinfo['basename'];
-            $aName = explode('.', $name);
-            $i = 1;
-            while (1) {
-                $sNameNew = $aName[0] . ".$i." . $aName[1];
-                $sFullNameNew = $pathinfo['dirname'] . '/' . $sNameNew;
-                if (!file_exists($sFullNameNew)) {
-                    $this->rotateRename($i - 1);
-                    break;
-                }
-                $i++;
-            }
-        }
+        $this->log('alert', $message, $context);
     }
 
-    /**
-     * Переименовывает все файлы логов согласно их последовательности
-     *
-     * @param int $numberLast
-     */
-    protected function rotateRename($numberLast)
+    public function critical(string|\Stringable $message, array $context = []): void
     {
-        $pathinfo = pathinfo($this->sPathLogs . $this->getFileName());
-        $aName = explode('.', $pathinfo['basename']);
-        for ($i = $numberLast; $i > 0; $i--) {
-            $sFullNameCur = $pathinfo['dirname'] . '/' . $aName[0] . ".$i." . $aName[1];
-            $sFullNameNew = $pathinfo['dirname'] . '/' . $aName[0] . '.' . ($i + 1) . '.' . $aName[1];
-            rename($sFullNameCur, $sFullNameNew);
+        $this->log('critical', $message, $context);
+    }
+
+    public function error(string|\Stringable $message, array $context = []): void
+    {
+        $this->log('error', $message, $context);
+    }
+
+    public function warning(string|\Stringable $message, array $context = []): void
+    {
+        $this->log('warning', $message, $context);
+    }
+
+    public function notice(string|\Stringable $message, array $context = []): void
+    {
+        $this->log('notice', $message, $context);
+    }
+
+    public function info(string|\Stringable $message, array $context = []): void
+    {
+        $this->log('info', $message, $context);
+    }
+
+    public function debug(string|\Stringable $message, array $context = []): void
+    {
+        $this->log('debug', $message, $context);
+    }
+
+    public function log($level, string|\Stringable $message, array $context = []): void
+    {
+        $iLevel = $this->NormalizeLevel($level);
+        if ($iLevel < $this->GetThreshold()) {
+            return;
         }
-        rename($this->sPathLogs . $this->getFileName(), $pathinfo['dirname'] . '/' . $aName[0] . ".1." . $aName[1]);
+        $sMessage = (string)$message;
+        if ($this->bUseTrace) {
+            $sMessage .= ' [' . $this->parserTrace(debug_backtrace()) . ']';
+        }
+        // Передаём числовой уровень: в arris.logger 2.2.1 toMonologLevel() для строк
+        // ссылается на отсутствующую функцию Monolog\strtr().
+        $this->GetMonolog()->log($iLevel, $sMessage, $context);
     }
 }

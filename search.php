@@ -1,10 +1,8 @@
 <?php
 
-use Arris\Entity\Path;
+use Arris\AppLogger;
 use Foolz\SphinxQL\SphinxQL;
 use Imaginaria\Module\Searchd\Client;
-use Monolog\Handler\StreamHandler;
-use Monolog\Logger;
 
 require_once __DIR__ . '/vendor/autoload.php';
 require_once __DIR__ . '/app/Config.php';
@@ -17,13 +15,8 @@ if (file_exists(__DIR__ . '/config/config.local.yaml')) {
     Config::LoadFromFile(__DIR__ . '/config/config.local.php', false);
 }
 
-$DATETIME_YMD = (new \DateTime())->format( 'Y-m-d' );
-$APP_INSTANCE = bin2hex( random_bytes( 8 ) );
-$_PATH_ROOT = Path::create( Config::Get( "path.root.project" ) );
-$_PATH_LOGS = $_PATH_ROOT->join('logs')->joinName("{$DATETIME_YMD}__search.log")->toString();
-
-$LOGGER = new Logger( "imaginaria.{$APP_INSTANCE}" );
-$LOGGER->pushHandler( new StreamHandler( $_PATH_LOGS, Logger::DEBUG ) );
+\Imaginaria\Core\AppLoggerInit::Init();
+$LOGGER = AppLogger::scope('search');
 
 // begin
 

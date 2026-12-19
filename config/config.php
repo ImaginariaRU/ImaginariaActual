@@ -313,6 +313,13 @@ $config['module']['topic']['photoset']['size'] = array(             // спис�
 $config['module']['autoLoad'] = array('Hook', 'Security', 'Session', 'User');
 
 /**
+ * Настройка файлового логгера приложения (Arris\AppLogger)
+ */
+$config['logger']['enabled'] = true;
+$config['logger']['path'] = 'logs';
+$config['logger']['level'] = 'debug';
+
+/**
  * Настройка подключения к Manticore/Searchd (SphinxQL)
  */
 $config['searchd']['params']['host'] = 'localhost';

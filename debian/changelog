@@ -1,3 +1,13 @@
+imaginaria (2.40.2) stable; urgency=medium
+
+  * [*] monolog/monolog заменён на karelwintersky/arris.logger ^2.2: обновлены composer.json и зависимости (psr/log 3.x, cli-console 1.8.0, sphinxql-foolz-wrapper 1.0.1)
+  * [+] app/Core/AppLoggerInit.php: инициализация Arris\AppLogger, скоупы search/app, файлы logs/YYYY-MM-DD__*.log и error.log, context processor
+  * [*] search.php: Monolog заменён на AppLogger::scope('search'); index.php: удалён неиспользуемый Monolog-код
+  * [*] app/Module/Logger/Logger.php: переведён на PSR-3 и Arris\AppLogger\Monolog с сохранением legacy-API (Debug/Error/Notice, SetFileName, SetWriteLevel)
+  * [+] config/config.php: дефолты logger.enabled/path/level
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sat, 19 Dec 2026 23:30:17 +0300
+
 imaginaria (2.40.1) stable; urgency=medium
 
   * [*] admin.tools/searchd.rebuild.php: log_rows_inside_chunk включается только по -d/--debug (по умолчанию false); --verbose показывает только подключение, прогресс по чанкам и итоги, без строк и SQL

@@ -1,9 +1,5 @@
 <?php
 
-use Arris\Entity\Path;
-use Monolog\Logger;
-use Monolog\Handler\StreamHandler;
-
 if (false) {
     die(file_get_contents(__DIR__ . '/templates/maintenance.html' ) );
 }
@@ -38,18 +34,6 @@ try {
     }
 
     require_once(__DIR__ . '/app/Core/Engine.php');
-
-    $app_instance = bin2hex( random_bytes( 8 ) );
-    $DATETIME_YMD = (new \DateTime())->format( 'Y-m-d' );
-
-    $_PATH_ROOT = Path::create( Config::Get( "path.root.project" ) );
-    $MONOLOG_STATS_FILE = $_PATH_ROOT->join('logs')->joinName("{$DATETIME_YMD}__stat.log")->toString();
-    $MONOLOG_ERROR_FILE = $_PATH_ROOT->join('logs')->joinName("{$DATETIME_YMD}__error.log")->toString();
-    $MONOLOG_ERROR_MYSQL = $_PATH_ROOT->join('logs')->joinName("{$DATETIME_YMD}__mysql.log")->toString();
-
-    $LOGGER = new Logger( "imaginaria.{$app_instance}" );
-    $LOGGER->pushHandler( new StreamHandler( $MONOLOG_STATS_FILE, Logger::DEBUG ) );
-    $LOGGER->pushHandler( new StreamHandler( $MONOLOG_ERROR_FILE, Logger::ERROR, false ) );
 
     $oProfiler = ProfilerSimple::getInstance(Config::Get('path.root.server') . '/logs/' . Config::Get('sys.logs.profiler_file'), Config::Get('sys.logs.profiler'));
     $iTimeId = $oProfiler->Start('full_time');
