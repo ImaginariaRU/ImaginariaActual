@@ -270,7 +270,7 @@ return array(
 	'topic_create_text_error_unique' => "You've already created topic with the same text",
 	'topic_create_type_error' => "Invalid topic type",
 	'topic_create_tags' => 'Tags',
-	'topic_create_tags_notice' => 'Tags should be comma separated. i.e: facebook clone, blogs, rating, google, block.',
+	'topic_create_tags_notice' => 'Tags should be comma separated. i.e: facebook clone, blogs, rating, google, block. Tags are optional for drafts.',
 	'topic_create_tags_error_bad' => 'Check that tags syntax is right',
 	'topic_create_tags_error' => "Topic's tags should consist of 2 upto 50 chars with total sum of no more that 500 chars.",
 	'topic_create_forbid_comment' => 'forbid comments',

@@ -254,7 +254,7 @@ return array(
 	'topic_create_text_error_unique' => 'Вы уже писали публикацию с таким содержанием',
 	'topic_create_type_error' => 'Неверный тип публикации',
 	'topic_create_tags' => 'Теги',
-	'topic_create_tags_notice' => 'Теги нужно разделять запятой. Например: отчёты, размышления, игры',
+	'topic_create_tags_notice' => 'Теги нужно разделять запятой. Например: отчёты, размышления, игры. Для черновика можно не заполнять.',
 	'topic_create_tags_error_bad' => 'Проверьте правильность меток',
 	'topic_create_tags_error' => 'Метки публикации должны быть от 2 до 50 символов с общей длиной не более 500 символов', //@todo: limits from config
 	'topic_create_forbid_comment' => 'Запретить комментировать',

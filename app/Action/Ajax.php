@@ -1032,6 +1032,7 @@ class Ajax extends Action
         $oTopic->setDateAdd(date("Y-m-d H:i:s"));
         $oTopic->setUserId($this->oUserCurrent->getId());
         $oTopic->setType($sType);
+        $oTopic->SetAllowEmptyTags(true);
         /**
          * Валидируем необходимые поля топика
          */

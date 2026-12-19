@@ -374,6 +374,9 @@ class Link extends Action
     protected function checkTopicFields($oTopic)
     {
         $this->Security()->ValidateSendForm();
+        if (!isPost('submit_topic_publish') && isPost('submit_topic_save')) {
+            $oTopic->SetAllowEmptyTags(true);
+        }
 
         $bOk = true;
         if (!$oTopic->_Validate()) {
