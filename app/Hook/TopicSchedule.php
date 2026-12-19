@@ -87,7 +87,7 @@ class TopicSchedule extends Hook
         return '<div class="topic-scheduled-notice" style="margin: 0 0 15px; padding: 10px 12px; border: 1px solid #d9c27a; background: #fff8df;">'
             . $sText
             . ' <a href="' . htmlspecialchars($sUrl, ENT_QUOTES, 'UTF-8') . '">'
-            . htmlspecialchars(Lang::get('topic_scheduled_edit'), ENT_QUOTES, 'UTF-8')
+            . htmlspecialchars(Lang::get('topic_menu_scheduled'), ENT_QUOTES, 'UTF-8')
             . '</a></div>';
     }
 }

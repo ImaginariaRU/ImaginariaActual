@@ -1,3 +1,14 @@
+imaginaria (2.41.0) stable; urgency=medium
+
+  * [+] app/Module/Scheduler, config/config.php: очередь отложенных задач ls_scheduler_task (действие topic.publish, задел под topic.expire, повторы, возврат зависших running, lock-защита)
+  * [+] admin.cron/scheduler.php, debian/imaginaria.cron.d: крон раз в минуту; конфиг module.scheduler (batch_size, max_attempts, retry_delay, lock_ttl)
+  * [+] app/Module/Topic, app/Core/Action, app/Action/Topic|Link|Question|Photoset: отложенная публикация в ядре — скрытое хранение до срока, постановка/перенос/отмена задачи, публикация кроном и «Опубликовать сейчас» с побочными эффектами (теги, stream, уведомления, пересчёт блога, поиск, кэши); черновики и счётчики исключают отложенные
+  * [+] /topic/scheduled/, app/Hook/TopicSchedule.php, engine/assets/template/js/topic_schedule.js, шаблоны и языковые строки: страница «Отложенные», чекбокс и datetime-local «Опубликовать позже» в формах всех типов топиков, уведомление на странице запланированного топика; JS нативный без jQuery
+  * [+] admin.tools/migrate_db_2_40_6_to_2_41_0.php: создание ls_scheduler_task и перенос будущих топиков старого delayedpost в задачи topic.publish
+  * [-] удалён плагин delayedpost и его запись из plugins/plugins.yaml
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 01:27:49 +0300
+
 imaginaria (2.40.6) stable; urgency=medium
 
   * [+] config/config.php: view.broadcast.live (по умолчанию false) и view.broadcast.interval (по умолчанию 60) для автообновления блока «Прямой эфир»

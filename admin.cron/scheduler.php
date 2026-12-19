@@ -3,6 +3,8 @@
 
 declare(strict_types=1);
 
+use Imaginaria\Core\Cron;
+
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit(1);

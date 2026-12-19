@@ -607,7 +607,7 @@ class Viewer extends Module
     /**
      * Добавляет js файл в конец списка
      *
-     * @param $sJs    Файл js
+     * @param $sJs  string js
      * @param array $aParams Параметры, например, можно указать параметр 'name'=>'jquery.plugin.foo' для исключения повторного добавления файла с таким именем
      * @return bool
      */
