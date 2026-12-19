@@ -26,7 +26,7 @@ use Imaginaria\Message;
 */
 
 /**
- * Экшен обработки поиска по сайту через поисковый движок Sphinx
+ * Экшен обработки поиска по сайту через Manticore/Searchd
  *
  * @package actions
  * @since 1.0
@@ -40,11 +40,11 @@ class Search extends Action
      */
     protected $sTypesEnabled = array('topics' => array('topic_publish' => 1), 'comments' => array('comment_delete' => 0));
     /**
-     * Массив результата от Сфинкса
+     * Массив результата поиска
      *
      * @var null|array
      */
-    protected $aSphinxRes = null;
+    protected $aSearchRes = null;
     /**
      * Поиск вернул результат или нет
      *
@@ -57,10 +57,6 @@ class Search extends Action
      */
     public function Init()
     {
-        if (Config::Get('module.search.mode') != 'legacy') {
-            \Arris\Helpers\Server::redirect("/search.php?query=" . $_REQUEST['q']);
-        }
-
         $this->SetDefaultEvent('index');
         $this->Viewer()->AddHtmlTitle(Lang::get('search'));
     }
@@ -103,25 +99,18 @@ class Search extends Action
             /**
              * Получаем топик-объекты по списку идентификаторов
              */
-            $aTopics = $this->Topic()->GetTopicsAdditionalData(array_keys($this->aSphinxRes['matches']));
+            $aTopics = $this->Topic()->GetTopicsAdditionalData(array_keys($this->aSearchRes['matches']));
 
-            if (Config::Get('module.search.mode') == 'legacy') {
+            if (!empty($this->aSearchRes['matches'])) {
                 /**
-                 * Конфигурируем парсер jevix
+                 * Конфигурируем парсер jevix для подсвеченных сниппетов
                  */
                 $this->Text()->LoadJevixConfig('search');
-                /**
-                 *  Делаем сниппеты
-                 */
                 foreach ($aTopics AS $oTopic) {
-                    // Т.к. текст в сниппетах небольшой, то можно прогнать через парсер
-                    $oTopic->setTextShort($this->Text()->JevixParser($this->Sphinx()->GetSnippet(
-                        $oTopic->getText(),
-                        'topics',
-                        $aReq['q'],
-                        '<span class="searched-item">',
-                        '</span>'
-                    )));
+                    $iTopicId = (int)$oTopic->getId();
+                    if (isset($this->aSearchRes['matches'][$iTopicId]['topic_text'])) {
+                        $oTopic->setTextShort($this->Text()->JevixParser($this->aSearchRes['matches'][$iTopicId]['topic_text']));
+                    }
                 }
             }
 
@@ -177,7 +166,7 @@ class Search extends Action
          *  Количество результатов по типам
          */
         foreach ($this->sTypesEnabled as $sType => $aExtra) {
-            $aRes['aCounts'][$sType] = intval($this->Sphinx()->GetNumResultsByType($aReq['q'], $sType, $aExtra));
+            $aRes['aCounts'][$sType] = intval($this->Searchd()->GetNumResultsByType($aReq['q'], $sType, $aExtra));
         }
 
         if ($aRes['aCounts'][$aReq['sType']] == 0) {
@@ -196,7 +185,7 @@ class Search extends Action
             /**
              * Ищем
              */
-            $this->aSphinxRes = $this->Sphinx()->FindContent(
+            $this->aSearchRes = $this->Searchd()->FindContent(
                 $aReq['q'],
                 $aReq['sType'],
                 ($aReq['iPage'] - 1) * $iLimit,
@@ -204,9 +193,9 @@ class Search extends Action
                 $this->sTypesEnabled[$aReq['sType']]
             );
             /**
-             * Возможно демон Сфинкса не доступен
+             * Возможно поисковый движок недоступен
              */
-            if (FALSE === $this->aSphinxRes) {
+            if (FALSE === $this->aSearchRes) {
                 return FALSE;
             }
 
@@ -253,26 +242,20 @@ class Search extends Action
          */
         if ($this->bIsResults) {
             /**
-             *  Получаем топик-объекты по списку идентификаторов
+             *  Получаем комментарии по списку идентификаторов
              */
-            $aComments = $this->Comment()->GetCommentsAdditionalData(array_keys($this->aSphinxRes['matches']));
+            $aComments = $this->Comment()->GetCommentsAdditionalData(array_keys($this->aSearchRes['matches']));
 
-            if (Config::Get('module.search.mode') == 'legacy') {
+            if (!empty($this->aSearchRes['matches'])) {
                 /**
-                 * Конфигурируем парсер jevix
+                 * Конфигурируем парсер jevix для подсвеченных сниппетов
                  */
                 $this->Text()->LoadJevixConfig('search');
-                /**
-                 * Делаем сниппеты
-                 */
                 foreach ($aComments AS $oComment) {
-                    $oComment->setText($this->Text()->JevixParser($this->Sphinx()->GetSnippet(
-                        htmlspecialchars($oComment->getText()),
-                        'comments',
-                        $aReq['q'],
-                        '<span class="searched-item">',
-                        '</span>'
-                    )));
+                    $iCommentId = (int)$oComment->getId();
+                    if (isset($this->aSearchRes['matches'][$iCommentId]['comment_text'])) {
+                        $oComment->setText($this->Text()->JevixParser($this->aSearchRes['matches'][$iCommentId]['comment_text']));
+                    }
                 }
             }
 

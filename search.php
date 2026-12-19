@@ -1,8 +1,8 @@
 <?php
 
-use Arris\Path;
-use Arris\Toolkit\SphinxToolkit;
+use Arris\Entity\Path;
 use Foolz\SphinxQL\SphinxQL;
+use Imaginaria\Module\Searchd\Client;
 use Monolog\Handler\StreamHandler;
 use Monolog\Logger;
 
@@ -41,12 +41,15 @@ if (array_key_exists('where', $_REQUEST)) {
 }
 
 if (!empty($search_query)) {
-    SphinxToolkit::init('127.0.0.1', 9306);
-
-    if ($search_target == 'comments') {
-        $dataset = SearchCustom::searchAtComments($search_query, $limit);
-    } else {
-        $dataset = SearchCustom::searchAtTopics($search_query, $limit);
+    try {
+        if ($search_target == 'comments') {
+            $dataset = SearchCustom::searchAtComments($search_query, $limit);
+        } else {
+            $dataset = SearchCustom::searchAtTopics($search_query, $limit);
+        }
+    } catch (\Throwable $e) {
+        $LOGGER->error('Search failed: ' . $e->getMessage(), [ $search_query, $search_target ]);
+        $dataset = [];
     }
 } else {
     $dataset = [];
@@ -95,11 +98,6 @@ exit(0);
 
 class SearchCustom
 {
-    public static array $indexesWithTopics = ["topicsIndex", "topicsIndexToday"];
-
-    public static array $indexesWithComments = ["commentsIndex", "commentsIndexToday"];
-
-
     /**
      * @param $dataset
      * @return void
@@ -173,9 +171,9 @@ PRAT_NOTHING;
             "yearmonthday(topic_date_add) AS topic_date_ymd"
         ]));
 
-        $query_dataset = SphinxToolkit::createInstance()
+        $query_dataset = \Arris\Toolkit\SphinxQL\FoolzWrapper::getInstance(Client::CreateConnection())
             ->select($query_expression)
-            ->from(self::$indexesWithTopics)
+            ->from(Client::GetIndexName('topics'))
             ->offset(0)
             ->orderBy("topic_date_add", 'DESC')
             ->match(['topic_title', 'topic_text'], $prompt)
@@ -206,9 +204,9 @@ PRAT_NOTHING;
             "highlight({before_match='<em>', after_match='</em>', around=8}, 'comment_text') AS comment_text",
         ]));
 
-        $query_dataset = SphinxToolkit::createInstance()
+        $query_dataset = \Arris\Toolkit\SphinxQL\FoolzWrapper::getInstance(Client::CreateConnection())
             ->select($query_expression)
-            ->from(self::$indexesWithComments)
+            ->from(Client::GetIndexName('comments'))
             ->offset(0)
             ->orderBy("comment_date", 'DESC')
             ->match(['comment_text'], $prompt)
@@ -302,4 +300,3 @@ PRAC_NOTHING;
 }
 
 # -eof-
-
