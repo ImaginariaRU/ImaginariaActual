@@ -120,16 +120,6 @@ if ($oRedis !== null) {
 if (!$bCacheLoaded) {
     Config::LoadFromFile(__DIR__ . '/config.php');
 
-    Config::Set('module.search', [
-        'entity_prefix' => '',
-        'sphinx' => [
-            'host' => '127.0.0.1',
-            'port' => 9312
-            // 'host' => 'unix:///tmp/sphinx.socket'
-        ],
-        'mode' => 'new'
-    ]);
-
     if (!empty($aLocalConfig)) {
         Config::Load($aLocalConfig, false);
     }

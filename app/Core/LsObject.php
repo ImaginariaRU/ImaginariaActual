@@ -21,7 +21,7 @@ use Imaginaria\Module\Plugin\Plugin as ModulePlugin;
 use Imaginaria\Module\Rating\Rating as ModuleRating;
 use Imaginaria\Module\Security\Security as ModuleSecurity;
 use Imaginaria\Module\Session\Session as ModuleSession;
-use Imaginaria\Module\Sphinx\Sphinx as ModuleSphinx;
+use Imaginaria\Module\Searchd\Searchd as ModuleSearchd;
 use Imaginaria\Module\Stream\Stream as ModuleStream;
 use Imaginaria\Module\Subscribe\Subscribe as ModuleSubscribe;
 use Imaginaria\Module\Talk\Talk as ModuleTalk;
@@ -364,14 +364,14 @@ abstract class LsObject
     }
 
     /**
-     * Явный аксессор модуля Sphinx.
-     * Замена магическому вызову $this->Sphinx()->Method().
+     * Явный аксессор модуля Searchd.
+     * Замена магическому вызову $this->Searchd()->Method().
      *
-     * @return ModuleSphinx
+     * @return ModuleSearchd
      */
-    protected function Sphinx(): ModuleSphinx
+    protected function Searchd(): ModuleSearchd
     {
-        return Engine::getInstance()->GetModuleObject('Sphinx');
+        return Engine::getInstance()->GetModuleObject('Searchd');
     }
 
     /**

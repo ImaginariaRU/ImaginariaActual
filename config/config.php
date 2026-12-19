@@ -313,6 +313,17 @@ $config['module']['topic']['photoset']['size'] = array(             // спис�
 $config['module']['autoLoad'] = array('Hook', 'Security', 'Session', 'User');
 
 /**
+ * Настройка подключения к Manticore/Searchd (SphinxQL)
+ */
+$config['searchd']['params']['host'] = 'localhost';
+$config['searchd']['params']['port'] = 9306;
+$config['searchd']['params']['user'] = 'root';
+$config['searchd']['params']['password'] = '';
+$config['searchd']['params']['type'] = 'searchd';
+$config['searchd']['indexes']['topics'] = 'topicsIndex';
+$config['searchd']['indexes']['comments'] = 'commentsIndex';
+
+/**
  * Настройка базы данных
  */
 $config['db']['params']['host'] = 'localhost';
