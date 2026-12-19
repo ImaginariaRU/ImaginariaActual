@@ -24,7 +24,7 @@ use Arris\Toolkit\CLIConsole;
 use Arris\Toolkit\SphinxQL\PDOWrapper;
 use Imaginaria\Module\Searchd\Client;
 
-$aOptions = getopt('v', array('index::', 'chunk::', 'sleep::', 'create', 'verbose', 'help'));
+$aOptions = getopt('vd', array('index::', 'chunk::', 'sleep::', 'create', 'verbose', 'debug', 'help'));
 
 if (isset($aOptions['help'])) {
     echo "Usage: php admin.tools/searchd.rebuild.php [options]\n";
@@ -33,6 +33,7 @@ if (isset($aOptions['help'])) {
     echo "  --sleep=0                     sleep seconds after each chunk\n";
     echo "  --create                      create RT indexes dynamically (for test stand)\n";
     echo "  -v, --verbose                 verbose per-chunk output\n";
+    echo "  -d, --debug                   debug output including per-row logs\n";
     exit(0);
 }
 
@@ -40,7 +41,8 @@ $sRequested = strtolower((string)($aOptions['index'] ?? 'all'));
 $iChunk = max(1, (int)($aOptions['chunk'] ?? 500));
 $iSleep = max(0, (int)($aOptions['sleep'] ?? 0));
 $bCreate = array_key_exists('create', $aOptions);
-$bVerbose = array_key_exists('verbose', $aOptions) || array_key_exists('v', $aOptions);
+$bDebug = array_key_exists('debug', $aOptions) || array_key_exists('d', $aOptions);
+$bVerbose = $bDebug || array_key_exists('verbose', $aOptions) || array_key_exists('v', $aOptions);
 
 $aIndexMap = array(
     'topics' => Client::GetIndexName('topics'),
@@ -269,7 +271,7 @@ try {
 
     $oWrapper = new PDOWrapper($oMysql, $oSearchd, array(
         'chunk_length' => $iChunk,
-        'log_rows_inside_chunk' => $bVerbose,
+        'log_rows_inside_chunk' => $bDebug,
         'log_total_rows_found' => true,
         'log_before_chunk' => $bVerbose,
         'log_after_chunk' => $bVerbose,

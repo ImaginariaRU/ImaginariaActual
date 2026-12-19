@@ -1,3 +1,9 @@
+imaginaria (2.40.1) stable; urgency=medium
+
+  * [*] admin.tools/searchd.rebuild.php: log_rows_inside_chunk включается только по -d/--debug (по умолчанию false); --verbose показывает только подключение, прогресс по чанкам и итоги, без строк и SQL
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sat, 19 Dec 2026 23:15:00 +0300
+
 imaginaria (2.40.0) stable; urgency=medium
 
   * [*] config/loader.php: CLI-скрипты не используют Redis и Config:snapshot — конфиг читается из config.php + config.local; веб-снапшот больше не может быть перезаписан CLI с HTTP_HOST=localhost
