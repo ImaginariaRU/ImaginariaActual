@@ -196,6 +196,11 @@ document.addEventListener('DOMContentLoaded', function(){
 						sleep(1500);
 						show_fail('С указанной почтой что-то не так.');
 					break;
+				case 'err_email_domain':
+						die_bad();
+						sleep(1500);
+						show_fail('Регистрация с таким доменом электронной почты запрещена.');
+					break;
 				case 'err_pass':
 						die_bad();
 						sleep(1500);

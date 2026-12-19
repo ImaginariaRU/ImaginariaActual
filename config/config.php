@@ -123,6 +123,7 @@ $config['general']['close'] = false; // использовать закрыты�
 $config['general']['rss_editor_mail'] = '___sys.mail.from_email___'; // мыло редактора РСС
 $config['general']['reg']['invite'] = false; // использовать режим регистрации по приглашению или нет. Если использовать, то регистрация будет доступна ТОЛЬКО по приглашениям!
 $config['general']['reg']['activation'] = false; // использовать активацию при регистрации или нет
+$config['general']['reg']['open'] = false; // открытая регистрация: true - разрешать любые домены email, кроме запрещённых; false - только домены из разрешённого списка
 
 /**
  * Языковые настройки
@@ -185,6 +186,7 @@ $config['module']['topic']['slug']['url'] = '/%blog%/%title%';
 $config['module']['topic']['slug']['url_postfix'] = '.html';
 $config['module']['topic']['slug']['url_personal_blog'] = 'p';
 // Модуль User
+$config['module']['admin']['per_page'] = 30; // число записей на страницу в админке
 $config['module']['user']['per_page'] = 15;          // Число юзеров на страницу на странице статистики и в профиле пользователя
 $config['module']['user']['friend_on_profile'] = 15;          // Ограничение на вывод числа друзей пользователя на странице его профиля
 $config['module']['user']['friend_notice']['delete'] = false; // Отправить talk-сообщение в случае удаления пользователя из друзей
@@ -336,6 +338,8 @@ $config['db']['table']['friend'] = '___db.table.prefix___friend';
 $config['db']['table']['topic_content'] = '___db.table.prefix___topic_content';
 $config['db']['table']['topic_question_vote'] = '___db.table.prefix___topic_question_vote';
 $config['db']['table']['user_administrator'] = '___db.table.prefix___user_administrator';
+$config['db']['table']['adminban'] = '___db.table.prefix___adminban';
+$config['db']['table']['admin_emails'] = '___db.table.prefix___admin_emails';
 $config['db']['table']['comment_online'] = '___db.table.prefix___comment_online';
 $config['db']['table']['invite'] = '___db.table.prefix___invite';
 $config['db']['table']['page'] = '___db.table.prefix___page';

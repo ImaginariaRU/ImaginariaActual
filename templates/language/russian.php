@@ -907,6 +907,10 @@ return array(
 	/**
 	 * Админка
 	 */
+	'registration_mail_domain_error' => 'Регистрация с таким доменом электронной почты запрещена.',
+	'admin_ban_denied_title' => 'Доступ запрещён',
+	'admin_ban_denied_unlim' => 'Ваш аккаунт заблокирован бессрочно.',
+	'admin_ban_denied_until' => 'Ваш аккаунт заблокирован до %date%.',
 	'admin_header' => 'Админка',
 	'admin_list_plugins' => 'Управление плагинами',
 	'admin_list_userfields' => 'Настройка пользовательских полей',

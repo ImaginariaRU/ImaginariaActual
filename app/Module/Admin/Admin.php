@@ -1,0 +1,282 @@
+<?php
+
+namespace Imaginaria\Module\Admin;
+
+use Imaginaria\Cache\Cache;
+use Imaginaria\Cache\CleanMode;
+use Imaginaria\Config;
+use Imaginaria\Core\Engine;
+use Imaginaria\Core\Module;
+use Imaginaria\Module\Admin\Entity\EmailDomain;
+
+/**
+ * Служебный модуль новой админки: статистика, баны, домены email.
+ */
+class Admin extends Module
+{
+    public const CACHE_ALLOWED = 'Admin:emails_allowed';
+    public const CACHE_DENIED = 'Admin:emails_denied';
+    public const CACHE_TAG = 'admin_emails';
+
+    /**
+     * @var Mapper\Admin
+     */
+    protected $oMapper;
+
+    public function Init()
+    {
+        $this->oMapper = Engine::GetMapper(__CLASS__);
+    }
+
+    /* ---------------------------------------------------------------------
+     * Домены email
+     * ------------------------------------------------------------------- */
+
+    /**
+     * Нормализует домен: нижний регистр, без @, без пробелов.
+     */
+    public function NormalizeDomain($sDomain): string
+    {
+        $sDomain = trim((string)$sDomain);
+        $sDomain = ltrim($sDomain, '@');
+        $sDomain = strtolower(rtrim($sDomain, '.'));
+        if ($sDomain !== '' && function_exists('idn_to_ascii') && preg_match('/[^\x20-\x7E]/', $sDomain)) {
+            $sAscii = idn_to_ascii($sDomain, IDNA_DEFAULT, INTL_IDNA_VARIANT_UTS46);
+            if (is_string($sAscii) && $sAscii !== '') {
+                $sDomain = strtolower($sAscii);
+            }
+        }
+        return $sDomain;
+    }
+
+    /**
+     * Возвращает домен из email или пустую строку.
+     */
+    public function ExtractEmailDomain($sEmail): string
+    {
+        $sEmail = trim((string)$sEmail);
+        $iPos = strrpos($sEmail, '@');
+        if ($iPos === false) {
+            return '';
+        }
+        return $this->NormalizeDomain(substr($sEmail, $iPos + 1));
+    }
+
+    /**
+     * Проверяет корректность домена.
+     */
+    public function IsValidDomain(string $sDomain): bool
+    {
+        if ($sDomain === '' || strlen($sDomain) > 253) {
+            return false;
+        }
+        if (strpos($sDomain, '.') === false) {
+            return false;
+        }
+        return (bool)preg_match('/^(?=.{3,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/', $sDomain);
+    }
+
+    /**
+     * Список разрешённых доменов из кеша/БД.
+     *
+     * @return string[]
+     */
+    public function GetAllowedEmailDomains(): array
+    {
+        if (false === ($aDomains = Cache::Get(self::CACHE_ALLOWED))) {
+            $aDomains = $this->oMapper->GetEmailDomainValues(1);
+            Cache::Set($aDomains, self::CACHE_ALLOWED, array(self::CACHE_TAG), 60 * 60 * 24 * 7);
+        }
+        return is_array($aDomains) ? $aDomains : array();
+    }
+
+    /**
+     * Список запрещённых доменов из кеша/БД.
+     *
+     * @return string[]
+     */
+    public function GetDeniedEmailDomains(): array
+    {
+        if (false === ($aDomains = Cache::Get(self::CACHE_DENIED))) {
+            $aDomains = $this->oMapper->GetEmailDomainValues(0);
+            Cache::Set($aDomains, self::CACHE_DENIED, array(self::CACHE_TAG), 60 * 60 * 24 * 7);
+        }
+        return is_array($aDomains) ? $aDomains : array();
+    }
+
+    /**
+     * Все записи для админки.
+     *
+     * @return EmailDomain[]
+     */
+    public function GetEmailDomains(): array
+    {
+        $aRows = $this->oMapper->GetEmailDomains();
+        $aResult = array();
+        foreach ($aRows as $aRow) {
+            $aResult[] = new EmailDomain($aRow);
+        }
+        return $aResult;
+    }
+
+    /**
+     * Разрешён ли домен email для регистрации.
+     * Правила проверяются от более-specific (поддомен) к родительскому домену.
+     */
+    public function IsEmailDomainAllowed($sEmail): bool
+    {
+        $sDomain = $this->ExtractEmailDomain($sEmail);
+        if ($sDomain === '') {
+            return false;
+        }
+
+        $aAllowed = array_flip($this->GetAllowedEmailDomains());
+        $aDenied = array_flip($this->GetDeniedEmailDomains());
+
+        $aParts = explode('.', $sDomain);
+        while (count($aParts) >= 2) {
+            $sCandidate = implode('.', $aParts);
+            if (isset($aDenied[$sCandidate])) {
+                return false;
+            }
+            if (isset($aAllowed[$sCandidate])) {
+                return true;
+            }
+            array_shift($aParts);
+        }
+
+        return (bool)Config::Get('general.reg.open');
+    }
+
+    /**
+     * Добавляет или обновляет правило домена.
+     */
+    public function SaveEmailDomain($sDomain, $bAllowed, $sComment = ''): bool
+    {
+        $sDomain = $this->NormalizeDomain($sDomain);
+        if (!$this->IsValidDomain($sDomain)) {
+            return false;
+        }
+        $bResult = $this->oMapper->SaveEmailDomain(
+            $sDomain,
+            $bAllowed ? 1 : 0,
+            trim((string)$sComment)
+        );
+        if ($bResult) {
+            $this->ClearEmailDomainCache();
+        }
+        return (bool)$bResult;
+    }
+
+    public function DeleteEmailDomain($sDomain): bool
+    {
+        $sDomain = $this->NormalizeDomain($sDomain);
+        if ($sDomain === '') {
+            return false;
+        }
+        $bResult = $this->oMapper->DeleteEmailDomain($sDomain);
+        if ($bResult) {
+            $this->ClearEmailDomainCache();
+        }
+        return (bool)$bResult;
+    }
+
+    public function ClearEmailDomainCache(): void
+    {
+        Cache::Delete(self::CACHE_ALLOWED);
+        Cache::Delete(self::CACHE_DENIED);
+        Cache::Clean(CleanMode::MATCHING_TAG, array(self::CACHE_TAG));
+    }
+
+    /* ---------------------------------------------------------------------
+     * Баны пользователей
+     * ------------------------------------------------------------------- */
+
+    /**
+     * Ставит бан пользователю. $iDays <= 0 — бессрочный.
+     */
+    public function SetUserBan($iUserId, $iDays = 0, $sComment = ''): bool
+    {
+        $iUserId = (int)$iUserId;
+        if ($iUserId <= 0) {
+            return false;
+        }
+        $iDays = (int)$iDays;
+        if ($iDays > 0) {
+            $sBanLine = date('Y-m-d H:i:s', time() + 86400 * $iDays);
+            $iUnlim = 0;
+        } else {
+            $sBanLine = null;
+            $iUnlim = 1;
+        }
+
+        $bResult = $this->oMapper->SetUserBan($iUserId, $sBanLine, $iUnlim, trim((string)$sComment));
+        if ($bResult) {
+            $this->oMapper->DeleteUserSessions($iUserId);
+            Cache::Clean(CleanMode::MATCHING_TAG, array('admin_ban', 'user_update', 'user_session_update'));
+        }
+        return (bool)$bResult;
+    }
+
+    public function ClearUserBan($iUserId): bool
+    {
+        $iUserId = (int)$iUserId;
+        if ($iUserId <= 0) {
+            return false;
+        }
+        $bResult = $this->oMapper->ClearUserBan($iUserId);
+        if ($bResult) {
+            Cache::Clean(CleanMode::MATCHING_TAG, array('admin_ban', 'user_update'));
+        }
+        return (bool)$bResult;
+    }
+
+    /**
+     * Активная запись бана пользователя или null.
+     */
+    public function GetUserBan($iUserId)
+    {
+        $iUserId = (int)$iUserId;
+        if ($iUserId <= 0) {
+            return null;
+        }
+        $aBan = $this->oMapper->GetUserBan($iUserId);
+        if (!$aBan) {
+            return null;
+        }
+        $bActive = (int)$aBan['banactive'] === 1
+            && ((int)$aBan['banunlim'] === 1 || (!empty($aBan['banline']) && $aBan['banline'] > date('Y-m-d H:i:s')));
+        if (!$bActive) {
+            return null;
+        }
+        return $aBan;
+    }
+
+    public function IsUserBanned($iUserId): bool
+    {
+        return $this->GetUserBan($iUserId) !== null;
+    }
+
+    /**
+     * Активные баны для списка пользователей (user_id => ban row).
+     */
+    public function GetActiveBansByUserIds(array $aUserIds): array
+    {
+        $aUserIds = array_values(array_filter(array_map('intval', $aUserIds)));
+        if (!$aUserIds) {
+            return array();
+        }
+        return $this->oMapper->GetActiveBansByUserIds($aUserIds);
+    }
+
+    /**
+     * Список активных банов.
+     */
+    public function GetBanList(&$iCount, $iPage = 1, $iPerPage = 30): array
+    {
+        $iPage = max(1, (int)$iPage);
+        $iPerPage = max(1, (int)$iPerPage);
+        $aRows = $this->oMapper->GetBanList($iCount, $iPage, $iPerPage);
+        return is_array($aRows) ? $aRows : array();
+    }
+}
