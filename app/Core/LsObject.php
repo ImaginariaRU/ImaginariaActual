@@ -3,6 +3,7 @@ namespace Imaginaria\Core;
 
 use AllowDynamicProperties;
 use Imaginaria\Module\Acl\ACL as ModuleACL;
+use Imaginaria\Module\Admin\Admin as ModuleAdmin;
 use Imaginaria\Module\Blog\Blog as ModuleBlog;
 use Imaginaria\Module\Comment\Comment as ModuleComment;
 use Imaginaria\Module\Database\Database as ModuleDatabase;
@@ -55,6 +56,16 @@ use Imaginaria\Module\Wall\Wall as ModuleWall;
 #[AllowDynamicProperties]
 abstract class LsObject
 {
+    /**
+     * Явный аксессор модуля Admin.
+     *
+     * @return ModuleAdmin
+     */
+    protected function Admin(): ModuleAdmin
+    {
+        return Engine::getInstance()->GetModuleObject('Admin');
+    }
+
     /**
      * Явный аксессор модуля Viewer.
      * Замена магическому вызову $this->Viewer()->Method().

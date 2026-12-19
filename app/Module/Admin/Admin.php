@@ -279,4 +279,74 @@ class Admin extends Module
         $aRows = $this->oMapper->GetBanList($iCount, $iPage, $iPerPage);
         return is_array($aRows) ? $aRows : array();
     }
+
+    /* ---------------------------------------------------------------------
+     * Dashboard
+     * ------------------------------------------------------------------- */
+
+    /**
+     * Данные для панели управления.
+     */
+    public function GetDashboardData(): array
+    {
+        $aCounts = $this->oMapper->GetDashboardCounts();
+        $aDbVersion = $this->oMapper->GetDatabaseVersion();
+        $oEngine = Engine::getInstance();
+        $aStats = $oEngine->getStats();
+        $aLoad = function_exists('sys_getloadavg') ? sys_getloadavg() : false;
+
+        $sSmartyVersion = '';
+        if (class_exists('Smarty')) {
+            $sSmartyVersion = defined('Smarty::SMARTY_VERSION') ? (string)constant('Smarty::SMARTY_VERSION') : '';
+        }
+
+        $aPlugins = function_exists('func_list_plugins') ? func_list_plugins() : array();
+
+        return array(
+            'counts' => $aCounts,
+            'database' => array('version' => (string)$aDbVersion),
+            'versions' => array(
+                'php' => PHP_VERSION,
+                'smarty' => $sSmartyVersion,
+                'ls' => defined('LS_VERSION') ? (string)LS_VERSION : '',
+                'mariadb' => (string)$aDbVersion,
+            ),
+            'site' => array(
+                'name' => (string)Config::Get('view.name'),
+                'url' => (string)Config::Get('path.root.web'),
+                'skin' => (string)Config::Get('view.skin'),
+                'plugins' => array_values($aPlugins),
+                'plugins_count' => count($aPlugins),
+                'client' => (string)($_SERVER['HTTP_USER_AGENT'] ?? ''),
+            ),
+            'runtime' => array(
+                'load_avg' => is_array($aLoad) ? $aLoad : array(),
+                'memory_current' => memory_get_usage(true),
+                'memory_peak' => memory_get_peak_usage(true),
+                'time_init' => microtime(true) - (float)$oEngine->GetTimeInit(),
+                'sql_count' => (int)($aStats['sql']['count'] ?? 0),
+                'sql_time' => (float)($aStats['sql']['time'] ?? 0),
+                'cache_stats' => $aStats['cache'] ?? array(),
+                'cache_type' => Cache::GetBackendType(),
+                'redis_enabled' => (bool)Config::Get('redis.enabled'),
+                'redis_database' => (int)Config::Get('redis.database'),
+                'time_load_module' => (float)($aStats['engine']['time_load_module'] ?? 0),
+            ),
+        );
+    }
+
+    /**
+     * Форматирует размер в человекочитаемый вид.
+     */
+    public static function FormatBytes($iBytes): string
+    {
+        $iBytes = (float)$iBytes;
+        $aUnits = array('Б', 'КБ', 'МБ', 'ГБ');
+        $i = 0;
+        while ($iBytes >= 1024 && $i < count($aUnits) - 1) {
+            $iBytes /= 1024;
+            $i++;
+        }
+        return ($i === 0 ? (string)(int)$iBytes : number_format($iBytes, 1, '.', ' ')) . ' ' . $aUnits[$i];
+    }
 }

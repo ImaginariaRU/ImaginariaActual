@@ -124,4 +124,36 @@ class Admin extends Mapper
         $sql = "DELETE FROM {$sTable} WHERE user_id = ?d";
         return $this->oDb->query($sql, $iUserId);
     }
+
+    public function GetDashboardCounts()
+    {
+        $sUser = Config::Get('db.table.user');
+        $sAdmin = Config::Get('db.table.user_administrator');
+        $sBlog = Config::Get('db.table.blog');
+        $sTopic = Config::Get('db.table.topic');
+        $sComment = Config::Get('db.table.comment');
+        $sBan = Config::Get('db.table.adminban');
+        $sEmails = Config::Get('db.table.admin_emails');
+
+        $sql = "SELECT
+                    (SELECT COUNT(*) FROM {$sUser}) AS users,
+                    (SELECT COUNT(*) FROM {$sUser} WHERE user_activate = 1) AS users_active,
+                    (SELECT COUNT(*) FROM {$sAdmin}) AS admins,
+                    (SELECT COUNT(*) FROM {$sBlog}) AS blogs,
+                    (SELECT COUNT(*) FROM {$sTopic}) AS topics,
+                    (SELECT COUNT(*) FROM {$sComment}) AS comments,
+                    (SELECT COUNT(*) FROM {$sBan} WHERE banactive = 1 AND (banunlim = 1 OR banline > NOW())) AS bans,
+                    (SELECT COUNT(*) FROM {$sEmails}) AS email_domains";
+        $aRow = $this->oDb->selectRow($sql);
+        $aResult = array();
+        foreach (array('users', 'users_active', 'admins', 'blogs', 'topics', 'comments', 'bans', 'email_domains') as $sKey) {
+            $aResult[$sKey] = (int)($aRow[$sKey] ?? 0);
+        }
+        return $aResult;
+    }
+
+    public function GetDatabaseVersion()
+    {
+        return (string)$this->oDb->selectCell('SELECT VERSION()');
+    }
 }

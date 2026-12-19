@@ -63,62 +63,11 @@ if ($sAction === '--reload:config') {
 }
 
 if ($sAction === '--smarty:clear') {
-    $aSmartyPaths = array(
-        'Smarty compiled' => (string)Config::Get('path.smarty.compiled'),
-        'Smarty cache' => (string)Config::Get('path.smarty.cache'),
-    );
-
-    $fnRemovePath = static function (string $sPath) use (&$fnRemovePath): void {
-        if (is_link($sPath) || is_file($sPath)) {
-            if (!@unlink($sPath)) {
-                throw new RuntimeException("Unable to delete file: {$sPath}");
-            }
-            return;
-        }
-
-        if (!is_dir($sPath)) {
-            return;
-        }
-
-        foreach (scandir($sPath) ?: array() as $sItem) {
-            if ($sItem === '.' || $sItem === '..') {
-                continue;
-            }
-            $fnRemovePath($sPath . DIRECTORY_SEPARATOR . $sItem);
-        }
-
-        if (!@rmdir($sPath)) {
-            throw new RuntimeException("Unable to delete directory: {$sPath}");
-        }
-    };
-
     try {
-        $bAny = false;
-        foreach ($aSmartyPaths as $sLabel => $sPath) {
-            if ($sPath === '') {
-                continue;
-            }
-            if (!is_dir($sPath)) {
-                echo sprintf('%s: %s (not found, skipped)', $sLabel, $sPath), PHP_EOL;
-                continue;
-            }
-
-            $bAny = true;
-            $iRemoved = 0;
-            foreach (scandir($sPath) ?: array() as $sItem) {
-                if ($sItem === '.' || $sItem === '..') {
-                    continue;
-                }
-                $fnRemovePath($sPath . DIRECTORY_SEPARATOR . $sItem);
-                $iRemoved++;
-            }
-
-            echo sprintf('%s: %s cleared (%d item(s))', $sLabel, $sPath, $iRemoved), PHP_EOL;
-        }
-
-        if (!$bAny) {
-            echo 'Smarty cache directories not found, nothing to clear.', PHP_EOL;
-        }
+        $iCompiled = \Imaginaria\Cache\CacheCleaner::ClearSmartyCompiled();
+        $iAssets = \Imaginaria\Cache\CacheCleaner::ClearAssetsCache();
+        echo sprintf('Smarty compiled cleared: %d item(s)', $iCompiled), PHP_EOL;
+        echo sprintf('Smarty/assets cache cleared: %d item(s)', $iAssets), PHP_EOL;
         exit(0);
     } catch (Throwable $e) {
         fwrite(STDERR, 'Failed to clear Smarty cache: ' . $e->getMessage() . PHP_EOL);
@@ -126,60 +75,19 @@ if ($sAction === '--smarty:clear') {
     }
 }
 
-$aRedisConfig = Config::Get('redis');
-if (!is_array($aRedisConfig)) {
-    fwrite(STDERR, 'Redis config section is missing (redis.*)' . PHP_EOL);
-    exit(1);
-}
-
-if (!(bool)($aRedisConfig['enabled'] ?? false)) {
-    echo 'Redis is disabled in config (redis.enabled = false), nothing to clear.', PHP_EOL;
-    exit(0);
-}
-
-$sHost = (string)($aRedisConfig['host'] ?? '127.0.0.1');
-$iPort = (int)($aRedisConfig['port'] ?? 6379);
-$iDatabase = (int)($aRedisConfig['database'] ?? 0);
-$sPassword = isset($aRedisConfig['password']) && $aRedisConfig['password'] !== null && $aRedisConfig['password'] !== ''
-    ? (string)$aRedisConfig['password']
-    : null;
-
 try {
-    $oRedis = new Arris\Toolkit\RedisClient($sHost, $iPort, $iDatabase, $sPassword, true);
-    $oRedis->connect();
-
-    // phpredis::select() при несуществующем номере БД возвращает false без исключения,
-    // поэтому обязательно проверяем, что реально выбрана нужная БД, прежде чем делать FLUSHDB.
-    $iActualDatabase = (int)$oRedis->getClient()->getDbNum();
-    if ($iActualDatabase !== $iDatabase) {
-        throw new RuntimeException(sprintf(
-            'Redis selected database #%d instead of configured #%d',
-            $iActualDatabase,
-            $iDatabase
-        ));
+    $aResult = \Imaginaria\Cache\CacheCleaner::ClearRedisCache();
+    if (!$aResult['redis_enabled']) {
+        echo 'Redis is disabled in config (redis.enabled = false); application cache cleared.', PHP_EOL;
+    } else {
+        echo sprintf(
+            'Redis database #%d cleared: %d key(s) removed.',
+            $aResult['database'],
+            $aResult['keys']
+        ), PHP_EOL;
     }
-
-    $iKeys = (int)$oRedis->getClient()->dbSize();
-    if (!$oRedis->flushDatabase()) {
-        throw new RuntimeException('FLUSHDB returned false');
-    }
-
-    echo sprintf(
-        'Redis database #%d (%s:%d) cleared: %d key(s) removed.',
-        $iDatabase,
-        $sHost,
-        $iPort,
-        $iKeys
-    ), PHP_EOL;
-
     exit(0);
 } catch (Throwable $e) {
-    fwrite(STDERR, sprintf(
-        'Failed to clear Redis database #%d (%s:%d): %s',
-        $iDatabase,
-        $sHost,
-        $iPort,
-        $e->getMessage()
-    ) . PHP_EOL);
+    fwrite(STDERR, $e->getMessage() . PHP_EOL);
     exit(1);
 }
