@@ -73,7 +73,7 @@ class Stream extends Mapper
     public function UpdateEvent($oObject)
     {
         $sql = "UPDATE " . Config::Get('db.table.stream_event') . " SET ?a WHERE id = ?d ";
-        return $this->oDb->query($sql, $oObject->_getData(array('publish')), $oObject->getId());
+        return $this->oDb->query($sql, $oObject->_getData(array('publish', 'date_added')), $oObject->getId());
     }
 
     /**

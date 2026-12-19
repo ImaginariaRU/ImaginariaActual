@@ -552,10 +552,8 @@ class Topic extends Module
             return true;
         }
         $oTopic->setPublish(1);
-        if ((int)$oTopic->getPublishDraft() === 0) {
-            $oTopic->setPublishDraft(1);
-            $oTopic->setDateAdd(date('Y-m-d H:i:s'));
-        }
+        $oTopic->setPublishDraft(1);
+        $oTopic->setDateAdd(date('Y-m-d H:i:s'));
         if (!$this->UpdateTopic($oTopic)) {
             return false;
         }

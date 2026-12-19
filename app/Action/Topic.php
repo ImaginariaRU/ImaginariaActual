@@ -258,7 +258,7 @@ class Topic extends Action
                 $oTopic->setPublishDraft(0);
             } else {
                 $oTopic->setPublish(1);
-                if ($oTopic->getPublishDraft() == 0) {
+                if (!$bWasPublished) {
                     $oTopic->setPublishDraft(1);
                     $oTopic->setDateAdd(date("Y-m-d H:i:s"));
                     $bSendNotify = true;

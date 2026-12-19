@@ -113,6 +113,9 @@ class Stream extends Module
                  */
                 if ($oEvent->getPublish() != $iPublish) {
                     $oEvent->setPublish($iPublish);
+                    if ($iPublish) {
+                        $oEvent->setDateAdded(date("Y-m-d H:i:s"));
+                    }
                     $this->UpdateEvent($oEvent);
                 }
                 return true;
@@ -128,6 +131,9 @@ class Stream extends Module
                  */
                 if ($oEvent->getPublish() != $iPublish) {
                     $oEvent->setPublish($iPublish);
+                    if ($iPublish) {
+                        $oEvent->setDateAdded(date("Y-m-d H:i:s"));
+                    }
                     $this->UpdateEvent($oEvent);
                 }
                 return true;
