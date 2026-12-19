@@ -118,3 +118,8 @@
 /* Block Type - Tags */
 .block.block-type-tags .search-form-wrapper { margin-bottom: 15px; }
 
+/* Block: topic publication options */
+.block-topic-options .block-content p { margin-bottom: 12px; }
+.block-topic-options .block-content p:last-child { margin-bottom: 0; }
+.block-topic-options label { display: block; margin-bottom: 3px; }
+.block-topic-options .topic-schedule-fields { margin-top: 8px; }

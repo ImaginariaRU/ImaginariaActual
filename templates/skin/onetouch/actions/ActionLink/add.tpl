@@ -47,23 +47,10 @@
 	<textarea name="topic_text" id="topic_text" rows="10" class="input-width-full mce-editor markitup-editor input-width-full">{$_aRequest.topic_text}</textarea></p>
 
 	
-	<p><label for="topic_tags">{$aLang.topic_create_tags}:</label>
-	<input type="text" id="topic_tags" name="topic_tags" value="{$_aRequest.topic_tags}" class="input-text input-width-full autocomplete-tags-sep" /><br />
-	<small class="note">{$aLang.topic_create_tags_notice}</small></p>
 
 	
-	<p><label for="topic_forbid_comment">
-	<input type="checkbox" id="topic_forbid_comment" name="topic_forbid_comment" class="input-checkbox" value="1" {if $_aRequest.topic_forbid_comment==1}checked{/if} />
-	{$aLang.topic_create_forbid_comment}</label>
-	<small class="note">{$aLang.topic_create_forbid_comment_notice}</small></p>
 
 	
-	{if $oUserCurrent->isAdministrator()}
-		<p><label for="topic_publish_index">
-		<input type="checkbox" id="topic_publish_index" name="topic_publish_index" class="input-checkbox" value="1" {if $_aRequest.topic_publish_index==1}checked{/if} />
-		{$aLang.topic_create_publish_index}</label>
-		<small class="note">{$aLang.topic_create_publish_index_notice}</small></p>
-	{/if}
 
 	<input type="hidden" name="topic_type" value="link" />
 	
