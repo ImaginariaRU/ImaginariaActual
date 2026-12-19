@@ -2,6 +2,7 @@
 
 namespace Imaginaria\Module\Admin;
 
+use Arris\Toolkit\RedisClient;
 use Imaginaria\Cache\Cache;
 use Imaginaria\Cache\CleanMode;
 use Imaginaria\Config;
@@ -300,7 +301,6 @@ class Admin extends Module
         $aDbVersion = $this->oMapper->GetDatabaseVersion();
         $oEngine = Engine::getInstance();
         $aStats = $oEngine->getStats();
-        $aLoad = function_exists('sys_getloadavg') ? sys_getloadavg() : false;
 
         $sSmartyVersion = '';
         if (class_exists('Smarty')) {
@@ -312,6 +312,7 @@ class Admin extends Module
         return array(
             'counts' => $aCounts,
             'database' => array('version' => (string)$aDbVersion),
+            'redis' => $this->GetRedisInfo(),
             'versions' => array(
                 'php' => PHP_VERSION,
                 'smarty' => $sSmartyVersion,
@@ -324,10 +325,8 @@ class Admin extends Module
                 'skin' => (string)Config::Get('view.skin'),
                 'plugins' => array_values($aPlugins),
                 'plugins_count' => count($aPlugins),
-                'client' => (string)($_SERVER['HTTP_USER_AGENT'] ?? ''),
             ),
             'runtime' => array(
-                'load_avg' => is_array($aLoad) ? $aLoad : array(),
                 'memory_current' => memory_get_usage(true),
                 'memory_peak' => memory_get_peak_usage(true),
                 'time_init' => microtime(true) - (float)$oEngine->GetTimeInit(),
@@ -335,11 +334,79 @@ class Admin extends Module
                 'sql_time' => (float)($aStats['sql']['time'] ?? 0),
                 'cache_stats' => $aStats['cache'] ?? array(),
                 'cache_type' => Cache::GetBackendType(),
-                'redis_enabled' => (bool)Config::Get('redis.enabled'),
-                'redis_database' => (int)Config::Get('redis.database'),
                 'time_load_module' => (float)($aStats['engine']['time_load_module'] ?? 0),
             ),
         );
+    }
+
+    /**
+     * Информация о Redis: статус, версия, выбранная БД и количество ключей.
+     */
+    public function GetRedisInfo(): array
+    {
+        $aRedisConfig = Config::Get('redis');
+        if (!is_array($aRedisConfig) || !(bool)($aRedisConfig['enabled'] ?? false)) {
+            return array(
+                'enabled' => false,
+                'connected' => false,
+                'version' => '',
+                'database' => 0,
+                'keys' => 0,
+                'keys_available' => false,
+                'error' => '',
+            );
+        }
+
+        $sHost = (string)($aRedisConfig['host'] ?? '127.0.0.1');
+        $iPort = (int)($aRedisConfig['port'] ?? 6379);
+        $iDatabase = (int)($aRedisConfig['database'] ?? 0);
+        $sPassword = isset($aRedisConfig['password']) && $aRedisConfig['password'] !== null && $aRedisConfig['password'] !== ''
+            ? (string)$aRedisConfig['password']
+            : null;
+
+        $aResult = array(
+            'enabled' => true,
+            'connected' => false,
+            'version' => '',
+            'database' => $iDatabase,
+            'keys' => 0,
+            'keys_available' => false,
+            'error' => '',
+        );
+
+        try {
+            $oRedis = new RedisClient($sHost, $iPort, $iDatabase, $sPassword, true);
+            $oRedis->connect();
+            $iActualDatabase = (int)$oRedis->getClient()->getDbNum();
+            if ($iActualDatabase !== $iDatabase) {
+                throw new \RuntimeException(sprintf(
+                    'selected database #%d instead of configured #%d',
+                    $iActualDatabase,
+                    $iDatabase
+                ));
+            }
+            $aResult['connected'] = true;
+
+            try {
+                $aInfo = $oRedis->getClient()->info('server');
+                if (is_array($aInfo) && isset($aInfo['redis_version'])) {
+                    $aResult['version'] = (string)$aInfo['redis_version'];
+                }
+            } catch (\Throwable $e) {
+                $aResult['version'] = '';
+            }
+
+            try {
+                $aResult['keys'] = (int)$oRedis->getClient()->dbSize();
+                $aResult['keys_available'] = true;
+            } catch (\Throwable $e) {
+                $aResult['keys_available'] = false;
+            }
+        } catch (\Throwable $e) {
+            $aResult['error'] = $e->getMessage();
+        }
+
+        return $aResult;
     }
 
     /**
@@ -387,6 +454,35 @@ class Admin extends Module
         }
         unset($aRow);
         return $aRows;
+    }
+
+    /**
+     * Список последних опубликованных топиков для обзорной таблицы админки.
+     */
+    public function GetTopicsAdmin(&$iCount, $iPage = 1, $iPerPage = 20): array
+    {
+        $iPage = max(1, (int)$iPage);
+        $iPerPage = max(1, (int)$iPerPage);
+        $iCount = $this->oMapper->GetPublishedTopicsCount();
+        $aIds = $this->oMapper->GetPublishedTopicIds($iPage, $iPerPage);
+        if (!$aIds) {
+            return array();
+        }
+        $aTopics = $this->Topic()->GetTopicsAdditionalData($aIds, array(
+            'user' => array(),
+            'blog' => array('owner' => array()),
+        ));
+        return is_array($aTopics) ? array_values($aTopics) : array();
+    }
+
+    public function GetUsersPageByUserId($iUserId, $iPerPage = 30): int
+    {
+        return $this->oMapper->GetUsersPageByUserId((int)$iUserId, (int)$iPerPage);
+    }
+
+    public function GetPreviousUserId($iUserId)
+    {
+        return $this->oMapper->GetPreviousUserId((int)$iUserId);
     }
 
     public function IsAdministrator($iUserId): bool
@@ -529,23 +625,14 @@ class Admin extends Module
      * Блоги и инвайты
      * ------------------------------------------------------------------- */
 
-    public function GetBlogTypes(): array
+    public function GetBlogTypes(bool $bNonEmpty = true): array
     {
-        return $this->oMapper->GetBlogTypes();
+        return $this->oMapper->GetBlogTypes($bNonEmpty);
     }
 
-    public function GetBlogsAdmin(&$iCount, string $sType, string $sSortKey, string $sSortDir, int $iPage, int $iPerPage): array
+    public function GetBlogsAdmin(&$iCount, string $sType, bool $bNonEmpty, string $sSortKey, string $sSortDir, int $iPage, int $iPerPage): array
     {
-        return $this->oMapper->GetBlogsAdmin($iCount, $sType, $sSortKey, $sSortDir, $iPage, $iPerPage);
-    }
-
-    public function DeleteBlog($iBlogId): bool
-    {
-        $iBlogId = (int)$iBlogId;
-        if ($iBlogId <= 0) {
-            return false;
-        }
-        return (bool)$this->Blog()->DeleteBlog($iBlogId);
+        return $this->oMapper->GetBlogsAdmin($iCount, $sType, $bNonEmpty, $sSortKey, $sSortDir, $iPage, $iPerPage);
     }
 
     public function GetInvitesAdmin(&$iCount, array $aFilter, string $sSortKey, string $sSortDir, int $iPage, int $iPerPage): array

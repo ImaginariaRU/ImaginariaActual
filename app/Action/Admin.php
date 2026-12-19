@@ -51,6 +51,7 @@ class Admin extends Action
         $this->AddEvent('index', 'EventIndex');
         $this->AddEvent('cache', 'EventCache');
         $this->AddEvent('users', 'EventUsers');
+        $this->AddEvent('topics', 'EventTopics');
         $this->AddEvent('bans', 'EventBans');
         $this->AddEvent('emails', 'EventEmailDomains');
         $this->AddEvent('blogs', 'EventBlogs');
@@ -197,6 +198,8 @@ class Admin extends Action
         $sComment = trim((string)getRequestStr('ban_comment', '', 'post'));
         $iDone = 0;
         $aErrors = array();
+        $aAffectedIds = array();
+        $aDeletedIds = array();
 
         foreach ($aIds as $iUserId) {
             $oUser = $this->User()->GetUserById($iUserId);
@@ -211,16 +214,19 @@ class Admin extends Action
                     }
                     if ($this->Admin()->SetUserBan($iUserId, $iDays, $sComment)) {
                         $iDone++;
+                        $aAffectedIds[] = $iUserId;
                     }
                     break;
                 case 'unban':
                     if ($this->Admin()->ClearUserBan($iUserId)) {
                         $iDone++;
+                        $aAffectedIds[] = $iUserId;
                     }
                     break;
                 case 'activate':
                     if ($this->Admin()->ActivateUser($iUserId)) {
                         $iDone++;
+                        $aAffectedIds[] = $iUserId;
                     }
                     break;
                 case 'admin_add':
@@ -230,6 +236,7 @@ class Admin extends Action
                     }
                     if ($this->Admin()->SetAdministrator($iUserId, true, $iSelfId)) {
                         $iDone++;
+                        $aAffectedIds[] = $iUserId;
                     }
                     break;
                 case 'admin_remove':
@@ -239,6 +246,7 @@ class Admin extends Action
                     }
                     if ($this->Admin()->SetAdministrator($iUserId, false, $iSelfId)) {
                         $iDone++;
+                        $aAffectedIds[] = $iUserId;
                     } else {
                         $aErrors[] = "Не удалось снять права администратора ({$oUser->getLogin()}); возможно, это последний администратор.";
                     }
@@ -250,6 +258,8 @@ class Admin extends Action
                     }
                     if ($this->Admin()->DeleteUser($iUserId, $iSelfId)) {
                         $iDone++;
+                        $aAffectedIds[] = $iUserId;
+                        $aDeletedIds[] = $iUserId;
                     }
                     break;
             }
@@ -261,7 +271,20 @@ class Admin extends Action
         foreach ($aErrors as $sError) {
             Message::AddError($sError);
         }
-        $this->Redirect('users');
+
+        $iPerPage = $this->GetAdminPerPage();
+        if ($sAction === 'delete') {
+            if ($aDeletedIds) {
+                $iPrevId = $this->Admin()->GetPreviousUserId(min($aDeletedIds));
+                $iTargetPage = $iPrevId ? $this->Admin()->GetUsersPageByUserId($iPrevId, $iPerPage) : 1;
+            } else {
+                $iTargetPage = $this->Admin()->GetUsersPageByUserId(min($aIds), $iPerPage);
+            }
+        } else {
+            $aAnchorIds = $aAffectedIds ?: $aIds;
+            $iTargetPage = $this->Admin()->GetUsersPageByUserId(min($aAnchorIds), $iPerPage);
+        }
+        $this->Redirect('users', $iTargetPage > 1 ? '?page=' . $iTargetPage : '');
     }
 
     protected function RunUserProfile(int $iUserId): void
@@ -435,7 +458,9 @@ class Admin extends Action
         } elseif ($sAction === 'delete') {
             if ($this->Admin()->DeleteUser($iUserId, $iSelfId)) {
                 Message::AddNotice('Пользователь удалён.');
-                $this->Redirect('users');
+                $iPrevId = $this->Admin()->GetPreviousUserId($iUserId);
+                $iTargetPage = $iPrevId ? $this->Admin()->GetUsersPageByUserId($iPrevId, $this->GetAdminPerPage()) : 1;
+                $this->Redirect('users', $iTargetPage > 1 ? '?page=' . $iTargetPage : '');
             }
             Message::AddError('Нельзя удалить администратора, себя или пользователя не удалось удалить.');
             $this->Redirect('users', $iUserId . '/');
@@ -500,6 +525,27 @@ class Admin extends Action
     }
 
     /* ---------------------------------------------------------------------
+     * Топики
+     * ------------------------------------------------------------------- */
+
+    protected function EventTopics()
+    {
+        $this->sAdminSection = 'topics';
+        $this->sAdminTitle = 'Посты';
+        $this->Viewer()->AddHtmlTitle('Посты');
+
+        $iPage = $this->GetPage();
+        $iPerPage = max(1, (int)(Config::Get('module.admin.topics_per_page') ?: 20));
+        $iCount = 0;
+        $aTopics = $this->Admin()->GetTopicsAdmin($iCount, $iPage, $iPerPage);
+
+        $this->Viewer()->Assign('aTopics', $aTopics);
+        $this->Viewer()->Assign('iCount', $iCount);
+        $this->Viewer()->Assign('aPaging', $this->MakePaging($iCount, $iPage, $iPerPage, Router::GetPath('admin') . 'topics/', array(), true));
+        $this->SetTemplate('admin/topics.tpl');
+    }
+
+    /* ---------------------------------------------------------------------
      * Бан-лист
      * ------------------------------------------------------------------- */
 
@@ -561,8 +607,8 @@ class Admin extends Action
     protected function EventEmailDomains()
     {
         $this->sAdminSection = 'emails';
-        $this->sAdminTitle = 'Домены email';
-        $this->Viewer()->AddHtmlTitle('Домены email');
+        $this->sAdminTitle = 'Домены регистрации';
+        $this->Viewer()->AddHtmlTitle('Домены регистрации');
 
         if (isPost('action')) {
             $this->Security()->ValidateSendForm();
@@ -602,26 +648,8 @@ class Admin extends Action
         $this->sAdminTitle = 'Блоги';
         $this->Viewer()->AddHtmlTitle('Блоги');
 
-        if (isPost('action')) {
-            $this->Security()->ValidateSendForm();
-            $sAction = getRequestStr('action', '', 'post');
-            $sBackType = getRequestStr('type', 'all', 'post');
-            if ($sAction === 'delete') {
-                $iBlogId = (int)getRequestStr('blog_id', '0', 'post');
-                if ($this->Admin()->DeleteBlog($iBlogId)) {
-                    Message::AddNotice('Блог удалён.');
-                } else {
-                    Message::AddError('Не удалось удалить блог.');
-                }
-            }
-            $sUrl = Router::GetPath('admin') . 'blogs/';
-            if ($sBackType !== '' && $sBackType !== 'all') {
-                $sUrl .= '?type=' . rawurlencode($sBackType);
-            }
-            Router::Location($sUrl);
-        }
-
-        $aTypes = $this->Admin()->GetBlogTypes();
+        $bNonEmpty = getRequestStr('nonempty', '1', 'get') !== '0';
+        $aTypes = $this->Admin()->GetBlogTypes($bNonEmpty);
         $iTotal = 0;
         $aTypeCounts = array();
         foreach ($aTypes as $aRow) {
@@ -632,18 +660,21 @@ class Admin extends Action
         if ($sType === '' || ($sType !== 'all' && !isset($aTypeCounts[$sType]))) {
             $sType = 'all';
         }
-        $aSortAllowed = array('id', 'title', 'owner', 'date', 'type', 'users', 'votes', 'rating', 'topics');
-        $sSort = getRequestStr('sort', 'id', 'get');
+        $aSortAllowed = array('id', 'title', 'owner', 'last_post', 'type', 'users', 'votes', 'rating', 'topics');
+        $sSort = getRequestStr('sort', 'last_post', 'get');
         if (!in_array($sSort, $aSortAllowed, true)) {
-            $sSort = 'id';
+            $sSort = 'last_post';
         }
         $sOrder = strtolower((string)getRequestStr('order', 'desc', 'get')) === 'asc' ? 'asc' : 'desc';
         $iPage = $this->GetPage();
         $iPerPage = max(10, (int)(Config::Get('module.admin.per_page') ?: 30));
         $iCount = 0;
-        $aBlogs = $this->Admin()->GetBlogsAdmin($iCount, $sType, $sSort, $sOrder, $iPage, $iPerPage);
+        $aBlogs = $this->Admin()->GetBlogsAdmin($iCount, $sType, $bNonEmpty, $sSort, $sOrder, $iPage, $iPerPage);
 
         $aQuery = array('type' => $sType, 'sort' => $sSort, 'order' => $sOrder);
+        if (!$bNonEmpty) {
+            $aQuery['nonempty'] = '0';
+        }
         $aSortUrls = array();
         foreach ($aSortAllowed as $sKey) {
             $aQ = $aQuery;
@@ -657,6 +688,7 @@ class Admin extends Action
         $this->Viewer()->Assign('iBlogsTotal', $iTotal);
         $this->Viewer()->Assign('aTypeCounts', $aTypeCounts);
         $this->Viewer()->Assign('sType', $sType);
+        $this->Viewer()->Assign('bNonEmpty', $bNonEmpty);
         $this->Viewer()->Assign('sSort', $sSort);
         $this->Viewer()->Assign('sOrder', $sOrder);
         $this->Viewer()->Assign('aSortUrls', $aSortUrls);
@@ -1055,6 +1087,11 @@ class Admin extends Action
             $sUrl .= ltrim($sSuffix, '/');
         }
         Router::Location($sUrl);
+    }
+
+    protected function GetAdminPerPage(): int
+    {
+        return max(10, (int)(Config::Get('module.admin.per_page') ?: 30));
     }
 
     protected function GetPage(): int

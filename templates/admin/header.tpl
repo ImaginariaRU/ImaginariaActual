@@ -11,15 +11,19 @@
     <aside class="adm-sidebar">
         <a class="adm-brand" href="{router page='admin'}">Админка</a>
         <nav class="adm-nav">
-            <a class="adm-nav-item{if $sAdminSection == 'dashboard'} is-active{/if}" href="{router page='admin'}">Панель управления</a>
-            <a class="adm-nav-item{if $sAdminSection == 'cache'} is-active{/if}" href="{router page='admin'}cache/">Сброс кэшей</a>
+            <a class="adm-nav-item{if $sAdminSection == 'blogs'} is-active{/if}" href="{router page='admin'}blogs/">Блоги</a>
+            <a class="adm-nav-item{if $sAdminSection == 'topics'} is-active{/if}" href="{router page='admin'}topics/">Посты</a>
+            <span class="adm-nav-item adm-nav-item-disabled" title="Раздел появится позже">Тэги</span>
+            <div class="adm-nav-sep"></div>
             <a class="adm-nav-item{if $sAdminSection == 'users'} is-active{/if}" href="{router page='admin'}users/">Пользователи</a>
             <a class="adm-nav-item{if $sAdminSection == 'bans'} is-active{/if}" href="{router page='admin'}bans/">Бан-лист</a>
-            <a class="adm-nav-item{if $sAdminSection == 'emails'} is-active{/if}" href="{router page='admin'}emails/">Домены email</a>
             <a class="adm-nav-item{if $sAdminSection == 'invites'} is-active{/if}" href="{router page='admin'}invites/">Инвайты</a>
-            <a class="adm-nav-item{if $sAdminSection == 'blogs'} is-active{/if}" href="{router page='admin'}blogs/">Блоги</a>
+            <div class="adm-nav-sep"></div>
             <a class="adm-nav-item{if $sAdminSection == 'pages'} is-active{/if}" href="{router page='admin'}pages/">Статические страницы</a>
             <a class="adm-nav-item{if $sAdminSection == 'userfields'} is-active{/if}" href="{router page='admin'}userfields/">Поля контактов</a>
+            <a class="adm-nav-item{if $sAdminSection == 'emails'} is-active{/if}" href="{router page='admin'}emails/">Домены регистрации</a>
+            <div class="adm-nav-sep"></div>
+            <a class="adm-nav-item{if $sAdminSection == 'cache'} is-active{/if}" href="{router page='admin'}cache/">Сброс кэшей</a>
         </nav>
         <div class="adm-sidebar-footer">
             <a href="{cfg name='path.root.web'}/">← На сайт</a>

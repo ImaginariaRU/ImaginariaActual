@@ -1,7 +1,7 @@
 {include file='admin/header.tpl'}
 
 <div class="adm-card">
-    <h2>Регистрация и домены email</h2>
+    <h2>Домены регистрации</h2>
     <p>
         Открытая регистрация (<code>general.reg.open</code>):
         {if $bOpenRegistration}<strong>включена</strong> — разрешены любые домены, кроме запрещённых{else}<strong>выключена</strong> — разрешены только домены из разрешённого списка{/if}.

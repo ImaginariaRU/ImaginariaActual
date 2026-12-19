@@ -2,15 +2,23 @@
 
 <div class="adm-card">
     <div class="adm-tabs">
-        <a class="adm-tab{if $sType == 'all'} is-active{/if}" href="{router page='admin'}blogs/?type=all">Все <span class="adm-badge">{$iBlogsTotal}</span></a>
+        <a class="adm-tab{if $sType == 'all'} is-active{/if}" href="{router page='admin'}blogs/?type=all{if !$bNonEmpty}&nonempty=0{/if}">Все <span class="adm-badge">{$iBlogsTotal}</span></a>
         {foreach from=$aTypeCounts key=sBlogType item=iTypeCount}
-            <a class="adm-tab{if $sType == $sBlogType} is-active{/if}" href="{router page='admin'}blogs/?type={$sBlogType|escape:'url'}">{$sBlogType|escape:'html'} <span class="adm-badge">{$iTypeCount}</span></a>
+            <a class="adm-tab{if $sType == $sBlogType} is-active{/if}" href="{router page='admin'}blogs/?type={$sBlogType|escape:'url'}{if !$bNonEmpty}&nonempty=0{/if}">{$sBlogType|escape:'html'} <span class="adm-badge">{$iTypeCount}</span></a>
         {/foreach}
     </div>
 
-    <div class="adm-toolbar">
+    <form method="get" action="{router page='admin'}blogs/" class="adm-toolbar">
+        <input type="hidden" name="type" value="{$sType|escape:'html'}">
+        <input type="hidden" name="sort" value="{$sSort|escape:'html'}">
+        <input type="hidden" name="order" value="{$sOrder|escape:'html'}">
+        <input type="hidden" name="nonempty" value="0">
+        <label style="font-weight:600;cursor:pointer">
+            <input type="checkbox" name="nonempty" value="1"{if $bNonEmpty} checked{/if}> Непустые
+        </label>
+        <button type="submit" class="adm-btn">Применить</button>
         <span class="adm-muted">Найдено: {$iCount}</span>
-    </div>
+    </form>
 
     <div class="adm-table-wrap">
         <table class="adm-table">
@@ -19,13 +27,12 @@
                     <th><a href="{$aSortUrls.id|escape:'html'}">ID</a></th>
                     <th><a href="{$aSortUrls.owner|escape:'html'}">Владелец</a></th>
                     <th><a href="{$aSortUrls.title|escape:'html'}">Название</a></th>
-                    <th><a href="{$aSortUrls.date|escape:'html'}">Дата</a></th>
+                    <th><a href="{$aSortUrls.last_post|escape:'html'}">Последний пост</a></th>
                     <th><a href="{$aSortUrls.type|escape:'html'}">Тип</a></th>
-                    <th><a href="{$aSortUrls.users|escape:'html'}">Участники</a></th>
-                    <th><a href="{$aSortUrls.votes|escape:'html'}">Голоса</a></th>
-                    <th><a href="{$aSortUrls.rating|escape:'html'}">Рейтинг</a></th>
-                    <th><a href="{$aSortUrls.topics|escape:'html'}">Топики</a></th>
-                    <th>Действия</th>
+                    <th class="adm-cell-center"><a href="{$aSortUrls.users|escape:'html'}">Участники</a></th>
+                    <th class="adm-cell-center"><a href="{$aSortUrls.votes|escape:'html'}">Голоса</a></th>
+                    <th class="adm-cell-center"><a href="{$aSortUrls.rating|escape:'html'}">Рейтинг</a></th>
+                    <th class="adm-cell-center"><a href="{$aSortUrls.topics|escape:'html'}">Топики</a></th>
                 </tr>
             </thead>
             <tbody>
@@ -41,28 +48,16 @@
                                     <a href="{router page='blog'}{$aBlog.blog_url|escape:'url'}/">{$aBlog.blog_title|escape:'html'}</a>
                                 {/if}
                             </td>
-                            <td class="nowrap">{$aBlog.blog_date_add|escape:'html'}</td>
+                            <td class="nowrap">{$aBlog.blog_last_topic_date|default:'—'|escape:'html'}</td>
                             <td>{$aBlog.blog_type|escape:'html'}</td>
-                            <td>{$aBlog.blog_count_user}</td>
-                            <td>{$aBlog.blog_count_vote}</td>
-                            <td>{$aBlog.blog_rating}</td>
-                            <td>{$aBlog.blog_count_topic}</td>
-                            <td class="nowrap">
-                                {if $aBlog.blog_type != 'personal'}
-                                    <a href="{router page='blog'}edit/{$aBlog.blog_id}/" class="adm-btn adm-btn-sm">Редактировать</a>
-                                {/if}
-                                <form method="post" action="{router page='admin'}blogs/" class="adm-inline-form" data-confirm="Удалить блог «{$aBlog.blog_title|escape:'html'}» вместе с топиками?">
-                                    <input type="hidden" name="security_ls_key" value="{$LIVESTREET_SECURITY_KEY}">
-                                    <input type="hidden" name="action" value="delete">
-                                    <input type="hidden" name="blog_id" value="{$aBlog.blog_id}">
-                                    <input type="hidden" name="type" value="{$sType|escape:'html'}">
-                                    <button type="submit" class="adm-btn adm-btn-sm adm-btn-danger">Удалить</button>
-                                </form>
-                            </td>
+                            <td class="adm-cell-center">{if $aBlog.blog_type != 'personal'}{$aBlog.blog_count_user}{/if}</td>
+                            <td class="adm-cell-center">{if $aBlog.blog_type != 'personal'}{$aBlog.blog_count_vote}{/if}</td>
+                            <td class="adm-cell-center">{if $aBlog.blog_type != 'personal'}{$aBlog.blog_rating}{/if}</td>
+                            <td class="adm-cell-center">{$aBlog.blog_topic_count}</td>
                         </tr>
                     {/foreach}
                 {else}
-                    <tr><td colspan="10" class="adm-empty">Блогов не найдено.</td></tr>
+                    <tr><td colspan="9" class="adm-empty">Блогов не найдено.</td></tr>
                 {/if}
             </tbody>
         </table>

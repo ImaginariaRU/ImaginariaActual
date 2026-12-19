@@ -128,7 +128,6 @@ class Admin extends Mapper
     public function GetDashboardCounts()
     {
         $sUser = Config::Get('db.table.user');
-        $sAdmin = Config::Get('db.table.user_administrator');
         $sBlog = Config::Get('db.table.blog');
         $sTopic = Config::Get('db.table.topic');
         $sComment = Config::Get('db.table.comment');
@@ -137,8 +136,6 @@ class Admin extends Mapper
 
         $sql = "SELECT
                     (SELECT COUNT(*) FROM {$sUser}) AS users,
-                    (SELECT COUNT(*) FROM {$sUser} WHERE user_activate = 1) AS users_active,
-                    (SELECT COUNT(*) FROM {$sAdmin}) AS admins,
                     (SELECT COUNT(*) FROM {$sBlog}) AS blogs,
                     (SELECT COUNT(*) FROM {$sTopic}) AS topics,
                     (SELECT COUNT(*) FROM {$sComment}) AS comments,
@@ -146,7 +143,7 @@ class Admin extends Mapper
                     (SELECT COUNT(*) FROM {$sEmails}) AS email_domains";
         $aRow = $this->oDb->selectRow($sql);
         $aResult = array();
-        foreach (array('users', 'users_active', 'admins', 'blogs', 'topics', 'comments', 'bans', 'email_domains') as $sKey) {
+        foreach (array('users', 'blogs', 'topics', 'comments', 'bans', 'email_domains') as $sKey) {
             $aResult[$sKey] = (int)($aRow[$sKey] ?? 0);
         }
         return $aResult;
@@ -319,6 +316,46 @@ class Admin extends Mapper
             }
         }
         return $aResult;
+    }
+
+    public function GetPublishedTopicsCount(): int
+    {
+        $sTopic = Config::Get('db.table.topic');
+        return (int)$this->oDb->selectCell("SELECT COUNT(*) FROM {$sTopic} WHERE topic_publish = 1");
+    }
+
+    public function GetPublishedTopicIds(int $iPage, int $iPerPage): array
+    {
+        $sTopic = Config::Get('db.table.topic');
+        $aRows = $this->oDb->select(
+            "SELECT topic_id FROM {$sTopic}
+             WHERE topic_publish = 1
+             ORDER BY topic_date_add DESC, topic_id DESC
+             LIMIT ?d, ?d",
+            max(0, ($iPage - 1) * $iPerPage),
+            $iPerPage
+        );
+        $aResult = array();
+        if (is_array($aRows)) {
+            foreach ($aRows as $aRow) {
+                $aResult[] = (int)$aRow['topic_id'];
+            }
+        }
+        return $aResult;
+    }
+
+    public function GetUsersPageByUserId(int $iUserId, int $iPerPage = 30): int
+    {
+        $sUser = Config::Get('db.table.user');
+        $iCount = (int)$this->oDb->selectCell("SELECT COUNT(*) FROM {$sUser} WHERE user_id <= ?d", $iUserId);
+        return max(1, (int)ceil($iCount / max(1, $iPerPage)));
+    }
+
+    public function GetPreviousUserId(int $iUserId)
+    {
+        $sUser = Config::Get('db.table.user');
+        $iPrev = $this->oDb->selectCell("SELECT MAX(user_id) FROM {$sUser} WHERE user_id < ?d", $iUserId);
+        return $iPrev ? (int)$iPrev : null;
     }
 
     public function IsAdministrator(int $iUserId): bool
@@ -571,49 +608,82 @@ class Admin extends Mapper
         // Reserved for future audit log.
     }
 
-    public function GetBlogTypes(): array
+    public function GetBlogTypes(bool $bNonEmpty = true): array
     {
-        $sTable = Config::Get('db.table.blog');
-        $sql = "SELECT blog_type, COUNT(*) AS blog_cnt FROM {$sTable} GROUP BY blog_type ORDER BY blog_type";
+        $sBlog = Config::Get('db.table.blog');
+        $sTopic = Config::Get('db.table.topic');
+        if ($bNonEmpty) {
+            $sql = "SELECT b.blog_type, COUNT(*) AS blog_cnt
+                    FROM {$sBlog} b
+                    WHERE EXISTS (
+                        SELECT 1 FROM {$sTopic} t
+                        WHERE t.blog_id = b.blog_id AND t.topic_publish = 1
+                    )
+                    GROUP BY b.blog_type
+                    ORDER BY b.blog_type";
+        } else {
+            $sql = "SELECT blog_type, COUNT(*) AS blog_cnt FROM {$sBlog} GROUP BY blog_type ORDER BY blog_type";
+        }
         $aRows = $this->oDb->select($sql);
         return is_array($aRows) ? $aRows : array();
     }
 
-    public function GetBlogsAdmin(&$iCount, string $sType, string $sSortKey, string $sSortDir, int $iPage, int $iPerPage): array
+    public function GetBlogsAdmin(&$iCount, string $sType, bool $bNonEmpty, string $sSortKey, string $sSortDir, int $iPage, int $iPerPage): array
     {
         $sBlog = Config::Get('db.table.blog');
         $sUser = Config::Get('db.table.user');
+        $sTopic = Config::Get('db.table.topic');
+
         $aWhere = array('1=1');
         $aArgs = array();
         if ($sType !== '' && $sType !== 'all') {
             $aWhere[] = 'b.blog_type = ?';
             $aArgs[] = $sType;
         }
+        if ($bNonEmpty) {
+            $aWhere[] = "EXISTS (SELECT 1 FROM {$sTopic} tne WHERE tne.blog_id = b.blog_id AND tne.topic_publish = 1)";
+        }
+        $sWhere = implode(' AND ', $aWhere);
+
+        $iCount = (int)$this->oDb->selectCell(
+            "SELECT COUNT(*) FROM {$sBlog} b WHERE {$sWhere}",
+            ...$aArgs
+        );
+
         $aSortMap = array(
             'id' => 'b.blog_id',
             'title' => 'b.blog_title',
             'owner' => 'u.user_login',
-            'date' => 'b.blog_date_add',
+            'last_post' => 't.blog_last_topic_date',
             'type' => 'b.blog_type',
             'users' => 'b.blog_count_user',
             'votes' => 'b.blog_count_vote',
             'rating' => 'b.blog_rating',
-            'topics' => 'b.blog_count_topic',
+            'topics' => 't.blog_topic_count',
         );
-        $sOrderExpr = $aSortMap[$sSortKey] ?? 'b.blog_id';
+        $sOrderExpr = $aSortMap[$sSortKey] ?? 't.blog_last_topic_date';
         $sOrderDir = strtolower($sSortDir) === 'asc' ? 'ASC' : 'DESC';
-        $sWhere = implode(' AND ', $aWhere);
-        $sql = "SELECT b.blog_id, b.blog_title, b.blog_url, b.blog_type, b.blog_date_add,
-                       b.blog_rating, b.blog_count_vote, b.blog_count_user, b.blog_count_topic,
+
+        $sql = "SELECT b.blog_id, b.blog_title, b.blog_url, b.blog_type,
+                       b.blog_rating, b.blog_count_vote, b.blog_count_user,
+                       COALESCE(t.blog_topic_count, 0) AS blog_topic_count,
+                       t.blog_last_topic_date,
                        b.user_owner_id, u.user_login
                 FROM {$sBlog} b
                 LEFT JOIN {$sUser} u ON u.user_id = b.user_owner_id
+                LEFT JOIN (
+                    SELECT blog_id, COUNT(*) AS blog_topic_count, MAX(topic_date_add) AS blog_last_topic_date
+                    FROM {$sTopic}
+                    WHERE topic_publish = 1
+                    GROUP BY blog_id
+                ) t ON t.blog_id = b.blog_id
                 WHERE {$sWhere}
                 ORDER BY {$sOrderExpr} {$sOrderDir}, b.blog_id DESC
                 LIMIT ?d, ?d";
-        $aArgs[] = ($iPage - 1) * $iPerPage;
-        $aArgs[] = $iPerPage;
-        $aRows = $this->oDb->selectPage($iCount, $sql, ...$aArgs);
+        $aDataArgs = $aArgs;
+        $aDataArgs[] = ($iPage - 1) * $iPerPage;
+        $aDataArgs[] = $iPerPage;
+        $aRows = $this->oDb->select($sql, ...$aDataArgs);
         return is_array($aRows) ? $aRows : array();
     }
 

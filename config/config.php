@@ -187,6 +187,7 @@ $config['module']['topic']['slug']['url_postfix'] = '.html';
 $config['module']['topic']['slug']['url_personal_blog'] = 'p';
 // Модуль User
 $config['module']['admin']['per_page'] = 30; // число записей на страницу в админке
+$config['module']['admin']['topics_per_page'] = 20; // число топиков на страницу в админке
 $config['module']['user']['per_page'] = 15;          // Число юзеров на страницу на странице статистики и в профиле пользователя
 $config['module']['user']['friend_on_profile'] = 15;          // Ограничение на вывод числа друзей пользователя на странице его профиля
 $config['module']['user']['friend_notice']['delete'] = false; // Отправить talk-сообщение в случае удаления пользователя из друзей
