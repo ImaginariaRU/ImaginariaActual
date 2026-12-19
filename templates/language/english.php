@@ -241,6 +241,7 @@ return array(
 	'topic_scheduled_cancelled' => 'Scheduled publication cancelled, topic moved back to drafts.',
 	'topic_scheduled_notice' => 'Publication is scheduled for %%date%%.',
 	'topic_schedule_label' => 'Publish later',
+	'topic_schedule_hide_later' => 'Hide later',
 	'topic_options_title' => 'Publication options',
 	'topic_schedule_at' => 'Publication date and time',
 	'topic_schedule_hint' => 'Server time:',

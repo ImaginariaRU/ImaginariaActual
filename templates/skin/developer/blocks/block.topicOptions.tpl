@@ -5,12 +5,6 @@
 
 	<div class="block-content">
 		<p>
-			<label for="topic_tags">{$aLang.topic_create_tags}:</label>
-			<input type="text" id="topic_tags" name="topic_tags" value="{$_aRequest.topic_tags}" form="form-topic-add" class="input-text input-width-full autocomplete-tags-sep" />
-			<small class="note">{$aLang.topic_create_tags_notice}</small>
-		</p>
-
-		<p>
 			<label for="topic_forbid_comment">
 				<input type="checkbox" id="topic_forbid_comment" name="topic_forbid_comment" form="form-topic-add" class="input-checkbox" value="1" {if $_aRequest.topic_forbid_comment==1}checked{/if} />
 				{$aLang.topic_create_forbid_comment}
@@ -29,5 +23,12 @@
 		{/if}
 
 		{hook run='topic_schedule_form'}
+
+		<p class="topic-hide-later">
+			<label for="topic_hide_later">
+				<input type="checkbox" id="topic_hide_later" name="topic_hide_later" form="form-topic-add" class="input-checkbox" value="1" disabled="disabled" />
+				{$aLang.topic_schedule_hide_later}
+			</label>
+		</p>
 	</div>
 </section>

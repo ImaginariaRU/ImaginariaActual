@@ -48,6 +48,9 @@
 	<textarea name="topic_text" id="topic_text" rows="10" class="input-text input-width-full mce-editor markitup-editor input-width-full">{$_aRequest.topic_text}</textarea></p>
 
 	
+	<p><label for="topic_tags">{$aLang.topic_create_tags}:</label>
+	<input type="text" id="topic_tags" name="topic_tags" value="{$_aRequest.topic_tags}" class="input-text input-width-full autocomplete-tags-sep" /><br />
+	<small class="note">{$aLang.topic_create_tags_notice}</small></p>
 
 	
 
