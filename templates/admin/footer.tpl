@@ -16,6 +16,15 @@ document.addEventListener('click', function (e) {
         e.preventDefault();
     }
 }, true);
+document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (!el || !el.dataset || !el.dataset.checkAll) return;
+    var form = document.getElementById(el.dataset.checkAll);
+    if (!form) return;
+    form.querySelectorAll('input[type=checkbox][name="ids[]"]').forEach(function (cb) {
+        cb.checked = el.checked;
+    });
+});
 </script>
 </body>
 </html>

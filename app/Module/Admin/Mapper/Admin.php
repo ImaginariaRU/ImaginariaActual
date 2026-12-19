@@ -156,4 +156,344 @@ class Admin extends Mapper
     {
         return (string)$this->oDb->selectCell('SELECT VERSION()');
     }
+
+    public function GetUsersAdmin(&$iCount, array $aFilter, string $sSortKey, string $sSortDir, int $iPage, int $iPerPage)
+    {
+        $sUser = Config::Get('db.table.user');
+        $sAdmin = Config::Get('db.table.user_administrator');
+        $sSession = Config::Get('db.table.session');
+        $sTopic = Config::Get('db.table.topic');
+        $sComment = Config::Get('db.table.comment');
+        $sVote = Config::Get('db.table.vote');
+        $sBan = Config::Get('db.table.adminban');
+
+        $aWhere = array('1=1');
+        $aArgs = array();
+
+        if (!empty($aFilter['login'])) {
+            $aWhere[] = 'u.user_login LIKE ?';
+            $aArgs[] = '%' . $aFilter['login'] . '%';
+        }
+        if (!empty($aFilter['email'])) {
+            $aWhere[] = 'u.user_mail LIKE ?';
+            $aArgs[] = '%' . $aFilter['email'] . '%';
+        }
+        if (isset($aFilter['activate']) && $aFilter['activate'] !== '') {
+            $aWhere[] = 'u.user_activate = ?d';
+            $aArgs[] = (int)$aFilter['activate'];
+        }
+        if (isset($aFilter['admin']) && $aFilter['admin'] !== '') {
+            $aWhere[] = (int)$aFilter['admin'] === 1
+                ? 'EXISTS (SELECT 1 FROM ' . $sAdmin . ' ua1 WHERE ua1.user_id = u.user_id)'
+                : 'NOT EXISTS (SELECT 1 FROM ' . $sAdmin . ' ua1 WHERE ua1.user_id = u.user_id)';
+        }
+        if (isset($aFilter['banned']) && $aFilter['banned'] !== '') {
+            $sBanExists = 'EXISTS (SELECT 1 FROM ' . $sBan . ' ab1 WHERE ab1.user_id = u.user_id AND ab1.banactive = 1 AND (ab1.banunlim = 1 OR ab1.banline > NOW()))';
+            $aWhere[] = (int)$aFilter['banned'] === 1 ? $sBanExists : 'NOT ' . $sBanExists;
+        }
+        if (!empty($aFilter['ip'])) {
+            $sIpLike = str_replace('*', '%', $aFilter['ip']) . (strpos($aFilter['ip'], '*') === false ? '%' : '');
+            $aWhere[] = '(u.user_ip_register LIKE ? OR s.session_ip_last LIKE ?)';
+            $aArgs[] = $sIpLike;
+            $aArgs[] = $sIpLike;
+        }
+        if (!empty($aFilter['date_from'])) {
+            $aWhere[] = 'u.user_date_register >= ?';
+            $aArgs[] = $aFilter['date_from'] . ' 00:00:00';
+        }
+        if (!empty($aFilter['date_to'])) {
+            $aWhere[] = 'u.user_date_register <= ?';
+            $aArgs[] = $aFilter['date_to'] . ' 23:59:59';
+        }
+
+        $aSortMap = array(
+            'id' => 'u.user_id',
+            'login' => 'u.user_login',
+            'register' => 'u.user_date_register',
+            'activate' => 'u.user_date_activate',
+            'mail' => 'u.user_mail',
+            'last' => 's.session_date_last',
+            'topics' => 'count_topics',
+            'comments' => 'count_comments',
+            'votes' => 'count_votes',
+        );
+        $sOrderExpr = $aSortMap[$sSortKey] ?? 'u.user_id';
+        $sOrderDir = strtolower($sSortDir) === 'asc' ? 'ASC' : 'DESC';
+
+        $sWhere = implode(' AND ', $aWhere);
+        $sql = "SELECT u.user_id, u.user_login, u.user_mail, u.user_date_register, u.user_date_activate,
+                       u.user_activate, u.user_ip_register, u.user_rating, u.user_skill,
+                       IF(ua.user_id IS NULL, 0, 1) AS user_is_administrator,
+                       s.session_date_last, s.session_ip_last,
+                       (SELECT COUNT(*) FROM {$sTopic} t WHERE t.user_id = u.user_id) AS count_topics,
+                       (SELECT COUNT(*) FROM {$sComment} c WHERE c.user_id = u.user_id) AS count_comments,
+                       (SELECT COUNT(*) FROM {$sVote} v WHERE v.user_voter_id = u.user_id) AS count_votes,
+                       (SELECT COUNT(*) FROM {$sVote} vt WHERE vt.user_voter_id = u.user_id AND vt.target_type = 'topic') AS count_votes_topic,
+                       (SELECT COUNT(*) FROM {$sVote} vc WHERE vc.user_voter_id = u.user_id AND vc.target_type = 'comment') AS count_votes_comment
+                FROM {$sUser} u
+                LEFT JOIN {$sAdmin} ua ON ua.user_id = u.user_id
+                LEFT JOIN {$sSession} s ON s.session_key = (
+                    SELECT s2.session_key FROM {$sSession} s2
+                    WHERE s2.user_id = u.user_id
+                    ORDER BY s2.session_date_last DESC
+                    LIMIT 1
+                )
+                WHERE {$sWhere}
+                ORDER BY {$sOrderExpr} {$sOrderDir}, u.user_id DESC
+                LIMIT ?d, ?d";
+        $aArgs[] = ($iPage - 1) * $iPerPage;
+        $aArgs[] = $iPerPage;
+        $aRows = $this->oDb->selectPage($iCount, $sql, ...$aArgs);
+        return is_array($aRows) ? $aRows : array();
+    }
+
+    public function IsAdministrator(int $iUserId): bool
+    {
+        $sTable = Config::Get('db.table.user_administrator');
+        return (bool)$this->oDb->selectCell("SELECT user_id FROM {$sTable} WHERE user_id = ?d LIMIT 1", $iUserId);
+    }
+
+    public function CountAdministrators(): int
+    {
+        $sTable = Config::Get('db.table.user_administrator');
+        return (int)$this->oDb->selectCell("SELECT COUNT(*) FROM {$sTable}");
+    }
+
+    public function SetAdministrator(int $iUserId, bool $bAdmin): bool
+    {
+        $sTable = Config::Get('db.table.user_administrator');
+        if ($bAdmin) {
+            return (bool)$this->oDb->query("INSERT IGNORE INTO {$sTable} (user_id) VALUES (?d)", $iUserId);
+        }
+        return (bool)$this->oDb->query("DELETE FROM {$sTable} WHERE user_id = ?d", $iUserId);
+    }
+
+    public function ActivateUser(int $iUserId): bool
+    {
+        $sTable = Config::Get('db.table.user');
+        return (bool)$this->oDb->query(
+            "UPDATE {$sTable} SET user_activate = 1, user_activate_key = NULL, user_date_activate = NOW() WHERE user_id = ?d",
+            $iUserId
+        );
+    }
+
+    public function UpdateUserLogin(int $iUserId, string $sLogin): bool
+    {
+        $sTable = Config::Get('db.table.user');
+        return (bool)$this->oDb->query("UPDATE {$sTable} SET user_login = ? WHERE user_id = ?d", $sLogin, $iUserId);
+    }
+
+    public function GetUserVoteStat($iUserId): array
+    {
+        $aResult = array(
+            'cnt_topics_m' => 0, 'cnt_topics_p' => 0, 'sum_topics_m' => 0.0, 'sum_topics_p' => 0.0,
+            'cnt_users_m' => 0, 'cnt_users_p' => 0, 'sum_users_m' => 0.0, 'sum_users_p' => 0.0,
+            'cnt_comments_m' => 0, 'cnt_comments_p' => 0, 'sum_comments_m' => 0.0, 'sum_comments_p' => 0.0,
+        );
+        $sTable = Config::Get('db.table.vote');
+        $sql = "SELECT
+                SUM(CASE WHEN vote_value < 0 AND target_type = 'topic' THEN 1 ELSE 0 END) AS cnt_topics_m,
+                SUM(CASE WHEN vote_value > 0 AND target_type = 'topic' THEN 1 ELSE 0 END) AS cnt_topics_p,
+                SUM(CASE WHEN vote_value < 0 AND target_type = 'topic' THEN vote_value ELSE 0 END) AS sum_topics_m,
+                SUM(CASE WHEN vote_value > 0 AND target_type = 'topic' THEN vote_value ELSE 0 END) AS sum_topics_p,
+                SUM(CASE WHEN vote_value < 0 AND target_type = 'user' THEN 1 ELSE 0 END) AS cnt_users_m,
+                SUM(CASE WHEN vote_value > 0 AND target_type = 'user' THEN 1 ELSE 0 END) AS cnt_users_p,
+                SUM(CASE WHEN vote_value < 0 AND target_type = 'user' THEN vote_value ELSE 0 END) AS sum_users_m,
+                SUM(CASE WHEN vote_value > 0 AND target_type = 'user' THEN vote_value ELSE 0 END) AS sum_users_p,
+                SUM(CASE WHEN vote_value < 0 AND target_type = 'comment' THEN 1 ELSE 0 END) AS cnt_comments_m,
+                SUM(CASE WHEN vote_value > 0 AND target_type = 'comment' THEN 1 ELSE 0 END) AS cnt_comments_p,
+                SUM(CASE WHEN vote_value < 0 AND target_type = 'comment' THEN vote_value ELSE 0 END) AS sum_comments_m,
+                SUM(CASE WHEN vote_value > 0 AND target_type = 'comment' THEN vote_value ELSE 0 END) AS sum_comments_p
+            FROM {$sTable}
+            WHERE user_voter_id = ?d";
+        $aRow = $this->oDb->selectRow($sql, $iUserId);
+        if (is_array($aRow)) {
+            foreach (array('cnt_topics_m', 'cnt_topics_p', 'cnt_users_m', 'cnt_users_p', 'cnt_comments_m', 'cnt_comments_p') as $sKey) {
+                $aResult[$sKey] = (int)($aRow[$sKey] ?? 0);
+            }
+            foreach (array('sum_topics_m', 'sum_topics_p', 'sum_users_m', 'sum_users_p', 'sum_comments_m', 'sum_comments_p') as $sKey) {
+                $aResult[$sKey] = round((float)($aRow[$sKey] ?? 0), 3);
+            }
+        }
+        return $aResult;
+    }
+
+    public function GetVotedByUserId($iUserId, int $iLimit = 100): array
+    {
+        $sVote = Config::Get('db.table.vote');
+        $sTopic = Config::Get('db.table.topic');
+        $sBlog = Config::Get('db.table.blog');
+        $sComment = Config::Get('db.table.comment');
+        $sUser = Config::Get('db.table.user');
+
+        $aResult = array();
+        $aResult['topics'] = $this->oDb->select(
+            "SELECT v.target_id, v.target_type, v.vote_value, t.topic_title AS title, u.user_login, v.vote_date
+             FROM {$sVote} v
+             LEFT JOIN {$sTopic} t ON t.topic_id = v.target_id
+             LEFT JOIN {$sUser} u ON u.user_id = t.user_id
+             WHERE v.target_type = 'topic' AND v.user_voter_id = ?d
+             ORDER BY v.vote_date DESC LIMIT ?d",
+            $iUserId, $iLimit
+        ) ?: array();
+        $aResult['blogs'] = $this->oDb->select(
+            "SELECT v.target_id, v.target_type, v.vote_value, b.blog_title AS title, u.user_login, v.vote_date
+             FROM {$sVote} v
+             LEFT JOIN {$sBlog} b ON b.blog_id = v.target_id
+             LEFT JOIN {$sUser} u ON u.user_id = b.user_owner_id
+             WHERE v.target_type = 'blog' AND v.user_voter_id = ?d
+             ORDER BY v.vote_date DESC LIMIT ?d",
+            $iUserId, $iLimit
+        ) ?: array();
+        $aResult['comments'] = $this->oDb->select(
+            "SELECT v.target_id, v.target_type, v.vote_value,
+                    IF(LENGTH(c.comment_text) > 200, CONCAT(LEFT(c.comment_text, 197), '...'), c.comment_text) AS title,
+                    u.user_login, v.vote_date
+             FROM {$sVote} v
+             LEFT JOIN {$sComment} c ON c.comment_id = v.target_id AND c.target_type = 'topic'
+             LEFT JOIN {$sUser} u ON u.user_id = c.user_id
+             WHERE v.target_type = 'comment' AND v.user_voter_id = ?d
+             ORDER BY v.vote_date DESC LIMIT ?d",
+            $iUserId, $iLimit
+        ) ?: array();
+        $aResult['users'] = $this->oDb->select(
+            "SELECT v.target_id, v.target_type, v.vote_value, u.user_profile_name AS title, u.user_login, v.vote_date
+             FROM {$sVote} v
+             LEFT JOIN {$sUser} u ON u.user_id = v.target_id
+             WHERE v.target_type = 'user' AND v.user_voter_id = ?d
+             ORDER BY v.vote_date DESC LIMIT ?d",
+            $iUserId, $iLimit
+        ) ?: array();
+        return $aResult;
+    }
+
+    public function GetVotesForUserId($iUserId, int $iLimit = 100): array
+    {
+        $sVote = Config::Get('db.table.vote');
+        $sTopic = Config::Get('db.table.topic');
+        $sBlog = Config::Get('db.table.blog');
+        $sComment = Config::Get('db.table.comment');
+        $sUser = Config::Get('db.table.user');
+
+        $aResult = array();
+        $aResult['topics'] = $this->oDb->select(
+            "SELECT v.target_id, v.target_type, v.vote_value, t.topic_title AS title, u.user_login, v.vote_date
+             FROM {$sVote} v
+             LEFT JOIN {$sTopic} t ON t.topic_id = v.target_id
+             LEFT JOIN {$sUser} u ON u.user_id = v.user_voter_id
+             WHERE v.target_type = 'topic' AND t.user_id = ?d
+             ORDER BY v.vote_date DESC LIMIT ?d",
+            $iUserId, $iLimit
+        ) ?: array();
+        $aResult['blogs'] = $this->oDb->select(
+            "SELECT v.target_id, v.target_type, v.vote_value, b.blog_title AS title, u.user_login, v.vote_date
+             FROM {$sVote} v
+             LEFT JOIN {$sBlog} b ON b.blog_id = v.target_id
+             LEFT JOIN {$sUser} u ON u.user_id = v.user_voter_id
+             WHERE v.target_type = 'blog' AND b.user_owner_id = ?d
+             ORDER BY v.vote_date DESC LIMIT ?d",
+            $iUserId, $iLimit
+        ) ?: array();
+        $aResult['comments'] = $this->oDb->select(
+            "SELECT v.target_id, v.target_type, v.vote_value,
+                    IF(LENGTH(c.comment_text) > 200, CONCAT(LEFT(c.comment_text, 197), '...'), c.comment_text) AS title,
+                    u.user_login, v.vote_date
+             FROM {$sVote} v
+             LEFT JOIN {$sComment} c ON c.comment_id = v.target_id AND c.target_type = 'topic'
+             LEFT JOIN {$sUser} u ON u.user_id = v.user_voter_id
+             WHERE v.target_type = 'comment' AND c.user_id = ?d
+             ORDER BY v.vote_date DESC LIMIT ?d",
+            $iUserId, $iLimit
+        ) ?: array();
+        $aResult['users'] = $this->oDb->select(
+            "SELECT v.target_id, v.target_type, v.vote_value, u2.user_profile_name AS title, u.user_login, v.vote_date
+             FROM {$sVote} v
+             LEFT JOIN {$sUser} u ON u.user_id = v.user_voter_id
+             LEFT JOIN {$sUser} u2 ON u2.user_id = v.target_id
+             WHERE v.target_type = 'user' AND v.target_id = ?d
+             ORDER BY v.vote_date DESC LIMIT ?d",
+            $iUserId, $iLimit
+        ) ?: array();
+        return $aResult;
+    }
+
+    public function GetUserTopicIds(int $iUserId): array
+    {
+        $sTable = Config::Get('db.table.topic');
+        $aRows = $this->oDb->select("SELECT topic_id FROM {$sTable} WHERE user_id = ?d", $iUserId) ?: array();
+        $aResult = array();
+        foreach ($aRows as $aRow) {
+            $aResult[] = (int)$aRow['topic_id'];
+        }
+        return $aResult;
+    }
+
+    public function DeleteUserComments(int $iUserId): void
+    {
+        $sComment = Config::Get('db.table.comment');
+        $sTopic = Config::Get('db.table.topic');
+        $sTalk = Config::Get('db.table.talk');
+
+        $aTargets = array();
+        while (true) {
+            $aComments = $this->oDb->select(
+                "SELECT comment_id, comment_pid, target_type, target_id FROM {$sComment} WHERE user_id = ?d LIMIT 100",
+                $iUserId
+            );
+            if (!$aComments) {
+                break;
+            }
+            foreach ($aComments as $aComment) {
+                $this->oDb->query(
+                    "UPDATE {$sComment} SET comment_pid = ?d WHERE comment_pid = ?d",
+                    (int)$aComment['comment_pid'],
+                    (int)$aComment['comment_id']
+                );
+                $this->oDb->query("DELETE FROM {$sComment} WHERE comment_id = ?d", (int)$aComment['comment_id']);
+                $aTargets[$aComment['target_type'] . '_' . $aComment['target_id']] = $aComment;
+            }
+        }
+        foreach ($aTargets as $aTarget) {
+            if ($aTarget['target_type'] === 'topic') {
+                $this->oDb->query(
+                    "UPDATE {$sTopic} SET topic_count_comment = (SELECT COUNT(*) FROM {$sComment} c WHERE c.target_type = 'topic' AND c.target_id = ?d) WHERE topic_id = ?d",
+                    (int)$aTarget['target_id'],
+                    (int)$aTarget['target_id']
+                );
+            } else {
+                $this->oDb->query(
+                    "UPDATE {$sTalk} SET talk_count_comment = (SELECT COUNT(*) FROM {$sComment} c WHERE c.target_type = 'talk' AND c.target_id = ?d) WHERE talk_id = ?d",
+                    (int)$aTarget['target_id'],
+                    (int)$aTarget['target_id']
+                );
+            }
+        }
+    }
+
+    public function DeleteUserResidualData(int $iUserId): bool
+    {
+        $sSession = Config::Get('db.table.session');
+        $sBan = Config::Get('db.table.adminban');
+        $sAdmin = Config::Get('db.table.user_administrator');
+        $sVote = Config::Get('db.table.vote');
+        $sBlogUser = Config::Get('db.table.blog_user');
+        $sTalkUser = Config::Get('db.table.talk_user');
+        $sFieldValue = Config::Get('db.table.user_field_value');
+        $sUser = Config::Get('db.table.user');
+
+        $this->oDb->query("DELETE FROM {$sSession} WHERE user_id = ?d", $iUserId);
+        $this->oDb->query("DELETE FROM {$sBan} WHERE user_id = ?d", $iUserId);
+        $this->oDb->query("DELETE FROM {$sAdmin} WHERE user_id = ?d", $iUserId);
+        $this->oDb->query("DELETE FROM {$sVote} WHERE user_voter_id = ?d", $iUserId);
+        $this->oDb->query("DELETE FROM {$sBlogUser} WHERE user_id = ?d", $iUserId);
+        $this->oDb->query("DELETE FROM {$sTalkUser} WHERE user_id = ?d", $iUserId);
+        $this->oDb->query("DELETE FROM {$sFieldValue} WHERE user_id = ?d", $iUserId);
+        $this->oDb->query("DELETE FROM {$sUser} WHERE user_id = ?d", $iUserId);
+        return true;
+    }
+
+    public function AdminBanLogAdd(int $iUserId, string $sAction, string $sComment = ''): void
+    {
+        // Reserved for future audit log.
+    }
 }

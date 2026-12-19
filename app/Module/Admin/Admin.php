@@ -218,6 +218,13 @@ class Admin extends Module
         return (bool)$bResult;
     }
 
+    public function DropUserSessions($iUserId): bool
+    {
+        $bResult = $this->oMapper->DeleteUserSessions((int)$iUserId);
+        Cache::Clean(CleanMode::MATCHING_TAG, array('user_session_update'));
+        return (bool)$bResult;
+    }
+
     public function ClearUserBan($iUserId): bool
     {
         $iUserId = (int)$iUserId;
@@ -348,5 +355,156 @@ class Admin extends Module
             $i++;
         }
         return ($i === 0 ? (string)(int)$iBytes : number_format($iBytes, 1, '.', ' ')) . ' ' . $aUnits[$i];
+    }
+
+    /* ---------------------------------------------------------------------
+     * Пользователи
+     * ------------------------------------------------------------------- */
+
+    public function GetUsersAdmin(&$iCount, array $aFilter, string $sSortKey, string $sSortDir, int $iPage, int $iPerPage): array
+    {
+        $aRows = $this->oMapper->GetUsersAdmin($iCount, $aFilter, $sSortKey, $sSortDir, $iPage, $iPerPage);
+        if ($aRows) {
+            $aBans = $this->GetActiveBansByUserIds(array_column($aRows, 'user_id'));
+            foreach ($aRows as &$aRow) {
+                $iUserId = (int)$aRow['user_id'];
+                $aRow['ban'] = $aBans[$iUserId] ?? null;
+            }
+            unset($aRow);
+        }
+        return $aRows;
+    }
+
+    public function IsAdministrator($iUserId): bool
+    {
+        return $this->oMapper->IsAdministrator((int)$iUserId);
+    }
+
+    public function CountAdministrators(): int
+    {
+        return $this->oMapper->CountAdministrators();
+    }
+
+    public function SetAdministrator($iUserId, bool $bAdmin, $iActorId = 0): bool
+    {
+        $iUserId = (int)$iUserId;
+        if ($iUserId <= 0) {
+            return false;
+        }
+        $bIsAdmin = $this->IsAdministrator($iUserId);
+        if ($bAdmin) {
+            if ($bIsAdmin) {
+                return true;
+            }
+            $bResult = $this->oMapper->SetAdministrator($iUserId, true);
+        } else {
+            if (!$bIsAdmin) {
+                return true;
+            }
+            if ($iActorId && (int)$iActorId === $iUserId) {
+                return false;
+            }
+            if ($this->CountAdministrators() <= 1) {
+                return false;
+            }
+            $bResult = $this->oMapper->SetAdministrator($iUserId, false);
+        }
+        if ($bResult) {
+            Cache::Clean(CleanMode::MATCHING_TAG, array('user_update', 'permission'));
+        }
+        return (bool)$bResult;
+    }
+
+    public function ActivateUser($iUserId): bool
+    {
+        $bResult = $this->oMapper->ActivateUser((int)$iUserId);
+        if ($bResult) {
+            Cache::Clean(CleanMode::MATCHING_TAG, array('user_update'));
+        }
+        return (bool)$bResult;
+    }
+
+    public function UpdateUserLogin($iUserId, $sLogin): bool
+    {
+        return (bool)$this->oMapper->UpdateUserLogin((int)$iUserId, $sLogin);
+    }
+
+    public function GetUserVoteStat($iUserId): array
+    {
+        return $this->oMapper->GetUserVoteStat((int)$iUserId);
+    }
+
+    public function GetVotedByUser($iUserId, int $iLimit = 100): array
+    {
+        return $this->oMapper->GetVotedByUserId((int)$iUserId, $iLimit);
+    }
+
+    public function GetVotesForUser($iUserId, int $iLimit = 100): array
+    {
+        return $this->oMapper->GetVotesForUserId((int)$iUserId, $iLimit);
+    }
+
+    /**
+     * Удаляет пользователя (не администратора) и его данные.
+     */
+    public function DeleteUser($iUserId, $iActorId = 0): bool
+    {
+        $iUserId = (int)$iUserId;
+        $iActorId = (int)$iActorId;
+        if ($iUserId <= 0 || ($iActorId && $iUserId === $iActorId)) {
+            return false;
+        }
+        if ($this->IsAdministrator($iUserId)) {
+            return false;
+        }
+        $oUser = $this->User()->GetUserById($iUserId);
+        if (!$oUser) {
+            return false;
+        }
+
+        // Удаляем блоги владельца (вместе с их топиками), включая персональный.
+        $aBlogIds = $this->Blog()->GetBlogsByOwnerId($iUserId, true);
+        if (!is_array($aBlogIds)) {
+            $aBlogIds = array();
+        }
+        $oPersonalBlog = $this->Blog()->GetPersonalBlogByUserId($iUserId);
+        if ($oPersonalBlog) {
+            $aBlogIds[] = $oPersonalBlog->getId();
+        }
+        foreach (array_unique($aBlogIds) as $iBlogId) {
+            $this->Blog()->DeleteBlog($iBlogId);
+        }
+        // Удаляем оставшиеся топики пользователя в чужих блогах.
+        foreach ($this->oMapper->GetUserTopicIds($iUserId) as $iTopicId) {
+            $this->Topic()->DeleteTopic($iTopicId);
+        }
+        // Удаляем комментарии с переподвязкой детей и пересчётом счётчиков.
+        $this->oMapper->DeleteUserComments($iUserId);
+        // Удаляем остальные связанные записи и самого пользователя.
+        $this->oMapper->DeleteUserResidualData($iUserId);
+        Cache::Clean(CleanMode::ALL);
+        return true;
+    }
+
+    /**
+     * Создаёт reminder и отправляет письмо со ссылкой на сброс пароля.
+     */
+    public function SendPasswordReset($oUser): bool
+    {
+        if (!$oUser) {
+            return false;
+        }
+        $oReminder = Engine::GetEntity('User_Reminder');
+        $oReminder->setCode(generateRandomString(32));
+        $oReminder->setDateAdd(date('Y-m-d H:i:s'));
+        $oReminder->setDateExpire(date('Y-m-d H:i:s', time() + 60 * 60 * 24 * 7));
+        $oReminder->setDateUsed(null);
+        $oReminder->setIsUsed(0);
+        $oReminder->setUserId($oUser->getId());
+        if (!$this->User()->AddReminder($oReminder)) {
+            return false;
+        }
+        $this->Notify()->SendReminderCode($oUser, $oReminder);
+        return true;
     }
 }

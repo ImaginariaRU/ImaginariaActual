@@ -50,6 +50,9 @@ class Admin extends Action
     {
         $this->AddEvent('index', 'EventIndex');
         $this->AddEvent('cache', 'EventCache');
+        $this->AddEvent('users', 'EventUsers');
+        $this->AddEvent('bans', 'EventBans');
+        $this->AddEvent('emails', 'EventEmailDomains');
     }
 
     protected function EventIndex()
@@ -110,6 +113,510 @@ class Admin extends Action
         $this->SetTemplate('admin/cache.tpl');
     }
 
+    /* ---------------------------------------------------------------------
+     * Пользователи
+     * ------------------------------------------------------------------- */
+
+    protected function EventUsers()
+    {
+        $this->sAdminSection = 'users';
+        $this->sAdminTitle = 'Пользователи';
+        $this->Viewer()->AddHtmlTitle('Пользователи');
+
+        $sParam = trim((string)$this->GetParam(0));
+        if ($sParam !== '' && ctype_digit($sParam)) {
+            $this->RunUserProfile((int)$sParam);
+            return;
+        }
+
+        if (isPost('bulk_action')) {
+            $this->HandleUsersBulk();
+        }
+
+        $aFilter = array(
+            'login' => trim((string)getRequestStr('login', '', 'get')),
+            'email' => trim((string)getRequestStr('email', '', 'get')),
+            'activate' => getRequestStr('activate', '', 'get'),
+            'admin' => getRequestStr('admin', '', 'get'),
+            'banned' => getRequestStr('banned', '', 'get'),
+            'ip' => trim((string)getRequestStr('ip', '', 'get')),
+            'date_from' => trim((string)getRequestStr('date_from', '', 'get')),
+            'date_to' => trim((string)getRequestStr('date_to', '', 'get')),
+        );
+        $aSortAllowed = array('id', 'login', 'register', 'activate', 'mail', 'last', 'topics', 'comments', 'votes');
+        $sSort = getRequestStr('sort', 'id', 'get');
+        if (!in_array($sSort, $aSortAllowed, true)) {
+            $sSort = 'id';
+        }
+        $sOrder = strtolower((string)getRequestStr('order', 'desc', 'get')) === 'asc' ? 'asc' : 'desc';
+        $iPage = $this->GetPage();
+        $iPerPage = max(10, (int)Config::Get('module.admin.per_page', 30));
+
+        $iCount = 0;
+        $aUsers = $this->Admin()->GetUsersAdmin($iCount, $aFilter, $sSort, $sOrder, $iPage, $iPerPage);
+        foreach ($aUsers as &$aUserRow) {
+            $aUserRow['activation_elapsed'] = $this->FormatActivationElapsed(
+                (string)($aUserRow['user_date_register'] ?? ''),
+                (string)($aUserRow['user_date_activate'] ?? ''),
+                (int)($aUserRow['user_activate'] ?? 0)
+            );
+        }
+        unset($aUserRow);
+        $aQuery = array_filter($aFilter, static fn($v) => $v !== '' && $v !== null);
+        $aQuery['sort'] = $sSort;
+        $aQuery['order'] = $sOrder;
+        $aSortUrls = array();
+        foreach ($aSortAllowed as $sKey) {
+            $aQ = $aQuery;
+            $aQ['sort'] = $sKey;
+            $aQ['order'] = ($sSort === $sKey && $sOrder === 'asc') ? 'desc' : 'asc';
+            $aSortUrls[$sKey] = Router::GetPath('admin') . 'users/?' . http_build_query($aQ);
+        }
+
+        $this->Viewer()->Assign('aSortUrls', $aSortUrls);
+        $this->Viewer()->Assign('aUsers', $aUsers);
+        $this->Viewer()->Assign('iCount', $iCount);
+        $this->Viewer()->Assign('aFilter', $aFilter);
+        $this->Viewer()->Assign('sSort', $sSort);
+        $this->Viewer()->Assign('sOrder', $sOrder);
+        $this->Viewer()->Assign('aPaging', $this->MakePaging($iCount, $iPage, $iPerPage, Router::GetPath('admin') . 'users/', $aQuery));
+        $this->SetTemplate('admin/users.tpl');
+    }
+
+    protected function HandleUsersBulk(): void
+    {
+        $this->Security()->ValidateSendForm();
+        $sAction = getRequestStr('bulk_action', '', 'post');
+        $aIds = getRequest('ids', array(), 'post');
+        if (!is_array($aIds)) {
+            $aIds = array();
+        }
+        $aIds = array_values(array_unique(array_filter(array_map('intval', $aIds))));
+        if (!$aIds) {
+            Message::AddError('Не выбрано ни одного пользователя.');
+            $this->Redirect('users');
+        }
+
+        $iSelfId = (int)$this->oUserCurrent->getId();
+        $iDays = max(0, (int)getRequestStr('ban_days', '0', 'post'));
+        $sComment = trim((string)getRequestStr('ban_comment', '', 'post'));
+        $iDone = 0;
+        $aErrors = array();
+
+        foreach ($aIds as $iUserId) {
+            $oUser = $this->User()->GetUserById($iUserId);
+            if (!$oUser) {
+                continue;
+            }
+            switch ($sAction) {
+                case 'ban':
+                    if ($iUserId === $iSelfId || $oUser->isAdministrator()) {
+                        $aErrors[] = "Нельзя банить администратора или себя ({$oUser->getLogin()}).";
+                        break;
+                    }
+                    if ($this->Admin()->SetUserBan($iUserId, $iDays, $sComment)) {
+                        $iDone++;
+                    }
+                    break;
+                case 'unban':
+                    if ($this->Admin()->ClearUserBan($iUserId)) {
+                        $iDone++;
+                    }
+                    break;
+                case 'activate':
+                    if ($this->Admin()->ActivateUser($iUserId)) {
+                        $iDone++;
+                    }
+                    break;
+                case 'admin_add':
+                    if ($this->Admin()->IsUserBanned($iUserId)) {
+                        $aErrors[] = "Нельзя выдать права администратора забаненному ({$oUser->getLogin()}).";
+                        break;
+                    }
+                    if ($this->Admin()->SetAdministrator($iUserId, true, $iSelfId)) {
+                        $iDone++;
+                    }
+                    break;
+                case 'admin_remove':
+                    if ($iUserId === $iSelfId) {
+                        $aErrors[] = 'Нельзя снять права администратора с себя.';
+                        break;
+                    }
+                    if ($this->Admin()->SetAdministrator($iUserId, false, $iSelfId)) {
+                        $iDone++;
+                    } else {
+                        $aErrors[] = "Не удалось снять права администратора ({$oUser->getLogin()}); возможно, это последний администратор.";
+                    }
+                    break;
+                case 'delete':
+                    if ($iUserId === $iSelfId || $oUser->isAdministrator()) {
+                        $aErrors[] = "Нельзя удалить администратора или себя ({$oUser->getLogin()}).";
+                        break;
+                    }
+                    if ($this->Admin()->DeleteUser($iUserId, $iSelfId)) {
+                        $iDone++;
+                    }
+                    break;
+            }
+        }
+
+        if ($iDone > 0) {
+            Message::AddNotice("Выполнено действий: {$iDone}.");
+        }
+        foreach ($aErrors as $sError) {
+            Message::AddError($sError);
+        }
+        $this->Redirect('users');
+    }
+
+    protected function RunUserProfile(int $iUserId): void
+    {
+        $oUser = $this->User()->GetUserById($iUserId);
+        if (!$oUser) {
+            $this->EventNotFound();
+            return;
+        }
+
+        if (isPost('action')) {
+            $this->HandleUserAction($oUser);
+            return;
+        }
+
+        $sTab = trim((string)$this->GetParam(1));
+        if ($sTab === '') {
+            $sTab = 'info';
+        }
+        $iPage = $this->GetPage();
+        $iPerPage = max(10, (int)Config::Get('module.admin.per_page', 30));
+
+        $this->Viewer()->Assign('oUserProfile', $oUser);
+        $this->Viewer()->Assign('aUserBan', $this->Admin()->GetUserBan($iUserId));
+        $this->Viewer()->Assign('bUserIsAdmin', $this->Admin()->IsAdministrator($iUserId));
+        $this->Viewer()->Assign('aVoteStat', $this->Admin()->GetUserVoteStat($iUserId));
+        $this->Viewer()->Assign('sTab', $sTab);
+        $this->Viewer()->Assign('sProfileBaseUrl', Router::GetPath('admin') . 'users/' . $iUserId . '/');
+        $this->Viewer()->Assign('sGeneratedPassword', generateRandomString(10));
+        $this->Viewer()->Assign('sBirthdayValue', substr((string)$oUser->getProfileBirthday(), 0, 10));
+
+        if ($sTab === 'edit') {
+            $aFields = $this->User()->getUserFields(null);
+            $aValues = array();
+            foreach ($this->User()->getUserFieldsValues($iUserId, true, null) as $oField) {
+                $aValues[$oField->getId()] = $oField->getValue();
+            }
+            $this->Viewer()->Assign('aFields', $aFields);
+            $this->Viewer()->Assign('aFieldValues', $aValues);
+            $this->SetTemplate('admin/user_edit.tpl');
+            return;
+        }
+
+        if ($sTab === 'blogs') {
+            $aBlogs = $this->Blog()->GetBlogsByOwnerId($iUserId);
+            if (!is_array($aBlogs)) {
+                $aBlogs = array();
+            }
+            $oPersonal = $this->Blog()->GetPersonalBlogByUserId($iUserId);
+            if ($oPersonal) {
+                array_unshift($aBlogs, $oPersonal);
+            }
+            $this->Viewer()->Assign('aBlogs', $aBlogs);
+        } elseif ($sTab === 'topics') {
+            $aResult = $this->Topic()->GetTopicsByFilter(array('user_id' => $iUserId), $iPage, $iPerPage);
+            $this->Viewer()->Assign('aTopics', $aResult['collection'] ?? array());
+            $this->Viewer()->Assign('iItemsCount', (int)($aResult['count'] ?? 0));
+            $this->Viewer()->Assign('aPaging', $this->MakePaging((int)($aResult['count'] ?? 0), $iPage, $iPerPage, Router::GetPath('admin') . 'users/' . $iUserId . '/topics/'));
+        } elseif ($sTab === 'comments') {
+            $aResult = $this->Comment()->GetCommentsByUserId($iUserId, 'topic', $iPage, $iPerPage);
+            $this->Viewer()->Assign('aComments', $aResult['collection'] ?? array());
+            $this->Viewer()->Assign('iItemsCount', (int)($aResult['count'] ?? 0));
+            $this->Viewer()->Assign('aPaging', $this->MakePaging((int)($aResult['count'] ?? 0), $iPage, $iPerPage, Router::GetPath('admin') . 'users/' . $iUserId . '/comments/'));
+        } elseif ($sTab === 'voted') {
+            $this->Viewer()->Assign('aVoted', $this->Admin()->GetVotedByUser($iUserId, 100));
+        } elseif ($sTab === 'votes') {
+            $this->Viewer()->Assign('aVoted', $this->Admin()->GetVotesForUser($iUserId, 100));
+        } else {
+            $sTab = 'info';
+            $this->Viewer()->Assign('sTab', 'info');
+            $aFields = $this->User()->getUserFields(null);
+            $aValues = array();
+            foreach ($this->User()->getUserFieldsValues($iUserId, true, null) as $oField) {
+                $aValues[$oField->getId()] = $oField->getValue();
+            }
+            $this->Viewer()->Assign('aFields', $aFields);
+            $this->Viewer()->Assign('aFieldValues', $aValues);
+            $this->Viewer()->Assign('iCountTopics', (int)$this->Topic()->GetCountTopicsPersonalByUser($iUserId, 1));
+            $this->Viewer()->Assign('iCountComments', (int)$this->Comment()->GetCountCommentsByUserId($iUserId, 'topic'));
+        }
+
+        $this->SetTemplate('admin/user_profile.tpl');
+    }
+
+    protected function HandleUserAction(ModuleUser_EntityUser $oUser): void
+    {
+        $this->Security()->ValidateSendForm();
+        $sAction = getRequestStr('action', '', 'post');
+        $iUserId = (int)$oUser->getId();
+        $iSelfId = (int)$this->oUserCurrent->getId();
+        $sBack = Router::GetPath('admin') . 'users/' . $iUserId . '/';
+
+        if ($sAction === 'ban') {
+            if ($iUserId === $iSelfId || $oUser->isAdministrator()) {
+                Message::AddError('Нельзя банить администратора или себя.');
+            } else {
+                $iDays = max(0, (int)getRequestStr('ban_days', '0', 'post'));
+                $sComment = trim((string)getRequestStr('ban_comment', '', 'post'));
+                if ($this->Admin()->SetUserBan($iUserId, $iDays, $sComment)) {
+                    Message::AddNotice('Пользователь забанен.');
+                } else {
+                    Message::AddError('Не удалось забанить пользователя.');
+                }
+            }
+            $this->Redirect('users', $iUserId . '/');
+        } elseif ($sAction === 'unban') {
+            if ($this->Admin()->ClearUserBan($iUserId)) {
+                Message::AddNotice('Бан снят.');
+            }
+            $this->Redirect('users', $iUserId . '/');
+        } elseif ($sAction === 'admin_add') {
+            if ($this->Admin()->IsUserBanned($iUserId)) {
+                Message::AddError('Нельзя выдать права администратора забаненному пользователю.');
+            } elseif ($this->Admin()->SetAdministrator($iUserId, true, $iSelfId)) {
+                Message::AddNotice('Права администратора выданы.');
+            } else {
+                Message::AddError('Не удалось выдать права администратора.');
+            }
+            $this->Redirect('users', $iUserId . '/');
+        } elseif ($sAction === 'admin_remove') {
+            if ($this->Admin()->SetAdministrator($iUserId, false, $iSelfId)) {
+                Message::AddNotice('Права администратора сняты.');
+            } else {
+                Message::AddError('Не удалось снять права администратора.');
+            }
+            $this->Redirect('users', $iUserId . '/');
+        } elseif ($sAction === 'activate') {
+            if ($this->Admin()->ActivateUser($iUserId)) {
+                Message::AddNotice('Пользователь активирован.');
+            } else {
+                Message::AddError('Не удалось активировать пользователя.');
+            }
+            $this->Redirect('users', $iUserId . '/');
+        } elseif ($sAction === 'reset_password') {
+            if ($this->Admin()->SendPasswordReset($oUser)) {
+                Message::AddNotice('Письмо со ссылкой для сброса пароля отправлено.');
+            } else {
+                Message::AddError('Не удалось создать сброс пароля.');
+            }
+            $this->Redirect('users', $iUserId . '/');
+        } elseif ($sAction === 'set_password') {
+            $sPassword = (string)getRequestStr('new_password', '', 'post');
+            if (mb_strlen($sPassword, 'UTF-8') < 5) {
+                Message::AddError('Пароль должен быть не короче 5 символов.');
+                $this->Redirect('users', $iUserId . '/');
+            }
+            $oUser->setPassword(func_encrypt($sPassword));
+            if ($this->User()->Update($oUser)) {
+                if ($iUserId !== $iSelfId) {
+                    $this->Admin()->DropUserSessions($iUserId);
+                }
+                Message::AddNotice('Пароль установлен.');
+            } else {
+                Message::AddError('Не удалось установить пароль.');
+            }
+            $this->Redirect('users', $iUserId . '/');
+        } elseif ($sAction === 'send_message') {
+            $sTitle = trim((string)getRequestStr('message_title', '', 'post'));
+            $sText = trim((string)getRequestStr('message_text', '', 'post'));
+            if ($sTitle === '' || $sText === '') {
+                Message::AddError('Укажите тему и текст сообщения.');
+            } elseif ($this->Talk()->SendTalk($sTitle, $sText, $this->oUserCurrent, array($oUser), true, false)) {
+                Message::AddNotice('Сообщение отправлено.');
+            } else {
+                Message::AddError('Не удалось отправить сообщение.');
+            }
+            $this->Redirect('users', $iUserId . '/');
+        } elseif ($sAction === 'save_profile') {
+            $this->SaveUserProfile($oUser);
+            $this->Redirect('users', $iUserId . '/');
+        } elseif ($sAction === 'delete') {
+            if ($this->Admin()->DeleteUser($iUserId, $iSelfId)) {
+                Message::AddNotice('Пользователь удалён.');
+                $this->Redirect('users');
+            }
+            Message::AddError('Нельзя удалить администратора, себя или пользователя не удалось удалить.');
+            $this->Redirect('users', $iUserId . '/');
+        }
+
+        $this->Redirect('users', $iUserId . '/');
+    }
+
+    protected function SaveUserProfile(ModuleUser_EntityUser $oUser): void
+    {
+        $iUserId = (int)$oUser->getId();
+        $sLogin = trim((string)getRequestStr('login', '', 'post'));
+        $sMail = trim((string)getRequestStr('mail', '', 'post'));
+
+        if ($sLogin === '' || !$this->User()->CheckLogin($sLogin)) {
+            Message::AddError('Некорректный логин.');
+            return;
+        }
+        $oLoginUser = $this->User()->GetUserByLogin($sLogin);
+        if ($oLoginUser && (int)$oLoginUser->getId() !== $iUserId) {
+            Message::AddError('Логин уже занят.');
+            return;
+        }
+        if ($sMail === '' || !filter_var($sMail, FILTER_VALIDATE_EMAIL)) {
+            Message::AddError('Некорректный email.');
+            return;
+        }
+        $oMailUser = $this->User()->GetUserByMail($sMail);
+        if ($oMailUser && (int)$oMailUser->getId() !== $iUserId) {
+            Message::AddError('Email уже используется.');
+            return;
+        }
+        $sOldLogin = (string)$oUser->getLogin();
+        $oUser->setMail($sMail);
+        $oUser->setProfileName(trim((string)getRequestStr('profile_name', '', 'post')) ?: null);
+        $sSex = (string)getRequestStr('profile_sex', 'other', 'post');
+        $oUser->setProfileSex(in_array($sSex, array('man', 'woman', 'other'), true) ? $sSex : 'other');
+        $sBirthday = trim((string)getRequestStr('profile_birthday', '', 'post'));
+        $oUser->setProfileBirthday($sBirthday !== '' && preg_match('/^\d{4}-\d{2}-\d{2}$/', $sBirthday) ? $sBirthday . ' 00:00:00' : null);
+        $oUser->setProfileCountry(trim((string)getRequestStr('profile_country', '', 'post')) ?: null);
+        $oUser->setProfileRegion(trim((string)getRequestStr('profile_region', '', 'post')) ?: null);
+        $oUser->setProfileCity(trim((string)getRequestStr('profile_city', '', 'post')) ?: null);
+        $oUser->setProfileAbout(trim((string)getRequestStr('profile_about', '', 'post')) ?: null);
+        $oUser->setProfileDate(date('Y-m-d H:i:s'));
+
+        if (!$this->User()->Update($oUser)) {
+            Message::AddError('Не удалось сохранить профиль.');
+            return;
+        }
+        if ($sLogin !== $sOldLogin) {
+            $this->Admin()->UpdateUserLogin($iUserId, $sLogin);
+        }
+
+        $aData = array();
+        foreach ($this->User()->getUserFields(null) as $iFieldId => $oField) {
+            $aData[$iFieldId] = (string)getRequestStr('user_field_' . $iFieldId, '', 'post');
+        }
+        if ($aData) {
+            $this->User()->setUserFieldsValues($iUserId, $aData);
+        }
+        Message::AddNotice('Профиль сохранён.');
+    }
+
+    /* ---------------------------------------------------------------------
+     * Бан-лист
+     * ------------------------------------------------------------------- */
+
+    protected function EventBans()
+    {
+        $this->sAdminSection = 'bans';
+        $this->sAdminTitle = 'Бан-лист';
+        $this->Viewer()->AddHtmlTitle('Бан-лист');
+
+        if (isPost('action')) {
+            $this->Security()->ValidateSendForm();
+            $sAction = getRequestStr('action', '', 'post');
+            if ($sAction === 'ban') {
+                $sIdentity = trim((string)getRequestStr('identity', '', 'post'));
+                $oUser = $this->FindUserByIdentity($sIdentity);
+                if (!$oUser) {
+                    Message::AddError('Пользователь не найден по логину или email.');
+                } elseif ((int)$oUser->getId() === (int)$this->oUserCurrent->getId()) {
+                    Message::AddError('Нельзя забанить себя.');
+                } elseif ($oUser->isAdministrator()) {
+                    Message::AddError('Нельзя забанить администратора.');
+                } else {
+                    $sPeriod = getRequestStr('ban_period', 'unlim', 'post');
+                    $iDays = $sPeriod === 'days' ? max(0, (int)getRequestStr('ban_days', '0', 'post')) : 0;
+                    $sComment = trim((string)getRequestStr('ban_comment', '', 'post'));
+                    if ($sPeriod === 'days' && $iDays <= 0) {
+                        Message::AddError('Укажите количество дней или выберите бессрочный бан.');
+                    } elseif ($this->Admin()->SetUserBan($oUser->getId(), $iDays, $sComment)) {
+                        Message::AddNotice('Пользователь забанен.');
+                    } else {
+                        Message::AddError('Не удалось забанить пользователя.');
+                    }
+                }
+            } elseif ($sAction === 'unban') {
+                $iUserId = (int)getRequestStr('user_id', '0', 'post');
+                if ($iUserId > 0 && $this->Admin()->ClearUserBan($iUserId)) {
+                    Message::AddNotice('Бан снят.');
+                } else {
+                    Message::AddError('Не удалось снять бан.');
+                }
+            }
+            $this->Redirect('bans');
+        }
+
+        $iPage = $this->GetPage();
+        $iPerPage = max(10, (int)Config::Get('module.admin.per_page', 30));
+        $iCount = 0;
+        $aBans = $this->Admin()->GetBanList($iCount, $iPage, $iPerPage);
+        $this->Viewer()->Assign('aBans', $aBans);
+        $this->Viewer()->Assign('iCount', $iCount);
+        $this->Viewer()->Assign('aPaging', $this->MakePaging($iCount, $iPage, $iPerPage, Router::GetPath('admin') . 'bans/'));
+        $this->SetTemplate('admin/bans.tpl');
+    }
+
+    /* ---------------------------------------------------------------------
+     * Домены email
+     * ------------------------------------------------------------------- */
+
+    protected function EventEmailDomains()
+    {
+        $this->sAdminSection = 'emails';
+        $this->sAdminTitle = 'Домены email';
+        $this->Viewer()->AddHtmlTitle('Домены email');
+
+        if (isPost('action')) {
+            $this->Security()->ValidateSendForm();
+            $sAction = getRequestStr('action', '', 'post');
+            if ($sAction === 'save') {
+                $sDomain = (string)getRequestStr('domain', '', 'post');
+                $sMode = getRequestStr('mode', 'allowed', 'post') === 'denied' ? 'denied' : 'allowed';
+                $sComment = trim((string)getRequestStr('comment', '', 'post'));
+                if ($this->Admin()->SaveEmailDomain($sDomain, $sMode === 'allowed', $sComment)) {
+                    Message::AddNotice('Домен сохранён.');
+                } else {
+                    Message::AddError('Некорректный домен. Укажите домен после @, например mail.ru.');
+                }
+            } elseif ($sAction === 'delete') {
+                $sDomain = (string)getRequestStr('domain', '', 'post');
+                if ($this->Admin()->DeleteEmailDomain($sDomain)) {
+                    Message::AddNotice('Домен удалён.');
+                } else {
+                    Message::AddError('Не удалось удалить домен.');
+                }
+            }
+            $this->Redirect('emails');
+        }
+
+        $this->Viewer()->Assign('aDomains', $this->Admin()->GetEmailDomains());
+        $this->Viewer()->Assign('bOpenRegistration', (bool)Config::Get('general.reg.open'));
+        $this->SetTemplate('admin/emails.tpl');
+    }
+
+    /* ---------------------------------------------------------------------
+     * Вспомогательные методы
+     * ------------------------------------------------------------------- */
+
+    protected function FindUserByIdentity(string $sIdentity)
+    {
+        $sIdentity = trim($sIdentity);
+        if ($sIdentity === '') {
+            return null;
+        }
+        if (strpos($sIdentity, '@') !== false) {
+            return $this->User()->GetUserByMail($sIdentity);
+        }
+        $oUser = $this->User()->GetUserByLogin($sIdentity);
+        if (!$oUser) {
+            $oUser = $this->User()->GetUserByMail($sIdentity);
+        }
+        return $oUser;
+    }
+
     protected function Redirect($sSection = '', $sSuffix = ''): void
     {
         $sUrl = Router::GetPath('admin');
@@ -126,5 +633,53 @@ class Admin extends Action
     {
         $iPage = (int)getRequest('page', 1, 'get');
         return max(1, $iPage);
+    }
+
+    protected function FormatActivationElapsed(string $sDateRegister, string $sDateActivate, int $iActivate): string
+    {
+        if (!$iActivate || $sDateActivate === '' || $sDateActivate === '0000-00-00 00:00:00') {
+            return 'не активирован';
+        }
+        $iRegister = strtotime($sDateRegister);
+        $iActivate = strtotime($sDateActivate);
+        if (!$iRegister || !$iActivate || $iActivate < $iRegister) {
+            return '—';
+        }
+        $iSeconds = $iActivate - $iRegister;
+        $iMinutes = (int)ceil($iSeconds / 60);
+        if ($iMinutes < 60) {
+            return max(1, $iMinutes) . ' мин';
+        }
+        $iHours = (int)ceil($iMinutes / 60);
+        if ($iHours < 24) {
+            return $iHours . ' ч';
+        }
+        $iDays = (int)ceil($iHours / 24);
+        return $iDays . ' дн';
+    }
+
+    protected function MakePaging(int $iCount, int $iPage, int $iPerPage, string $sBaseUrl, array $aQuery = array()): array
+    {
+        $iPages = (int)ceil($iCount / max(1, $iPerPage));
+        $aPages = array();
+        for ($i = 1; $i <= $iPages; $i++) {
+            $aQuery['page'] = $i;
+            $aPages[] = array(
+                'num' => $i,
+                'url' => $sBaseUrl . '?' . http_build_query($aQuery),
+                'current' => $i === $iPage,
+            );
+        }
+        $aPrev = null;
+        $aNext = null;
+        if ($iPage > 1) {
+            $aQuery['page'] = $iPage - 1;
+            $aPrev = $sBaseUrl . '?' . http_build_query($aQuery);
+        }
+        if ($iPage < $iPages) {
+            $aQuery['page'] = $iPage + 1;
+            $aNext = $sBaseUrl . '?' . http_build_query($aQuery);
+        }
+        return array('pages' => $aPages, 'current' => $iPage, 'total' => $iPages, 'prev' => $aPrev, 'next' => $aNext);
     }
 }
