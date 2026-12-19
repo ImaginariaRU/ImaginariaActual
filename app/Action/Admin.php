@@ -55,6 +55,8 @@ class Admin extends Action
         $this->AddEvent('emails', 'EventEmailDomains');
         $this->AddEvent('blogs', 'EventBlogs');
         $this->AddEvent('invites', 'EventInvites');
+        $this->AddEvent('pages', 'EventPages');
+        $this->AddEvent('userfields', 'EventUserFields');
     }
 
     protected function EventIndex()
@@ -775,6 +777,261 @@ class Admin extends Action
         $this->Viewer()->Assign('aSortUrls', $aSortUrls);
         $this->Viewer()->Assign('aPaging', $this->MakePaging($iCount, $iPage, $iPerPage, Router::GetPath('admin') . 'invites/', $aQuery));
         $this->SetTemplate('admin/invites.tpl');
+    }
+
+    /* ---------------------------------------------------------------------
+     * Статические страницы
+     * ------------------------------------------------------------------- */
+
+    protected function EventPages()
+    {
+        $this->sAdminSection = 'pages';
+        $this->sAdminTitle = 'Статические страницы';
+        $this->Viewer()->AddHtmlTitle('Статические страницы');
+
+        if (isPost('action')) {
+            $this->Security()->ValidateSendForm();
+            $sAction = getRequestStr('action', '', 'post');
+            if ($sAction === 'save') {
+                $this->SavePage();
+                $this->Redirect('pages');
+            } elseif ($sAction === 'delete') {
+                $iPageId = (int)getRequestStr('page_id', '0', 'post');
+                if ($iPageId > 0 && $this->Page()->deletePageById($iPageId)) {
+                    Message::AddNotice('Страница удалена.');
+                } else {
+                    Message::AddError('Не удалось удалить страницу.');
+                }
+                $this->Redirect('pages');
+            } elseif ($sAction === 'sort') {
+                $iPageId = (int)getRequestStr('page_id', '0', 'post');
+                $sWay = getRequestStr('direction', 'up', 'post') === 'down' ? 'down' : 'up';
+                $this->SortPage($iPageId, $sWay);
+                $this->Redirect('pages');
+            }
+        }
+
+        $sMode = (string)$this->GetParam(0);
+        $aPages = $this->Page()->GetPages();
+        if (!count($aPages) && $this->Page()->GetCountPage()) {
+            $this->Page()->SetPagesPidToNull();
+            $aPages = $this->Page()->GetPages();
+        }
+
+        if ($sMode === 'new' || $sMode === 'edit') {
+            $oPageEdit = null;
+            if ($sMode === 'edit') {
+                $iPageId = (int)$this->GetParam(1);
+                $oPageEdit = $this->Page()->GetPageById($iPageId);
+                if (!$oPageEdit) {
+                    Message::AddError('Страница не найдена.');
+                    $this->Redirect('pages');
+                }
+            }
+            $this->Viewer()->Assign('aPages', $aPages);
+            $this->Viewer()->Assign('oPageEdit', $oPageEdit);
+            $this->SetTemplate('admin/page_form.tpl');
+            return;
+        }
+
+        $this->Viewer()->Assign('aPages', $aPages);
+        $this->SetTemplate('admin/pages.tpl');
+    }
+
+    protected function SavePage(): void
+    {
+        $iPageId = (int)getRequestStr('page_id', '0', 'post');
+        $sTitle = trim((string)getRequestStr('page_title', '', 'post'));
+        $sUrl = preg_replace('/\s+/u', '_', trim((string)getRequestStr('page_url', '', 'post')));
+        $sText = (string)getRequestStr('page_text', '', 'post');
+        $sSeoKeywords = trim((string)getRequestStr('page_seo_keywords', '', 'post'));
+        $sSeoDescription = trim((string)getRequestStr('page_seo_description', '', 'post'));
+        $iPid = max(0, (int)getRequestStr('page_pid', '0', 'post'));
+        $sSort = trim((string)getRequestStr('page_sort', '', 'post'));
+
+        if (!func_check($sTitle, 'text', 2, 200)) {
+            Message::AddError('Название страницы должно быть от 2 до 200 символов.');
+            return;
+        }
+        if (!func_check($sUrl, 'login', 1, 50) || $sUrl === 'admin') {
+            Message::AddError('URL должен быть от 1 до 50 символов, латиница/цифры/-/_ и не равен admin.');
+            return;
+        }
+        if (!func_check($sText, 'text', 1, 50000)) {
+            Message::AddError('Текст страницы должен быть от 1 до 50000 символов.');
+            return;
+        }
+        if ($sSort !== '' && !is_numeric($sSort)) {
+            Message::AddError('Сортировка должна быть числом.');
+            return;
+        }
+
+        $oParent = null;
+        if ($iPid > 0) {
+            $oParent = $this->Page()->GetPageById($iPid);
+            if (!$oParent) {
+                Message::AddError('Неверно выбрана родительская страница.');
+                return;
+            }
+            if ($iPageId > 0 && $this->PageParentCreatesCycle($iPageId, $iPid)) {
+                Message::AddError('Нельзя вложить страницу в саму себя или в собственный подраздел.');
+                return;
+            }
+        }
+        $sUrlFull = $oParent ? $oParent->getUrlFull() . '/' . $sUrl : $sUrl;
+
+        if ($iPageId > 0) {
+            $oPage = $this->Page()->GetPageById($iPageId);
+            if (!$oPage) {
+                Message::AddError('Страница не найдена.');
+                return;
+            }
+            $oPage->setDateEdit(date('Y-m-d H:i:s'));
+        } else {
+            $oPage = new \Imaginaria\Module\Page\Entity\Page();
+            $oPage->setDateAdd(date('Y-m-d H:i:s'));
+        }
+
+        $oPage->setPid($iPid > 0 ? $iPid : null);
+        $oPage->setUrl($sUrl);
+        $oPage->setUrlFull($sUrlFull);
+        $oPage->setTitle($sTitle);
+        $oPage->setText($sText);
+        $oPage->setSeoKeywords($sSeoKeywords !== '' ? $sSeoKeywords : null);
+        $oPage->setSeoDescription($sSeoDescription !== '' ? $sSeoDescription : null);
+        $oPage->setActive(getRequest('page_active') ? 1 : 0);
+        $oPage->setMain(getRequest('page_main') ? 1 : 0);
+        $oPage->setAutoBr(getRequest('page_auto_br') ? 1 : 0);
+        if ($sSort === '') {
+            if ($iPageId > 0) {
+                $sSort = (int)$oPage->getSort();
+            } else {
+                $sSort = $this->Page()->GetMaxSortByPid($iPid > 0 ? $iPid : null) + 1;
+            }
+        }
+        $oPage->setSort((int)$sSort);
+
+        if ($iPageId > 0) {
+            if ($this->Page()->UpdatePage($oPage)) {
+                $this->Page()->RebuildUrlFull($oPage);
+                Message::AddNotice('Страница обновлена.');
+            } else {
+                Message::AddError('Не удалось обновить страницу.');
+            }
+        } else {
+            if ($this->Page()->AddPage($oPage)) {
+                Message::AddNotice('Страница добавлена.');
+            } else {
+                Message::AddError('Не удалось добавить страницу.');
+            }
+        }
+    }
+
+    protected function PageParentCreatesCycle(int $iPageId, int $iParentId): bool
+    {
+        $iGuard = 0;
+        $iCurrent = $iParentId;
+        while ($iCurrent > 0 && $iGuard < 1000) {
+            if ($iCurrent === $iPageId) {
+                return true;
+            }
+            $oPage = $this->Page()->GetPageById($iCurrent);
+            if (!$oPage) {
+                break;
+            }
+            $iCurrent = (int)$oPage->getPid();
+            $iGuard++;
+        }
+        return false;
+    }
+
+    protected function SortPage(int $iPageId, string $sWay): void
+    {
+        $oPage = $this->Page()->GetPageById($iPageId);
+        if (!$oPage) {
+            return;
+        }
+        $iSortOld = (int)$oPage->getSort();
+        if ($oNeighbor = $this->Page()->GetNextPageBySort($iSortOld, $oPage->getPid(), $sWay)) {
+            $iSortNew = (int)$oNeighbor->getSort();
+            $oNeighbor->setSort($iSortOld);
+            $this->Page()->UpdatePage($oNeighbor);
+        } else {
+            $iSortNew = $sWay === 'down' ? $iSortOld - 1 : $iSortOld + 1;
+        }
+        $oPage->setSort($iSortNew);
+        $this->Page()->UpdatePage($oPage);
+    }
+
+    /* ---------------------------------------------------------------------
+     * Поля контактов пользователей
+     * ------------------------------------------------------------------- */
+
+    protected function EventUserFields()
+    {
+        $this->sAdminSection = 'userfields';
+        $this->sAdminTitle = 'Поля контактов';
+        $this->Viewer()->AddHtmlTitle('Поля контактов');
+
+        if (isPost('action')) {
+            $this->Security()->ValidateSendForm();
+            $sAction = getRequestStr('action', '', 'post');
+            if ($sAction === 'save') {
+                $iId = (int)getRequestStr('id', '0', 'post');
+                $sName = trim((string)getRequestStr('name', '', 'post'));
+                $sTitle = trim((string)getRequestStr('title', '', 'post'));
+                $sPattern = trim((string)getRequestStr('pattern', '', 'post'));
+                $sType = (string)getRequestStr('type', '', 'post');
+                if ($sTitle === '') {
+                    Message::AddError('Необходимо указать заголовок поля.');
+                } elseif ($sName === '') {
+                    Message::AddError('Необходимо указать название поля.');
+                } elseif ($this->User()->userFieldExistsByName($sName, $iId ?: null)) {
+                    Message::AddError('Поле с таким названием уже существует.');
+                } else {
+                    if (!in_array($sType, $this->User()->GetUserFieldTypes(), true)) {
+                        $sType = '';
+                    }
+                    $oField = \Imaginaria\Core\Engine::GetEntity('User_Field');
+                    $oField->setName($sName);
+                    $oField->setTitle($sTitle);
+                    $oField->setPattern($sPattern);
+                    $oField->setType($sType);
+                    if ($iId > 0) {
+                        $oField->setId($iId);
+                        $this->User()->updateUserField($oField);
+                        Message::AddNotice('Поле обновлено.');
+                    } else {
+                        $this->User()->addUserField($oField);
+                        Message::AddNotice('Поле добавлено.');
+                    }
+                }
+                $this->Redirect('userfields');
+            } elseif ($sAction === 'delete') {
+                $iId = (int)getRequestStr('id', '0', 'post');
+                if ($iId > 0) {
+                    $this->User()->deleteUserField($iId);
+                    Message::AddNotice('Поле удалено.');
+                }
+                $this->Redirect('userfields');
+            }
+        }
+
+        $aFields = $this->User()->getUserFields(null);
+        $oFieldEdit = null;
+        if ((string)$this->GetParam(0) === 'edit') {
+            $iEditId = (int)$this->GetParam(1);
+            foreach ($aFields as $iId => $oField) {
+                if ((int)$iId === $iEditId) {
+                    $oFieldEdit = $oField;
+                    break;
+                }
+            }
+        }
+        $this->Viewer()->Assign('aFields', $aFields);
+        $this->Viewer()->Assign('aUserFieldTypes', $this->User()->GetUserFieldTypes());
+        $this->Viewer()->Assign('oFieldEdit', $oFieldEdit);
+        $this->SetTemplate('admin/userfields.tpl');
     }
 
     /* ---------------------------------------------------------------------

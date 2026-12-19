@@ -417,6 +417,7 @@ $config['router']['page']['question'] = 'ActionQuestion';
 $config['router']['page']['blogs'] = 'ActionBlogs';
 $config['router']['page']['search'] = 'ActionSearch';
 $config['router']['page']['admin'] = 'ActionAdmin';
+$config['router']['page']['page'] = 'ActionPage';
 $config['router']['page']['ajax'] = 'ActionAjax';
 $config['router']['page']['feed'] = 'ActionUserfeed';
 $config['router']['page']['stream'] = 'ActionStream';
