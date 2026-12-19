@@ -11,10 +11,6 @@
             <input type="text" name="email" class="adm-input" value="{$aFilter.email|escape:'html'}">
         </div>
         <div class="adm-form-row">
-            <label>IP</label>
-            <input type="text" name="ip" class="adm-input" value="{$aFilter.ip|escape:'html'}" placeholder="188.0.0.*">
-        </div>
-        <div class="adm-form-row">
             <label>Регистрация с</label>
             <input type="date" name="date_from" class="adm-input" value="{$aFilter.date_from|escape:'html'}">
         </div>
@@ -78,49 +74,44 @@
             <table class="adm-table">
                 <thead>
                     <tr>
-                        <th class="adm-checkbox-col"><input type="checkbox" data-check-all="users-bulk-form"></th>
+                        <th class="adm-checkbox-col"><label class="adm-checkbox-hit"><input type="checkbox" data-check-all="users-bulk-form"></label></th>
                         <th><a href="{$aSortUrls.id|escape:'html'}">ID</a></th>
                         <th><a href="{$aSortUrls.login|escape:'html'}">Логин</a></th>
                         <th><a href="{$aSortUrls.register|escape:'html'}">Регистрация</a></th>
-                        <th><a href="{$aSortUrls.activate|escape:'html'}">Активация</a></th>
+                        <th class="adm-cell-center"><a href="{$aSortUrls.activate|escape:'html'}">АКТ.</a></th>
                         <th><a href="{$aSortUrls.mail|escape:'html'}">Email</a></th>
-                        <th><a href="{$aSortUrls.last|escape:'html'}">Последняя активность</a></th>
-                        <th><a href="{$aSortUrls.topics|escape:'html'}">Посты</a></th>
-                        <th><a href="{$aSortUrls.comments|escape:'html'}">Комменты</a></th>
-                        <th><a href="{$aSortUrls.votes|escape:'html'}">Голоса</a></th>
-                        <th>Бан</th>
-                        <th>Админ</th>
+                        <th><a href="{$aSortUrls.last|escape:'html'}">Last activity</a></th>
+                        <th class="adm-cell-center"><a href="{$aSortUrls.topics|escape:'html'}">Посты</a></th>
+                        <th class="adm-cell-center"><a href="{$aSortUrls.comments|escape:'html'}">Комм.</a></th>
+                        <th><a href="{$aSortUrls.votes|escape:'html'}">Votes</a></th>
                     </tr>
                 </thead>
                 <tbody>
                     {if $aUsers}
                         {foreach from=$aUsers item=aUser}
-                            <tr>
-                                <td><input type="checkbox" name="ids[]" value="{$aUser.user_id}"></td>
+                            <tr class="{if $aUser.ban}adm-row-banned{elseif $aUser.user_is_administrator}adm-row-admin{/if}">
+                                <td class="adm-checkbox-col"><label class="adm-checkbox-hit"><input type="checkbox" name="ids[]" value="{$aUser.user_id}"></label></td>
                                 <td>{$aUser.user_id}</td>
                                 <td>
                                     <a href="{router page='admin'}users/{$aUser.user_id}/">{$aUser.user_login|escape:'html'}</a>
-                                    {if !$aUser.user_activate}<span class="adm-badge adm-badge-muted">не активирован</span>{/if}
                                 </td>
                                 <td class="nowrap">{$aUser.user_date_register|escape:'html'}</td>
-                                <td class="nowrap">{$aUser.activation_elapsed|escape:'html'}</td>
-                                <td>{$aUser.user_mail|escape:'html'}</td>
-                                <td class="nowrap">{$aUser.session_date_last|default:'—'|escape:'html'}</td>
-                                <td>{$aUser.count_topics}</td>
-                                <td>{$aUser.count_comments}</td>
-                                <td class="nowrap">{$aUser.count_votes} <span class="adm-muted">({$aUser.count_votes_topic}/{$aUser.count_votes_comment})</span></td>
-                                <td>
-                                    {if $aUser.ban}
-                                        <span class="adm-badge adm-badge-danger">{if $aUser.ban.banunlim}бессрочно{else}до {$aUser.ban.banline|escape:'html'}{/if}</span>
+                                <td class="nowrap adm-cell-center">
+                                    {if $aUser.user_activate}
+                                        <span class="adm-mark-ok" title="активирован">✓</span>
                                     {else}
-                                        <span class="adm-muted">—</span>
+                                        <span class="adm-mark-no" title="не активирован">✗</span>
                                     {/if}
                                 </td>
-                                <td>{if $aUser.user_is_administrator}<span class="adm-badge adm-badge-success">админ</span>{else}<span class="adm-muted">—</span>{/if}</td>
+                                <td>{$aUser.user_mail|escape:'html'}</td>
+                                <td class="nowrap">{$aUser.session_date_last|default:'—'|escape:'html'}</td>
+                                <td class="adm-cell-center">{$aUser.count_topics}</td>
+                                <td class="adm-cell-center">{$aUser.count_comments}</td>
+                                <td class="nowrap">{$aUser.count_votes} <span class="adm-muted">({$aUser.count_votes_topic}/{$aUser.count_votes_comment})</span></td>
                             </tr>
                         {/foreach}
                     {else}
-                        <tr><td colspan="12" class="adm-empty">Пользователи не найдены.</td></tr>
+                        <tr><td colspan="10" class="adm-empty">Пользователи не найдены.</td></tr>
                     {/if}
                 </tbody>
             </table>

@@ -191,12 +191,6 @@ class Admin extends Mapper
             $sBanExists = 'EXISTS (SELECT 1 FROM ' . $sBan . ' ab1 WHERE ab1.user_id = u.user_id AND ab1.banactive = 1 AND (ab1.banunlim = 1 OR ab1.banline > NOW()))';
             $aWhere[] = (int)$aFilter['banned'] === 1 ? $sBanExists : 'NOT ' . $sBanExists;
         }
-        if (!empty($aFilter['ip'])) {
-            $sIpLike = str_replace('*', '%', $aFilter['ip']) . (strpos($aFilter['ip'], '*') === false ? '%' : '');
-            $aWhere[] = '(u.user_ip_register LIKE ? OR s.session_ip_last LIKE ?)';
-            $aArgs[] = $sIpLike;
-            $aArgs[] = $sIpLike;
-        }
         if (!empty($aFilter['date_from'])) {
             $aWhere[] = 'u.user_date_register >= ?';
             $aArgs[] = $aFilter['date_from'] . ' 00:00:00';
@@ -212,39 +206,119 @@ class Admin extends Mapper
             'register' => 'u.user_date_register',
             'activate' => 'u.user_date_activate',
             'mail' => 'u.user_mail',
-            'last' => 's.session_date_last',
-            'topics' => 'count_topics',
-            'comments' => 'count_comments',
-            'votes' => 'count_votes',
+            'last' => "(SELECT MAX(s2.session_date_last) FROM {$sSession} s2 WHERE s2.user_id = u.user_id)",
+            'topics' => "(SELECT COUNT(*) FROM {$sTopic} t WHERE t.user_id = u.user_id)",
+            'comments' => "(SELECT COUNT(*) FROM {$sComment} c WHERE c.user_id = u.user_id)",
+            'votes' => "(SELECT COUNT(*) FROM {$sVote} v WHERE v.user_voter_id = u.user_id)",
         );
         $sOrderExpr = $aSortMap[$sSortKey] ?? 'u.user_id';
         $sOrderDir = strtolower($sSortDir) === 'asc' ? 'ASC' : 'DESC';
-
         $sWhere = implode(' AND ', $aWhere);
+
+        // Отдельный лёгкий COUNT без SQL_CALC_FOUND_ROWS и без тяжёлых джойнов.
+        $sqlCount = "SELECT COUNT(*) FROM {$sUser} u WHERE {$sWhere}";
+        $iCount = (int)$this->oDb->selectCell($sqlCount, ...$aArgs);
+
         $sql = "SELECT u.user_id, u.user_login, u.user_mail, u.user_date_register, u.user_date_activate,
                        u.user_activate, u.user_ip_register, u.user_rating, u.user_skill,
-                       IF(ua.user_id IS NULL, 0, 1) AS user_is_administrator,
-                       s.session_date_last, s.session_ip_last,
-                       (SELECT COUNT(*) FROM {$sTopic} t WHERE t.user_id = u.user_id) AS count_topics,
-                       (SELECT COUNT(*) FROM {$sComment} c WHERE c.user_id = u.user_id) AS count_comments,
-                       (SELECT COUNT(*) FROM {$sVote} v WHERE v.user_voter_id = u.user_id) AS count_votes,
-                       (SELECT COUNT(*) FROM {$sVote} vt WHERE vt.user_voter_id = u.user_id AND vt.target_type = 'topic') AS count_votes_topic,
-                       (SELECT COUNT(*) FROM {$sVote} vc WHERE vc.user_voter_id = u.user_id AND vc.target_type = 'comment') AS count_votes_comment
+                       IF(ua.user_id IS NULL, 0, 1) AS user_is_administrator
                 FROM {$sUser} u
                 LEFT JOIN {$sAdmin} ua ON ua.user_id = u.user_id
-                LEFT JOIN {$sSession} s ON s.session_key = (
-                    SELECT s2.session_key FROM {$sSession} s2
-                    WHERE s2.user_id = u.user_id
-                    ORDER BY s2.session_date_last DESC
-                    LIMIT 1
-                )
                 WHERE {$sWhere}
                 ORDER BY {$sOrderExpr} {$sOrderDir}, u.user_id DESC
                 LIMIT ?d, ?d";
-        $aArgs[] = ($iPage - 1) * $iPerPage;
-        $aArgs[] = $iPerPage;
-        $aRows = $this->oDb->selectPage($iCount, $sql, ...$aArgs);
+        $aDataArgs = $aArgs;
+        $aDataArgs[] = ($iPage - 1) * $iPerPage;
+        $aDataArgs[] = $iPerPage;
+        $aRows = $this->oDb->select($sql, ...$aDataArgs);
         return is_array($aRows) ? $aRows : array();
+    }
+
+    public function GetLatestSessionsByUserIds(array $aUserIds): array
+    {
+        $aUserIds = array_values(array_filter(array_map('intval', $aUserIds)));
+        if (!$aUserIds) {
+            return array();
+        }
+        $sSession = Config::Get('db.table.session');
+        $sql = "SELECT s.user_id, s.session_date_last, s.session_ip_last
+                FROM {$sSession} s
+                INNER JOIN (
+                    SELECT user_id, MAX(session_date_last) AS max_date
+                    FROM {$sSession}
+                    WHERE user_id IN (?a)
+                    GROUP BY user_id
+                ) m ON m.user_id = s.user_id AND s.session_date_last = m.max_date
+                ORDER BY s.user_id ASC";
+        $aRows = $this->oDb->select($sql, $aUserIds);
+        $aResult = array();
+        if (is_array($aRows)) {
+            foreach ($aRows as $aRow) {
+                $iUserId = (int)$aRow['user_id'];
+                if (!isset($aResult[$iUserId])) {
+                    $aResult[$iUserId] = $aRow;
+                }
+            }
+        }
+        return $aResult;
+    }
+
+    public function GetTopicsCountByUserIds(array $aUserIds): array
+    {
+        return $this->getCountMapByUserIds(Config::Get('db.table.topic'), 'user_id', $aUserIds);
+    }
+
+    public function GetCommentsCountByUserIds(array $aUserIds): array
+    {
+        return $this->getCountMapByUserIds(Config::Get('db.table.comment'), 'user_id', $aUserIds);
+    }
+
+    protected function getCountMapByUserIds(string $sTable, string $sColumn, array $aUserIds): array
+    {
+        $aUserIds = array_values(array_filter(array_map('intval', $aUserIds)));
+        if (!$aUserIds) {
+            return array();
+        }
+        $sql = "SELECT {$sColumn} AS user_id, COUNT(*) AS cnt
+                FROM {$sTable}
+                WHERE {$sColumn} IN (?a)
+                GROUP BY {$sColumn}";
+        $aRows = $this->oDb->select($sql, $aUserIds);
+        $aResult = array();
+        if (is_array($aRows)) {
+            foreach ($aRows as $aRow) {
+                $aResult[(int)$aRow['user_id']] = (int)$aRow['cnt'];
+            }
+        }
+        return $aResult;
+    }
+
+    public function GetVotesStatsByUserIds(array $aUserIds): array
+    {
+        $aUserIds = array_values(array_filter(array_map('intval', $aUserIds)));
+        if (!$aUserIds) {
+            return array();
+        }
+        $sVote = Config::Get('db.table.vote');
+        $sql = "SELECT user_voter_id,
+                       COUNT(*) AS cnt,
+                       SUM(target_type = 'topic') AS cnt_topic,
+                       SUM(target_type = 'comment') AS cnt_comment
+                FROM {$sVote}
+                WHERE user_voter_id IN (?a)
+                GROUP BY user_voter_id";
+        $aRows = $this->oDb->select($sql, $aUserIds);
+        $aResult = array();
+        if (is_array($aRows)) {
+            foreach ($aRows as $aRow) {
+                $aResult[(int)$aRow['user_voter_id']] = array(
+                    'count_votes' => (int)$aRow['cnt'],
+                    'count_votes_topic' => (int)$aRow['cnt_topic'],
+                    'count_votes_comment' => (int)$aRow['cnt_comment'],
+                );
+            }
+        }
+        return $aResult;
     }
 
     public function IsAdministrator(int $iUserId): bool

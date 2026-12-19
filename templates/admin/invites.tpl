@@ -43,7 +43,7 @@
             <table class="adm-table">
                 <thead>
                     <tr>
-                        <th class="adm-checkbox-col"><input type="checkbox" data-check-all="invites-bulk-form"></th>
+                        <th class="adm-checkbox-col"><label class="adm-checkbox-hit"><input type="checkbox" data-check-all="invites-bulk-form"></label></th>
                         <th><a href="{$aSortUrls.id|escape:'html'}">ID</a></th>
                         <th><a href="{$aSortUrls.code|escape:'html'}">Код</a></th>
                         <th><a href="{$aSortUrls.from|escape:'html'}">От кого</a></th>
@@ -56,9 +56,9 @@
                     {if $aInvites}
                         {foreach from=$aInvites item=aInvite}
                             <tr>
-                                <td>
+                                <td class="adm-checkbox-col">
                                     {if !$aInvite.invite_used}
-                                        <input type="checkbox" name="ids[]" value="{$aInvite.invite_id}">
+                                        <label class="adm-checkbox-hit"><input type="checkbox" name="ids[]" value="{$aInvite.invite_id}"></label>
                                     {else}
                                         <span class="adm-muted">—</span>
                                     {/if}

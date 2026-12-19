@@ -143,7 +143,6 @@ class Admin extends Action
             'activate' => getRequestStr('activate', '', 'get'),
             'admin' => getRequestStr('admin', '', 'get'),
             'banned' => getRequestStr('banned', '', 'get'),
-            'ip' => trim((string)getRequestStr('ip', '', 'get')),
             'date_from' => trim((string)getRequestStr('date_from', '', 'get')),
             'date_to' => trim((string)getRequestStr('date_to', '', 'get')),
         );
@@ -152,20 +151,12 @@ class Admin extends Action
         if (!in_array($sSort, $aSortAllowed, true)) {
             $sSort = 'id';
         }
-        $sOrder = strtolower((string)getRequestStr('order', 'desc', 'get')) === 'asc' ? 'asc' : 'desc';
+        $sOrder = strtolower((string)getRequestStr('order', 'asc', 'get')) === 'desc' ? 'desc' : 'asc';
         $iPage = $this->GetPage();
-        $iPerPage = max(10, (int)Config::Get('module.admin.per_page', 30));
+        $iPerPage = max(10, (int)(Config::Get('module.admin.per_page') ?: 30));
 
         $iCount = 0;
         $aUsers = $this->Admin()->GetUsersAdmin($iCount, $aFilter, $sSort, $sOrder, $iPage, $iPerPage);
-        foreach ($aUsers as &$aUserRow) {
-            $aUserRow['activation_elapsed'] = $this->FormatActivationElapsed(
-                (string)($aUserRow['user_date_register'] ?? ''),
-                (string)($aUserRow['user_date_activate'] ?? ''),
-                (int)($aUserRow['user_activate'] ?? 0)
-            );
-        }
-        unset($aUserRow);
         $aQuery = array_filter($aFilter, static fn($v) => $v !== '' && $v !== null);
         $aQuery['sort'] = $sSort;
         $aQuery['order'] = $sOrder;
@@ -183,7 +174,7 @@ class Admin extends Action
         $this->Viewer()->Assign('aFilter', $aFilter);
         $this->Viewer()->Assign('sSort', $sSort);
         $this->Viewer()->Assign('sOrder', $sOrder);
-        $this->Viewer()->Assign('aPaging', $this->MakePaging($iCount, $iPage, $iPerPage, Router::GetPath('admin') . 'users/', $aQuery));
+        $this->Viewer()->Assign('aPaging', $this->MakePaging($iCount, $iPage, $iPerPage, Router::GetPath('admin') . 'users/', $aQuery, true));
         $this->SetTemplate('admin/users.tpl');
     }
 
@@ -291,7 +282,7 @@ class Admin extends Action
             $sTab = 'info';
         }
         $iPage = $this->GetPage();
-        $iPerPage = max(10, (int)Config::Get('module.admin.per_page', 30));
+        $iPerPage = max(10, (int)(Config::Get('module.admin.per_page') ?: 30));
 
         $this->Viewer()->Assign('oUserProfile', $oUser);
         $this->Viewer()->Assign('aUserBan', $this->Admin()->GetUserBan($iUserId));
@@ -554,12 +545,12 @@ class Admin extends Action
         }
 
         $iPage = $this->GetPage();
-        $iPerPage = max(10, (int)Config::Get('module.admin.per_page', 30));
+        $iPerPage = max(10, (int)(Config::Get('module.admin.per_page') ?: 30));
         $iCount = 0;
         $aBans = $this->Admin()->GetBanList($iCount, $iPage, $iPerPage);
         $this->Viewer()->Assign('aBans', $aBans);
         $this->Viewer()->Assign('iCount', $iCount);
-        $this->Viewer()->Assign('aPaging', $this->MakePaging($iCount, $iPage, $iPerPage, Router::GetPath('admin') . 'bans/'));
+        $this->Viewer()->Assign('aPaging', $this->MakePaging($iCount, $iPage, $iPerPage, Router::GetPath('admin') . 'bans/', array(), true));
         $this->SetTemplate('admin/bans.tpl');
     }
 
@@ -648,7 +639,7 @@ class Admin extends Action
         }
         $sOrder = strtolower((string)getRequestStr('order', 'desc', 'get')) === 'asc' ? 'asc' : 'desc';
         $iPage = $this->GetPage();
-        $iPerPage = max(10, (int)Config::Get('module.admin.per_page', 30));
+        $iPerPage = max(10, (int)(Config::Get('module.admin.per_page') ?: 30));
         $iCount = 0;
         $aBlogs = $this->Admin()->GetBlogsAdmin($iCount, $sType, $sSort, $sOrder, $iPage, $iPerPage);
 
@@ -669,7 +660,7 @@ class Admin extends Action
         $this->Viewer()->Assign('sSort', $sSort);
         $this->Viewer()->Assign('sOrder', $sOrder);
         $this->Viewer()->Assign('aSortUrls', $aSortUrls);
-        $this->Viewer()->Assign('aPaging', $this->MakePaging($iCount, $iPage, $iPerPage, Router::GetPath('admin') . 'blogs/', $aQuery));
+        $this->Viewer()->Assign('aPaging', $this->MakePaging($iCount, $iPage, $iPerPage, Router::GetPath('admin') . 'blogs/', $aQuery, true));
         $this->SetTemplate('admin/blogs.tpl');
     }
 
@@ -758,7 +749,7 @@ class Admin extends Action
         }
         $sOrder = strtolower((string)getRequestStr('order', 'desc', 'get')) === 'asc' ? 'asc' : 'desc';
         $iPage = $this->GetPage();
-        $iPerPage = max(10, (int)Config::Get('module.admin.per_page', 30));
+        $iPerPage = max(10, (int)(Config::Get('module.admin.per_page') ?: 30));
         $iCount = 0;
         $aInvites = $this->Admin()->GetInvitesAdmin($iCount, $aFilter, $sSort, $sOrder, $iPage, $iPerPage);
         $aQuery = array_filter($aFilter, static fn($v) => $v !== '' && $v !== null);
@@ -1072,51 +1063,60 @@ class Admin extends Action
         return max(1, $iPage);
     }
 
-    protected function FormatActivationElapsed(string $sDateRegister, string $sDateActivate, int $iActivate): string
-    {
-        if (!$iActivate || $sDateActivate === '' || $sDateActivate === '0000-00-00 00:00:00') {
-            return 'не активирован';
-        }
-        $iRegister = strtotime($sDateRegister);
-        $iActivate = strtotime($sDateActivate);
-        if (!$iRegister || !$iActivate || $iActivate < $iRegister) {
-            return '—';
-        }
-        $iSeconds = $iActivate - $iRegister;
-        $iMinutes = (int)ceil($iSeconds / 60);
-        if ($iMinutes < 60) {
-            return max(1, $iMinutes) . ' мин';
-        }
-        $iHours = (int)ceil($iMinutes / 60);
-        if ($iHours < 24) {
-            return $iHours . ' ч';
-        }
-        $iDays = (int)ceil($iHours / 24);
-        return $iDays . ' дн';
-    }
-
-    protected function MakePaging(int $iCount, int $iPage, int $iPerPage, string $sBaseUrl, array $aQuery = array()): array
+    protected function MakePaging(int $iCount, int $iPage, int $iPerPage, string $sBaseUrl, array $aQuery = array(), bool $bCompact = false): array
     {
         $iPages = (int)ceil($iCount / max(1, $iPerPage));
-        $aPages = array();
-        for ($i = 1; $i <= $iPages; $i++) {
-            $aQuery['page'] = $i;
-            $aPages[] = array(
-                'num' => $i,
-                'url' => $sBaseUrl . '?' . http_build_query($aQuery),
-                'current' => $i === $iPage,
+        $fnPageUrl = static function (int $iNum) use ($sBaseUrl, $aQuery): string {
+            $aQ = $aQuery;
+            $aQ['page'] = $iNum;
+            return $sBaseUrl . '?' . http_build_query($aQ);
+        };
+
+        $aPrev = $iPage > 1 ? $fnPageUrl($iPage - 1) : null;
+        $aNext = $iPage < $iPages ? $fnPageUrl($iPage + 1) : null;
+
+        if (!$bCompact) {
+            $aPages = array();
+            for ($i = 1; $i <= $iPages; $i++) {
+                $aPages[] = array(
+                    'num' => $i,
+                    'url' => $fnPageUrl($i),
+                    'current' => $i === $iPage,
+                );
+            }
+            return array('pages' => $aPages, 'current' => $iPage, 'total' => $iPages, 'prev' => $aPrev, 'next' => $aNext, 'compact' => false);
+        }
+
+        $aItems = array();
+        $aShownPages = array();
+        $fnAddPage = static function (int $iNum) use (&$aItems, &$aShownPages, $iPage, $fnPageUrl): void {
+            if ($iNum < 1 || isset($aShownPages[$iNum])) {
+                return;
+            }
+            $aShownPages[$iNum] = true;
+            $aItems[] = array(
+                'type' => 'page',
+                'label' => (string)$iNum,
+                'url' => $iNum === $iPage ? null : $fnPageUrl($iNum),
+                'current' => $iNum === $iPage,
+                'disabled' => false,
             );
+        };
+
+        if ($iPages > 1) {
+            $fnAddPage(1);
+            $fnAddPage(2);
+            $aItems[] = array('type' => 'control', 'label' => '← предыдущая', 'url' => $aPrev, 'current' => false, 'disabled' => $aPrev === null);
+            if ($iPage > 2 && $iPage < $iPages - 1) {
+                $fnAddPage($iPage);
+            }
+            $aItems[] = array('type' => 'control', 'label' => 'следующая →', 'url' => $aNext, 'current' => false, 'disabled' => $aNext === null);
+            if ($iPages - 1 > 2) {
+                $fnAddPage($iPages - 1);
+            }
+            $fnAddPage($iPages);
         }
-        $aPrev = null;
-        $aNext = null;
-        if ($iPage > 1) {
-            $aQuery['page'] = $iPage - 1;
-            $aPrev = $sBaseUrl . '?' . http_build_query($aQuery);
-        }
-        if ($iPage < $iPages) {
-            $aQuery['page'] = $iPage + 1;
-            $aNext = $sBaseUrl . '?' . http_build_query($aQuery);
-        }
-        return array('pages' => $aPages, 'current' => $iPage, 'total' => $iPages, 'prev' => $aPrev, 'next' => $aNext);
+
+        return array('pages' => array(), 'current' => $iPage, 'total' => $iPages, 'prev' => $aPrev, 'next' => $aNext, 'compact' => true, 'items' => $aItems);
     }
 }

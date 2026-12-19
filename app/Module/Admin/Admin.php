@@ -198,7 +198,7 @@ class Admin extends Module
     public function SetUserBan($iUserId, $iDays = 0, $sComment = ''): bool
     {
         $iUserId = (int)$iUserId;
-        if ($iUserId <= 0) {
+        if ($iUserId <= 0 || $this->IsAdministrator($iUserId)) {
             return false;
         }
         $iDays = (int)$iDays;
@@ -364,14 +364,28 @@ class Admin extends Module
     public function GetUsersAdmin(&$iCount, array $aFilter, string $sSortKey, string $sSortDir, int $iPage, int $iPerPage): array
     {
         $aRows = $this->oMapper->GetUsersAdmin($iCount, $aFilter, $sSortKey, $sSortDir, $iPage, $iPerPage);
-        if ($aRows) {
-            $aBans = $this->GetActiveBansByUserIds(array_column($aRows, 'user_id'));
-            foreach ($aRows as &$aRow) {
-                $iUserId = (int)$aRow['user_id'];
-                $aRow['ban'] = $aBans[$iUserId] ?? null;
-            }
-            unset($aRow);
+        if (!$aRows) {
+            return array();
         }
+        $aIds = array_map('intval', array_column($aRows, 'user_id'));
+        $aBans = $this->GetActiveBansByUserIds($aIds);
+        $aSessions = $this->oMapper->GetLatestSessionsByUserIds($aIds);
+        $aTopics = $this->oMapper->GetTopicsCountByUserIds($aIds);
+        $aComments = $this->oMapper->GetCommentsCountByUserIds($aIds);
+        $aVotes = $this->oMapper->GetVotesStatsByUserIds($aIds);
+
+        foreach ($aRows as &$aRow) {
+            $iUserId = (int)$aRow['user_id'];
+            $aRow['ban'] = $aBans[$iUserId] ?? null;
+            $aRow['session_date_last'] = $aSessions[$iUserId]['session_date_last'] ?? null;
+            $aRow['session_ip_last'] = $aSessions[$iUserId]['session_ip_last'] ?? null;
+            $aRow['count_topics'] = $aTopics[$iUserId] ?? 0;
+            $aRow['count_comments'] = $aComments[$iUserId] ?? 0;
+            $aRow['count_votes'] = $aVotes[$iUserId]['count_votes'] ?? 0;
+            $aRow['count_votes_topic'] = $aVotes[$iUserId]['count_votes_topic'] ?? 0;
+            $aRow['count_votes_comment'] = $aVotes[$iUserId]['count_votes_comment'] ?? 0;
+        }
+        unset($aRow);
         return $aRows;
     }
 
@@ -389,6 +403,9 @@ class Admin extends Module
     {
         $iUserId = (int)$iUserId;
         if ($iUserId <= 0) {
+            return false;
+        }
+        if ($bAdmin && $this->IsUserBanned($iUserId)) {
             return false;
         }
         $bIsAdmin = $this->IsAdministrator($iUserId);
