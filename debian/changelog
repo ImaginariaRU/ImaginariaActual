@@ -1,3 +1,11 @@
+imaginaria (2.40.4) stable; urgency=medium
+
+  * [+] app/Hook/ScrollUp.php, engine/assets/template/js/scrollup.js: левая панель «Наверх» перенесена из плагина up в core JS без jQuery; CSS встроен в JS, разметка .action-to-top; включается через view.scroll_up.enabled (по умолчанию false)
+  * [-] удалён плагин up (plugins/up) и запись up из plugins/plugins.yaml
+  * [*] xz-notify перенесён из templates/admin/assets/xznotify в engine/assets/xznotify; admin-notify.js и footer.tpl загружают его через data-xznotify-base
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 00:16:54 +0300
+
 imaginaria (2.40.3) stable; urgency=medium
 
   * [+] engine/assets/template/js/render.js, app/Hook/TextRender.php: базовый клиентский рендер текста — @username преобразуется в ссылку на профиль существующего пользователя, %username% — в логин/профиль текущего пользователя; работает для динамически добавляемого контента

@@ -110,12 +110,6 @@ tagslikefull:
   class: PluginTagslikefull
   loader: legacy
 
-up:
-  enabled: true
-  path: plugins/up
-  class: PluginUp
-  loader: legacy
-
 urlredirect:
   enabled: true
   path: plugins/urlredirect

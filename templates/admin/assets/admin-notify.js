@@ -4,9 +4,16 @@
     var libPromise = null;
     var cssAdded = false;
     var script = document.currentScript;
-    var assetsBase = (script && script.src)
-        ? script.src.replace(/admin-notify\.js(?:\?.*)?$/, '')
-        : '/templates/admin/assets/';
+    var xzBase = (script && script.getAttribute && script.getAttribute('data-xznotify-base')) || '';
+    if (!xzBase && script && script.src) {
+        xzBase = script.src.replace(/\/templates\/admin\/assets\/admin-notify\.js(?:\?.*)?$/, '/engine/assets/xznotify/');
+    }
+    if (!xzBase) {
+        xzBase = '/engine/assets/xznotify/';
+    }
+    if (xzBase.charAt(xzBase.length - 1) !== '/') {
+        xzBase += '/';
+    }
 
     function ensureCss() {
         if (cssAdded) {
@@ -15,14 +22,14 @@
 
         var link = document.createElement('link');
         link.rel = 'stylesheet';
-        link.href = assetsBase + 'xznotify/xz-notify.css';
+        link.href = xzBase + 'xz-notify.css';
         document.head.appendChild(link);
         cssAdded = true;
     }
 
     function ensureLib() {
         if (!libPromise) {
-            libPromise = import(assetsBase + 'xznotify/xz-notify.min.js')
+            libPromise = import(xzBase + 'xz-notify.min.js')
                 .then(function (module) {
                     return module.default;
                 });
