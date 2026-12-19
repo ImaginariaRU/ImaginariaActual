@@ -53,6 +53,8 @@ class Admin extends Action
         $this->AddEvent('users', 'EventUsers');
         $this->AddEvent('bans', 'EventBans');
         $this->AddEvent('emails', 'EventEmailDomains');
+        $this->AddEvent('blogs', 'EventBlogs');
+        $this->AddEvent('invites', 'EventInvites');
     }
 
     protected function EventIndex()
@@ -595,6 +597,184 @@ class Admin extends Action
         $this->Viewer()->Assign('aDomains', $this->Admin()->GetEmailDomains());
         $this->Viewer()->Assign('bOpenRegistration', (bool)Config::Get('general.reg.open'));
         $this->SetTemplate('admin/emails.tpl');
+    }
+
+    /* ---------------------------------------------------------------------
+     * Блоги
+     * ------------------------------------------------------------------- */
+
+    protected function EventBlogs()
+    {
+        $this->sAdminSection = 'blogs';
+        $this->sAdminTitle = 'Блоги';
+        $this->Viewer()->AddHtmlTitle('Блоги');
+
+        if (isPost('action')) {
+            $this->Security()->ValidateSendForm();
+            $sAction = getRequestStr('action', '', 'post');
+            $sBackType = getRequestStr('type', 'all', 'post');
+            if ($sAction === 'delete') {
+                $iBlogId = (int)getRequestStr('blog_id', '0', 'post');
+                if ($this->Admin()->DeleteBlog($iBlogId)) {
+                    Message::AddNotice('Блог удалён.');
+                } else {
+                    Message::AddError('Не удалось удалить блог.');
+                }
+            }
+            $sUrl = Router::GetPath('admin') . 'blogs/';
+            if ($sBackType !== '' && $sBackType !== 'all') {
+                $sUrl .= '?type=' . rawurlencode($sBackType);
+            }
+            Router::Location($sUrl);
+        }
+
+        $aTypes = $this->Admin()->GetBlogTypes();
+        $iTotal = 0;
+        $aTypeCounts = array();
+        foreach ($aTypes as $aRow) {
+            $iTotal += (int)$aRow['blog_cnt'];
+            $aTypeCounts[(string)$aRow['blog_type']] = (int)$aRow['blog_cnt'];
+        }
+        $sType = (string)getRequestStr('type', 'all', 'get');
+        if ($sType === '' || ($sType !== 'all' && !isset($aTypeCounts[$sType]))) {
+            $sType = 'all';
+        }
+        $aSortAllowed = array('id', 'title', 'owner', 'date', 'type', 'users', 'votes', 'rating', 'topics');
+        $sSort = getRequestStr('sort', 'id', 'get');
+        if (!in_array($sSort, $aSortAllowed, true)) {
+            $sSort = 'id';
+        }
+        $sOrder = strtolower((string)getRequestStr('order', 'desc', 'get')) === 'asc' ? 'asc' : 'desc';
+        $iPage = $this->GetPage();
+        $iPerPage = max(10, (int)Config::Get('module.admin.per_page', 30));
+        $iCount = 0;
+        $aBlogs = $this->Admin()->GetBlogsAdmin($iCount, $sType, $sSort, $sOrder, $iPage, $iPerPage);
+
+        $aQuery = array('type' => $sType, 'sort' => $sSort, 'order' => $sOrder);
+        $aSortUrls = array();
+        foreach ($aSortAllowed as $sKey) {
+            $aQ = $aQuery;
+            $aQ['sort'] = $sKey;
+            $aQ['order'] = ($sSort === $sKey && $sOrder === 'asc') ? 'desc' : 'asc';
+            $aSortUrls[$sKey] = Router::GetPath('admin') . 'blogs/?' . http_build_query($aQ);
+        }
+
+        $this->Viewer()->Assign('aBlogs', $aBlogs);
+        $this->Viewer()->Assign('iCount', $iCount);
+        $this->Viewer()->Assign('iBlogsTotal', $iTotal);
+        $this->Viewer()->Assign('aTypeCounts', $aTypeCounts);
+        $this->Viewer()->Assign('sType', $sType);
+        $this->Viewer()->Assign('sSort', $sSort);
+        $this->Viewer()->Assign('sOrder', $sOrder);
+        $this->Viewer()->Assign('aSortUrls', $aSortUrls);
+        $this->Viewer()->Assign('aPaging', $this->MakePaging($iCount, $iPage, $iPerPage, Router::GetPath('admin') . 'blogs/', $aQuery));
+        $this->SetTemplate('admin/blogs.tpl');
+    }
+
+    /* ---------------------------------------------------------------------
+     * Инвайты
+     * ------------------------------------------------------------------- */
+
+    protected function EventInvites()
+    {
+        $this->sAdminSection = 'invites';
+        $this->sAdminTitle = 'Инвайты';
+        $this->Viewer()->AddHtmlTitle('Инвайты');
+
+        if (isPost('action')) {
+            $this->Security()->ValidateSendForm();
+            $sAction = getRequestStr('action', '', 'post');
+            if ($sAction === 'delete') {
+                $aIds = getRequest('ids', array(), 'post');
+                if (!is_array($aIds)) {
+                    $aIds = array();
+                }
+                $iDeleted = $this->Admin()->DeleteInvites($aIds);
+                Message::AddNotice("Удалено неиспользованных инвайтов: {$iDeleted}.");
+                $this->Redirect('invites');
+            } elseif ($sAction === 'create') {
+                $sMode = getRequestStr('mode', 'count', 'post');
+                $aCreated = array();
+                if ($sMode === 'mail') {
+                    $sRaw = (string)getRequestStr('emails', '', 'post');
+                    $aEmails = preg_split('/[\s,;]+/', trim($sRaw)) ?: array();
+                    $iSent = 0;
+                    foreach ($aEmails as $sEmail) {
+                        $sEmail = trim($sEmail);
+                        if ($sEmail === '') {
+                            continue;
+                        }
+                        if (!filter_var($sEmail, FILTER_VALIDATE_EMAIL)) {
+                            Message::AddError("Некорректный email: " . htmlspecialchars($sEmail, ENT_QUOTES, 'UTF-8'));
+                            continue;
+                        }
+                        $oInvite = $this->User()->GenerateInvite($this->oUserCurrent);
+                        if ($oInvite) {
+                            $this->Notify()->SendInvite($this->oUserCurrent, $sEmail, $oInvite);
+                            $aCreated[] = array('label' => $sEmail, 'code' => $oInvite->getCode());
+                            $iSent++;
+                        }
+                    }
+                    if ($iSent > 0) {
+                        Message::AddNotice("Отправлено инвайтов: {$iSent}.");
+                    }
+                } else {
+                    $iCount = max(1, min(100, (int)getRequestStr('count', '1', 'post')));
+                    for ($i = 0; $i < $iCount; $i++) {
+                        $oInvite = $this->User()->GenerateInvite($this->oUserCurrent);
+                        if ($oInvite) {
+                            $aCreated[] = array('label' => '#' . ($i + 1), 'code' => $oInvite->getCode());
+                        }
+                    }
+                    if ($aCreated) {
+                        Message::AddNotice(sprintf('Создано инвайтов: %d.', count($aCreated)));
+                    }
+                }
+                $this->Session()->Set('admin_new_invites', $aCreated);
+                $this->Redirect('invites', 'new/');
+            }
+        }
+
+        if ((string)$this->GetParam(0) === 'new') {
+            $aNewInvites = $this->Session()->Get('admin_new_invites');
+            $this->Session()->Drop('admin_new_invites');
+            $this->Viewer()->Assign('aNewInvites', is_array($aNewInvites) ? $aNewInvites : array());
+            $this->SetTemplate('admin/invites_new.tpl');
+            return;
+        }
+
+        $aFilter = array(
+            'used' => getRequestStr('used', '', 'get'),
+            'code' => trim((string)getRequestStr('code', '', 'get')),
+            'from' => trim((string)getRequestStr('from', '', 'get')),
+            'to' => trim((string)getRequestStr('to', '', 'get')),
+        );
+        $aSortAllowed = array('id', 'code', 'from', 'date_add', 'to', 'date_used');
+        $sSort = getRequestStr('sort', 'id', 'get');
+        if (!in_array($sSort, $aSortAllowed, true)) {
+            $sSort = 'id';
+        }
+        $sOrder = strtolower((string)getRequestStr('order', 'desc', 'get')) === 'asc' ? 'asc' : 'desc';
+        $iPage = $this->GetPage();
+        $iPerPage = max(10, (int)Config::Get('module.admin.per_page', 30));
+        $iCount = 0;
+        $aInvites = $this->Admin()->GetInvitesAdmin($iCount, $aFilter, $sSort, $sOrder, $iPage, $iPerPage);
+        $aQuery = array_filter($aFilter, static fn($v) => $v !== '' && $v !== null);
+        $aQuery['sort'] = $sSort;
+        $aQuery['order'] = $sOrder;
+        $aSortUrls = array();
+        foreach ($aSortAllowed as $sKey) {
+            $aQ = $aQuery;
+            $aQ['sort'] = $sKey;
+            $aQ['order'] = ($sSort === $sKey && $sOrder === 'asc') ? 'desc' : 'asc';
+            $aSortUrls[$sKey] = Router::GetPath('admin') . 'invites/?' . http_build_query($aQ);
+        }
+        $this->Viewer()->Assign('aInvites', $aInvites);
+        $this->Viewer()->Assign('iCount', $iCount);
+        $this->Viewer()->Assign('aFilter', $aFilter);
+        $this->Viewer()->Assign('aSortUrls', $aSortUrls);
+        $this->Viewer()->Assign('aPaging', $this->MakePaging($iCount, $iPage, $iPerPage, Router::GetPath('admin') . 'invites/', $aQuery));
+        $this->SetTemplate('admin/invites.tpl');
     }
 
     /* ---------------------------------------------------------------------

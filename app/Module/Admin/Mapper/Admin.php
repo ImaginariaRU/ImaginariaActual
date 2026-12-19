@@ -496,4 +496,116 @@ class Admin extends Mapper
     {
         // Reserved for future audit log.
     }
+
+    public function GetBlogTypes(): array
+    {
+        $sTable = Config::Get('db.table.blog');
+        $sql = "SELECT blog_type, COUNT(*) AS blog_cnt FROM {$sTable} GROUP BY blog_type ORDER BY blog_type";
+        $aRows = $this->oDb->select($sql);
+        return is_array($aRows) ? $aRows : array();
+    }
+
+    public function GetBlogsAdmin(&$iCount, string $sType, string $sSortKey, string $sSortDir, int $iPage, int $iPerPage): array
+    {
+        $sBlog = Config::Get('db.table.blog');
+        $sUser = Config::Get('db.table.user');
+        $aWhere = array('1=1');
+        $aArgs = array();
+        if ($sType !== '' && $sType !== 'all') {
+            $aWhere[] = 'b.blog_type = ?';
+            $aArgs[] = $sType;
+        }
+        $aSortMap = array(
+            'id' => 'b.blog_id',
+            'title' => 'b.blog_title',
+            'owner' => 'u.user_login',
+            'date' => 'b.blog_date_add',
+            'type' => 'b.blog_type',
+            'users' => 'b.blog_count_user',
+            'votes' => 'b.blog_count_vote',
+            'rating' => 'b.blog_rating',
+            'topics' => 'b.blog_count_topic',
+        );
+        $sOrderExpr = $aSortMap[$sSortKey] ?? 'b.blog_id';
+        $sOrderDir = strtolower($sSortDir) === 'asc' ? 'ASC' : 'DESC';
+        $sWhere = implode(' AND ', $aWhere);
+        $sql = "SELECT b.blog_id, b.blog_title, b.blog_url, b.blog_type, b.blog_date_add,
+                       b.blog_rating, b.blog_count_vote, b.blog_count_user, b.blog_count_topic,
+                       b.user_owner_id, u.user_login
+                FROM {$sBlog} b
+                LEFT JOIN {$sUser} u ON u.user_id = b.user_owner_id
+                WHERE {$sWhere}
+                ORDER BY {$sOrderExpr} {$sOrderDir}, b.blog_id DESC
+                LIMIT ?d, ?d";
+        $aArgs[] = ($iPage - 1) * $iPerPage;
+        $aArgs[] = $iPerPage;
+        $aRows = $this->oDb->selectPage($iCount, $sql, ...$aArgs);
+        return is_array($aRows) ? $aRows : array();
+    }
+
+    public function GetInvitesAdmin(&$iCount, array $aFilter, string $sSortKey, string $sSortDir, int $iPage, int $iPerPage): array
+    {
+        $sInvite = Config::Get('db.table.invite');
+        $sUser = Config::Get('db.table.user');
+        $aWhere = array('1=1');
+        $aArgs = array();
+        if (isset($aFilter['used']) && $aFilter['used'] !== '') {
+            $aWhere[] = 'i.invite_used = ?d';
+            $aArgs[] = (int)$aFilter['used'];
+        }
+        if (!empty($aFilter['code'])) {
+            $aWhere[] = 'i.invite_code LIKE ?';
+            $aArgs[] = '%' . $aFilter['code'] . '%';
+        }
+        if (!empty($aFilter['from'])) {
+            $aWhere[] = 'uf.user_login LIKE ?';
+            $aArgs[] = '%' . $aFilter['from'] . '%';
+        }
+        if (!empty($aFilter['to'])) {
+            $aWhere[] = 'ut.user_login LIKE ?';
+            $aArgs[] = '%' . $aFilter['to'] . '%';
+        }
+        $aSortMap = array(
+            'id' => 'i.invite_id',
+            'code' => 'i.invite_code',
+            'from' => 'uf.user_login',
+            'date_add' => 'i.invite_date_add',
+            'to' => 'ut.user_login',
+            'date_used' => 'i.invite_date_used',
+        );
+        $sOrderExpr = $aSortMap[$sSortKey] ?? 'i.invite_id';
+        $sOrderDir = strtolower($sSortDir) === 'asc' ? 'ASC' : 'DESC';
+        $sWhere = implode(' AND ', $aWhere);
+        $sql = "SELECT i.invite_id, i.invite_code, i.user_from_id, i.user_to_id, i.invite_date_add,
+                       i.invite_date_used, i.invite_used,
+                       uf.user_login AS from_login, ut.user_login AS to_login
+                FROM {$sInvite} i
+                LEFT JOIN {$sUser} uf ON uf.user_id = i.user_from_id
+                LEFT JOIN {$sUser} ut ON ut.user_id = i.user_to_id
+                WHERE {$sWhere}
+                ORDER BY {$sOrderExpr} {$sOrderDir}, i.invite_id DESC
+                LIMIT ?d, ?d";
+        $aArgs[] = ($iPage - 1) * $iPerPage;
+        $aArgs[] = $iPerPage;
+        $aRows = $this->oDb->selectPage($iCount, $sql, ...$aArgs);
+        return is_array($aRows) ? $aRows : array();
+    }
+
+    public function DeleteInvites(array $aIds): int
+    {
+        $aIds = array_values(array_filter(array_map('intval', $aIds)));
+        if (!$aIds) {
+            return 0;
+        }
+        $sInvite = Config::Get('db.table.invite');
+        $aRows = $this->oDb->select(
+            "SELECT invite_id FROM {$sInvite} WHERE invite_id IN (?a) AND invite_used = 0",
+            $aIds
+        );
+        $iCount = is_array($aRows) ? count($aRows) : 0;
+        if ($iCount > 0) {
+            $this->oDb->query("DELETE FROM {$sInvite} WHERE invite_id IN (?a) AND invite_used = 0", $aIds);
+        }
+        return $iCount;
+    }
 }

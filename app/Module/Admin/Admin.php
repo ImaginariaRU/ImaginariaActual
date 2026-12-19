@@ -507,4 +507,37 @@ class Admin extends Module
         $this->Notify()->SendReminderCode($oUser, $oReminder);
         return true;
     }
+
+    /* ---------------------------------------------------------------------
+     * Блоги и инвайты
+     * ------------------------------------------------------------------- */
+
+    public function GetBlogTypes(): array
+    {
+        return $this->oMapper->GetBlogTypes();
+    }
+
+    public function GetBlogsAdmin(&$iCount, string $sType, string $sSortKey, string $sSortDir, int $iPage, int $iPerPage): array
+    {
+        return $this->oMapper->GetBlogsAdmin($iCount, $sType, $sSortKey, $sSortDir, $iPage, $iPerPage);
+    }
+
+    public function DeleteBlog($iBlogId): bool
+    {
+        $iBlogId = (int)$iBlogId;
+        if ($iBlogId <= 0) {
+            return false;
+        }
+        return (bool)$this->Blog()->DeleteBlog($iBlogId);
+    }
+
+    public function GetInvitesAdmin(&$iCount, array $aFilter, string $sSortKey, string $sSortDir, int $iPage, int $iPerPage): array
+    {
+        return $this->oMapper->GetInvitesAdmin($iCount, $aFilter, $sSortKey, $sSortDir, $iPage, $iPerPage);
+    }
+
+    public function DeleteInvites(array $aIds): int
+    {
+        return $this->oMapper->DeleteInvites($aIds);
+    }
 }
