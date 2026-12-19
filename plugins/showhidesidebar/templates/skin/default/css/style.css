@@ -14,7 +14,7 @@
 #show-sidebar, #hide-sidebar {
     /* оптимально будет использовать base64-изображение */
 
-    background: transparent url("../images/icon_show_hide.png") no-repeat 0 0;
+    background: transparent url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAwCAYAAAALiLqjAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAIGNIUk0AAHolAACAgwAA+f8AAIDoAABSCAABFVgAADqXAAAXb9daH5AAAAHcSURBVHja7Jaxi1pBEMZ/e0S00SpVtLI4kOUFBIOBFKL/QAIpbNJlIW3aNLax8B8IrI2YPu0rbENCLAQtJJBOUqaxcJGnmyLckdPne7vnHSTwBgbhCfPNNzM78wlrLfdqZwB0XGJf3FfwK3sAoLV+p5R6r7W2SimR9tvtdieVSoVarRYbtFAoYIx5Bny+TYk6UkobhqHdbrexvlwu7Xg8ttcl0lo7owwGg0kQBLTb7RvfoyjCGMNms6FarWKMAfgDoJQSrgDT6ZRGo+FM15vBfD4nCAI/AFcGYRjauPLcGYPhcEi9XieKoiPf7XaxA+PDoLNYLJBSst/vY/0sBv1+fyKlpNVqYa098ivL5XLHD82FwWw2o9lsks/nU6muVitKpdKNl/xGKfUh6QX3ej3K5TKj0SgVoFgssl6vX/osuw7w8TaL1HXZPQZ+nIqTOqYO9gT4lZTsqT+EtRYhrnv8AmgCl8Aj4KlnVcTRrXHowduU+ttTDFx78Br45pO578n0nh4fBs8TpudOjv4r4OFZsVMALs9NXmS6KNNFmS7KdFGmi/5nXWRddVFagheOGidRFyWBHOoi3833BfgJfAe+Ap9cTuahzknURYdj6tID4auL/qpApov+QV30ewDz+iUo3bXRKQAAAABJRU5ErkJggg==") no-repeat 0 0;
     width: 24px;
     height: 24px;
     display: block;
@@ -22,5 +22,9 @@
 
 #show-sidebar {
     background-position: 0 -24px;
+    display: none;
+}
+
+#wrapper.no-sidebar #sidebar {
     display: none;
 }

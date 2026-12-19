@@ -1,3 +1,12 @@
+imaginaria (2.40.5) stable; urgency=medium
+
+  * [*] plugins/showhidesidebar: удалены jQuery UI и jQuery; showhidesidebar.js переписан на чистый JS (скрытие/показ сайдбара, класс no-sidebar, cookie shs, переключение кнопок, плавная анимация width/opacity)
+  * [*] plugins/showhidesidebar/templates/skin/default/css/style.css: иконка show/hide переведена на base64 (оригинальный icon_show_hide.png сохранён), добавлено скрытие #sidebar при #wrapper.no-sidebar
+  * [*] plugins/showhidesidebar/templates/skin/default/toolbar_showhidesidebar.tpl: убраны inline jQuery и style, speed/direction передаются через data-атрибуты
+  * [-] удалён plugins/showhidesidebar/templates/skin/default/js/jquery-ui.min.v1.8.24.js
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 00:35:00 +0300
+
 imaginaria (2.40.4) stable; urgency=medium
 
   * [+] app/Hook/ScrollUp.php, engine/assets/template/js/scrollup.js: левая панель «Наверх» перенесена из плагина up в core JS без jQuery; CSS встроен в JS, разметка .action-to-top; включается через view.scroll_up.enabled (по умолчанию false)
