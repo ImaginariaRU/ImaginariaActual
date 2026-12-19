@@ -568,6 +568,9 @@ class User extends Module
         if (!$oUser->getId() or !$oUser->getActivate()) {
             return false;
         }
+        if (!$oUser->isAdministrator() && $this->Admin()->IsUserBanned($oUser->getId())) {
+            return false;
+        }
         /**
          * Генерим новый ключ авторизаии для куков
          */

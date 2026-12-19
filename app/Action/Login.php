@@ -94,6 +94,13 @@ class Login extends Action
                     Message::AddErrorSingle(Lang::get('user_not_activated', array('reactivation_path' => Router::GetPath('login') . 'reactivation')));
                     return;
                 }
+                if (!$oUser->isAdministrator() && ($aBan = $this->Admin()->GetUserBan($oUser->getId()))) {
+                    $sBanText = !empty($aBan['banunlim'])
+                        ? Lang::get('admin_ban_denied_unlim')
+                        : Lang::get('admin_ban_denied_until', array('date' => $aBan['banline']));
+                    Message::AddErrorSingle($sBanText, Lang::get('admin_ban_denied_title'));
+                    return;
+                }
                 $bRemember = getRequest('remember', false) ? true : false;
                 /**
                  * Авторизуем

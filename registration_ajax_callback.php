@@ -122,6 +122,10 @@ function create_user(string $login, string $email, string $password): string
     }
 
     try {
+        if (!email_domain_allowed($dbh, $email, $config_global, $config_local)) {
+            return 'err_email_domain';
+        }
+
         if (!empty(checkUserExist($dbh, $tableUser, $login, $email))) {
             return 'err_login_mail';
         }
@@ -151,6 +155,63 @@ function create_user(string $login, string $email, string $password): string
         log_registration('Registration error: ' . $e->getMessage());
         return 'not_ok';
     }
+}
+
+function email_domain_allowed(PDO $pdo, string $email, array $configGlobal, array $configLocal): bool
+{
+    $sEmail = trim($email);
+    $iAt = strrpos($sEmail, '@');
+    if ($iAt === false) {
+        return false;
+    }
+    $sDomain = strtolower(rtrim(substr($sEmail, $iAt + 1), '.'));
+    if ($sDomain === '') {
+        return false;
+    }
+
+    $sPrefix = $configLocal['db']['table']['prefix'] ?? $configGlobal['db']['table']['prefix'] ?? 'ls_';
+    $sTable = str_replace(
+        '___db.table.prefix___',
+        $sPrefix,
+        $configGlobal['db']['table']['admin_emails'] ?? '___db.table.prefix___admin_emails'
+    );
+
+    $aAllowed = [];
+    $aDenied = [];
+    $aRows = $pdo->query("SELECT domain, is_allowed FROM {$sTable}")->fetchAll();
+    foreach ($aRows as $aRow) {
+        $sRuleDomain = strtolower(trim((string)$aRow['domain']));
+        if ($sRuleDomain === '') {
+            continue;
+        }
+        if ((int)$aRow['is_allowed'] === 1) {
+            $aAllowed[$sRuleDomain] = true;
+        } else {
+            $aDenied[$sRuleDomain] = true;
+        }
+    }
+
+    $aParts = explode('.', $sDomain);
+    while (count($aParts) >= 2) {
+        $sCandidate = implode('.', $aParts);
+        if (isset($aDenied[$sCandidate])) {
+            return false;
+        }
+        if (isset($aAllowed[$sCandidate])) {
+            return true;
+        }
+        array_shift($aParts);
+    }
+
+    if (array_key_exists('general', $configLocal) && isset($configLocal['general']['reg'])
+        && array_key_exists('open', $configLocal['general']['reg'])) {
+        return (bool)$configLocal['general']['reg']['open'];
+    }
+    if (array_key_exists('general', $configGlobal) && isset($configGlobal['general']['reg'])
+        && array_key_exists('open', $configGlobal['general']['reg'])) {
+        return (bool)$configGlobal['general']['reg']['open'];
+    }
+    return false;
 }
 
 function checkUserExist(PDO $pdo, string $tableUser, string $login, string $email): array

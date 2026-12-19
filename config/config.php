@@ -123,6 +123,7 @@ $config['general']['close'] = false; // использовать закрыты�
 $config['general']['rss_editor_mail'] = '___sys.mail.from_email___'; // мыло редактора РСС
 $config['general']['reg']['invite'] = false; // использовать режим регистрации по приглашению или нет. Если использовать, то регистрация будет доступна ТОЛЬКО по приглашениям!
 $config['general']['reg']['activation'] = false; // использовать активацию при регистрации или нет
+$config['general']['reg']['open'] = false; // открытая регистрация: true - разрешать любые домены email, кроме запрещённых; false - только домены из разрешённого списка
 
 /**
  * Языковые настройки
@@ -163,6 +164,13 @@ $config['acl']['vote']['comment']['limit_time'] = 60 * 60 * 24 * 7;  // огра
 /**
  * Настройки модулей
  */
+// Модуль "админка"
+$config['module']['admin']['users_per_page'] = 30; // число пользователей на страницу в админке
+$config['module']['admin']['blogs_per_page'] = 30; // число блогов на страницу в админке
+$config['module']['admin']['topics_per_page'] = 20; // число топиков на страницу в админке
+$config['module']['admin']['walls_per_page'] = 20; // число записей на стене на страницу в админке
+$config['module']['admin']['tags_per_page'] = 30; // число тегов на страницу в админке
+
 // Модуль Blog
 $config['module']['blog']['per_page'] = 20;   // Число блогов на страницу
 $config['module']['blog']['users_per_page'] = 20;   // Число пользователей блога на страницу
@@ -336,6 +344,8 @@ $config['db']['table']['friend'] = '___db.table.prefix___friend';
 $config['db']['table']['topic_content'] = '___db.table.prefix___topic_content';
 $config['db']['table']['topic_question_vote'] = '___db.table.prefix___topic_question_vote';
 $config['db']['table']['user_administrator'] = '___db.table.prefix___user_administrator';
+$config['db']['table']['adminban'] = '___db.table.prefix___adminban';
+$config['db']['table']['admin_emails'] = '___db.table.prefix___admin_emails';
 $config['db']['table']['comment_online'] = '___db.table.prefix___comment_online';
 $config['db']['table']['invite'] = '___db.table.prefix___invite';
 $config['db']['table']['page'] = '___db.table.prefix___page';
@@ -361,6 +371,7 @@ $config['db']['table']['geo_region'] = '___db.table.prefix___geo_region';
 $config['db']['table']['geo_city'] = '___db.table.prefix___geo_city';
 $config['db']['table']['geo_target'] = '___db.table.prefix___geo_target';
 $config['db']['table']['user_changemail'] = '___db.table.prefix___user_changemail';
+$config['db']['table']['plugins_settings'] = '___db.table.prefix___plugins_settings';
 
 $config['db']['tables']['engine'] = 'InnoDB';  // InnoDB или MyISAM
 
@@ -413,6 +424,7 @@ $config['router']['page']['question'] = 'ActionQuestion';
 $config['router']['page']['blogs'] = 'ActionBlogs';
 $config['router']['page']['search'] = 'ActionSearch';
 $config['router']['page']['admin'] = 'ActionAdmin';
+$config['router']['page']['page'] = 'ActionPage';
 $config['router']['page']['ajax'] = 'ActionAjax';
 $config['router']['page']['feed'] = 'ActionUserfeed';
 $config['router']['page']['stream'] = 'ActionStream';

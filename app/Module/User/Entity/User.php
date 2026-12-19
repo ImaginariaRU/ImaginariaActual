@@ -47,6 +47,7 @@ class User extends Entity
         array('login', 'login_exists', 'on' => array('registration')),
         array('mail', 'email', 'allowEmpty' => false, 'on' => array('registration', '')),
         array('mail', 'mail_exists', 'on' => array('registration')),
+        array('mail', 'mail_domain_allowed', 'on' => array('registration')),
         array('password', 'string', 'allowEmpty' => false, 'min' => 5, 'on' => array('registration')),
         array('password_confirm', 'compare', 'compareField' => 'password', 'on' => array('registration')),
     );
@@ -108,6 +109,21 @@ class User extends Entity
             return true;
         }
         return Lang::get('registration_mail_error_used');
+    }
+
+    /**
+     * Проверка домена email по списку разрешённых/запрещённых доменов.
+     *
+     * @param string $sValue
+     * @param array $aParams
+     * @return bool|string
+     */
+    public function ValidateMailDomainAllowed($sValue, $aParams)
+    {
+        if ($this->Admin()->IsEmailDomainAllowed($sValue)) {
+            return true;
+        }
+        return Lang::get('registration_mail_domain_error');
     }
 
     /**

@@ -3,6 +3,7 @@ namespace Imaginaria\Core;
 
 use AllowDynamicProperties;
 use Imaginaria\Module\Acl\ACL as ModuleACL;
+use Imaginaria\Module\Admin\Admin as ModuleAdmin;
 use Imaginaria\Module\Blog\Blog as ModuleBlog;
 use Imaginaria\Module\Comment\Comment as ModuleComment;
 use Imaginaria\Module\Database\Database as ModuleDatabase;
@@ -14,6 +15,8 @@ use Imaginaria\Module\Logger\Logger as ModuleLogger;
 use Imaginaria\Module\Ls\Ls as ModuleLs;
 use Imaginaria\Module\Mail\Mail as ModuleMail;
 use Imaginaria\Module\Notify\Notify as ModuleNotify;
+use Imaginaria\Module\Page\Page as ModulePage;
+use Imaginaria\Module\PluginSettings\PluginSettings as ModulePluginSettings;
 use Imaginaria\Module\Plugin\Plugin as ModulePlugin;
 use Imaginaria\Module\Rating\Rating as ModuleRating;
 use Imaginaria\Module\Security\Security as ModuleSecurity;
@@ -55,6 +58,36 @@ use Imaginaria\Module\Wall\Wall as ModuleWall;
 #[AllowDynamicProperties]
 abstract class LsObject
 {
+    /**
+     * Явный аксессор модуля PluginSettings.
+     *
+     * @return ModulePluginSettings
+     */
+    protected function PluginSettings(): ModulePluginSettings
+    {
+        return Engine::getInstance()->GetModuleObject('PluginSettings');
+    }
+
+    /**
+     * Явный аксессор модуля Page.
+     *
+     * @return ModulePage
+     */
+    protected function Page(): ModulePage
+    {
+        return Engine::getInstance()->GetModuleObject('Page');
+    }
+
+    /**
+     * Явный аксессор модуля Admin.
+     *
+     * @return ModuleAdmin
+     */
+    protected function Admin(): ModuleAdmin
+    {
+        return Engine::getInstance()->GetModuleObject('Admin');
+    }
+
     /**
      * Явный аксессор модуля Viewer.
      * Замена магическому вызову $this->Viewer()->Method().
