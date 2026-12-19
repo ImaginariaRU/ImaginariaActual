@@ -168,6 +168,7 @@ $config['acl']['vote']['comment']['limit_time'] = 60 * 60 * 24 * 7;  // огра
 $config['module']['admin']['users_per_page'] = 30; // число пользователей на страницу в админке
 $config['module']['admin']['blogs_per_page'] = 30; // число блогов на страницу в админке
 $config['module']['admin']['topics_per_page'] = 20; // число топиков на страницу в админке
+$config['module']['admin']['walls_per_page'] = 20; // число записей на стене на страницу в админке
 $config['module']['admin']['tags_per_page'] = 30; // число тегов на страницу в админке
 
 // Модуль Blog

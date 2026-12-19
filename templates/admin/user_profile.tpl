@@ -3,12 +3,12 @@
 <div class="adm-card">
     <div class="adm-actions" style="margin-bottom:14px">
         <a href="{router page='admin'}users/" class="adm-btn">← К списку</a>
-        <a href="{$sProfileBaseUrl|escape:'html'}" class="adm-btn">Профиль</a>
+        <a href="{$oUserProfile->getUserWebPath()|escape:'html'}" class="adm-btn" target="_blank" rel="noopener">Профиль на сайте</a>
         <a href="{$sProfileBaseUrl|escape:'html'}edit/" class="adm-btn">Редактировать</a>
         <form method="post" action="{$sProfileBaseUrl|escape:'html'}" class="adm-inline-form" data-confirm="Принудительно активировать пользователя?">
             <input type="hidden" name="security_ls_key" value="{$LIVESTREET_SECURITY_KEY}">
             <input type="hidden" name="action" value="activate">
-            <button type="submit" class="adm-btn">Активировать</button>
+            <button type="submit" class="adm-btn{if $oUserProfile->getActivate()} adm-btn-disabled{/if}"{if $oUserProfile->getActivate()} disabled{/if}>Активировать</button>
         </form>
         {if $bUserIsAdmin}
             <form method="post" action="{$sProfileBaseUrl|escape:'html'}" class="adm-inline-form" data-confirm="Снять права администратора?">
@@ -23,11 +23,6 @@
                 <button type="submit" class="adm-btn">Выдать админа</button>
             </form>
         {/if}
-        <form method="post" action="{$sProfileBaseUrl|escape:'html'}" class="adm-inline-form" data-confirm="Отправить пользователю письмо со ссылкой для сброса пароля?">
-            <input type="hidden" name="security_ls_key" value="{$LIVESTREET_SECURITY_KEY}">
-            <input type="hidden" name="action" value="reset_password">
-            <button type="submit" class="adm-btn">Сбросить пароль (письмо)</button>
-        </form>
         <form method="post" action="{$sProfileBaseUrl|escape:'html'}" class="adm-inline-form" data-confirm="Удалить пользователя и его данные? Действие необратимо.">
             <input type="hidden" name="security_ls_key" value="{$LIVESTREET_SECURITY_KEY}">
             <input type="hidden" name="action" value="delete">
@@ -36,6 +31,46 @@
     </div>
 
     <div class="adm-grid">
+        <div>
+            <h3>Отправить сообщение</h3>
+            <form method="post" action="{$sProfileBaseUrl|escape:'html'}">
+                <input type="hidden" name="security_ls_key" value="{$LIVESTREET_SECURITY_KEY}">
+                <input type="hidden" name="action" value="send_message">
+                <div class="adm-form-row">
+                    <label>Тема</label>
+                    <input type="text" name="message_title" class="adm-input" maxlength="255">
+                </div>
+                <div class="adm-form-row">
+                    <label>Текст</label>
+                    <textarea name="message_text" class="adm-textarea" rows="3" style="min-height:70px"></textarea>
+                </div>
+                <button type="submit" class="adm-btn">Отправить</button>
+            </form>
+        </div>
+
+        <div>
+            <h3>Пароль:</h3>
+            <div class="adm-actions">
+                <form method="post" action="{$sProfileBaseUrl|escape:'html'}" class="adm-inline-form" data-confirm="Отправить пользователю письмо со ссылкой для сброса пароля?">
+                    <input type="hidden" name="security_ls_key" value="{$LIVESTREET_SECURITY_KEY}">
+                    <input type="hidden" name="action" value="reset_password">
+                    <button type="submit" class="adm-btn">Сбросить (письмом)</button>
+                </form>
+                <button type="button" class="adm-btn" onclick="var el=document.getElementById('adm-password-set'); var show=!el || el.style.display === 'none' || !el.style.display; if (el) el.style.display = show ? 'block' : 'none';">Установить</button>
+            </div>
+            <div id="adm-password-set" style="display:none; margin-top:12px">
+                <form method="post" action="{$sProfileBaseUrl|escape:'html'}">
+                    <input type="hidden" name="security_ls_key" value="{$LIVESTREET_SECURITY_KEY}">
+                    <input type="hidden" name="action" value="set_password">
+                    <div class="adm-form-row">
+                        <label for="adm_new_password">Новый пароль</label>
+                        <input type="text" id="adm_new_password" name="new_password" class="adm-input" value="{$sGeneratedPassword|escape:'html'}" autocomplete="off">
+                    </div>
+                    <button type="submit" class="adm-btn adm-btn-primary" data-confirm="Установить указанный пароль?">Установить</button>
+                </form>
+            </div>
+        </div>
+
         <div>
             <h3>{if $aUserBan}Разбанить{else}Забанить{/if}</h3>
             {if $aUserBan}
@@ -63,36 +98,6 @@
                     <button type="submit" class="adm-btn adm-btn-danger" data-confirm="Забанить пользователя?">Забанить</button>
                 </form>
             {/if}
-        </div>
-
-        <div>
-            <h3>Установить пароль</h3>
-            <form method="post" action="{$sProfileBaseUrl|escape:'html'}">
-                <input type="hidden" name="security_ls_key" value="{$LIVESTREET_SECURITY_KEY}">
-                <input type="hidden" name="action" value="set_password">
-                <div class="adm-form-row">
-                    <label>Новый пароль</label>
-                    <input type="text" name="new_password" class="adm-input" value="{$sGeneratedPassword|escape:'html'}" autocomplete="off">
-                </div>
-                <button type="submit" class="adm-btn" data-confirm="Установить указанный пароль?">Установить пароль</button>
-            </form>
-        </div>
-
-        <div>
-            <h3>Отправить сообщение</h3>
-            <form method="post" action="{$sProfileBaseUrl|escape:'html'}">
-                <input type="hidden" name="security_ls_key" value="{$LIVESTREET_SECURITY_KEY}">
-                <input type="hidden" name="action" value="send_message">
-                <div class="adm-form-row">
-                    <label>Тема</label>
-                    <input type="text" name="message_title" class="adm-input" maxlength="255">
-                </div>
-                <div class="adm-form-row">
-                    <label>Текст</label>
-                    <textarea name="message_text" class="adm-textarea" rows="3" style="min-height:70px"></textarea>
-                </div>
-                <button type="submit" class="adm-btn">Отправить</button>
-            </form>
         </div>
     </div>
 </div>

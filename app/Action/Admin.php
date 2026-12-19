@@ -52,6 +52,7 @@ class Admin extends Action
         $this->AddEvent('cache', 'EventCache');
         $this->AddEvent('users', 'EventUsers');
         $this->AddEvent('topics', 'EventTopics');
+        $this->AddEvent('wall', 'EventWall');
         $this->AddEvent('bans', 'EventBans');
         $this->AddEvent('emails', 'EventEmailDomains');
         $this->AddEvent('blogs', 'EventBlogs');
@@ -543,6 +544,27 @@ class Admin extends Action
         $this->Viewer()->Assign('iCount', $iCount);
         $this->Viewer()->Assign('aPaging', $this->MakePaging($iCount, $iPage, $iPerPage, Router::GetPath('admin') . 'topics/', array(), true));
         $this->SetTemplate('admin/topics.tpl');
+    }
+
+    /* ---------------------------------------------------------------------
+     * Стена
+     * ------------------------------------------------------------------- */
+
+    protected function EventWall()
+    {
+        $this->sAdminSection = 'wall';
+        $this->sAdminTitle = 'Стена';
+        $this->Viewer()->AddHtmlTitle('Стена');
+
+        $iPage = $this->GetPage();
+        $iPerPage = $this->GetAdminPerPage('walls_per_page', 20);
+        $iCount = 0;
+        $aWallPosts = $this->Admin()->GetWallPostsAdmin($iCount, $iPage, $iPerPage);
+
+        $this->Viewer()->Assign('aWallPosts', $aWallPosts);
+        $this->Viewer()->Assign('iCount', $iCount);
+        $this->Viewer()->Assign('aPaging', $this->MakePaging($iCount, $iPage, $iPerPage, Router::GetPath('admin') . 'wall/', array(), true));
+        $this->SetTemplate('admin/wall.tpl');
     }
 
     /* ---------------------------------------------------------------------

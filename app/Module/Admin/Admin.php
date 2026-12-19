@@ -457,6 +457,17 @@ class Admin extends Module
     }
 
     /**
+     * Список корневых записей на стене для обзорной таблицы админки.
+     */
+    public function GetWallPostsAdmin(&$iCount, $iPage = 1, $iPerPage = 20): array
+    {
+        $iPage = max(1, (int)$iPage);
+        $iPerPage = max(1, (int)$iPerPage);
+        $iCount = $this->oMapper->GetWallPostsCount();
+        return $this->oMapper->GetWallPostsAdmin($iPage, $iPerPage);
+    }
+
+    /**
      * Список последних опубликованных топиков для обзорной таблицы админки.
      */
     public function GetTopicsAdmin(&$iCount, $iPage = 1, $iPerPage = 20): array

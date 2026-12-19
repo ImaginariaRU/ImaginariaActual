@@ -318,6 +318,28 @@ class Admin extends Mapper
         return $aResult;
     }
 
+    public function GetWallPostsAdmin(int $iPage, int $iPerPage): array
+    {
+        $sWall = Config::Get('db.table.wall');
+        $sUser = Config::Get('db.table.user');
+        $sql = "SELECT w.id, w.wall_user_id, w.user_id, w.count_reply, w.date_add, w.text,
+                       u.user_login, wu.user_login AS wall_user_login
+                FROM {$sWall} w
+                LEFT JOIN {$sUser} u ON u.user_id = w.user_id
+                LEFT JOIN {$sUser} wu ON wu.user_id = w.wall_user_id
+                WHERE w.pid IS NULL
+                ORDER BY w.date_add DESC, w.id DESC
+                LIMIT ?d, ?d";
+        $aRows = $this->oDb->select($sql, max(0, ($iPage - 1) * $iPerPage), $iPerPage);
+        return is_array($aRows) ? $aRows : array();
+    }
+
+    public function GetWallPostsCount(): int
+    {
+        $sWall = Config::Get('db.table.wall');
+        return (int)$this->oDb->selectCell("SELECT COUNT(*) FROM {$sWall} WHERE pid IS NULL");
+    }
+
     public function GetPublishedTopicsCount(): int
     {
         $sTopic = Config::Get('db.table.topic');
