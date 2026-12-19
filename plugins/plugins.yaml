@@ -3,7 +3,7 @@
 # loader: legacy | psr4
 
 aceadminpanel:
-  enabled: true
+  enabled: false
   path: plugins/aceadminpanel
   class: PluginAceadminpanel
   loader: legacy
@@ -27,7 +27,7 @@ autocut:
   loader: legacy
 
 blacklist:
-  enabled: true
+  enabled: false
   path: plugins/blacklist
   class: PluginBlacklist
   loader: legacy
@@ -87,7 +87,7 @@ onlyupvote:
   loader: legacy
 
 page:
-  enabled: true
+  enabled: false
   path: plugins/page
   class: PluginPage
   loader: legacy
