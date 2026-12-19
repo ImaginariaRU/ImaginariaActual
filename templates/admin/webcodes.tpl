@@ -14,6 +14,7 @@
             <input type="hidden" name="field" value="{$sField|escape:'html'}">
             <textarea name="code" class="adm-code-textarea" rows="8" readonly>{$sCode|escape:'html'}</textarea>
             <div class="adm-code-actions">
+                <button type="button" class="adm-btn js-code-cancel" style="display:none">Отмена</button>
                 <button type="button" class="adm-btn js-code-edit">Изменить</button>
             </div>
         </form>

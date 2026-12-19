@@ -1138,10 +1138,18 @@ class Admin extends Action
                 } else {
                     $mCode = $_POST['code'] ?? '';
                     $sCode = is_string($mCode) ? $mCode : '';
-                    if ($this->PluginSettings()->Set('newwebcode', $sField, $sCode, $this->oUserCurrent->getId())) {
-                        $this->AdminNotice("Код для хука {$sField} сохранён.");
+                    if (trim($sCode) === '') {
+                        $this->AdminError("Пустое значение для хука {$sField} не сохранено.");
                     } else {
-                        $this->AdminError("Не удалось сохранить код для хука {$sField}.");
+                        $mCurrent = $this->PluginSettings()->Get('newwebcode', $sField, '');
+                        $sCurrent = is_string($mCurrent) ? $mCurrent : '';
+                        if ($sCode === $sCurrent) {
+                            $this->AdminNotice('Контент идентичен.');
+                        } elseif ($this->PluginSettings()->Set('newwebcode', $sField, $sCode, $this->oUserCurrent->getId())) {
+                            $this->AdminNotice("Код для хука {$sField} сохранён.");
+                        } else {
+                            $this->AdminError("Не удалось сохранить код для хука {$sField}.");
+                        }
                     }
                 }
             }

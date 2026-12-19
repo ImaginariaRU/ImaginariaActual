@@ -211,9 +211,14 @@ table.adm-table { width: 100%; border-collapse: collapse; background: var(--adm-
     background: var(--adm-panel);
 }
 .adm-code-field legend {
-    padding: 0 6px;
-    color: var(--adm-muted);
+    margin-left: 8px;
+    padding: 2px 8px;
+    border: 1px solid var(--adm-border);
+    border-radius: 4px;
+    background: #f8fafc;
+    color: var(--adm-text);
     font-size: 13px;
+    line-height: 1.4;
 }
 .adm-code-field legend code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -221,6 +226,11 @@ table.adm-table { width: 100%; border-collapse: collapse; background: var(--adm-
 .adm-code-field.is-editing {
     border-color: var(--adm-accent);
     box-shadow: 0 0 0 1px rgba(37, 99, 235, .15);
+}
+.adm-code-field.is-editing legend {
+    border-color: var(--adm-accent);
+    background: #eff6ff;
+    color: var(--adm-accent);
 }
 .adm-code-textarea {
     width: 100%;
@@ -240,5 +250,6 @@ table.adm-table { width: 100%; border-collapse: collapse; background: var(--adm-
 .adm-code-actions {
     display: flex;
     justify-content: flex-end;
+    gap: 8px;
     margin-top: 10px;
 }

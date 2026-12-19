@@ -11,6 +11,30 @@ document.addEventListener('submit', function (e) {
     }
 }, true);
 document.addEventListener('click', function (e) {
+    var codeCancel = e.target.closest ? e.target.closest('.js-code-cancel') : null;
+    if (codeCancel) {
+        var cancelForm = codeCancel.closest('form');
+        if (cancelForm) {
+            var cancelArea = cancelForm.querySelector('textarea[name="code"]');
+            var cancelEdit = cancelForm.querySelector('.js-code-edit');
+            if (cancelArea) {
+                if (typeof cancelArea.dataset.original !== 'undefined') {
+                    cancelArea.value = cancelArea.dataset.original;
+                }
+                cancelArea.readOnly = true;
+            }
+            codeCancel.style.display = 'none';
+            if (cancelEdit) {
+                cancelEdit.textContent = 'Изменить';
+                cancelEdit.classList.remove('adm-btn-primary');
+            }
+            var cancelField = cancelForm.closest('fieldset');
+            if (cancelField) {
+                cancelField.classList.remove('is-editing');
+            }
+        }
+        return;
+    }
     var codeBtn = e.target.closest ? e.target.closest('.js-code-edit') : null;
     if (codeBtn) {
         var codeForm = codeBtn.closest('form');
@@ -19,10 +43,15 @@ document.addEventListener('click', function (e) {
             return;
         }
         if (codeArea.readOnly) {
+            codeArea.dataset.original = codeArea.value;
             codeArea.readOnly = false;
             codeArea.focus();
             codeBtn.textContent = 'Сохранить';
             codeBtn.classList.add('adm-btn-primary');
+            var codeCancelBtn = codeForm.querySelector('.js-code-cancel');
+            if (codeCancelBtn) {
+                codeCancelBtn.style.display = '';
+            }
             var codeField = codeForm.closest('fieldset');
             if (codeField) {
                 codeField.classList.add('is-editing');
