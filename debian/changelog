@@ -1,3 +1,16 @@
+imaginaria (2.39.5) stable; urgency=medium
+
+  * [*] app/Module/Searchd вместо Module\Sphinx: поиск, счётчики и highlight() через Foolz SphinxQL wrapper (Arris\Toolkit\SphinxQL\FoolzWrapper); SphinxAPI/SphinxClient и legacy-режим удалены
+  * [*] search.php и Action\Search переведены на новый API: /search/ работает напрямую, search.php подключается через Imaginaria\Module\Searchd\Client
+  * [+] config/config.php: searchd.params (host, port, user, password, type) и searchd.indexes; переопределяются в config.local.php; старые module.search.sphinx/mode удалены
+  * [+] RT-индексы topicsIndex и commentsIndex: config/searchd/conf.d/indexes.rt вместо plain-индексов и *Today; source.imaginaria.conf удалён
+  * [+] admin.tools/searchd.rebuild.php: перестройка RT-индексов через Arris\Toolkit\SphinxQL\PDOWrapper (--index, --chunk, --sleep, --create для тестового стенда)
+  * [+] RT-индексы обновляются инкрементально при добавлении/изменении/удалении топиков и комментариев, смене publish/названия топика и удалении пользователя
+  * [-] удалены устаревшие config/config.conf и примеры plugins/simplesearch/examples/*
+  * [!] после обновления: применить indexes.rt в MantiConf, перезапустить Manticore и выполнить php admin.tools/searchd.rebuild.php
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sat, 19 Dec 2026 20:58:00 +0300
+
 imaginaria (2.39.0) stable; urgency=medium
 
   * [*] новая core-админка /admin/ (Imaginaria\Action\Admin, Module\Admin, templates/admin) вместо aceadminpanel: dashboard, сброс кэшей, пользователи и профиль, баны, домены регистрации, инвайты, блоги, посты, стена, теги, статические страницы, поля контактов, веб-коды
