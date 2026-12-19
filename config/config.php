@@ -199,6 +199,12 @@ $config['module']['topic']['slug']['table'] = '___db.table.prefix___niceurl_topi
 $config['module']['topic']['slug']['url'] = '/%blog%/%title%';
 $config['module']['topic']['slug']['url_postfix'] = '.html';
 $config['module']['topic']['slug']['url_personal_blog'] = 'p';
+// Модуль Scheduler (очередь отложенных задач, запускается кроном раз в минуту)
+$config['module']['scheduler']['batch_size'] = 50;      // Максимум задач за один запуск крона
+$config['module']['scheduler']['max_attempts'] = 3;     // Максимум попыток выполнения задачи
+$config['module']['scheduler']['retry_delay'] = 60;     // Базовая задержка повтора, секунд (умножается на номер попытки)
+$config['module']['scheduler']['lock_ttl'] = 900;       // Через сколько секунд возвращать зависшую running-задачу в очередь
+
 // Модуль User
 $config['module']['user']['per_page'] = 15;          // Число юзеров на страницу на странице статистики и в профиле пользователя
 $config['module']['user']['friend_on_profile'] = 15;          // Ограничение на вывод числа друзей пользователя на странице его профиля
@@ -381,6 +387,7 @@ $config['db']['table']['country_user'] = '___db.table.prefix___country_user';
 $config['db']['table']['reminder'] = '___db.table.prefix___reminder';
 $config['db']['table']['session'] = '___db.table.prefix___session';
 $config['db']['table']['notify_task'] = '___db.table.prefix___notify_task';
+$config['db']['table']['scheduler_task'] = '___db.table.prefix___scheduler_task';
 $config['db']['table']['userfeed_subscribe'] = '___db.table.prefix___userfeed_subscribe';
 $config['db']['table']['stream_subscribe'] = '___db.table.prefix___stream_subscribe';
 $config['db']['table']['stream_event'] = '___db.table.prefix___stream_event';

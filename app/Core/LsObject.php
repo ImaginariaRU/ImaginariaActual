@@ -19,6 +19,7 @@ use Imaginaria\Module\Page\Page as ModulePage;
 use Imaginaria\Module\PluginSettings\PluginSettings as ModulePluginSettings;
 use Imaginaria\Module\Plugin\Plugin as ModulePlugin;
 use Imaginaria\Module\Rating\Rating as ModuleRating;
+use Imaginaria\Module\Scheduler\Scheduler as ModuleScheduler;
 use Imaginaria\Module\Security\Security as ModuleSecurity;
 use Imaginaria\Module\Session\Session as ModuleSession;
 use Imaginaria\Module\Searchd\Searchd as ModuleSearchd;
@@ -361,6 +362,16 @@ abstract class LsObject
     protected function Database(): ModuleDatabase
     {
         return Engine::getInstance()->GetModuleObject('Database');
+    }
+
+    /**
+     * Явный аксессор модуля Scheduler.
+     *
+     * @return ModuleScheduler
+     */
+    protected function Scheduler(): ModuleScheduler
+    {
+        return Engine::getInstance()->GetModuleObject('Scheduler');
     }
 
     /**
