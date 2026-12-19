@@ -8,6 +8,9 @@
 	{if $sEditorMode == 'medium'}
 		<link rel="stylesheet" href="{cfg name='path.root.web'}/engine/assets/editor/vendor/medium-editor/medium-editor.min.css?v=1">
 		<link rel="stylesheet" href="{cfg name='path.root.web'}/engine/assets/editor/vendor/medium-editor/themes/default.css?v=1">
+	{elseif $sEditorMode == 'markitup'}
+		<link rel="stylesheet" href="{cfg name='path.root.web'}/engine/assets/jquery/markitup/skins/simple/style.css?v=1">
+		<link rel="stylesheet" href="{cfg name='path.root.web'}/engine/assets/jquery/markitup/sets/default/style.css?v=1">
 	{/if}
 </head>
 <body class="im-editor-body">

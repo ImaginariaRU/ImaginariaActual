@@ -67,6 +67,80 @@
         mediumEditor.subscribe('editableInput', syncEditors);
     };
 
+    const initMarkItUp = () => {
+        if (mode !== 'markitup' || !textarea || !window.jQuery) {
+            return;
+        }
+
+        const $ = window.jQuery;
+        $('.im-editor-textarea').markItUp({
+            onShiftEnter: { keepDefault: false, replaceWith: '<br />\n' },
+            onCtrlEnter: { keepDefault: false, openWith: '\n<p>', closeWith: '</p>' },
+            onTab: { keepDefault: false, replaceWith: '    ' },
+            markupSet: [
+                { name: 'H4', className: 'editor-h4', openWith: '<h4>', closeWith: '</h4>' },
+                { name: 'H5', className: 'editor-h5', openWith: '<h5>', closeWith: '</h5>' },
+                { name: 'H6', className: 'editor-h6', openWith: '<h6>', closeWith: '</h6>' },
+                { separator: '---------------' },
+                { name: 'B', className: 'editor-bold', key: 'B', openWith: '(!(<strong>|!|<b>)!)', closeWith: '(!(</strong>|!|</b>)!)' },
+                { name: 'I', className: 'editor-italic', key: 'I', openWith: '(!(<em>|!|<i>)!)', closeWith: '(!(</em>|!|</i>)!)' },
+                { name: 'S', className: 'editor-stroke', key: 'S', openWith: '<s>', closeWith: '</s>' },
+                { name: 'U', className: 'editor-underline', key: 'U', openWith: '<u>', closeWith: '</u>' },
+                {
+                    name: 'Quote',
+                    className: 'editor-quote',
+                    key: 'Q',
+                    replaceWith: function (markitup) {
+                        if (markitup.selectionOuter) {
+                            return '<blockquote>' + markitup.selectionOuter + '</blockquote>';
+                        }
+                        if (markitup.selection) {
+                            return '<blockquote>' + markitup.selection + '</blockquote>';
+                        }
+                        return '<blockquote></blockquote>';
+                    }
+                },
+                { name: 'Code', className: 'editor-code', openWith: '<code>', closeWith: '</code>' },
+                { separator: '---------------' },
+                {
+                    name: 'UL',
+                    className: 'editor-ul',
+                    openWith: '    <li>',
+                    closeWith: '</li>',
+                    multiline: true,
+                    openBlockWith: '<ul>\n',
+                    closeBlockWith: '\n</ul>'
+                },
+                {
+                    name: 'OL',
+                    className: 'editor-ol',
+                    openWith: '    <li>',
+                    closeWith: '</li>',
+                    multiline: true,
+                    openBlockWith: '<ol>\n',
+                    closeBlockWith: '\n</ol>'
+                },
+                { separator: '---------------' },
+                {
+                    name: 'Link',
+                    className: 'editor-link',
+                    key: 'L',
+                    openWith: '<a href="[![' + 'http://' + ']!]"(!( title="[![Title]!]")!)>',
+                    closeWith: '</a>',
+                    placeHolder: 'http://'
+                },
+                { separator: '---------------' },
+                {
+                    name: 'Clear',
+                    className: 'editor-clean',
+                    replaceWith: function (markitup) {
+                        return markitup.selection.replace(/<(.*?)>/g, '');
+                    }
+                }
+            ]
+        });
+    };
+
     const initTinyMce = () => {
         if (mode !== 'tinymce' || !window.tinyMCE || !window.tinyMCE.init || !textarea) {
             return;
@@ -220,6 +294,7 @@
     }
 
     initMediumEditor();
+    initMarkItUp();
     initTinyMce();
     initPreview();
     initQuestionAnswers();

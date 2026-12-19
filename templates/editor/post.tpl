@@ -4,12 +4,12 @@
 	{elseif $oConfig->GetValue('editor.wysiwyg.editor') == 'tinymce'}
 		{assign var=sEditorMode value='tinymce'}
 	{else}
-		{assign var=sEditorMode value='plain'}
+		{assign var=sEditorMode value='markitup'}
 	{/if}
 {elseif $oConfig->GetValue('editor.markdown.enabled')}
 	{assign var=sEditorMode value='markdown'}
 {else}
-	{assign var=sEditorMode value='plain'}
+	{assign var=sEditorMode value='markitup'}
 {/if}
 
 {capture name='sEditorHeading'}

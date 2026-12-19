@@ -10,6 +10,9 @@ window.ImaginariaEditor = {
 	<script src="{cfg name='path.root.web'}/engine/assets/editor/vendor/medium-editor/medium-editor.min.js"></script>
 {elseif $sEditorMode == 'tinymce'}
 	<script src="{cfg name='path.root.web'}/engine/assets/tinymce-jq/tiny_mce.js"></script>
+{elseif $sEditorMode == 'markitup'}
+	<script src="{cfg name='path.root.web'}/engine/assets/jquery/jquery-1.7.2.js"></script>
+	<script src="{cfg name='path.root.web'}/engine/assets/jquery/markitup/jquery.markitup.js"></script>
 {/if}
 <script src="{cfg name='path.root.web'}/engine/assets/editor/js/editor.js?v=1"></script>
 </body>
