@@ -1,5 +1,7 @@
 <?php
 
+use Imaginaria\Message;
+
 /*-------------------------------------------------------
 *
 *   CMS LiveStreet (1.x)
@@ -59,6 +61,67 @@ class PluginComplaint_HookComplaint extends Hook
         }
 
         $iPage = max(1, (int)getRequest('page', 1, 'get'));
+        $iPostPage = (int)getRequest('page', 0, 'post');
+        if ($iPostPage > 0) {
+            $iPage = max(1, $iPostPage);
+        }
+
+        if (isPost('action')) {
+            $this->Security()->ValidateSendForm();
+            $sAction = getRequestStr('action', '', 'post');
+            $aIds = getRequest('ids', array(), 'post');
+            if (!is_array($aIds)) {
+                $aIds = array();
+            }
+            $aIds = array_values(array_unique(array_filter(array_map('intval', $aIds))));
+
+            if (!$aIds) {
+                Message::AddError('Не выбрано ни одной жалобы.', null, true);
+            } else {
+                if ($sAction === 'viewed') {
+                    $iAffected = $this->PluginComplaint_Complaint_MarkComplaintsViewed($aIds);
+                    Message::AddNotice("Отмечено жалоб как учтённые: {$iAffected}.", null, true);
+                } elseif ($sAction === 'delete_complaint') {
+                    $iDeleted = 0;
+                    foreach ($aIds as $iComplaintId) {
+                        if ($this->PluginComplaint_Complaint_DeleteComplaint($iComplaintId)) {
+                            $iDeleted++;
+                        }
+                    }
+                    Message::AddNotice("Удалено жалоб: {$iDeleted}.", null, true);
+                } elseif ($sAction === 'delete_topic') {
+                    $iDeleted = 0;
+                    $aProcessedTopics = array();
+                    foreach ($this->PluginComplaint_Complaint_GetComplaintsByIds($aIds) as $oComplaint) {
+                        $iTopicId = (int)$oComplaint->getTopicId();
+                        if ($iTopicId <= 0 || isset($aProcessedTopics[$iTopicId])) {
+                            continue;
+                        }
+                        $aProcessedTopics[$iTopicId] = true;
+                        $oTopic = $this->Topic()->GetTopicById($iTopicId);
+                        if (!$oTopic) {
+                            continue;
+                        }
+                        $this->Hook()->Run('topic_delete_before', array('oTopic' => $oTopic));
+                        $bResult = $this->Topic()->DeleteTopic($oTopic);
+                        $this->Hook()->Run('topic_delete_after', array('oTopic' => $oTopic));
+                        if ($bResult) {
+                            $iDeleted++;
+                        }
+                    }
+                    Message::AddNotice("Удалено топиков: {$iDeleted}.", null, true);
+                } else {
+                    Message::AddError('Неизвестное действие.', null, true);
+                }
+            }
+
+            $sUrl = Router::GetPath('admin') . 'complaints/';
+            if ($iPage > 1) {
+                $sUrl .= '?page=' . $iPage;
+            }
+            Router::Location($sUrl);
+        }
+
         $iPerPage = max(1, (int)(Config::Get('plugin.complaint.per_page') ?: 20));
         $aResult = $this->PluginComplaint_Complaint_GetComplaintsByFilter(array(), $iPage, $iPerPage);
         $aComplaints = is_array($aResult['collection'] ?? null) ? $aResult['collection'] : array();
@@ -72,6 +135,7 @@ class PluginComplaint_HookComplaint extends Hook
             array(
                 'aComplaints' => $aComplaints,
                 'iCount' => $iCount,
+                'iPage' => $iPage,
                 'aPaging' => $oAction->MakePluginAdminPaging(
                     $iCount,
                     $iPage,

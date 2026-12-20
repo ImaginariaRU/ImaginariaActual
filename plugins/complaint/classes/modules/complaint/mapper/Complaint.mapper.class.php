@@ -56,6 +56,43 @@ class PluginComplaint_ModuleComplaint_MapperComplaint extends Mapper
     }
 
     /**
+     * Список жалоб по ID.
+     *
+     * @param array $aIds
+     * @return array
+     */
+    public function GetComplaintsByIds(array $aIds)
+    {
+        $aIds = array_values(array_filter(array_map('intval', $aIds)));
+        if (!$aIds) {
+            return array();
+        }
+        $sql = "SELECT * FROM " . Config::Get('db.table.complaint.complaint') . " WHERE complaint_id IN (?a)";
+        $aRows = $this->oDb->select($sql, $aIds);
+        return is_array($aRows) ? $aRows : array();
+    }
+
+    /**
+     * Массово меняет статус жалоб.
+     *
+     * @param array $aIds
+     * @param int $iStatus
+     * @return int
+     */
+    public function SetComplaintsStatus(array $aIds, int $iStatus = 1)
+    {
+        $aIds = array_values(array_filter(array_map('intval', $aIds)));
+        if (!$aIds) {
+            return 0;
+        }
+        $sql = "UPDATE " . Config::Get('db.table.complaint.complaint') . "
+                SET complaint_status = ?d
+                WHERE complaint_id IN (?a)";
+        $iAffected = $this->oDb->query($sql, $iStatus, $aIds);
+        return (int)$iAffected;
+    }
+
+    /**
      * Удаляем жалобу
      *
      * @param integer $iComplaintId

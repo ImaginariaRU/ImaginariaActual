@@ -60,6 +60,36 @@ class PluginComplaint_ModuleComplaint extends Module
     }
 
     /**
+     * Список жалоб по ID.
+     *
+     * @param array $aIds
+     * @return PluginComplaint_ModuleComplaint_EntityComplaint[]
+     */
+    public function GetComplaintsByIds(array $aIds)
+    {
+        $aRows = $this->oMapper->GetComplaintsByIds($aIds);
+        return $this->GetComplaintsAdditionalData($aRows);
+    }
+
+    /**
+     * Помечает жалобы как учтённые.
+     *
+     * @param array $aIds
+     * @return int
+     */
+    public function MarkComplaintsViewed(array $aIds)
+    {
+        $iAffected = $this->oMapper->SetComplaintsStatus($aIds, 1);
+        if ($iAffected > 0) {
+            Cache::Clean(
+                \Imaginaria\Cache\CleanMode::MATCHING_TAG,
+                array('complaint_update', 'complaint_new')
+            );
+        }
+        return $iAffected;
+    }
+
+    /**
      * Удаляем жалобу
      *
      * @param integer $iComplaintId
