@@ -29,6 +29,14 @@
 <div class="im-editor-page">
 	<header class="im-editor-page-head">
 		<h1>{$smarty.capture.sEditorHeading}</h1>
+
+		<div class="im-editor-search">
+			<button type="button" id="editor-search-show" class="im-editor-search-show">{$aLang.search_submit}</button>
+			<form id="editor-search-form" class="im-editor-search-form" action="{router page='search'}topics/" method="GET" hidden="hidden">
+				<input type="text" id="editor-search-input" name="q" maxlength="255" placeholder="{$aLang.search}" class="im-editor-input" />
+				<button type="submit" class="im-editor-btn im-editor-btn-primary">{$aLang.search_submit}</button>
+			</form>
+		</div>
 	</header>
 
 	{if (isset($aMsgError) && $aMsgError) || (isset($aMsgNotice) && $aMsgNotice)}

@@ -65,6 +65,10 @@ body.im-editor-body {
 }
 
 .im-editor-page-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 20px;
 	margin-bottom: 18px;
 }
 
@@ -73,6 +77,47 @@ body.im-editor-body {
 	font-size: 26px;
 	font-weight: 600;
 	line-height: 1.25;
+}
+
+.im-editor-search {
+	flex: 0 0 auto;
+}
+
+.im-editor-search-show {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #3763b3;
+	cursor: pointer;
+	font: inherit;
+	font-size: 14px;
+	text-decoration: underline;
+}
+
+.im-editor-search-show:hover {
+	color: #1f2933;
+}
+
+.im-editor-search-form {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.im-editor-search-form[hidden] {
+	display: none;
+}
+
+.im-editor-search-form .im-editor-input {
+	width: 240px;
+	padding: 6px 9px;
+	font-size: 14px;
+}
+
+.im-editor-search-form .im-editor-btn {
+	min-height: 32px;
+	padding: 5px 12px;
+	font-size: 13px;
 }
 
 .im-editor-messages {
@@ -332,6 +377,10 @@ body.im-editor-body {
 
 .im-editor-btn-primary:hover {
 	background: #2f559b;
+}
+
+.im-editor-preview-panel[hidden] {
+	display: none;
 }
 
 .im-editor-preview-panel {

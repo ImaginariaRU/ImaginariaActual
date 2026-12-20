@@ -396,6 +396,39 @@
         });
     };
 
+    const initSearchToggle = () => {
+        const showButton = document.getElementById('editor-search-show');
+        const form = document.getElementById('editor-search-form');
+        const input = document.getElementById('editor-search-input');
+        if (!showButton || !form || !input) {
+            return;
+        }
+
+        const hide = () => {
+            form.hidden = true;
+            showButton.hidden = false;
+        };
+
+        showButton.addEventListener('click', () => {
+            showButton.hidden = true;
+            form.hidden = false;
+            input.focus();
+        });
+
+        form.addEventListener('click', (event) => {
+            event.stopPropagation();
+        });
+
+        document.addEventListener('click', (event) => {
+            if (form.hidden) {
+                return;
+            }
+            if (!form.contains(event.target) && input.value.trim() === '') {
+                hide();
+            }
+        });
+    };
+
     const initQuestionAnswers = () => {
         const list = document.getElementById('question_list');
         const addButton = document.getElementById('question-add-answer');
@@ -449,5 +482,6 @@
     initTinyMce();
     initPreview();
     initTagAutocomplete();
+    initSearchToggle();
     initQuestionAnswers();
 })(window, document);

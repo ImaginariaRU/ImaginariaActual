@@ -19,7 +19,6 @@
 		<a class="im-editor-brand" href="{cfg name='path.root.web'}/">{$oConfig->GetValue('view.name')|escape:'html'}</a>
 		<nav class="im-editor-topnav">
 			<a href="{cfg name='path.root.web'}/">{$aLang.editor_go_to_site}</a>
-			<a href="{router page='search'}">{$aLang.editor_search}</a>
 			<a href="{router page='login'}exit/?security_ls_key={$LIVESTREET_SECURITY_KEY}">{$aLang.exit}</a>
 		</nav>
 	</div>
