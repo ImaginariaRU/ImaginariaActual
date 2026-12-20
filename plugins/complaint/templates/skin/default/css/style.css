@@ -13,10 +13,34 @@
     white-space: nowrap;
 }
 
+.complaint-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, .5);
+}
+
+.complaint-overlay.is-open {
+    display: block;
+}
+
 .modal.modal-complaint-window {
+    display: none;
     width: 460px;
     margin-left: -230px;
     top: 12%;
+    z-index: 10001;
+}
+
+.modal.modal-complaint-window.is-open {
+    display: block;
+}
+
+.modal.modal-complaint-window .complaint-close {
+    padding: 0;
+    border: 0;
+    cursor: pointer;
 }
 
 .modal.modal-complaint-window .modal-header h3 {
