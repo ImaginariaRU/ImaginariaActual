@@ -1,4 +1,5 @@
 </main>
+<footer class="im-editor-footer" aria-hidden="true"></footer>
 <script type="text/javascript">
 window.ImaginariaEditor = {
 	mode: '{$sEditorMode}',
