@@ -2,5 +2,75 @@
     float: right;
     padding: 0 10px 0 0;
     margin-right: 0;
-    overflow: hidden;
+    overflow: visible;
+}
+
+.topic .topic-footer .topic-info li.complaint-layer .complaint-button {
+    padding: 2px 9px 3px;
+    font-size: 11px;
+    line-height: 14px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.modal.modal-complaint-window {
+    width: 460px;
+    margin-left: -230px;
+    top: 12%;
+}
+
+.modal.modal-complaint-window .modal-header h3 {
+    margin: 0;
+}
+
+.modal.modal-complaint-window .modal-content {
+    padding: 18px 24px 22px;
+}
+
+.modal.modal-complaint-window .complaint-field {
+    margin: 0 0 14px;
+}
+
+.modal.modal-complaint-window .complaint-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 700;
+    color: #434343;
+}
+
+.modal.modal-complaint-window .complaint-textarea {
+    width: 100%;
+    min-height: 110px;
+    padding: 8px 10px;
+    border: 1px solid #c9c9c9;
+    border-radius: 4px;
+    background: #fff;
+    font: 13px/1.45 Verdana, Arial, sans-serif;
+    color: #333;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.modal.modal-complaint-window .complaint-textarea:focus {
+    border-color: #57BCEB;
+    box-shadow: 0 2px 4px rgba(0,0,0,.07) inset, 0 0 3px #00A8FF;
+    outline: none;
+}
+
+.modal.modal-complaint-window .complaint-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+.modal.modal-complaint-window .complaint-actions .button {
+    margin: 0;
+}
+
+@media (max-width: 520px) {
+    .modal.modal-complaint-window {
+        width: calc(100vw - 24px);
+        margin-left: calc((100vw - 24px) / -2);
+    }
 }

@@ -6,12 +6,13 @@ ls.complaint = (function () {
         var url = aRouter['complaint'] + 'ajax_complaint/';
         form.find('button').attr('disabled', true);
         ls.ajaxSubmit(url, form, function (result) {
-            $('#form_complaint').find('button').attr('disabled', false);
+            form.find('button').attr('disabled', false);
             if (result.bStateError) {
                 ls.msg.error(null, result.sMsg);
             } else {
-                $("#window_complaint").jqmHide();
+                $('#window_complaint').jqmHide();
                 $('#complaint-button').hide();
+                form.find('#complaint_text').val('');
                 ls.msg.notice(null, result.sMsg);
             }
         });
@@ -22,9 +23,13 @@ ls.complaint = (function () {
 }).call(ls.complaint || {}, jQuery);
 
 jQuery(document).ready(function ($) {
-    $('#window_complaint').clone().appendTo('body');
+    var modal = $('#window_complaint');
+    if (!modal.length) {
+        return;
+    }
+    modal.jqm();
     $('#complaint-button').on('click', function () {
-        $('#form_complaint_topic_id').val(parseInt($(this).data('topic-id')));
-        $("#window_complaint").jqm().jqmShow();
+        $('#form_complaint_topic_id').val(parseInt($(this).data('topic-id'), 10));
+        modal.jqmShow();
     });
 });

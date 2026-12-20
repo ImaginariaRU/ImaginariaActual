@@ -17,6 +17,22 @@ class PluginComplaint_HookComplaint extends Hook
         $this->AddHook('template_admin_nav_items', 'InjectAdminNav');
         $this->AddHook('admin_plugin_section', 'AdminPluginSection');
         $this->AddHook('template_topic_show_info', 'TplTopicFooterComplaint');
+        $this->AddHook('template_body_end', 'RenderComplaintModal');
+    }
+
+    /**
+     * Выводим модальное окно жалобы в конце body на странице топика.
+     * @return string
+     */
+    public function RenderComplaintModal()
+    {
+        if (Router::GetAction() != 'blog') {
+            return '';
+        }
+        if (!$this->User()->GetUserCurrent()) {
+            return '';
+        }
+        return $this->Viewer()->Fetch(Plugin::GetTemplatePath('complaint') . 'complaint_modal.tpl');
     }
 
     /**

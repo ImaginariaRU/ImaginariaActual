@@ -53,8 +53,8 @@ final class Lang
 
         self::addFile($sServerPath . '/templates/language/' . self::LANG . '.php');
 
-        if (class_exists('Engine', false)) {
-            $aPlugins = \Engine::getInstance()->GetPlugins();
+        if (class_exists(\Imaginaria\Core\Engine::class)) {
+            $aPlugins = \Imaginaria\Core\Engine::getInstance()->GetPlugins();
             if (is_array($aPlugins)) {
                 foreach ($aPlugins as $sPluginName => $oPlugin) {
                     if (is_object($oPlugin) && method_exists($oPlugin, 'GetLangDictionary')) {
