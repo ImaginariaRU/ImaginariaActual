@@ -164,13 +164,12 @@ class Admin extends Action
         $aFilter = array(
             'status' => (string)getRequestStr('status', '', 'get'),
             'to' => trim((string)getRequestStr('to', '', 'get')),
-            'subject' => trim((string)getRequestStr('subject', '', 'get')),
         );
         if (!isset($aStatusMeta[$aFilter['status']])) {
             $aFilter['status'] = '';
         }
 
-        $aSortAllowed = array('id', 'to', 'status', 'attempts', 'created', 'run_at', 'sent');
+        $aSortAllowed = array('id', 'to', 'status', 'attempts');
         $sSort = getRequestStr('sort', 'id', 'get');
         if (!in_array($sSort, $aSortAllowed, true)) {
             $sSort = 'id';
@@ -186,6 +185,24 @@ class Admin extends Action
             $aMeta = $aStatusMeta[$sStatus] ?? array('label' => $sStatus, 'class' => 'adm-badge-muted');
             $aMail['status_label'] = $aMeta['label'];
             $aMail['status_class'] = $aMeta['class'];
+
+            if ($sStatus === 'sent') {
+                $aMail['when_kind'] = 'sent';
+                $aMail['when_label'] = 'Отправлено';
+                $aMail['when_value'] = (string)($aMail['date_sent'] ?: $aMail['date_updated']);
+            } elseif ($sStatus === 'failed' || $sStatus === 'cancelled') {
+                $aMail['when_kind'] = $sStatus;
+                $aMail['when_label'] = $aMeta['label'];
+                $aMail['when_value'] = (string)($aMail['date_updated'] ?: $aMail['date_created']);
+            } elseif ($sStatus === 'running') {
+                $aMail['when_kind'] = 'running';
+                $aMail['when_label'] = 'Отправляется';
+                $aMail['when_value'] = (string)($aMail['run_at'] ?: $aMail['date_created']);
+            } else {
+                $aMail['when_kind'] = 'scheduled';
+                $aMail['when_label'] = 'Запланировано';
+                $aMail['when_value'] = (string)($aMail['run_at'] ?: $aMail['date_created']);
+            }
         }
         unset($aMail);
 

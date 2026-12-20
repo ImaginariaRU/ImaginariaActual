@@ -145,20 +145,12 @@ class MailQueue extends Mapper
             $aArgs[] = '%' . $aFilter['to'] . '%';
             $aArgs[] = '%' . $aFilter['to'] . '%';
         }
-        if (!empty($aFilter['subject'])) {
-            $aWhere[] = 'm.mail_subject LIKE ?';
-            $aArgs[] = '%' . $aFilter['subject'] . '%';
-        }
 
         $aSortMap = array(
             'id' => 'm.mail_id',
             'to' => 'm.mail_to',
-            'subject' => 'm.mail_subject',
             'status' => 'm.status',
             'attempts' => 'm.attempts',
-            'created' => 'm.date_created',
-            'run_at' => 'm.run_at',
-            'sent' => 'm.date_sent',
         );
         $sOrderExpr = $aSortMap[$sSortKey] ?? 'm.mail_id';
         $sOrderDir = strtolower($sSortDir) === 'asc' ? 'ASC' : 'DESC';
@@ -166,8 +158,8 @@ class MailQueue extends Mapper
 
         $iPage = max(1, $iPage);
         $iPerPage = max(1, $iPerPage);
-        $sql = "SELECT m.mail_id, m.mail_to, m.mail_to_name, m.mail_subject, m.mail_is_html,
-                       m.run_at, m.status, m.attempts, m.locked_at, m.last_error,
+        $sql = "SELECT m.mail_id, m.mail_to, m.mail_to_name,
+                       m.run_at, m.status, m.attempts, m.last_error,
                        m.date_created, m.date_updated, m.date_sent
                 FROM {$sTable} m
                 WHERE {$sWhere}

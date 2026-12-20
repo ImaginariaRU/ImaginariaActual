@@ -177,6 +177,13 @@ table.adm-table { width: 100%; border-collapse: collapse; background: var(--adm-
 .adm-badge-info { background: #dbeafe; color: #1e40af; }
 .adm-badge-warning { background: #fef3c7; color: #92400e; }
 .adm-table-mails { table-layout: fixed; min-width: 1120px; }
+.adm-mail-when { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.adm-mail-when svg { width: 15px; height: 15px; flex: 0 0 15px; }
+.adm-mail-when-sent svg { color: var(--adm-success); }
+.adm-mail-when-scheduled svg { color: var(--adm-accent); }
+.adm-mail-when-running svg { color: #b45309; }
+.adm-mail-when-failed svg { color: var(--adm-danger); }
+.adm-mail-when-cancelled svg { color: var(--adm-muted); }
 .adm-mail-error { color: #991b1b; font-size: 12px; overflow-wrap: anywhere; }
 .adm-mail-body { min-height: 220px; }
 

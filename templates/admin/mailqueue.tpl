@@ -8,10 +8,6 @@
                 <input type="text" name="to" class="adm-input" value="{$aFilter.to|escape:'html'}" placeholder="email или имя">
             </div>
             <div class="adm-form-row">
-                <label>Тема</label>
-                <input type="text" name="subject" class="adm-input" value="{$aFilter.subject|escape:'html'}">
-            </div>
-            <div class="adm-form-row">
                 <label>Статус</label>
                 <select name="status" class="adm-select">
                     <option value="">все</option>
@@ -53,9 +49,7 @@
                     <th style="width: 220px"><a href="{$aSortUrls.to|escape:'html'}">Получатель</a></th>
                     <th class="adm-cell-center" style="width: 125px"><a href="{$aSortUrls.status|escape:'html'}">Статус</a></th>
                     <th class="adm-cell-center" style="width: 90px"><a href="{$aSortUrls.attempts|escape:'html'}">Попытки</a></th>
-                    <th class="adm-cell-center" style="width: 145px"><a href="{$aSortUrls.created|escape:'html'}">Создано</a></th>
-                    <th class="adm-cell-center" style="width: 145px"><a href="{$aSortUrls.run_at|escape:'html'}">Запланировано</a></th>
-                    <th class="adm-cell-center" style="width: 145px"><a href="{$aSortUrls.sent|escape:'html'}">Отправлено</a></th>
+                    <th class="adm-cell-center" style="width: 190px">Отправка</th>
                     <th style="width: 160px">Ошибка</th>
                 </tr>
             </thead>
@@ -76,9 +70,20 @@
                                 <span class="adm-badge {$aMail.status_class|escape:'html'}">{$aMail.status_label|escape:'html'}</span>
                             </td>
                             <td class="adm-cell-center">{$aMail.attempts}</td>
-                            <td class="adm-cell-center nowrap">{$aMail.date_created|escape:'html'}</td>
-                            <td class="adm-cell-center nowrap">{$aMail.run_at|escape:'html'}</td>
-                            <td class="adm-cell-center nowrap">{$aMail.date_sent|default:'—'|escape:'html'}</td>
+                            <td class="adm-cell-center">
+                                <span class="adm-mail-when adm-mail-when-{$aMail.when_kind|escape:'html'}" title="{$aMail.when_label|escape:'html'}">
+                                    {if $aMail.when_kind == 'sent'}
+                                        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm3.03 4.47a.75.75 0 0 0-1.06 0L7.25 8.69 6.03 7.47a.75.75 0 0 0-1.06 1.06l1.75 1.75a.75.75 0 0 0 1.06 0l3.25-3.25a.75.75 0 0 0 0-1.06z"/></svg>
+                                    {elseif $aMail.when_kind == 'failed'}
+                                        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm0 3.25a.75.75 0 0 1 .75.75v2.75a.75.75 0 0 1-1.5 0V5.5A.75.75 0 0 1 8 4.75zm0 6a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8z"/></svg>
+                                    {elseif $aMail.when_kind == 'cancelled'}
+                                        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm-2.75 5.75h5.5a.75.75 0 0 1 0 1.5h-5.5a.75.75 0 0 1 0-1.5z"/></svg>
+                                    {else}
+                                        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M8 4.5V8l2.25 1.5"/></svg>
+                                    {/if}
+                                    <span class="adm-nowrap">{$aMail.when_value|default:'—'|escape:'html'}</span>
+                                </span>
+                            </td>
                             <td class="adm-col-wrap">
                                 {if $aMail.last_error}
                                     <span class="adm-mail-error">{$aMail.last_error|truncate:90:'…'|escape:'html'}</span>
@@ -89,7 +94,7 @@
                         </tr>
                     {/foreach}
                 {else}
-                    <tr><td colspan="8" class="adm-empty">Писем не найдено.</td></tr>
+                    <tr><td colspan="6" class="adm-empty">Писем не найдено.</td></tr>
                 {/if}
             </tbody>
         </table>
