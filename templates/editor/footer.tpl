@@ -3,6 +3,8 @@
 window.ImaginariaEditor = {
 	mode: '{$sEditorMode}',
 	previewUrl: '{router page='ajax'}preview/topic/',
+	tagsUrl: '{router page='ajax'}autocompleter/tag/',
+	securityKey: '{$LIVESTREET_SECURITY_KEY}',
 	contentCss: '{cfg name='path.root.web'}/engine/assets/editor/css/editor-content.css'
 };
 </script>

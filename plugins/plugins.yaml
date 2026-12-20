@@ -98,12 +98,6 @@ skubs:
   class: PluginSkubs
   loader: legacy
 
-tagslikefull:
-  enabled: true
-  path: plugins/tagslikefull
-  class: PluginTagslikefull
-  loader: legacy
-
 urlredirect:
   enabled: true
   path: plugins/urlredirect

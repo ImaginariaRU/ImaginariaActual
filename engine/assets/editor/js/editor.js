@@ -245,6 +245,157 @@
         }
     };
 
+    const initTagAutocomplete = () => {
+        const input = document.getElementById('topic_tags');
+        const suggest = document.getElementById('topic_tags_suggest');
+        if (!input || !suggest || !config.tagsUrl) {
+            return;
+        }
+
+        let timerId = null;
+        let requestSeq = 0;
+        let controller = null;
+        let items = [];
+        let activeIndex = -1;
+
+        const getLastTerm = () => {
+            const parts = input.value.split(',');
+            return parts[parts.length - 1].trim();
+        };
+
+        const hide = () => {
+            suggest.hidden = true;
+            suggest.innerHTML = '';
+            items = [];
+            activeIndex = -1;
+        };
+
+        const selectTag = (tag) => {
+            const parts = input.value.split(',');
+            parts.pop();
+            parts.push(' ' + tag);
+            let value = parts.join(',').replace(/^\s+/, '').trim();
+            if (value !== '') {
+                value += ', ';
+            }
+            input.value = value;
+            input.focus();
+            hide();
+        };
+
+        const render = (list) => {
+            items = list;
+            activeIndex = -1;
+            suggest.innerHTML = '';
+
+            if (!items.length) {
+                hide();
+                return;
+            }
+
+            items.forEach((tag, index) => {
+                const li = document.createElement('li');
+                li.className = 'im-editor-tags-suggest-item';
+                li.textContent = tag;
+                li.addEventListener('mousedown', (event) => {
+                    event.preventDefault();
+                    selectTag(tag);
+                });
+                li.addEventListener('mouseenter', () => {
+                    activeIndex = index;
+                    updateActive();
+                });
+                suggest.appendChild(li);
+            });
+
+            suggest.hidden = false;
+        };
+
+        const updateActive = () => {
+            Array.prototype.forEach.call(suggest.children, (item, index) => {
+                item.classList.toggle('is-active', index === activeIndex);
+            });
+        };
+
+        const load = async () => {
+            const term = getLastTerm();
+            hide();
+
+            if (term.length < 2) {
+                return;
+            }
+
+            if (controller) {
+                controller.abort();
+            }
+            controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const seq = ++requestSeq;
+
+            try {
+                const body = new URLSearchParams();
+                body.set('security_ls_key', config.securityKey || '');
+                body.set('value', term);
+
+                const response = await window.fetch(config.tagsUrl, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: body.toString(),
+                    signal: controller ? controller.signal : undefined
+                });
+
+                if (!response.ok) {
+                    return;
+                }
+                const data = await response.json();
+                if (seq !== requestSeq) {
+                    return;
+                }
+                if (data && data.bStateError) {
+                    hide();
+                    return;
+                }
+                render((data && data.aItems) || []);
+            } catch (error) {
+                if (error && error.name !== 'AbortError') {
+                    hide();
+                }
+            }
+        };
+
+        input.addEventListener('input', () => {
+            window.clearTimeout(timerId);
+            timerId = window.setTimeout(load, 200);
+        });
+
+        input.addEventListener('keydown', (event) => {
+            if (suggest.hidden || !items.length) {
+                return;
+            }
+            if (event.key === 'ArrowDown') {
+                event.preventDefault();
+                activeIndex = Math.min(activeIndex + 1, items.length - 1);
+                updateActive();
+            } else if (event.key === 'ArrowUp') {
+                event.preventDefault();
+                activeIndex = Math.max(activeIndex - 1, -1);
+                updateActive();
+            } else if (event.key === 'Enter' && activeIndex >= 0) {
+                event.preventDefault();
+                selectTag(items[activeIndex]);
+            } else if (event.key === 'Escape') {
+                hide();
+            }
+        });
+
+        input.addEventListener('blur', () => {
+            window.setTimeout(hide, 150);
+        });
+    };
+
     const initQuestionAnswers = () => {
         const list = document.getElementById('question_list');
         const addButton = document.getElementById('question-add-answer');
@@ -297,5 +448,6 @@
     initMarkItUp();
     initTinyMce();
     initPreview();
+    initTagAutocomplete();
     initQuestionAnswers();
 })(window, document);

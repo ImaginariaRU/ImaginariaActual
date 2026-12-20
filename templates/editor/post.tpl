@@ -122,7 +122,10 @@
 
 					<div class="im-editor-field">
 						<label for="topic_tags">{$aLang.topic_create_tags}:</label>
-						<input type="text" id="topic_tags" name="topic_tags" value="{$_aRequest.topic_tags|escape:'html'}" class="im-editor-input" />
+						<div class="im-editor-tags-wrap">
+							<input type="text" id="topic_tags" name="topic_tags" value="{$_aRequest.topic_tags|escape:'html'}" class="im-editor-input" autocomplete="off" />
+							<ul class="im-editor-tags-suggest" id="topic_tags_suggest" hidden="hidden"></ul>
+						</div>
 						<small class="im-editor-note">{$aLang.topic_create_tags_notice}</small>
 					</div>
 				</section>

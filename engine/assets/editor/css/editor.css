@@ -544,3 +544,37 @@ textarea.medium-editor-hidden {
 .im-editor-field-body .markItUpEditor {
 	min-height: 0;
 }
+
+.im-editor-tags-wrap {
+	position: relative;
+}
+
+.im-editor-tags-suggest {
+	position: absolute;
+	z-index: 20;
+	top: calc(100% + 2px);
+	left: 0;
+	right: 0;
+	max-height: 240px;
+	margin: 0;
+	padding: 4px 0;
+	overflow-y: auto;
+	border: 1px solid #cbd5e1;
+	border-radius: 5px;
+	background: #fff;
+	list-style: none;
+	box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+}
+
+.im-editor-tags-suggest-item {
+	padding: 6px 10px;
+	color: #243b53;
+	cursor: pointer;
+	font-size: 14px;
+}
+
+.im-editor-tags-suggest-item:hover,
+.im-editor-tags-suggest-item.is-active {
+	background: #e8effb;
+	color: #1f3f7a;
+}
