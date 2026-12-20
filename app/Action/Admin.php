@@ -2,6 +2,7 @@
 
 namespace Imaginaria\Action;
 
+use Arris\AppLogger;
 use Imaginaria\Cache\CacheCleaner;
 use Imaginaria\Config;
 use Imaginaria\Core\Action;
@@ -503,6 +504,22 @@ class Admin extends Action
                     break;
             }
             $this->AdminNotice($sMessage);
+
+            if (in_array($sAction, array('ban', 'unban', 'delete', 'admin_add', 'admin_remove'), true)) {
+                $aLogContext = array(
+                    'source' => 'users_bulk',
+                    'action' => $sAction,
+                    'target_user_ids' => $aAffectedIds,
+                    'target_logins' => $aAffectedLogins,
+                    'count' => $iAffected,
+                );
+                if ($sAction === 'ban') {
+                    $aLogContext['days'] = $iDays;
+                    $aLogContext['unlimited'] = $iDays <= 0;
+                    $aLogContext['comment'] = $sComment;
+                }
+                $this->LogAdminAction('info', 'admin.user.' . $sAction, $aLogContext);
+            }
         }
         foreach ($aErrors as $sError) {
             $this->AdminError($sError);
@@ -620,6 +637,14 @@ class Admin extends Action
                 $iDays = max(0, (int)getRequestStr('ban_days', '0', 'post'));
                 $sComment = trim((string)getRequestStr('ban_comment', '', 'post'));
                 if ($this->Admin()->SetUserBan($iUserId, $iDays, $sComment)) {
+                    $this->LogAdminAction('info', 'admin.user.ban', array(
+                        'source' => 'user_profile',
+                        'target_user_id' => $iUserId,
+                        'target_login' => (string)$oUser->getLogin(),
+                        'days' => $iDays,
+                        'unlimited' => $iDays <= 0,
+                        'comment' => $sComment,
+                    ));
                     $this->AdminNotice('Пользователь забанен.');
                 } else {
                     $this->AdminError('Не удалось забанить пользователя.');
@@ -628,6 +653,11 @@ class Admin extends Action
             $this->Redirect('users', $iUserId . '/');
         } elseif ($sAction === 'unban') {
             if ($this->Admin()->ClearUserBan($iUserId)) {
+                $this->LogAdminAction('info', 'admin.user.unban', array(
+                    'source' => 'user_profile',
+                    'target_user_id' => $iUserId,
+                    'target_login' => (string)$oUser->getLogin(),
+                ));
                 $this->AdminNotice('Бан снят.');
             }
             $this->Redirect('users', $iUserId . '/');
@@ -635,6 +665,11 @@ class Admin extends Action
             if ($this->Admin()->IsUserBanned($iUserId)) {
                 $this->AdminError('Нельзя выдать права администратора забаненному пользователю.');
             } elseif ($this->Admin()->SetAdministrator($iUserId, true, $iSelfId)) {
+                $this->LogAdminAction('info', 'admin.user.admin_add', array(
+                    'source' => 'user_profile',
+                    'target_user_id' => $iUserId,
+                    'target_login' => (string)$oUser->getLogin(),
+                ));
                 $this->AdminNotice('Права администратора выданы.');
             } else {
                 $this->AdminError('Не удалось выдать права администратора.');
@@ -642,6 +677,11 @@ class Admin extends Action
             $this->Redirect('users', $iUserId . '/');
         } elseif ($sAction === 'admin_remove') {
             if ($this->Admin()->SetAdministrator($iUserId, false, $iSelfId)) {
+                $this->LogAdminAction('info', 'admin.user.admin_remove', array(
+                    'source' => 'user_profile',
+                    'target_user_id' => $iUserId,
+                    'target_login' => (string)$oUser->getLogin(),
+                ));
                 $this->AdminNotice('Права администратора сняты.');
             } else {
                 $this->AdminError('Не удалось снять права администратора.');
@@ -693,6 +733,11 @@ class Admin extends Action
             $this->Redirect('users', $iUserId . '/');
         } elseif ($sAction === 'delete') {
             if ($this->Admin()->DeleteUser($iUserId, $iSelfId)) {
+                $this->LogAdminAction('info', 'admin.user.delete', array(
+                    'source' => 'user_profile',
+                    'target_user_id' => $iUserId,
+                    'target_login' => (string)$oUser->getLogin(),
+                ));
                 $this->AdminNotice('Пользователь удалён.');
                 $iPrevId = $this->Admin()->GetPreviousUserId($iUserId);
                 $iTargetPage = $iPrevId ? $this->Admin()->GetUsersPageByUserId($iPrevId, $this->GetAdminPerPage()) : 1;
@@ -891,6 +936,15 @@ class Admin extends Action
                     if ($sPeriod === 'days' && $iDays <= 0) {
                         $this->AdminError('Укажите количество дней или выберите бессрочный бан.');
                     } elseif ($this->Admin()->SetUserBan($oUser->getId(), $iDays, $sComment)) {
+                        $this->LogAdminAction('info', 'admin.user.ban', array(
+                            'source' => 'ban_list',
+                            'target_user_id' => (int)$oUser->getId(),
+                            'target_login' => (string)$oUser->getLogin(),
+                            'period' => $sPeriod,
+                            'days' => $iDays,
+                            'unlimited' => $iDays <= 0,
+                            'comment' => $sComment,
+                        ));
                         $this->AdminNotice('Пользователь забанен.');
                     } else {
                         $this->AdminError('Не удалось забанить пользователя.');
@@ -899,6 +953,12 @@ class Admin extends Action
             } elseif ($sAction === 'unban') {
                 $iUserId = (int)getRequestStr('user_id', '0', 'post');
                 if ($iUserId > 0 && $this->Admin()->ClearUserBan($iUserId)) {
+                    $oBanUser = $this->User()->GetUserById($iUserId);
+                    $this->LogAdminAction('info', 'admin.user.unban', array(
+                        'source' => 'ban_list',
+                        'target_user_id' => $iUserId,
+                        'target_login' => $oBanUser ? (string)$oBanUser->getLogin() : '',
+                    ));
                     $this->AdminNotice('Бан снят.');
                 } else {
                     $this->AdminError('Не удалось снять бан.');
@@ -1031,7 +1091,12 @@ class Admin extends Action
                 if (!is_array($aIds)) {
                     $aIds = array();
                 }
+                $aLogIds = array_values(array_unique(array_filter(array_map('intval', $aIds))));
                 $iDeleted = $this->Admin()->DeleteInvites($aIds);
+                $this->LogAdminAction('info', 'admin.invite.delete', array(
+                    'invite_ids' => $aLogIds,
+                    'deleted' => $iDeleted,
+                ));
                 $this->AdminNotice("Удалено неиспользованных инвайтов: {$iDeleted}.");
                 $this->Redirect('invites');
             } elseif ($sAction === 'create') {
@@ -1071,6 +1136,14 @@ class Admin extends Action
                     if ($aCreated) {
                         $this->AdminNotice(sprintf('Создано инвайтов: %d.', count($aCreated)));
                     }
+                }
+                if ($aCreated) {
+                    $this->LogAdminAction('info', 'admin.invite.create', array(
+                        'mode' => $sMode,
+                        'count' => count($aCreated),
+                        'codes' => array_map(static fn($aInvite) => $aInvite['code'] ?? '', $aCreated),
+                        'targets' => array_map(static fn($aInvite) => $aInvite['label'] ?? '', $aCreated),
+                    ));
                 }
                 $this->Session()->Set('admin_new_invites', $aCreated);
                 $this->Redirect('invites', 'new/');
@@ -1137,7 +1210,13 @@ class Admin extends Action
                 $this->Redirect('pages');
             } elseif ($sAction === 'delete') {
                 $iPageId = (int)getRequestStr('page_id', '0', 'post');
+                $oPageToDelete = $iPageId > 0 ? $this->Page()->GetPageById($iPageId) : null;
                 if ($iPageId > 0 && $this->Page()->deletePageById($iPageId)) {
+                    $this->LogAdminAction('info', 'admin.page.delete', array(
+                        'page_id' => $iPageId,
+                        'title' => $oPageToDelete ? (string)$oPageToDelete->getTitle() : '',
+                        'url_full' => $oPageToDelete ? (string)$oPageToDelete->getUrlFull() : '',
+                    ));
                     $this->AdminNotice('Страница удалена.');
                 } else {
                     $this->AdminError('Не удалось удалить страницу.');
@@ -1254,12 +1333,22 @@ class Admin extends Action
         if ($iPageId > 0) {
             if ($this->Page()->UpdatePage($oPage)) {
                 $this->Page()->RebuildUrlFull($oPage);
+                $this->LogAdminAction('info', 'admin.page.update', array(
+                    'page_id' => (int)$oPage->getId(),
+                    'title' => (string)$oPage->getTitle(),
+                    'url_full' => (string)$oPage->getUrlFull(),
+                ));
                 $this->AdminNotice('Страница обновлена.');
             } else {
                 $this->AdminError('Не удалось обновить страницу.');
             }
         } else {
             if ($this->Page()->AddPage($oPage)) {
+                $this->LogAdminAction('info', 'admin.page.create', array(
+                    'page_id' => (int)$oPage->getId(),
+                    'title' => (string)$oPage->getTitle(),
+                    'url_full' => (string)$oPage->getUrlFull(),
+                ));
                 $this->AdminNotice('Страница добавлена.');
             } else {
                 $this->AdminError('Не удалось добавить страницу.');
@@ -1339,6 +1428,10 @@ class Admin extends Action
                         if ($sCode === $sCurrent) {
                             $this->AdminNotice('Контент идентичен.');
                         } elseif ($this->PluginSettings()->Set('newwebcode', $sField, $sCode, $this->oUserCurrent->getId())) {
+                            $this->LogAdminAction('info', 'admin.webcode.save', array(
+                                'field' => $sField,
+                                'code' => $sCode,
+                            ));
                             $this->AdminNotice("Код для хука {$sField} сохранён.");
                         } else {
                             $this->AdminError("Не удалось сохранить код для хука {$sField}.");
@@ -1449,6 +1542,26 @@ class Admin extends Action
             $oUser = $this->User()->GetUserByMail($sIdentity);
         }
         return $oUser;
+    }
+
+    /**
+     * Логирует административное действие в канал admin.
+     */
+    protected function LogAdminAction(string $sLevel, string $sEvent, array $aContext = array()): void
+    {
+        $aContext = array(
+            'admin_id' => $this->oUserCurrent ? (int)$this->oUserCurrent->getId() : 0,
+            'admin_login' => $this->oUserCurrent ? (string)$this->oUserCurrent->getLogin() : '',
+        ) + $aContext;
+
+        $oLogger = AppLogger::scope('admin');
+        if ($sLevel === 'error') {
+            $oLogger->error($sEvent, $aContext);
+        } elseif ($sLevel === 'warning') {
+            $oLogger->warning($sEvent, $aContext);
+        } else {
+            $oLogger->info($sEvent, $aContext);
+        }
     }
 
     protected function AdminNotice(string $sMessage): void
