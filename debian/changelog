@@ -1,3 +1,15 @@
+imaginaria (2.45.0) stable; urgency=medium
+
+  * [+] app/Action/Registration.php, registration.php, config/config.php, app/Module/Admin/EmailDomainPolicy.php, app/Module/Admin/Admin.php: регистрация переведена на ядро (ajax-validate-fields, ajax-registration, captcha/Session, валидация User entity, User::Add, хуки, письма через MailQueue); общий IP-лимит регистраций; настройка general.reg.restrictions ('black' по умолчанию, 'white' в локальном конфиге) и обновлённая страница /admin/emails/; /registration.php — 301 на /registration/
+  * [*] app/Module/User/User.php, app/Module/Blog/Blog.php, app/Module/Wall/Wall.php, app/Action/Profile|Settings|Registration.php: персональный блог создаётся идемпотентно только при активации через Blog::EnsurePersonalBlog(); неактивированные пользователи не могут писать в профиле, настройках, стене, заметках и статусах
+  * [+] app/Action/Admin.php, templates/admin/user_edit.tpl, templates/admin/user_create.tpl, templates/admin/users.tpl, templates/admin/assets/admin.css: в списке пользователей кнопка и форма создания (/admin/users/add/), подсветка изменённых полей и статус сохранения в /admin/users/{id}/edit/ с блокировкой кнопки и beforeunload, светло-серые нулевые счётчики постов и комментариев
+  * [*] templates/notify, app/Module/Notify/Notify.php: почтовые шаблоны уведомлений централизованы в templates/notify/{russian,english}, дубли из скинов удалены; GetTemplatePath() для ядра использует централизованные шаблоны с fallback на язык по умолчанию; в письма регистрации добавлен пароль
+  * [*] templates/font-awesome → engine/assets/font-awesome: Font Awesome 3.0.2 перенесён в engine/assets с обновлением путей к шрифтам
+  * [*] app/Action/Admin.php, app/Module/MailQueue, app/Module/Mail, app/Module/Notify, templates/admin/mailer.tpl, templates/admin/mailer_item.tpl, templates/admin/header.tpl: раздел очереди писем перенесён с /admin/mailqueue/ на /admin/mailer/ (старые адреса редиректят); в очередь добавлен источник письма mail_kind с человекочитаемыми типами в списке/фильтре и строке «Тип письма» карточки, HTML/текст остаётся в «Формат»; кнопки «Сбросить»/«Найти» в одном ряду с фильтрами
+  * [!] после обновления: выполнить php admin.tools/migrate_db_2_44_7_to_2_44_8.php (добавляет mail_kind и индекс idx_mail_queue_kind)
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 14:16:02 +0300
+
 imaginaria (2.44.9) unstable; urgency=medium
 
   * [*] templates/admin/mailer.tpl: кнопки «Сбросить» и «Найти» перенесены в один ряд с фильтрами очереди писем
