@@ -134,12 +134,6 @@ mobiletpl:
   class: PluginMobiletpl
   loader: legacy
 
-recaptcha:
-  enabled: false
-  path: plugins/recaptcha
-  class: PluginRecaptcha
-  loader: legacy
-
 showvotes:
   enabled: false
   path: plugins/showvotes

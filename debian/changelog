@@ -1,3 +1,11 @@
+imaginaria (2.45.1) unstable; urgency=medium
+
+  * [*] composer.json, plugins/plugins.yaml: удалены неиспользуемые зависимости (karelwintersky/arris.cache, karelwintersky/arris.entity.path, ajur-media/fluentpdo, google/recaptcha, spatie/regex, nette/utils, curl/curl, fluxsoft/php-turnstile, spatie/temporary-directory), удалён плагин recaptcha
+  * [*] app/bootstrap/xxtea.php, composer.json: библиотека xxtea/xxtea (MIT, один файл) перенесена в app/bootstrap/xxtea.php и добавлена в autoload.files; функции xxtea_encrypt/xxtea_decrypt сохранены
+  * [*] app/Module/Mail/Mail.php: удалены неиспользуемые импорты, включая Arris\Entity\Path
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 14:38:58 +0300
+
 imaginaria (2.45.0) stable; urgency=medium
 
   * [+] app/Action/Registration.php, registration.php, config/config.php, app/Module/Admin/EmailDomainPolicy.php, app/Module/Admin/Admin.php: регистрация переведена на ядро (ajax-validate-fields, ajax-registration, captcha/Session, валидация User entity, User::Add, хуки, письма через MailQueue); общий IP-лимит регистраций; настройка general.reg.restrictions ('black' по умолчанию, 'white' в локальном конфиге) и обновлённая страница /admin/emails/; /registration.php — 301 на /registration/
