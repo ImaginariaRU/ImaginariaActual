@@ -84,6 +84,9 @@ body.im-editor-body {
 }
 
 .im-editor-search-show {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
 	padding: 0;
 	border: 0;
 	background: none;
@@ -92,6 +95,11 @@ body.im-editor-body {
 	font: inherit;
 	font-size: 14px;
 	text-decoration: underline;
+}
+
+.im-editor-search-icon {
+	flex: 0 0 auto;
+	display: block;
 }
 
 .im-editor-search-show:hover {
@@ -115,6 +123,9 @@ body.im-editor-body {
 }
 
 .im-editor-search-form .im-editor-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
 	min-height: 32px;
 	padding: 5px 12px;
 	font-size: 13px;

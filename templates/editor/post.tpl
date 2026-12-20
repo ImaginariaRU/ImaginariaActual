@@ -31,10 +31,10 @@
 		<h1>{$smarty.capture.sEditorHeading}</h1>
 
 		<div class="im-editor-search">
-			<button type="button" id="editor-search-show" class="im-editor-search-show">{$aLang.search_submit}</button>
+			<button type="button" id="editor-search-show" class="im-editor-search-show"><svg class="im-editor-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><span>{$aLang.search_submit}</span></button>
 			<form id="editor-search-form" class="im-editor-search-form" action="{router page='search'}topics/" method="GET" hidden="hidden">
 				<input type="text" id="editor-search-input" name="q" maxlength="255" placeholder="{$aLang.search}" class="im-editor-input" />
-				<button type="submit" class="im-editor-btn im-editor-btn-primary">{$aLang.search_submit}</button>
+				<button type="submit" class="im-editor-btn im-editor-btn-primary"><svg class="im-editor-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><span>{$aLang.search_submit}</span></button>
 			</form>
 		</div>
 	</header>
