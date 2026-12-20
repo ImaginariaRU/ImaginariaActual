@@ -1,3 +1,11 @@
+imaginaria (2.45.8) unstable; urgency=medium
+
+  * [+] app/Module/Comment, app/Module/Acl/ACL.php, app/Action/Ajax.php, app/Hook/CommentEdit.php, config/config.php: редактирование комментариев перенесено в ядро — права и лимиты (автор/админ/редакторы, число правок, период, ответы, рейтинг, активность аккаунта), AJAX-эндпоинты /ajax/comment/source|edit|history/, настройки module.comment.edit.*, история правок в существующей таблице ls_editcomment_data и поля comment_edit_count/comment_edit_date
+  * [+] engine/assets/template/js/comments_editable.js, engine/assets/template/css/comments_editable.css, templates/comment_edit_*.tpl: нативный JS и core-шаблоны для редактирования, истории и даты последней правки без плагинного кода и спонсорской ссылки
+  * [-] plugins/editcomment, plugins/plugins.yaml: плагин editcomment удалён, функциональность обеспечивается ядром; добавлена идемпотентная миграция admin.tools/migrate_db_2_45_7_to_2_45_8.php
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 17:04:21 +0300
+
 imaginaria (2.45.7) unstable; urgency=medium
 
   * [-] plugins/simplesearch, plugins/plugins.yaml: удалён неиспользуемый плагин simplesearch (поиск переведён в ядро /search/ на Manticore/Searchd)

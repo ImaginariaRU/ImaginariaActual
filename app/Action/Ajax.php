@@ -80,6 +80,9 @@ class Ajax extends Action
         $this->AddEventPreg('/^render$/i', '/^users$/', 'EventRenderUsers');
 
         $this->AddEventPreg('/^comment$/i', '/^delete$/', 'EventCommentDelete');
+        $this->AddEventPreg('/^comment$/i', '/^edit$/', 'EventCommentEdit');
+        $this->AddEventPreg('/^comment$/i', '/^history$/', 'EventCommentHistory');
+        $this->AddEventPreg('/^comment$/i', '/^source$/', 'EventCommentSource');
 
         $this->AddEventPreg('/^geo/i', '/^get/', '/^regions$/', 'EventGeoGetRegions');
         $this->AddEventPreg('/^geo/i', '/^get/', '/^cities/', 'EventGeoGetCities');
@@ -1299,5 +1302,160 @@ class Ajax extends Action
         Message::AddNoticeSingle($sMsg, Lang::get('attention'));
         $this->Viewer()->AssignAjax('bState', $bState);
         $this->Viewer()->AssignAjax('sTextToggle', $sTextToggle);
+    }
+
+    /**
+     * Проверяет права текущего пользователя на редактирование комментария.
+     *
+     * @param \Imaginaria\Module\Comment\Entity\Comment $oComment
+     * @return bool
+     */
+    protected function CheckCommentEditAccess($oComment): bool
+    {
+        if (!$this->oUserCurrent) {
+            Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
+            return false;
+        }
+        $mCheck = $this->ACL()->CanEditComment($this->oUserCurrent, $oComment, PHP_INT_MAX);
+        if ($mCheck !== true) {
+            Message::AddErrorSingle(is_string($mCheck) ? $mCheck : Lang::get('not_access'), Lang::get('error'));
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Возвращает исходный текст комментария для редактирования.
+     */
+    protected function EventCommentSource()
+    {
+        $oComment = $this->Comment()->GetCommentById(getRequestStr('idComment', '', 'post'));
+        if (!$oComment) {
+            Message::AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
+            return;
+        }
+        if (!$this->CheckCommentEditAccess($oComment)) {
+            return;
+        }
+
+        $aHistory = $this->Comment()->GetCommentEditHistory($oComment->getId());
+        if ($aHistory) {
+            $sSource = (string)$aHistory[0]->getCommentTextSource();
+        } else {
+            $sSource = (string)$oComment->getText();
+            if (!Config::Get('view.tinymce')) {
+                $sSource = str_replace(array('<br>', '<br/>', '<br />'), '', $sSource);
+            }
+        }
+        $this->Viewer()->AssignAjax('sCommentSource', $sSource);
+        $this->Viewer()->AssignAjax('bHasHistory', !empty($aHistory));
+    }
+
+    /**
+     * Возвращает историю редактирования комментария.
+     */
+    protected function EventCommentHistory()
+    {
+        $oComment = $this->Comment()->GetCommentById(getRequestStr('idComment', '', 'post'));
+        if (!$oComment) {
+            Message::AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
+            return;
+        }
+        if (!$this->CheckCommentEditAccess($oComment)) {
+            return;
+        }
+
+        $aHistory = $this->Comment()->GetCommentEditHistory($oComment->getId());
+        foreach ($aHistory as $oHistoryItem) {
+            $oHistoryItem->setText($this->Text()->Parser($oHistoryItem->getCommentTextSource()));
+        }
+        $oViewer = $this->Viewer()->GetLocalViewer();
+        $oViewer->Assign('aHistory', $aHistory);
+        $this->Viewer()->AssignAjax('sContent', $oViewer->Fetch('comment_edit_history.tpl'));
+    }
+
+    /**
+     * Редактирует комментарий и сохраняет версию в истории.
+     */
+    protected function EventCommentEdit()
+    {
+        $oComment = $this->Comment()->GetCommentById(getRequestStr('idComment', '', 'post'));
+        if (!$oComment) {
+            Message::AddErrorSingle(Lang::get('not_access'), Lang::get('error'));
+            return;
+        }
+        if (!$this->CheckCommentEditAccess($oComment)) {
+            return;
+        }
+
+        $sSource = getRequestStr('comment_text', '', 'post');
+        $sText = $this->Text()->Parser($sSource);
+        $iMaxLength = (int)$this->Comment()->GetEditConfig('max_comment_length', 10000);
+        if ($iMaxLength > 0 && mb_strlen($sText, 'utf-8') > $iMaxLength) {
+            Message::AddErrorSingle(
+                Lang::get('comment_edit_err_max_comment_length', array('maxlength' => $iMaxLength)),
+                Lang::get('error')
+            );
+            return;
+        }
+
+        $aHistory = $this->Comment()->GetCommentEditHistory($oComment->getId());
+        $oLastData = $aHistory ? $aHistory[0] : null;
+        if ($oLastData && (string)$oLastData->getCommentTextSource() === $sSource) {
+            Message::AddNoticeSingle(Lang::get('comment_edit_notice_nothing_changed'));
+            $this->Viewer()->AssignAjax('bEdited', false);
+            $this->Viewer()->AssignAjax('bCanEditMore', $this->ACL()->CanEditComment($this->oUserCurrent, $oComment, PHP_INT_MAX) === true);
+            return;
+        }
+
+        $sDate = date("Y-m-d H:i:s");
+        $bChangeOnline = (bool)$this->Comment()->GetEditConfig('change_online', true);
+        if ($bChangeOnline) {
+            $oComment->setDate($sDate);
+        }
+        $oComment->setEditCount((int)$oComment->getEditCount() + 1);
+        $oComment->setEditDate($sDate);
+
+        $sCommentHtml = $sText;
+        if ($this->Comment()->GetEditConfig('add_edit_date', true)) {
+            $oViewer = $this->Viewer()->GetLocalViewer();
+            $oViewer->Assign('oComment', $oComment);
+            $sCommentHtml .= $oViewer->Fetch('comment_edit_date.tpl');
+        }
+        $oComment->setText($sCommentHtml);
+        $oComment->setTextHash(md5($sText));
+
+        if (!$this->Comment()->UpdateComment($oComment)) {
+            Message::AddErrorSingle(Lang::get('error'));
+            $this->Viewer()->AssignAjax('bCanEditMore', false);
+            return;
+        }
+
+        if ($bChangeOnline) {
+            $oCommentOnline = Engine::GetEntity('Comment_CommentOnline');
+            $oCommentOnline->setTargetId($oComment->getTargetId());
+            $oCommentOnline->setTargetType($oComment->getTargetType());
+            $oCommentOnline->setTargetParentId($oComment->getTargetParentId());
+            $oCommentOnline->setCommentId($oComment->getId());
+            $this->Comment()->AddCommentOnline($oCommentOnline);
+
+            $this->oUserCurrent->setDateCommentLast($sDate);
+            $this->User()->Update($this->oUserCurrent);
+        }
+
+        $this->Comment()->AddCommentEditHistory(
+            $oComment->getId(),
+            $this->oUserCurrent->getId(),
+            $sSource,
+            $sDate
+        );
+        $this->Comment()->TrimCommentEditHistory($oComment->getId());
+
+        $this->Viewer()->AssignAjax('bEdited', true);
+        $this->Viewer()->AssignAjax('sCommentText', $oComment->getText());
+        $this->Viewer()->AssignAjax(
+            'bCanEditMore',
+            $this->ACL()->CanEditComment($this->oUserCurrent, $oComment, PHP_INT_MAX) === true
+        );
     }
 }

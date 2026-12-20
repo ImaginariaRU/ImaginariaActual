@@ -468,4 +468,44 @@ class Comment extends Entity
     {
         $this->_aData['comment_count_favourite'] = $data;
     }
+
+    /**
+     * Возвращает количество правок комментария
+     *
+     * @return int|null
+     */
+    public function getEditCount()
+    {
+        return $this->_getDataOne('comment_edit_count');
+    }
+
+    /**
+     * Возвращает дату последней правки комментария
+     *
+     * @return string|null
+     */
+    public function getEditDate()
+    {
+        return $this->_getDataOne('comment_edit_date');
+    }
+
+    /**
+     * Устанавливает количество правок комментария
+     *
+     * @param int $data
+     */
+    public function setEditCount($data)
+    {
+        $this->_aData['comment_edit_count'] = $data;
+    }
+
+    /**
+     * Устанавливает дату последней правки комментария
+     *
+     * @param string $data
+     */
+    public function setEditDate($data)
+    {
+        $this->_aData['comment_edit_date'] = $data;
+    }
 }

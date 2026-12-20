@@ -4,6 +4,7 @@ namespace Imaginaria\Module\Acl;
 use Imaginaria\Config;
 use Imaginaria\Core\Engine;
 use Imaginaria\Core\Module;
+use Imaginaria\Lang;
 use Imaginaria\Module\Blog\Blog as ModuleBlog;
 use Imaginaria\Module\Blog\Entity\Blog as ModuleBlog_EntityBlog;
 use Imaginaria\Module\Comment\Entity\Comment as ModuleComment_EntityComment;
@@ -32,6 +33,16 @@ class ACL extends Module
      */
     const CAN_DELETE_BLOG_EMPTY_ONLY = 1;
     const CAN_DELETE_BLOG_WITH_TOPICS = 2;
+
+    /**
+     * Маска проверок прав на редактирование комментария
+     */
+    const CAN_EDIT_COMMENT_NO_CHECK = 0;
+    const CAN_EDIT_COMMENT_BASIC = 1;
+    const CAN_EDIT_COMMENT_MAX_EDIT_COUNT = 2;
+    const CAN_EDIT_COMMENT_MAX_EDIT_PERIOD = 4;
+    const CAN_EDIT_COMMENT_DENY_WITH_ANSWERS = 8;
+    const CAN_EDIT_COMMENT_USER_RATING = 16;
 
     /**
      * Инициализация модуля
@@ -436,6 +447,79 @@ class ACL extends Module
         if (!$oUser || !$oUser->isAdministrator()) {
             return false;
         }
+        return true;
+    }
+
+    /**
+     * Проверяет может ли пользователь редактировать комментарий.
+     *
+     * @param ModuleUser_EntityUser $oUser
+     * @param ModuleComment_EntityComment $oComment
+     * @param int $iCheckMask Битовая маска дополнительных проверок
+     * @return bool|string true или текст ошибки
+     */
+    public function CanEditComment($oUser, $oComment, $iCheckMask = self::CAN_EDIT_COMMENT_BASIC)
+    {
+        if (!$this->Comment()->GetEditConfig('enabled', true)) {
+            return Lang::get('comment_edit_no_edit_rights');
+        }
+        if (!$iCheckMask) {
+            return true;
+        }
+        if (!$oUser || !$oComment) {
+            return Lang::get('not_access');
+        }
+        if ($oUser->isAdministrator()) {
+            return true;
+        }
+        $aEditors = (array)$this->Comment()->GetEditConfig('comment_editors', array());
+        if (in_array((int)$oUser->getId(), array_map('intval', $aEditors), true)) {
+            return true;
+        }
+        if (!$this->User()->CanWriteProfile($oUser)) {
+            return Lang::get('profile_write_activation_required');
+        }
+        if ((int)$oUser->getId() !== (int)$oComment->getUserId()) {
+            return Lang::get('not_access');
+        }
+        if (($iCheckMask & self::CAN_EDIT_COMMENT_BASIC) == 0) {
+            return Lang::get('not_access');
+        }
+
+        $iMaxEditCount = (int)$this->Comment()->GetEditConfig('max_edit_count', 5);
+        if (($iCheckMask & self::CAN_EDIT_COMMENT_MAX_EDIT_COUNT)
+            && $iMaxEditCount > 0
+            && (int)$oComment->getEditCount() >= $iMaxEditCount
+        ) {
+            return Lang::get('comment_edit_err_max_edit_count');
+        }
+
+        $iMaxEditPeriod = (int)$this->Comment()->GetEditConfig('max_edit_period', 1800);
+        if (($iCheckMask & self::CAN_EDIT_COMMENT_MAX_EDIT_PERIOD) && $iMaxEditPeriod > 0) {
+            $sEditDate = (string)$oComment->getEditDate();
+            if ($sEditDate === '' || strpos($sEditDate, '0000-00-00') === 0) {
+                $sEditDate = (string)$oComment->getDate();
+            }
+            $iEditTs = $sEditDate !== '' ? strtotime($sEditDate) : false;
+            if ($iEditTs !== false && ($iEditTs + $iMaxEditPeriod) < time()) {
+                return Lang::get('comment_edit_err_max_edit_period');
+            }
+        }
+
+        if (($iCheckMask & self::CAN_EDIT_COMMENT_DENY_WITH_ANSWERS)
+            && $this->Comment()->GetEditConfig('deny_with_answers', true)
+            && $this->Comment()->HasCommentAnswers($oComment->getId())
+        ) {
+            return Lang::get('comment_edit_err_deny_with_answers');
+        }
+
+        if ($iCheckMask & self::CAN_EDIT_COMMENT_USER_RATING) {
+            $iMinRating = (float)$this->Comment()->GetEditConfig('min_user_rating', 0);
+            if ((float)$oUser->getRating() < $iMinRating) {
+                return Lang::get('comment_edit_err_min_user_rating');
+            }
+        }
+
         return true;
     }
 

@@ -449,6 +449,12 @@ class Comment extends Module
             if ($oComment->getTargetType() == 'topic') {
                 $this->Searchd()->UpdateCommentIndex($oComment->getId());
             }
+            $oComment->setEditCount(0);
+            $oComment->setEditDate($oComment->getDate());
+            $sSource = (isset($_REQUEST['comment_text']) && is_string($_REQUEST['comment_text']))
+                ? (string)$_REQUEST['comment_text']
+                : (string)$oComment->getText();
+            $this->AddCommentEditHistory($oComment->getId(), $oComment->getUserId(), $sSource, $oComment->getDate());
             return $oComment;
         }
         return false;
@@ -1070,5 +1076,83 @@ class Comment extends Module
     public function GetCommentItemsByArrayId($aCommentId)
     {
         return $this->GetCommentsByArrayId($aCommentId);
+    }
+
+    /**
+     * Возвращает настройку редактирования комментариев.
+     * Поддерживает fallback на старые ключи plugin.editcomment.*.
+     *
+     * @param string $sKey
+     * @param mixed $mDefault
+     * @return mixed
+     */
+    public function GetEditConfig($sKey, $mDefault = null)
+    {
+        $mValue = Config::Get('module.comment.edit.' . $sKey);
+        if ($mValue === null) {
+            $mValue = Config::Get('plugin.editcomment.' . $sKey);
+        }
+        return $mValue === null ? $mDefault : $mValue;
+    }
+
+    /**
+     * Добавляет запись в историю редактирования комментария.
+     *
+     * @param int $iCommentId
+     * @param int $iUserId
+     * @param string $sSource
+     * @param string|null $sDate
+     * @return int|bool
+     */
+    public function AddCommentEditHistory($iCommentId, $iUserId, $sSource, $sDate = null)
+    {
+        $sDate = $sDate ?: date("Y-m-d H:i:s");
+        return $this->oMapper->AddCommentEditHistory((int)$iCommentId, (int)$iUserId, $sDate, (string)$sSource);
+    }
+
+    /**
+     * Возвращает историю редактирования комментария (сначала новые).
+     *
+     * @param int $iCommentId
+     * @return \Imaginaria\Module\Comment\Entity\CommentEdit[]
+     */
+    public function GetCommentEditHistory($iCommentId)
+    {
+        return $this->oMapper->GetCommentEditHistory((int)$iCommentId);
+    }
+
+    /**
+     * Обрезает историю редактирования согласно max_history_depth.
+     *
+     * @param int $iCommentId
+     */
+    public function TrimCommentEditHistory($iCommentId): void
+    {
+        $iMax = (int)$this->GetEditConfig('max_history_depth', 0);
+        if ($iMax <= 0) {
+            return;
+        }
+        $aHistory = $this->GetCommentEditHistory($iCommentId);
+        if (count($aHistory) <= $iMax) {
+            return;
+        }
+        $aIds = array();
+        foreach (array_slice($aHistory, $iMax) as $oItem) {
+            $aIds[] = (int)$oItem->getId();
+        }
+        if ($aIds) {
+            $this->oMapper->DeleteCommentEditHistoryByIds($aIds);
+        }
+    }
+
+    /**
+     * Есть ли у комментария ответы.
+     *
+     * @param int $iCommentId
+     * @return bool
+     */
+    public function HasCommentAnswers($iCommentId): bool
+    {
+        return $this->oMapper->HasCommentAnswers((int)$iCommentId);
     }
 }

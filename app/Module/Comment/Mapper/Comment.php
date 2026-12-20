@@ -599,11 +599,14 @@ class Comment extends Mapper
 			comment_date,
 			comment_user_ip,
 			comment_publish,
-			comment_text_hash	
+			comment_text_hash,
+			comment_edit_count,
+			comment_edit_date
 			)
-			VALUES(?, ?d, ?, ?d, ?d, ?, ?, ?, ?d, ?)
+			VALUES(?, ?d, ?, ?d, ?d, ?, ?, ?, ?d, ?, 0, ?)
 		";
-        if ($iId = $this->oDb->query($sql, $oComment->getPid(), $oComment->getTargetId(), $oComment->getTargetType(), $oComment->getTargetParentId(), $oComment->getUserId(), $oComment->getText(), $oComment->getDate(), $oComment->getUserIp(), $oComment->getPublish(), $oComment->getTextHash())) {
+        $sEditDate = $oComment->getEditDate() ?: $oComment->getDate();
+        if ($iId = $this->oDb->query($sql, $oComment->getPid(), $oComment->getTargetId(), $oComment->getTargetType(), $oComment->getTargetParentId(), $oComment->getUserId(), $oComment->getText(), $oComment->getDate(), $oComment->getUserIp(), $oComment->getPublish(), $oComment->getTextHash(), $sEditDate)) {
             return $iId;
         }
         return false;
@@ -662,14 +665,92 @@ class Comment extends Mapper
 				comment_count_favourite= ?d,
 				comment_delete = ?d ,
 				comment_publish = ?d ,
-				comment_text_hash = ?
+				comment_text_hash = ?,
+				comment_edit_count = ?d,
+				comment_edit_date = ?
 			WHERE
 				comment_id = ?d
 		";
-        if ($this->oDb->query($sql, $oComment->getText(), $oComment->getRating(), $oComment->getCountVote(), $oComment->getCountFavourite(), $oComment->getDelete(), $oComment->getPublish(), $oComment->getTextHash(), $oComment->getId())) {
+        $iEditCount = (int)$oComment->getEditCount();
+        $sEditDate = (string)$oComment->getEditDate();
+        if ($sEditDate === '' || strpos($sEditDate, '0000-00-00') === 0) {
+            $sEditDate = (string)$oComment->getDate();
+        }
+        if ($this->oDb->query($sql, $oComment->getText(), $oComment->getRating(), $oComment->getCountVote(), $oComment->getCountFavourite(), $oComment->getDelete(), $oComment->getPublish(), $oComment->getTextHash(), $iEditCount, $sEditDate, $oComment->getId())) {
             return true;
         }
         return false;
+    }
+
+    /**
+     * Добавляет запись в историю редактирования комментария.
+     *
+     * @param int $iCommentId
+     * @param int $iUserId
+     * @param string $sDate
+     * @param string $sSource
+     * @return int|bool
+     */
+    public function AddCommentEditHistory($iCommentId, $iUserId, $sDate, $sSource)
+    {
+        $sql = "INSERT INTO " . Config::Get('db.table.comment_edit_history') . "
+                (comment_id, user_id, date_add, comment_text_source)
+                VALUES (?d, ?d, ?, ?)
+        ";
+        return $this->oDb->query($sql, $iCommentId, $iUserId, $sDate, $sSource);
+    }
+
+    /**
+     * Возвращает историю редактирования комментария (сначала новые).
+     *
+     * @param int $iCommentId
+     * @return \Imaginaria\Module\Comment\Entity\CommentEdit[]
+     */
+    public function GetCommentEditHistory($iCommentId)
+    {
+        $sql = "SELECT * FROM " . Config::Get('db.table.comment_edit_history') . "
+                WHERE comment_id = ?d
+                ORDER BY date_add DESC, id DESC
+        ";
+        $aRows = $this->oDb->select($sql, $iCommentId);
+        $aResult = array();
+        if (is_array($aRows)) {
+            foreach ($aRows as $aRow) {
+                $aResult[] = new \Imaginaria\Module\Comment\Entity\CommentEdit($aRow);
+            }
+        }
+        return $aResult;
+    }
+
+    /**
+     * Удаляет записи истории по ID.
+     *
+     * @param array $aIds
+     * @return bool
+     */
+    public function DeleteCommentEditHistoryByIds(array $aIds)
+    {
+        if (!$aIds) {
+            return true;
+        }
+        $sTable = Config::Get('db.table.comment_edit_history');
+        $iIn = implode(',', array_map('intval', $aIds));
+        return (bool)$this->oDb->query("DELETE FROM {$sTable} WHERE id IN ({$iIn})");
+    }
+
+    /**
+     * Есть ли у комментария опубликованные ответы.
+     *
+     * @param int $iCommentId
+     * @return bool
+     */
+    public function HasCommentAnswers($iCommentId)
+    {
+        $sql = "SELECT comment_id FROM " . Config::Get('db.table.comment') . "
+                WHERE comment_pid = ?d AND comment_delete = 0 AND comment_publish = 1
+                LIMIT 0, 1
+        ";
+        return (bool)$this->oDb->selectRow($sql, $iCommentId);
     }
 
     /**

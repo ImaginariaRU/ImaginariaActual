@@ -81,6 +81,7 @@ if (!function_exists('imaginaria_legacy_class_map')) {
             'ModuleBlog_MapperBlog' => 'Imaginaria\Module\Blog\Mapper\Blog',
             'ModuleComment' => 'Imaginaria\Module\Comment\Comment',
             'ModuleComment_EntityComment' => 'Imaginaria\Module\Comment\Entity\Comment',
+            'ModuleComment_EntityCommentEdit' => 'Imaginaria\Module\Comment\Entity\CommentEdit',
             'ModuleComment_EntityCommentOnline' => 'Imaginaria\Module\Comment\Entity\CommentOnline',
             'ModuleComment_MapperComment' => 'Imaginaria\Module\Comment\Mapper\Comment',
             'ModuleDatabase' => 'Imaginaria\Module\Database\Database',

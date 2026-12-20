@@ -242,6 +242,21 @@ $config['module']['comment']['use_nested'] = false;    // Использоват
 $config['module']['comment']['nested_per_page'] = 0;    // Число комментов на одну страницу в топике, актуально только при use_nested = true
 $config['module']['comment']['nested_page_reverse'] = true;    // Определяет порядок вывода страниц. true - последние комментарии на первой странице, false - последние комментарии на последней странице
 $config['module']['comment']['favourite_target_allow'] = array('topic');    // Список типов комментов, которые разрешено добавлять в избранное
+$config['module']['comment']['edit'] = array(
+    'enabled' => true,                        // разрешить редактирование комментариев
+    'max_edit_count' => 5,                    // максимум правок комментария; 0 — без ограничения
+    'max_edit_period' => 30 * 60,             // сколько секунд после последней правки разрешено редактировать; 0 — без ограничения
+    'deny_with_answers' => true,              // запрещать правку комментариев, на которые уже есть ответы
+    'min_user_rating' => 0,                   // минимальный рейтинг пользователя для правки
+    'max_comment_length' => 10000,            // максимальная длина комментария после парсинга
+    'max_history_depth' => 0,                 // сколько версий истории хранить; 0 — без ограничения
+    'add_edit_date' => true,                  // добавлять к комментарию дату последней правки
+    'change_online' => true,                  // обновлять дату комментария и ленту активности при правке
+    'template_check_edit_rights' => 1,        // маска проверки прав для показа ссылки «Редактировать»
+    'show_history_button' => 1,               // 0 — никому, 1 — всем, 2 — редакторам, 3 — админам
+    'show_cancel_button' => true,             // показывать кнопку отмены при редактировании
+    'comment_editors' => array(),             // ID пользователей, которым можно редактировать любые комментарии
+);
 
 // Модуль Talk
 $config['module']['talk']['per_page'] = 30;           // Число приватных сообщений на одну страницу
@@ -376,6 +391,7 @@ $config['db']['table']['blog'] = '___db.table.prefix___blog';
 $config['db']['table']['topic'] = '___db.table.prefix___topic';
 $config['db']['table']['topic_tag'] = '___db.table.prefix___topic_tag';
 $config['db']['table']['comment'] = '___db.table.prefix___comment';
+$config['db']['table']['comment_edit_history'] = '___db.table.prefix___editcomment_data';
 $config['db']['table']['vote'] = '___db.table.prefix___vote';
 $config['db']['table']['topic_read'] = '___db.table.prefix___topic_read';
 $config['db']['table']['blog_user'] = '___db.table.prefix___blog_user';
@@ -599,6 +615,7 @@ $config['head']['default']['js'] = array(
     "___path.root.engine___/assets/template/js/wall.js",
     "___path.root.engine___/assets/template/js/usernote.js",
     "___path.root.engine___/assets/template/js/comments.js",
+    "___path.root.engine___/assets/template/js/comments_editable.js",
     "___path.root.engine___/assets/template/js/blog.js",
     "___path.root.engine___/assets/template/js/user.js",
     "___path.root.engine___/assets/template/js/userfeed.js",
@@ -630,6 +647,7 @@ $config['head']['default']['css'] = array(
     "___path.static.skin___/css/jquery.jqmodal.css",
     "___path.static.skin___/css/jquery.notifier.css",
     "___path.static.skin___/css/smoothness/jquery-ui.css",
+    "___path.root.engine___/assets/template/css/comments_editable.css",
 );
 
 /**

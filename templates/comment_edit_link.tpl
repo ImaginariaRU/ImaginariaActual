@@ -1,0 +1,1 @@
+<li><a href="#" class="comment-edit-link link-dotted" data-comment-id="{$iCommentId}" data-target-id="{$iTargetId|default:0}" data-target-type="{$sTargetType|default:''|escape:'html'}" title="{$aLang.comment_edit_command_title|escape:'html'}">{$aLang.comment_edit_command_title|escape:'html'}</a></li>

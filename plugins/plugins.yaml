@@ -7,42 +7,42 @@ attachments:
   path: plugins/attachments
   class: PluginAttachments
   loader: legacy
+  desc: Позволяет прикреплять файлы к топику, требуется вшивание в ядро или доработка
 
 autocut:
   enabled: true
   path: plugins/autocut
   class: PluginAutocut
   loader: legacy
+  desc: Вставляет кат в текст после заданного количества символов
 
 bspoiler:
   enabled: true
   path: plugins/bspoiler
   class: PluginBspoiler
   loader: legacy
+  desc: Плагин, добавляющий поддержку тега spoiler в топики и страницы.
 
 castuser:
   enabled: true
   path: plugins/castuser
   class: PluginCastuser
   loader: legacy
+  desc: Информирование пользователя об упоминании в тексте
 
 complaint:
   enabled: true
   path: plugins/complaint
   class: PluginComplaint
   loader: legacy
-
-editcomment:
-  enabled: true
-  path: plugins/editcomment
-  class: PluginEditcomment
-  loader: legacy
+  desc: Добавляет возможность пожаловаться на содержимое топика.
 
 expwall:
   enabled: true
   path: plugins/expwall
   class: PluginExpwall
   loader: legacy
+  desc: Расширенная стена
 
 httpsdetect:
   enabled: true
