@@ -18,10 +18,10 @@
 	<div class="im-editor-topbar-inner">
 		<a class="im-editor-brand" href="{cfg name='path.root.web'}/">{$oConfig->GetValue('view.name')|escape:'html'}</a>
 		<nav class="im-editor-topnav">
-			<a href="{cfg name='path.root.web'}/">{$aLang.editor_go_to_site}</a>
 			<a href="{router page='topic'}saved/" {if $sAction == 'topic' && $sEvent == 'saved'}class="is-active"{/if}>{$aLang.topic_menu_saved}</a>
 			<a href="{router page='topic'}scheduled/" {if $sAction == 'topic' && $sEvent == 'scheduled'}class="is-active"{/if}>{$aLang.topic_menu_scheduled}</a>
 			<a href="{router page='topic'}published/" {if $sAction == 'topic' && $sEvent == 'published'}class="is-active"{/if}>{$aLang.editor_my_posts}</a>
+			<a href="{cfg name='path.root.web'}/" class="im-editor-topnav-site">{$aLang.editor_go_to_site}</a>
 		</nav>
 	</div>
 </header>

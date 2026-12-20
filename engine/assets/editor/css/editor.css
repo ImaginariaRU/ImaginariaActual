@@ -63,6 +63,12 @@ body.im-editor-body {
 	font-weight: 600;
 }
 
+.im-editor-topnav a.im-editor-topnav-site {
+	margin-left: 4px;
+	padding-left: 18px;
+	border-left: 1px solid #52606d;
+}
+
 .im-editor-main {
 	max-width: 1280px;
 	margin: 0 auto;
