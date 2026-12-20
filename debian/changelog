@@ -1,3 +1,14 @@
+imaginaria (2.43.0) stable; urgency=medium
+
+  * [+] app/Module/MailQueue, config/config.php, admin.tools/migrate_db_2_42_0_to_2_43_0.php: очередь исходящих писем ls_scheduler_mails (модуль MailQueue: постановка, клейм, отправка пачками, retry с задержкой, failed после лимита попыток, возврат зависших running, lock_ttl); миграция создаёт таблицу, ls_notify_task помечена DEPRECATED since 2.43.0 без переноса данных
+  * [+] app/Module/Mail/Mail.php, app/Module/Notify/Notify.php: Mail::Send() только ставит письма в очередь и не обращается к SMTP в веб-запросе; реальная отправка вынесена в Mail::SendNow() для крона; Notify::Send() переведён на очередь, старые module.notify.delayed/insert_single/per_process удалены
+  * [+] admin.cron/mailer.php, debian/imaginaria.cron.d: почтовый крон раз в минуту с lock-файлом; лимит пачки и повторы настраиваются (module.mail_queue.batch_size, max_attempts, retry_delay, lock_ttl), SMTP-таймаут sys.mail.smtp.timeout (по умолчанию 10 сек); удалён admin.cron/notify.php
+  * [+] app/Action/Admin.php, app/Module/MailQueue/Mapper/MailQueue.php, templates/admin/mailqueue.tpl, templates/admin/mailqueue_item.tpl: раздел админки «Очередь писем» (/admin/mailqueue/) — вкладки статусов со счётчиками, фильтры по получателю, статусу и типу письма (HTML/текст), сортировка, пагинация; статус и дата/время отправки или запланирования в одной ячейке с иконками; ошибка отправки открывается в попапе; страница письма с полным текстом и last_error
+  * [+] config/config.php: db.table.scheduler_mails, module.admin.mail_queue_per_page (по умолчанию 30)
+  * [*] templates/admin/assets/admin.css: исправлены таблицы админки (блоги, посты, пользователи) — auto layout с min-width и горизонтальным скроллом вместо схлопывания колонок
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 04:10:30 +0300
+
 imaginaria (2.42.0) stable; urgency=medium
 
   * [+] templates/editor, engine/assets/editor, app/Core/Action, app/Action/Topic|Link|Question: отдельная core-страница редактора постов, независимая от скинов (свой header/footer, CSS/JS); формы создания/редактирования переведены на неё
