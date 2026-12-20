@@ -1,3 +1,4 @@
+{assign var="noSidebar" value=true}
 {include file='header.tpl'}
 
 <style>
@@ -49,13 +50,14 @@
     cursor: pointer;
 }
 .ls-search-submit {
-    padding: 7px 16px;
+    padding: 4px 10px;
     border: 1px solid #4a90d9;
     border-radius: 4px;
     background: #5aa2e8;
     color: #fff;
     font: inherit;
-    font-weight: 700;
+    font-size: 13px;
+    line-height: 1.3;
     cursor: pointer;
 }
 .ls-search-submit:hover { background: #4690d9; }

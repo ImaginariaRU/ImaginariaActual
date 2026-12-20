@@ -40,6 +40,9 @@ class Search extends Action
 
         $bInTopics = getRequestStr('in_topics', '', 'get') !== '';
         $bInComments = getRequestStr('in_comments', '', 'get') !== '';
+        if (!$bInTopics && !$bInComments) {
+            $bInTopics = true;
+        }
 
         $bSearched = false;
         $bSearchError = false;
@@ -47,9 +50,6 @@ class Search extends Action
         $aComments = array();
 
         if ($sQuery !== '') {
-            if (!$bInTopics && !$bInComments) {
-                $bInTopics = true;
-            }
             $bSearched = true;
 
             if ($bInTopics) {

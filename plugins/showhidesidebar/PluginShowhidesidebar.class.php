@@ -72,7 +72,7 @@ class PluginShowhidesidebar extends Plugin
 
         $config = array();
 
-        $config['action_off'] = array('admin', 'error'); // экшены на которых не использовать скрытие сайдбара
+        $config['action_off'] = array('admin', 'error', 'search'); // экшены на которых не использовать скрытие сайдбара
         $config['speed'] = 1000; // скорость анимации движения при открытии/закрытии сайдбара в микросекундах
         $config['direction'] = 'right'; // направление сворачивания
 
