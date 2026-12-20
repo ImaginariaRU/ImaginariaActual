@@ -1,3 +1,10 @@
+imaginaria (2.44.1) unstable; urgency=medium
+
+  * [+] app/Module/User, app/Module/Wall, app/Action/Profile|Settings, plugins/expwall, plugins/userstatus: неактивированные пользователи (user_activate=0) не могут писать в профиле — редактировать профиль/настройки, публиковать записи на стене, заметки и статус; проверка на уровне действий и модулей Wall::AddWall/SaveNote
+  * [+] templates/language/russian.php, templates/language/english.php, templates/skin/synio/actions/ActionProfile: текст ошибки profile_write_activation_required и скрытие форм записи для неактивных пользователей
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 11:38:06 +0300
+
 imaginaria (2.44.0) stable; urgency=medium
 
   * [+] app/Action/Search.php, templates/search/index.tpl: единая страница поиска /search/ в интерфейсе сайта — строка поиска, Limit (100 по умолчанию, 1–500), чекбоксы «в постах» / «в комментариях», поиск через Manticore/Searchd с подсветкой и выводом как в search.php; полная ширина без сайдбара, отключение showhidesidebar на action search, кнопка «искать» справа и уменьшена; чекбокс «в постах» отмечен по умолчанию; старые /search/topics/ и /search/comments/ редиректят на новую страницу

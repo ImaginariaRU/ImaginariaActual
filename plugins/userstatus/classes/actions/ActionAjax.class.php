@@ -46,6 +46,10 @@ class PluginUserstatus_ActionAjax extends PluginUserstatus_Inherit_ActionAjax
             Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
             return;
         }
+        if (!$this->User()->CanWriteProfile($this->oUserCurrent)) {
+            Message::AddErrorSingle(Lang::get('profile_write_activation_required'), Lang::get('error'));
+            return;
+        }
         if (!$oUserStatus = $this->PluginUserstatus_User_GetStatusByUserId($this->oUserCurrent->getId())) {
             $oUserStatus = Engine::GetEntity('PluginUserstatus_User_Status');
             $oUserStatus->setUserId($this->oUserCurrent->getId());

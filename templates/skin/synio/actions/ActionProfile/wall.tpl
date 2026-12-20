@@ -22,7 +22,7 @@
 	});
 </script>
 
-{if $oUserCurrent}
+{if $oUserCurrent && $oUserCurrent->getActivate()}
 	<form class="wall-submit">
 		<textarea rows="4" id="wall-text" class="input-text input-width-full js-wall-reply-parent-text"></textarea>
 

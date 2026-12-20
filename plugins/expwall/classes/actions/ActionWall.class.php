@@ -49,6 +49,15 @@ class PluginExpwall_ActionWall extends ActionPlugin
          */
         $this->Viewer()->SetResponseAjax('json');
 
+        if (!$this->oUserCurrent) {
+            Message::AddErrorSingle(Lang::get('need_authorization'), Lang::get('error'));
+            return;
+        }
+        if (!$this->User()->CanWriteProfile($this->oUserCurrent)) {
+            Message::AddErrorSingle(Lang::get('profile_write_activation_required'), Lang::get('error'));
+            return;
+        }
+
         $iUserId = getRequest('iuser');
 
         if (!$oUser = $this->User()->GetUserById($iUserId)) {

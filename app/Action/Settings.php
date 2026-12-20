@@ -71,6 +71,10 @@ class Settings extends Action
          * Получаем текущего юзера
          */
         $this->oUserCurrent = $this->User()->GetUserCurrent();
+        if (!$this->User()->CanWriteProfile($this->oUserCurrent)) {
+            Message::AddErrorSingle(Lang::get('profile_write_activation_required'), Lang::get('error'));
+            return Router::Action('error');
+        }
         $this->SetDefaultEvent('profile');
         /**
          * Устанавливаем title страницы

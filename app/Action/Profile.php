@@ -113,6 +113,23 @@ class Profile extends Action
     }
 
     /**
+     * Проверяет, что текущий пользователь активирован и может писать в профиль.
+     *
+     * @return bool
+     */
+    protected function CheckCanWriteProfile(): bool
+    {
+        if (!$this->oUserCurrent) {
+            return false;
+        }
+        if (!$this->User()->CanWriteProfile($this->oUserCurrent)) {
+            Message::AddError(Lang::get('profile_write_activation_required'), Lang::get('error'));
+            return false;
+        }
+        return true;
+    }
+
+    /**
      * Добавление записи на стену
      */
     public function EventWallAdd()
@@ -126,6 +143,9 @@ class Profile extends Action
          */
         if (!$this->oUserCurrent) {
             return parent::EventNotFound();
+        }
+        if (!$this->CheckCanWriteProfile()) {
+            return;
         }
         if (!$this->CheckUserProfile()) {
             return parent::EventNotFound();
@@ -184,6 +204,9 @@ class Profile extends Action
          */
         if (!$this->oUserCurrent) {
             return parent::EventNotFound();
+        }
+        if (!$this->CheckCanWriteProfile()) {
+            return;
         }
         if (!$this->CheckUserProfile()) {
             return parent::EventNotFound();
@@ -298,6 +321,9 @@ class Profile extends Action
         if (!$this->oUserCurrent) {
             return parent::EventNotFound();
         }
+        if (!$this->CheckCanWriteProfile()) {
+            return;
+        }
         /**
          * Создаем заметку и проводим валидацию
          */
@@ -332,6 +358,9 @@ class Profile extends Action
         $this->Viewer()->SetResponseAjax('json');
         if (!$this->oUserCurrent) {
             return parent::EventNotFound();
+        }
+        if (!$this->CheckCanWriteProfile()) {
+            return;
         }
 
         if (!($oUserTarget = $this->User()->GetUserById(getRequestStr('iUserId')))) {

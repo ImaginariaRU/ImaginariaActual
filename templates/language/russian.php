@@ -560,6 +560,7 @@ return array(
 	'profile_birthday' => 'Дата рождения',
 	'profile_place' => 'Местоположение',
 	'profile_about' => 'О себе',
+	'profile_write_activation_required' => 'Подтвердите e-mail, чтобы изменять профиль и оставлять записи.',
 	'profile_site' => 'Сайт',
 	'profile_activity' => 'Активность',
 	'profile_friends' => 'Друзья',

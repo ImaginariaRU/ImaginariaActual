@@ -112,6 +112,18 @@ class User extends Module
     }
 
     /**
+     * Может ли пользователь писать в профиль/на стену/заметки.
+     * Неактивированный (не подтвердивший e-mail) пользователь писать не может.
+     *
+     * @param ModuleUser_EntityUser|null $oUser
+     * @return bool
+     */
+    public function CanWriteProfile($oUser): bool
+    {
+        return $oUser && (int)$oUser->getActivate() === 1;
+    }
+
+    /**
      * Получить юзера по айдишнику
      *
      * @param int $sId ID пользователя
@@ -1631,6 +1643,10 @@ class User extends Module
      */
     public function SaveNote($oNote)
     {
+        $oUserAuthor = $this->GetUserById($oNote->getUserId());
+        if (!$this->CanWriteProfile($oUserAuthor)) {
+            return false;
+        }
         if (!$oNote->getDateAdd()) {
             $oNote->setDateAdd(date("Y-m-d H:i:s"));
         }

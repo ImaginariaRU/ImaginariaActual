@@ -574,6 +574,7 @@ return array(
 	'profile_birthday' => 'Date of birth',
 	'profile_place' => 'Location',
 	'profile_about' => 'About me',
+	'profile_write_activation_required' => 'Confirm your e-mail to edit your profile and post content.',
 	'profile_site' => 'Site',
 	'profile_activity' => 'Activity',
 	'profile_friends' => 'Friends',

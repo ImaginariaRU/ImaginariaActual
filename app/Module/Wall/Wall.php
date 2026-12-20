@@ -63,6 +63,10 @@ class Wall extends Module
      */
     public function AddWall($oWall)
     {
+        $oUserAuthor = $this->User()->GetUserById($oWall->getUserId());
+        if (!$this->User()->CanWriteProfile($oUserAuthor)) {
+            return false;
+        }
         if (!$oWall->getDateAdd()) {
             $oWall->setDateAdd(date("Y-m-d H:i:s"));
         }

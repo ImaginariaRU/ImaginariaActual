@@ -1,4 +1,4 @@
-{if $oUserCurrent && $oUserCurrent->getId()==$oUserProfile->getId()}
+{if $oUserCurrent && $oUserCurrent->getActivate() && $oUserCurrent->getId()==$oUserProfile->getId()}
     <span id="status_view" onclick="ls.userstatus.statusEdit()">
 		{if $oUserStatus && $oUserStatus->getText()}
             <span class="my-status">{$oUserStatus->getText()|wordwrap:50:" ":true|escape:'html'}</span>
