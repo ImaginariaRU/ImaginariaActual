@@ -90,26 +90,34 @@ class PluginComplaint_HookComplaint extends Hook
                     }
                     Message::AddNotice("Удалено жалоб: {$iDeleted}.", null, true);
                 } elseif ($sAction === 'delete_topic') {
-                    $iDeleted = 0;
+                    $iDeletedTopics = 0;
+                    $iDeletedComplaints = 0;
                     $aProcessedTopics = array();
                     foreach ($this->PluginComplaint_Complaint_GetComplaintsByIds($aIds) as $oComplaint) {
                         $iTopicId = (int)$oComplaint->getTopicId();
-                        if ($iTopicId <= 0 || isset($aProcessedTopics[$iTopicId])) {
+                        $oTopic = $iTopicId > 0 ? $this->Topic()->GetTopicById($iTopicId) : null;
+                        if (!$oTopic) {
+                            if ($this->PluginComplaint_Complaint_DeleteComplaint($oComplaint->getId())) {
+                                $iDeletedComplaints++;
+                            }
+                            continue;
+                        }
+                        if (isset($aProcessedTopics[$iTopicId])) {
                             continue;
                         }
                         $aProcessedTopics[$iTopicId] = true;
-                        $oTopic = $this->Topic()->GetTopicById($iTopicId);
-                        if (!$oTopic) {
-                            continue;
-                        }
                         $this->Hook()->Run('topic_delete_before', array('oTopic' => $oTopic));
                         $bResult = $this->Topic()->DeleteTopic($oTopic);
                         $this->Hook()->Run('topic_delete_after', array('oTopic' => $oTopic));
                         if ($bResult) {
-                            $iDeleted++;
+                            $iDeletedTopics++;
                         }
                     }
-                    Message::AddNotice("Удалено топиков: {$iDeleted}.", null, true);
+                    Message::AddNotice(
+                        "Удалено топиков: {$iDeletedTopics}. Удалено жалоб без топика: {$iDeletedComplaints}.",
+                        null,
+                        true
+                    );
                 } else {
                     Message::AddError('Неизвестное действие.', null, true);
                 }
