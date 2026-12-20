@@ -1,3 +1,15 @@
+imaginaria (2.44.0) stable; urgency=medium
+
+  * [+] app/Action/Search.php, templates/search/index.tpl: единая страница поиска /search/ в интерфейсе сайта — строка поиска, Limit (100 по умолчанию, 1–500), чекбоксы «в постах» / «в комментариях», поиск через Manticore/Searchd с подсветкой и выводом как в search.php; полная ширина без сайдбара, отключение showhidesidebar на action search, кнопка «искать» справа и уменьшена; чекбокс «в постах» отмечен по умолчанию; старые /search/topics/ и /search/comments/ редиректят на новую страницу
+  * [*] templates/skin/*/header_top.tpl, templates/skin/*/nav.tpl, templates/editor/post.tpl, opensearch-шаблоны: формы поиска и ссылки переведены на /search/
+  * [+] app/Action/Admin.php, templates/admin/header.tpl, plugins/complaint: точки расширения новой админки для плагинов (admin_nav_items, admin_plugin_section, регистрация раздела/шаблонов/пагинации); плагин complaint получил раздел «Жалобы» в админке (/admin/complaints/, редирект со старого /complaint/admin/), список со ссылками на топик и автора
+  * [+] plugins/complaint: массовые действия в списке жалоб — «Удалить топик» (удаляет топик через ядро, а при отсутствии топика удаляет жалобу), «Удалить жалобу», «Учтено» (complaint_status=1); чекбоксы справа, кнопки над «Всего жалоб» с подтверждением, бейдж «учтено»
+  * [*] app/Lang.php: исправлена загрузка словарей активных плагинов; plugins/complaint: исправлены кнопка «Пожаловаться» и попап — отдельные стили, модалка вынесена в body_end, переписана на чистый JS (fetch/FormData, Escape, клик по оверлею и крестику, security_ls_key)
+  * [+] app/Core/AppLoggerInit.php: канал AppLogger admin с файлом logs/admin_YYYY-MM-DD.log (+ error.log для ERROR+); логирование действий с жалобами, пользователями (бан/разбан/удаление/права админа), бан-листом, инвайтами, статическими страницами и веб-кодами
+  * [*] app/Action/Stream.php: /stream/ по умолчанию открывает общую ленту активности «Вся» для всех пользователей
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 11:01:07 +0300
+
 imaginaria (2.43.0) stable; urgency=medium
 
   * [+] app/Module/MailQueue, config/config.php, admin.tools/migrate_db_2_42_0_to_2_43_0.php: очередь исходящих писем ls_scheduler_mails (модуль MailQueue: постановка, клейм, отправка пачками, retry с задержкой, failed после лимита попыток, возврат зависших running, lock_ttl); миграция создаёт таблицу, ls_notify_task помечена DEPRECATED since 2.43.0 без переноса данных
