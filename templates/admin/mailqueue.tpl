@@ -47,10 +47,8 @@
                 <tr>
                     <th class="adm-cell-center" style="width: 65px"><a href="{$aSortUrls.id|escape:'html'}">ID</a></th>
                     <th style="width: 220px"><a href="{$aSortUrls.to|escape:'html'}">Получатель</a></th>
-                    <th class="adm-cell-center" style="width: 125px"><a href="{$aSortUrls.status|escape:'html'}">Статус</a></th>
+                    <th class="adm-cell-center" style="width: 260px"><a href="{$aSortUrls.status|escape:'html'}">Статус</a></th>
                     <th class="adm-cell-center" style="width: 90px"><a href="{$aSortUrls.attempts|escape:'html'}">Попытки</a></th>
-                    <th class="adm-cell-center" style="width: 190px">Отправка</th>
-                    <th style="width: 160px">Ошибка</th>
                 </tr>
             </thead>
             <tbody>
@@ -67,10 +65,6 @@
                                 {/if}
                             </td>
                             <td class="adm-cell-center">
-                                <span class="adm-badge {$aMail.status_class|escape:'html'}">{$aMail.status_label|escape:'html'}</span>
-                            </td>
-                            <td class="adm-cell-center">{$aMail.attempts}</td>
-                            <td class="adm-cell-center">
                                 <span class="adm-mail-when adm-mail-when-{$aMail.when_kind|escape:'html'}" title="{$aMail.when_label|escape:'html'}">
                                     {if $aMail.when_kind == 'sent'}
                                         <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm3.03 4.47a.75.75 0 0 0-1.06 0L7.25 8.69 6.03 7.47a.75.75 0 0 0-1.06 1.06l1.75 1.75a.75.75 0 0 0 1.06 0l3.25-3.25a.75.75 0 0 0 0-1.06z"/></svg>
@@ -83,18 +77,15 @@
                                     {/if}
                                     <span class="adm-nowrap">{$aMail.when_value|default:'—'|escape:'html'}</span>
                                 </span>
-                            </td>
-                            <td class="adm-col-wrap">
                                 {if $aMail.last_error}
-                                    <span class="adm-mail-error">{$aMail.last_error|truncate:90:'…'|escape:'html'}</span>
-                                {else}
-                                    <span class="adm-muted">—</span>
+                                    <button type="button" class="adm-mail-error-trigger js-mail-error" data-error="{$aMail.last_error|escape:'html'}" title="Показать ошибку">!</button>
                                 {/if}
                             </td>
+                            <td class="adm-cell-center">{$aMail.attempts}</td>
                         </tr>
                     {/foreach}
                 {else}
-                    <tr><td colspan="6" class="adm-empty">Писем не найдено.</td></tr>
+                    <tr><td colspan="4" class="adm-empty">Писем не найдено.</td></tr>
                 {/if}
             </tbody>
         </table>
@@ -102,4 +93,52 @@
     {include file='admin/paging.tpl'}
 </div>
 
+<dialog id="mail-error-dialog" class="adm-dialog">
+    <div class="adm-dialog-head">
+        <strong>Ошибка отправки</strong>
+        <button type="button" class="adm-dialog-close" data-mail-error-close aria-label="Закрыть">×</button>
+    </div>
+    <pre id="mail-error-text" class="adm-dialog-body"></pre>
+</dialog>
+<script>
+(function () {
+    var dialog = document.getElementById('mail-error-dialog');
+    var text = document.getElementById('mail-error-text');
+    if (!dialog || !text) {
+        return;
+    }
+    function closeDialog() {
+        if (typeof dialog.close === 'function') {
+            dialog.close();
+        } else {
+            dialog.removeAttribute('open');
+        }
+    }
+    document.addEventListener('click', function (e) {
+        var trigger = e.target.closest ? e.target.closest('.js-mail-error') : null;
+        if (trigger) {
+            e.preventDefault();
+            text.textContent = trigger.getAttribute('data-error') || '';
+            if (typeof dialog.showModal === 'function') {
+                dialog.showModal();
+            } else {
+                dialog.setAttribute('open', '');
+            }
+            return;
+        }
+        if (e.target.closest ? e.target.closest('[data-mail-error-close]') : null) {
+            closeDialog();
+            return;
+        }
+        if (e.target === dialog) {
+            closeDialog();
+        }
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && dialog.hasAttribute('open')) {
+            closeDialog();
+        }
+    });
+})();
+</script>
 {include file='admin/footer.tpl'}

@@ -176,7 +176,7 @@ table.adm-table { width: 100%; border-collapse: collapse; background: var(--adm-
 .adm-badge-muted { background: #e5e7eb; color: #4b5563; }
 .adm-badge-info { background: #dbeafe; color: #1e40af; }
 .adm-badge-warning { background: #fef3c7; color: #92400e; }
-.adm-table-mails { table-layout: fixed; min-width: 1120px; }
+.adm-table-mails { table-layout: fixed; min-width: 720px; }
 .adm-mail-when { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .adm-mail-when svg { width: 15px; height: 15px; flex: 0 0 15px; }
 .adm-mail-when-sent svg { color: var(--adm-success); }
@@ -185,6 +185,59 @@ table.adm-table { width: 100%; border-collapse: collapse; background: var(--adm-
 .adm-mail-when-failed svg { color: var(--adm-danger); }
 .adm-mail-when-cancelled svg { color: var(--adm-muted); }
 .adm-mail-error { color: #991b1b; font-size: 12px; overflow-wrap: anywhere; }
+.adm-mail-error-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    margin-left: 6px;
+    padding: 0;
+    border: 1px solid #fca5a5;
+    border-radius: 50%;
+    background: #fef2f2;
+    color: #b91c1c;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    vertical-align: middle;
+}
+.adm-mail-error-trigger:hover { background: #fee2e2; }
+.adm-dialog {
+    width: min(680px, calc(100vw - 32px));
+    padding: 0;
+    border: 1px solid var(--adm-border);
+    border-radius: 8px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, .25);
+}
+.adm-dialog::backdrop { background: rgba(15, 23, 42, .45); }
+.adm-dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--adm-border);
+}
+.adm-dialog-close {
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--adm-muted);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+.adm-dialog-body {
+    margin: 0;
+    padding: 16px;
+    max-height: 60vh;
+    overflow: auto;
+    color: #991b1b;
+    font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
 .adm-mail-body { min-height: 220px; }
 
 .adm-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; border-bottom: 1px solid var(--adm-border); }
