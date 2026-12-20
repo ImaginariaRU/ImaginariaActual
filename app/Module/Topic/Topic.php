@@ -486,7 +486,7 @@ class Topic extends Module
 
         return array(
             'collection' => $aTopics,
-            'count' => $aTopicsResult['count'],
+            'count' => $aTasksResult['count'],
             'schedule' => $aSchedule,
         );
     }
