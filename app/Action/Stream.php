@@ -54,14 +54,11 @@ class Stream extends Action
     public function Init()
     {
         /**
-         * Личная лента доступна только для авторизованных, для гостей показываем общую ленту
+         * По умолчанию открываем общую ленту активности («Вся»).
+         * Личная лента доступна по /stream/user/.
          */
         $this->oUserCurrent = $this->User_getUserCurrent();
-        if ($this->oUserCurrent) {
-            $this->SetDefaultEvent('user');
-        } else {
-            $this->SetDefaultEvent('all');
-        }
+        $this->SetDefaultEvent('all');
         $this->Viewer()->Assign('aStreamEventTypes', $this->Stream_getEventTypes());
 
         $this->Viewer()->Assign('sMenuHeadItemSelect', 'stream');
