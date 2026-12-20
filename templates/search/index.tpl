@@ -61,6 +61,7 @@
     cursor: pointer;
 }
 .ls-search-submit:hover { background: #4690d9; }
+.ls-search-targets .ls-search-submit { margin-left: auto; }
 .ls-search-section { margin-bottom: 28px; }
 .ls-search-section h3 {
     margin: 0 0 10px;
