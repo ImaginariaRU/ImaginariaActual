@@ -132,6 +132,12 @@ class Mail extends Module
      */
     protected $sBody = '';
     /**
+     * Тип (источник) письма, например comment_new или reminder_code
+     *
+     * @var string
+     */
+    protected $sKind = '';
+    /**
      * Строка последней ошибки
      *
      * @var string
@@ -216,6 +222,16 @@ class Mail extends Module
     }
 
     /**
+     * Устанавливает тип (источник) письма
+     *
+     * @param string $sKind
+     */
+    public function SetKind($sKind)
+    {
+        $this->sKind = trim((string)$sKind);
+    }
+
+    /**
      * Добавляем новый адрес получателя
      *
      * @param string $sMail Емайл
@@ -244,10 +260,11 @@ class Mail extends Module
         foreach ($aRecipients as $aRecipient) {
             $sMail = isset($aRecipient[0]) ? (string)$aRecipient[0] : '';
             $sName = isset($aRecipient[1]) ? (string)$aRecipient[1] : null;
-            if (!$this->MailQueue()->Enqueue($sMail, $sName, $this->sSubject, $this->sBody, $this->bIsHtml)) {
+            if (!$this->MailQueue()->Enqueue($sMail, $sName, $this->sSubject, $this->sBody, $this->bIsHtml, null, $this->sKind)) {
                 $bResult = false;
             }
         }
+        $this->sKind = '';
         return $bResult;
     }
 

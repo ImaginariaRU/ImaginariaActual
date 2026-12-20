@@ -28,7 +28,7 @@
             <div class="adm-nav-sep"></div>
             <a class="adm-nav-item{if $sAdminSection == 'cache'} is-active{/if}" href="{router page='admin'}cache/">Сброс кэшей</a>
             <div class="adm-nav-sep"></div>
-            <a class="adm-nav-item{if $sAdminSection == 'mailqueue'} is-active{/if}" href="{router page='admin'}mailqueue/">Очередь писем</a>
+            <a class="adm-nav-item{if $sAdminSection == 'mailer'} is-active{/if}" href="{router page='admin'}mailer/">Очередь писем</a>
         </nav>
         <div class="adm-sidebar-footer">
             <a href="{cfg name='path.root.web'}/">← На сайт</a>

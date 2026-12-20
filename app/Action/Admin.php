@@ -64,7 +64,8 @@ class Admin extends Action
         $this->AddEvent('pages', 'EventPages');
         $this->AddEvent('webcodes', 'EventWebcodes');
         $this->AddEvent('userfields', 'EventUserFields');
-        $this->AddEvent('mailqueue', 'EventMailQueue');
+        $this->AddEvent('mailer', 'EventMailer');
+        $this->AddEvent('mailqueue', 'EventMailQueueLegacy');
         $this->AddEventPreg('/^[a-z][a-z0-9_-]*$/i', 'EventPluginSection');
     }
 
@@ -188,39 +189,97 @@ class Admin extends Action
         );
     }
 
-    protected function EventMailQueue()
+    /**
+     * Человекочитаемые названия источников (типов) писем.
+     */
+    protected function GetMailKindLabels(): array
     {
-        $this->sAdminSection = 'mailqueue';
+        return array(
+            'comment_new' => 'Комментарий к топику',
+            'comment_reply' => 'Ответ на комментарий',
+            'topic_new' => 'Новый топик в блоге',
+            'registration' => 'Регистрация',
+            'registration_activate' => 'Регистрация (активация)',
+            'reactivation' => 'Повторная активация',
+            'invite' => 'Приглашение',
+            'talk_new' => 'Личное сообщение',
+            'talk_comment_new' => 'Комментарий в личном сообщении',
+            'user_friend_new' => 'Заявка в друзья',
+            'blog_invite_new' => 'Приглашение в блог',
+            'reminder_code' => 'Сброс пароля (код)',
+            'reminder_password' => 'Сброс пароля (новый пароль)',
+            'wall_new' => 'Сообщение на стене',
+            'wall_reply' => 'Ответ на стене',
+            'user_changemail_from' => 'Смена email (подтверждение старого)',
+            'user_changemail_to' => 'Смена email (подтверждение нового)',
+            'changemail.changemail' => 'Смена email (плагин)',
+            'castuser.comment' => 'Упоминание в комментарии',
+            'castuser.topic' => 'Упоминание в топике',
+            'complaint.complaint' => 'Жалоба',
+        );
+    }
+
+    protected function EventMailQueueLegacy(): void
+    {
+        $aParams = array_map('strval', $this->GetParams());
+        $sQuery = (string)($_SERVER['QUERY_STRING'] ?? '');
+        $sUrl = Router::GetPath('admin') . 'mailer/';
+        if ($aParams) {
+            $sUrl .= implode('/', array_map('rawurlencode', $aParams)) . '/';
+        }
+        if ($sQuery !== '') {
+            $sUrl .= '?' . $sQuery;
+        }
+        Router::Location($sUrl);
+    }
+
+    protected function EventMailer()
+    {
+        $this->sAdminSection = 'mailer';
         $this->sAdminTitle = 'Очередь писем';
         $this->Viewer()->AddHtmlTitle('Очередь писем');
 
         $aStatusMeta = $this->GetMailQueueStatusMeta();
+        $aKindLabels = $this->GetMailKindLabels();
 
         $sMailParam = trim((string)$this->GetParam(0));
         if ($sMailParam !== '' && ctype_digit($sMailParam)) {
             $oMail = $this->MailQueue()->GetById((int)$sMailParam);
             if (!$oMail) {
                 $this->AdminError('Письмо не найдено.');
-                $this->Redirect('mailqueue');
+                $this->Redirect('mailer');
             }
             $sStatus = (string)$oMail->getStatus();
             $aMeta = $aStatusMeta[$sStatus] ?? array('label' => $sStatus, 'class' => 'adm-badge-muted');
+            $sKind = trim((string)$oMail->getMailKind());
             $this->Viewer()->Assign('oMail', $oMail);
             $this->Viewer()->Assign('sMailStatusLabel', $aMeta['label']);
             $this->Viewer()->Assign('sMailStatusClass', $aMeta['class']);
-            $this->SetTemplate('admin/mailqueue_item.tpl');
+            $this->Viewer()->Assign('sMailKindLabel', $sKind !== '' ? ($aKindLabels[$sKind] ?? $sKind) : '—');
+            $this->SetTemplate('admin/mailer_item.tpl');
             return;
         }
 
         $aFilter = array(
             'status' => (string)getRequestStr('status', '', 'get'),
             'to' => trim((string)getRequestStr('to', '', 'get')),
-            'type' => (string)getRequestStr('type', '', 'get'),
+            'type' => trim((string)getRequestStr('type', '', 'get')),
         );
         if (!isset($aStatusMeta[$aFilter['status']])) {
             $aFilter['status'] = '';
         }
-        if (!in_array($aFilter['type'], array('', 'html', 'text'), true)) {
+        $aRawKindCounts = $this->MailQueue()->GetAdminKindCounts();
+        $aAllowedKinds = array();
+        foreach (array_keys($aRawKindCounts) as $sKindKey) {
+            if ((string)$sKindKey !== '') {
+                $aAllowedKinds[] = (string)$sKindKey;
+            }
+        }
+        if ($aFilter['type'] === '__none__') {
+            if (!array_key_exists('', $aRawKindCounts)) {
+                $aFilter['type'] = '';
+            }
+        } elseif ($aFilter['type'] !== '' && !in_array($aFilter['type'], $aAllowedKinds, true)) {
             $aFilter['type'] = '';
         }
 
@@ -240,6 +299,9 @@ class Admin extends Action
             $aMeta = $aStatusMeta[$sStatus] ?? array('label' => $sStatus, 'class' => 'adm-badge-muted');
             $aMail['status_label'] = $aMeta['label'];
             $aMail['status_class'] = $aMeta['class'];
+            $sKind = trim((string)($aMail['mail_kind'] ?? ''));
+            $aMail['kind_key'] = $sKind;
+            $aMail['kind_label'] = $sKind !== '' ? ($aKindLabels[$sKind] ?? $sKind) : '—';
 
             if ($sStatus === 'sent') {
                 $aMail['when_kind'] = 'sent';
@@ -277,7 +339,7 @@ class Admin extends Action
             $aQ = $aQuery;
             $aQ['sort'] = $sKey;
             $aQ['order'] = ($sSort === $sKey && $sOrder === 'asc') ? 'desc' : 'asc';
-            $aSortUrls[$sKey] = Router::GetPath('admin') . 'mailqueue/?' . http_build_query($aQ);
+            $aSortUrls[$sKey] = Router::GetPath('admin') . 'mailer/?' . http_build_query($aQ);
         }
 
         $aStatusTabs = array();
@@ -293,8 +355,28 @@ class Admin extends Action
                 'label' => $sLabel,
                 'count' => $sKey === '' ? $aStatusCounts['total'] : $aStatusCounts[$sKey],
                 'active' => $aFilter['status'] === $sKey,
-                'url' => Router::GetPath('admin') . 'mailqueue/?' . http_build_query($aQ),
+                'url' => Router::GetPath('admin') . 'mailer/?' . http_build_query($aQ),
             );
+        }
+
+        $aKindOptions = array();
+        foreach ($aKindLabels as $sKindKey => $sKindLabel) {
+            if (!empty($aRawKindCounts[$sKindKey])) {
+                $aKindOptions[] = array('key' => $sKindKey, 'label' => $sKindLabel);
+            }
+        }
+        $aUnknownKindKeys = array();
+        foreach ($aRawKindCounts as $sKindKey => $iKindCount) {
+            if ($sKindKey !== '' && !isset($aKindLabels[$sKindKey]) && $iKindCount > 0) {
+                $aUnknownKindKeys[] = $sKindKey;
+            }
+        }
+        sort($aUnknownKindKeys);
+        foreach ($aUnknownKindKeys as $sKindKey) {
+            $aKindOptions[] = array('key' => $sKindKey, 'label' => $sKindKey);
+        }
+        if (!empty($aRawKindCounts[''])) {
+            $aKindOptions[] = array('key' => '__none__', 'label' => 'Без типа');
         }
 
         $this->Viewer()->Assign('aMails', $aMails);
@@ -302,6 +384,7 @@ class Admin extends Action
         $this->Viewer()->Assign('aFilter', $aFilter);
         $this->Viewer()->Assign('aStatusTabs', $aStatusTabs);
         $this->Viewer()->Assign('aStatusCounts', $aStatusCounts);
+        $this->Viewer()->Assign('aKindOptions', $aKindOptions);
         $this->Viewer()->Assign('sSort', $sSort);
         $this->Viewer()->Assign('sOrder', $sOrder);
         $this->Viewer()->Assign('aSortUrls', $aSortUrls);
@@ -309,11 +392,11 @@ class Admin extends Action
             $iCount,
             $iPage,
             $iPerPage,
-            Router::GetPath('admin') . 'mailqueue/',
+            Router::GetPath('admin') . 'mailer/',
             $aQuery,
             true
         ));
-        $this->SetTemplate('admin/mailqueue.tpl');
+        $this->SetTemplate('admin/mailer.tpl');
     }
 
     /* ---------------------------------------------------------------------

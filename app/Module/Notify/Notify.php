@@ -108,7 +108,7 @@ class Notify extends Module
      * @param array $aAssign Ассоциативный массив для загрузки переменных в шаблон письма
      * @param string|null $sPluginName Плагин из которого происходит отправка
      */
-    public function Send($oUserTo, $sTemplate, $sSubject, $aAssign = array(), $sPluginName = null)
+    public function Send($oUserTo, $sTemplate, $sSubject, $aAssign = array(), $sPluginName = null, $sKind = null)
     {
         if ($oUserTo instanceof ModuleUser_EntityUser) {
             $sMail = $oUserTo->getMail();
@@ -131,11 +131,40 @@ class Notify extends Module
          * Mail::Send() только ставит письмо в очередь ls_scheduler_mails;
          * реальная SMTP-отправка выполняется кроном admin.cron/mailer.php.
          */
+        if ($sKind === null || trim((string)$sKind) === '') {
+            $sKind = $this->GetTemplateKind($sTemplate, $sPluginName);
+        }
         $this->Mail()->SetAdress($sMail, $sName);
         $this->Mail()->SetSubject($sSubject);
         $this->Mail()->SetBody($sBody);
+        $this->Mail()->SetKind($sKind);
         $this->Mail()->setHTML();
         $this->Mail()->Send();
+    }
+
+    /**
+     * Возвращает стабильный ключ источника (типа) письма по шаблону уведомления.
+     *
+     * @param string $sName Название шаблона
+     * @param string|null $sPluginName Название или класс плагина
+     * @return string
+     */
+    public function GetTemplateKind($sName, $sPluginName = null)
+    {
+        $sKind = (string)preg_replace('/^notify\./i', '', (string)$sName);
+        $sKind = (string)preg_replace('/\.tpl$/i', '', $sKind);
+        $sKind = strtolower((string)preg_replace('/[^a-z0-9]+/i', '_', $sKind));
+        $sKind = trim($sKind, '_');
+        if ($sPluginName) {
+            $sPluginSlug = preg_match('/^Plugin([\w]+)(_[\w]+)?$/Ui', $sPluginName, $aMatches)
+                ? strtolower($aMatches[1])
+                : strtolower(trim((string)$sPluginName));
+            $sPluginSlug = trim((string)preg_replace('/[^a-z0-9_-]+/i', '_', $sPluginSlug), '_');
+            if ($sPluginSlug !== '') {
+                $sKind = $sPluginSlug . '.' . $sKind;
+            }
+        }
+        return $sKind;
     }
 
     /**

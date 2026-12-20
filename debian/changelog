@@ -1,3 +1,11 @@
+imaginaria (2.44.8) unstable; urgency=medium
+
+  * [*] app/Action/Admin.php, templates/admin/mailer.tpl, templates/admin/mailer_item.tpl, templates/admin/header.tpl: раздел очереди писем перенесён с /admin/mailqueue/ на /admin/mailer/; старые адреса /admin/mailqueue/... редиректят на /admin/mailer/... с сохранением параметров и query string
+  * [+] app/Module/MailQueue, app/Module/Mail, app/Module/Notify, admin.tools/migrate_db_2_44_7_to_2_44_8.php: в очередь писем добавлен источник письма mail_kind (comment_new, reminder_code, registration, ...); тип определяется по шаблону уведомления, включая плагинные уведомления; миграция добавляет колонку mail_kind и индекс idx_mail_queue_kind
+  * [*] templates/admin/mailer.tpl, app/Action/Admin.php: «Тип» в списке и фильтре означает источник письма с человекочитаемой подписью; HTML/текст остаётся в карточке письма в строке «Формат»; старые письма без типа показываются как «—» и доступны по фильтру «Без типа»
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 14:09:11 +0300
+
 imaginaria (2.44.7) unstable; urgency=medium
 
   * [+] templates/admin/users.tpl, templates/admin/assets/admin.css: в списке пользователей нулевые значения «Посты» и «Комм.» отображаются светло-серым (класс adm-count-zero)

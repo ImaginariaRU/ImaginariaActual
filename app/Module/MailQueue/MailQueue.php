@@ -56,13 +56,19 @@ class MailQueue extends Module
         return $this->oMapper->GetAdminStatusCounts();
     }
 
+    public function GetAdminKindCounts(): array
+    {
+        return $this->oMapper->GetAdminKindCounts();
+    }
+
     public function Enqueue(
         string $sTo,
         ?string $sToName,
         string $sSubject,
         string $sBody,
         bool $bIsHtml = true,
-        ?string $sRunAt = null
+        ?string $sRunAt = null,
+        string $sKind = ''
     ): bool {
         $sTo = trim($sTo);
         if ($sTo === '') {
@@ -79,6 +85,7 @@ class MailQueue extends Module
         $oMail->setMailSubject((string)$sSubject);
         $oMail->setMailBody((string)$sBody);
         $oMail->setMailIsHtml($bIsHtml ? 1 : 0);
+        $oMail->setMailKind(trim($sKind));
         $oMail->setRunAt($sRunAt);
         $oMail->setStatus(self::STATUS_PENDING);
         $oMail->setAttempts(0);

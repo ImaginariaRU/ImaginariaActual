@@ -2,7 +2,7 @@
 
 <div class="adm-card">
     <div class="adm-actions" style="margin-bottom:14px">
-        <a href="{router page='admin'}mailqueue/" class="adm-btn">← К очереди писем</a>
+        <a href="{router page='admin'}mailer/" class="adm-btn">← К очереди писем</a>
     </div>
     <h2>Письмо #{$oMail->getMailId()}</h2>
 
@@ -25,6 +25,10 @@
                 <tr>
                     <th>Тема</th>
                     <td>{$oMail->getMailSubject()|default:'(без темы)'|escape:'html'}</td>
+                </tr>
+                <tr>
+                    <th>Тип письма</th>
+                    <td>{$sMailKindLabel|escape:'html'}</td>
                 </tr>
                 <tr>
                     <th>Формат</th>

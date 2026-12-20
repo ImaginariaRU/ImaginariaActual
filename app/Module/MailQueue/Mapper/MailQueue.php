@@ -21,9 +21,9 @@ class MailQueue extends Mapper
     {
         $sTable = $this->table();
         $sql = "INSERT INTO {$sTable}
-                    (mail_to, mail_to_name, mail_subject, mail_body, mail_is_html, run_at, status, attempts, date_created, date_updated)
+                    (mail_to, mail_to_name, mail_subject, mail_body, mail_is_html, mail_kind, run_at, status, attempts, date_created, date_updated)
                 VALUES
-                    (?, ?, ?, ?, ?d, ?, ?, 0, ?, ?)";
+                    (?, ?, ?, ?, ?d, ?, ?, ?, 0, ?, ?)";
         $iId = $this->oDb->query(
             $sql,
             $oMail->getMailTo(),
@@ -31,6 +31,7 @@ class MailQueue extends Mapper
             $oMail->getMailSubject(),
             $oMail->getMailBody(),
             (int)$oMail->getMailIsHtml(),
+            $oMail->getMailKind(),
             $oMail->getRunAt(),
             $oMail->getStatus(),
             $oMail->getDateCreated(),
@@ -145,9 +146,13 @@ class MailQueue extends Mapper
             $aArgs[] = '%' . $aFilter['to'] . '%';
             $aArgs[] = '%' . $aFilter['to'] . '%';
         }
-        if (!empty($aFilter['type']) && in_array($aFilter['type'], array('html', 'text'), true)) {
-            $aWhere[] = 'm.mail_is_html = ?d';
-            $aArgs[] = $aFilter['type'] === 'html' ? 1 : 0;
+        if (!empty($aFilter['type'])) {
+            if ($aFilter['type'] === '__none__') {
+                $aWhere[] = "(m.mail_kind = '' OR m.mail_kind IS NULL)";
+            } else {
+                $aWhere[] = 'm.mail_kind = ?';
+                $aArgs[] = $aFilter['type'];
+            }
         }
 
         $aSortMap = array(
@@ -162,7 +167,7 @@ class MailQueue extends Mapper
 
         $iPage = max(1, $iPage);
         $iPerPage = max(1, $iPerPage);
-        $sql = "SELECT m.mail_id, m.mail_to, m.mail_to_name, m.mail_is_html,
+        $sql = "SELECT m.mail_id, m.mail_to, m.mail_to_name, m.mail_is_html, m.mail_kind,
                        m.run_at, m.status, m.attempts, m.last_error,
                        m.date_created, m.date_updated, m.date_sent
                 FROM {$sTable} m
@@ -186,6 +191,23 @@ class MailQueue extends Mapper
         if (is_array($aRows)) {
             foreach ($aRows as $aRow) {
                 $aResult[(string)$aRow['status']] = (int)$aRow['cnt'];
+            }
+        }
+        return $aResult;
+    }
+
+    /**
+     * Количество писем по типам (источникам).
+     */
+    public function GetAdminKindCounts(): array
+    {
+        $sTable = $this->table();
+        $aRows = $this->oDb->select("SELECT mail_kind, COUNT(*) AS cnt FROM {$sTable} GROUP BY mail_kind");
+        $aResult = array();
+        if (is_array($aRows)) {
+            foreach ($aRows as $aRow) {
+                $sKind = trim((string)($aRow['mail_kind'] ?? ''));
+                $aResult[$sKind] = ($aResult[$sKind] ?? 0) + (int)$aRow['cnt'];
             }
         }
         return $aResult;

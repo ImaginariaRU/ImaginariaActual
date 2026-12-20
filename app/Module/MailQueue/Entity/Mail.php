@@ -39,6 +39,11 @@ class Mail extends Entity
         return $this->_getDataOne('mail_is_html');
     }
 
+    public function getMailKind()
+    {
+        return $this->_getDataOne('mail_kind');
+    }
+
     public function getRunAt()
     {
         return $this->_getDataOne('run_at');
@@ -107,6 +112,11 @@ class Mail extends Entity
     public function setMailIsHtml($iMailIsHtml)
     {
         $this->_aData['mail_is_html'] = $iMailIsHtml;
+    }
+
+    public function setMailKind($sMailKind)
+    {
+        $this->_aData['mail_kind'] = $sMailKind;
     }
 
     public function setRunAt($sRunAt)

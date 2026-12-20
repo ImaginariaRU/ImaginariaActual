@@ -1,7 +1,7 @@
 {include file='admin/header.tpl'}
 
 <div class="adm-card">
-    <form method="get" action="{router page='admin'}mailqueue/" class="adm-filters adm-filters-stacked">
+    <form method="get" action="{router page='admin'}mailer/" class="adm-filters adm-filters-stacked">
         <div class="adm-filters-row">
             <div class="adm-form-row">
                 <label>Получатель</label>
@@ -22,15 +22,16 @@
                 <label>Тип</label>
                 <select name="type" class="adm-select">
                     <option value="">все</option>
-                    <option value="html"{if $aFilter.type === 'html'} selected{/if}>HTML</option>
-                    <option value="text"{if $aFilter.type === 'text'} selected{/if}>Текст</option>
+                    {foreach from=$aKindOptions item=aKind}
+                        <option value="{$aKind.key|escape:'html'}"{if $aFilter.type === $aKind.key} selected{/if}>{$aKind.label|escape:'html'}</option>
+                    {/foreach}
                 </select>
             </div>
         </div>
         <input type="hidden" name="sort" value="{$sSort|escape:'html'}">
         <input type="hidden" name="order" value="{$sOrder|escape:'html'}">
         <div class="adm-filters-actions">
-            <a href="{router page='admin'}mailqueue/" class="adm-btn">Сбросить</a>
+            <a href="{router page='admin'}mailer/" class="adm-btn">Сбросить</a>
             <button type="submit" class="adm-btn adm-btn-primary">Найти</button>
         </div>
     </form>
@@ -55,7 +56,7 @@
                 <tr>
                     <th class="adm-cell-center" style="width: 65px"><a href="{$aSortUrls.id|escape:'html'}">ID</a></th>
                     <th style="width: 220px"><a href="{$aSortUrls.to|escape:'html'}">Получатель</a></th>
-                    <th class="adm-cell-center" style="width: 80px">Тип</th>
+                    <th style="width: 240px">Тип</th>
                     <th class="adm-cell-center" style="width: 260px"><a href="{$aSortUrls.status|escape:'html'}">Статус</a></th>
                     <th class="adm-cell-center" style="width: 90px"><a href="{$aSortUrls.attempts|escape:'html'}">Попытки</a></th>
                 </tr>
@@ -65,7 +66,7 @@
                     {foreach from=$aMails item=aMail}
                         <tr>
                             <td class="adm-cell-center">
-                                <a href="{router page='admin'}mailqueue/{$aMail.mail_id}/">{$aMail.mail_id}</a>
+                                <a href="{router page='admin'}mailer/{$aMail.mail_id}/">{$aMail.mail_id}</a>
                             </td>
                             <td class="adm-col-wrap">
                                 <a href="mailto:{$aMail.mail_to|escape:'html'}">{$aMail.mail_to|escape:'html'}</a>
@@ -73,7 +74,7 @@
                                     <div class="adm-muted">{$aMail.mail_to_name|escape:'html'}</div>
                                 {/if}
                             </td>
-                            <td class="adm-cell-center nowrap">{if $aMail.mail_is_html}HTML{else}Текст{/if}</td>
+                            <td class="adm-col-wrap">{$aMail.kind_label|escape:'html'}</td>
                             <td class="adm-cell-center">
                                 <span class="adm-mail-when adm-mail-when-{$aMail.when_kind|escape:'html'}" title="{$aMail.when_label|escape:'html'}">
                                     {if $aMail.when_kind == 'sent'}
