@@ -408,6 +408,7 @@ return array(
 	'comment_vote_error_time' => 'Срок голосования за комментарий истёк!',
 	'comment_vote_error_self' => 'Вы не можете голосовать за свой комментарий!',
 	'comment_vote_error_noexists' => 'Вы голосуете за несуществующий комментарий!',
+	'vote_error_only_upvote' => 'Голосовать можно только в плюс!',
 	'comment_vote_ok' => 'Ваш голос учтен',
 	'comment_favourite_add' => 'добавить в избранное',
 	'comment_favourite_add_ok' => 'Комментарий добавлен в избранное',

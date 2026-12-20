@@ -408,6 +408,7 @@ return array(
 	'comment_vote_error_time' => "Voting period for this comment has been expired!",
 	'comment_vote_error_self' => "You can't vote for your own comment!",
 	'comment_vote_error_noexists' => "You're voting for comment wich doesn't exist!",
+	'vote_error_only_upvote' => 'You can only vote up!',
 	'comment_vote_ok' => 'Your vote counted',
 	'comment_favourite_add' => 'Add to favoutites',
 	'comment_favourite_add_ok' => 'Comment added to favourites',

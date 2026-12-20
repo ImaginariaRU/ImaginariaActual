@@ -307,6 +307,10 @@ $config['module']['userfeed']['count_default'] = 10; // Число топико�
 $config['module']['stream']['count_default'] = 20; // Число топиков в ленте по умолчанию
 $config['module']['stream']['disable_vote_events'] = false;
 
+// Модуль Vote
+$config['module']['vote']['only_upvote']['enabled'] = false; // запрещать отрицательные голоса (включается в config.local.php)
+$config['module']['vote']['only_upvote']['admin_allow_downvote'] = true; // администраторам разрешено минусовать при включённом only_upvote
+
 // Модуль Ls
 $config['module']['ls']['send_general'] = false;    // Отправка на сервер LS общей информации о сайте (домен, версия LS и плагинов)
 $config['module']['ls']['use_counter'] = true;    // Использование счетчика GA

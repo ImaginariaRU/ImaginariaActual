@@ -50,12 +50,6 @@ httpsdetect:
   class: PluginHttpsdetect
   loader: legacy
 
-onlyupvote:
-  enabled: true
-  path: plugins/onlyupvote
-  class: PluginOnlyupvote
-  loader: legacy
-
 rememberme:
   enabled: true
   path: plugins/rememberme

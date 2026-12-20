@@ -35,6 +35,55 @@ class Vote extends Module
     }
 
     /**
+     * Включён ли режим «только голоса в плюс».
+     *
+     * @return bool
+     */
+    public function IsOnlyUpvoteEnabled(): bool
+    {
+        return (bool)Config::Get('module.vote.only_upvote.enabled');
+    }
+
+    /**
+     * Разрешено ли пользователю голосовать в минус.
+     *
+     * @param \Imaginaria\Module\User\Entity\User|null $oUser
+     * @return bool
+     */
+    public function IsDownvoteAllowed($oUser = null): bool
+    {
+        if (!$this->IsOnlyUpvoteEnabled()) {
+            return true;
+        }
+        if (!$oUser) {
+            return false;
+        }
+        if ($oUser->isAdministrator()) {
+            $mAllow = Config::Get('module.vote.only_upvote.admin_allow_downvote');
+            if ($mAllow === null) {
+                $mAllow = Config::Get('plugin.onlyupvote.admin_allow_downvote');
+            }
+            return $mAllow === null ? true : (bool)$mAllow;
+        }
+        return false;
+    }
+
+    /**
+     * Проверяет допустимость значения голоса с учётом only_upvote.
+     *
+     * @param int|string $iValue
+     * @param \Imaginaria\Module\User\Entity\User|null $oUser
+     * @return bool
+     */
+    public function ValidateVoteValue($iValue, $oUser = null): bool
+    {
+        if ((int)$iValue >= 0) {
+            return true;
+        }
+        return $this->IsDownvoteAllowed($oUser);
+    }
+
+    /**
      * Добавляет голосование
      *
      * @param ModuleVote_EntityVote $oVote Объект голосования

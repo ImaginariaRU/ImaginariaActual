@@ -1,3 +1,12 @@
+imaginaria (2.45.9) unstable; urgency=medium
+
+  * [+] app/Module/Vote/Vote.php, config/config.php: добавлены настройки module.vote.only_upvote.enabled (по умолчанию false) и module.vote.only_upvote.admin_allow_downvote (по умолчанию true), методы IsOnlyUpvoteEnabled(), IsDownvoteAllowed(), ValidateVoteValue()
+  * [+] app/Action/Ajax.php: голосование -1 для комментариев, топиков, блогов и пользователей отклоняется при включённом only_upvote, если пользователю минус не разрешён; добавлен ключ перевода vote_error_only_upvote
+  * [+] app/Hook/VoteOnlyUpvote.php: core-хук скрывает элементы .vote-down на страницах, когда минус запрещён
+  * [-] plugins/onlyupvote, plugins/plugins.yaml: плагин onlyupvote удалён, функциональность перенесена в ядро
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 17:21:43 +0300
+
 imaginaria (2.45.8) unstable; urgency=medium
 
   * [+] app/Module/Comment, app/Module/Acl/ACL.php, app/Action/Ajax.php, app/Hook/CommentEdit.php, config/config.php: редактирование комментариев перенесено в ядро — права и лимиты (автор/админ/редакторы, число правок, период, ответы, рейтинг, активность аккаунта), AJAX-эндпоинты /ajax/comment/source|edit|history/, настройки module.comment.edit.*, история правок в существующей таблице ls_editcomment_data и поля comment_edit_count/comment_edit_date

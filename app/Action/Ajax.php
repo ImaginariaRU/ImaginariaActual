@@ -201,6 +201,21 @@ class Ajax extends Action
     }
 
     /**
+     * Проверяет допустимость значения голоса с учётом режима only_upvote.
+     *
+     * @param mixed $iValue
+     * @return bool
+     */
+    protected function CheckVoteValueAllowed($iValue): bool
+    {
+        if ($this->Vote()->ValidateVoteValue($iValue, $this->oUserCurrent)) {
+            return true;
+        }
+        Message::AddErrorSingle(Lang::get('vote_error_only_upvote'), Lang::get('attention'));
+        return false;
+    }
+
+    /**
      * Голосование за комментарий
      *
      */
@@ -260,6 +275,9 @@ class Ajax extends Action
         $iValue = getRequestStr('value', null, 'post');
         if (!in_array($iValue, array('1', '-1'))) {
             Message::AddErrorSingle(Lang::get('comment_vote_error_value'), Lang::get('attention'));
+            return;
+        }
+        if (!$this->CheckVoteValueAllowed($iValue)) {
             return;
         }
 
@@ -336,6 +354,9 @@ class Ajax extends Action
         $iValue = getRequestStr('value', null, 'post');
         if (!in_array($iValue, array('1', '-1', '0'))) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('attention'));
+            return;
+        }
+        if (!$this->CheckVoteValueAllowed($iValue)) {
             return;
         }
         /**
@@ -425,6 +446,9 @@ class Ajax extends Action
             case ModuleACL::CAN_VOTE_BLOG_TRUE:
                 $iValue = getRequestStr('value', null, 'post');
                 if (in_array($iValue, array('1', '-1'))) {
+                    if (!$this->CheckVoteValueAllowed($iValue)) {
+                        return;
+                    }
                     $oBlogVote = Engine::GetEntity('Vote');
                     $oBlogVote->setTargetId($oBlog->getId());
                     $oBlogVote->setTargetType('blog');
@@ -511,6 +535,9 @@ class Ajax extends Action
         $iValue = getRequestStr('value', null, 'post');
         if (!in_array($iValue, array('1', '-1'))) {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('attention'));
+            return;
+        }
+        if (!$this->CheckVoteValueAllowed($iValue)) {
             return;
         }
         /**
