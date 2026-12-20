@@ -22,6 +22,7 @@
         "ext-gd": "*",
         "ext-readline": "*",
         "ext-simplexml": "*",
+        "ext-intl": "*",
         "psr/log": "*",
         "karelwintersky/arris": "^2.300",
         "karelwintersky/arris.toolkit.nanoredis": "^1.1",

@@ -1,0 +1,9 @@
+[beget]
+type = s3
+endpoint = https://s3.ru1.storage.beget.cloud
+provider = Other
+env_auth = false
+no_check_bucket = true
+acl = private
+access_key_id = ...
+secret_access_key = ...

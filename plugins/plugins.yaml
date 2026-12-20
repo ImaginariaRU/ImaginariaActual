@@ -98,21 +98,9 @@ fontsize:
   class: PluginFontsize
   loader: legacy
 
-greeting:
-  enabled: false
-  path: plugins/greeting
-  class: PluginGreeting
-  loader: legacy
-
 mobiletpl:
   enabled: false
   path: plugins/mobiletpl
   class: PluginMobiletpl
-  loader: legacy
-
-showvotes:
-  enabled: false
-  path: plugins/showvotes
-  class: PluginShowvotes
   loader: legacy
 

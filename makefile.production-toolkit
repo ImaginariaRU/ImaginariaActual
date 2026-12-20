@@ -34,6 +34,10 @@ reload_config:                ##@tools Reload config cache in Redis
 	@sudo -u www-data php $(INSTALL_PATH)/admin.tools/postinst.php --reload:config
 	@echo Ok.
 
+backup_database:            ##@backup Backup database
+	@echo Backupping database
+	/usr/bin/kwbackup --config /var/www/imaginaria/config/backup/imaginaria.yaml --database --verbose
+
 # ------------------------------------------------
 # Add the following 'help' target to your makefile, add help text after each target name starting with '\#\#'
 # A category can be added with @category

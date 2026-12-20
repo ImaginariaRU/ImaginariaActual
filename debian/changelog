@@ -1,3 +1,14 @@
+imaginaria (2.45.12) unstable; urgency=medium
+
+  * [+] config/nginx/imaginaria.conf: добавлен nginx-конфиг сайта (rate limiting, honeypot, запреты служебных путей и PHP в uploads, служебные директории, кеш и статика)
+  * [+] config/backup/imaginaria.yaml, config/backup/rclone_imaginaria.conf.dist, makefile.production-toolkit: конфигурация резервного копирования kwbackup/rclone и make-цель backup_database
+  * [-] config/plugins/blacklist/blacklist.txt, config/plugins/blacklist/whitelist.txt: удалены неиспользуемые файлы старого blacklist
+  * [*] composer.json: добавлено требование ext-intl
+  * [*] plugins/complaint/plugin.xml, plugins/fontsize: очищены устаревшие копирайт-комментарии и metadata, fontsize приведён к namespace-ам ядра
+  * [-] plugins/greeting, plugins/showvotes, plugins/plugins.yaml: удалены неиспользуемые плагины greeting и showvotes
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 19:29:54 +0300
+
 imaginaria (2.45.11) unstable; urgency=medium
 
   * [+] app/Module/Rating/Rating.php, config/config.php: в ядро перенесена упрощённая система рейтинга — голос за топик/комментарий меняет рейтинг контента на ±1 и рейтинг автора на ±1/±0.1 (module.rating.user_vote_topic_value, user_vote_comment_value); сила не начисляется, голосование за блоги и пользователей не меняет рейтинг

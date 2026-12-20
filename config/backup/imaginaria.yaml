@@ -1,0 +1,60 @@
+project: wintersky-imaginaria
+
+log:
+  level: info
+  file: /var/log/kwbackup/wintersky-imaginaria.log
+
+runtime:
+  verbose: true
+
+rclone:
+  args: ["--copy-links", "--update"]
+
+upstreams:
+  beget:
+    config: /var/www/imaginaria/config/backup/rclone_imaginaria.conf
+    s3-custom-options:
+      s3-no-check-bucket: true
+      s3-upload-concurrency: 8
+
+database:
+  enabled: true
+  type: mysql
+  host: localhost
+  compressor: zstd
+  compressor_args: ["-9"]
+  databases:
+    - imaginaria
+  targets:
+    - beget:9b61b03121ef-imaginaria/DB
+  retention:
+    daily: {keep: 8}
+    weekly: {keep: 6}
+    monthly: {keep: 12}
+
+storage:
+  enabled: true
+  mode: sync
+  targets:
+    - beget:9b61b03121ef-imaginaria/STORAGE
+  sources:
+    - path: /var/www/imaginaria/uploads
+      dest: ""
+
+archive:
+  enabled: true
+  compressor: zstd
+  compressor_args:
+    - '-13'
+    - '-T0'
+  name: imaginaria
+  root: /var/www/imaginaria
+  include:
+    - '*'
+  exclude:
+    - logs
+    - cache
+    - .cache
+  targets:
+    - beget:9b61b03121ef-imaginaria/ARCHIVE
+  retention: { max_age: 71d }
