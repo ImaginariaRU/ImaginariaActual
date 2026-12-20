@@ -134,9 +134,3 @@ showvotes:
   class: PluginShowvotes
   loader: legacy
 
-simplesearch:
-  enabled: false
-  path: plugins/simplesearch
-  class: PluginSimplesearch
-  loader: legacy
-

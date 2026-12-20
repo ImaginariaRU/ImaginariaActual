@@ -1,3 +1,9 @@
+imaginaria (2.45.7) unstable; urgency=medium
+
+  * [-] plugins/simplesearch, plugins/plugins.yaml: удалён неиспользуемый плагин simplesearch (поиск переведён в ядро /search/ на Manticore/Searchd)
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 16:26:25 +0300
+
 imaginaria (2.45.6) unstable; urgency=medium
 
   * [-] config/config.php, app/Core/Engine.php: удалены остатки Memcache (неиспользуемый блок настроек и упоминание в комментарии); кеш ядра работает через Imaginaria\Cache\Cache (file/memory/redis)
