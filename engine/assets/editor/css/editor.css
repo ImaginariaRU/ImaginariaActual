@@ -113,6 +113,10 @@ body.im-editor-body {
 	display: block;
 }
 
+.im-editor-search-show[hidden] {
+	display: none;
+}
+
 .im-editor-search-show:hover {
 	color: #1f2933;
 }
