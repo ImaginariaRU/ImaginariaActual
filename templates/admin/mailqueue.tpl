@@ -23,39 +23,11 @@
                 </select>
             </div>
         </div>
-        <div class="adm-filters-row">
-            <div class="adm-form-row">
-                <label>Создано с</label>
-                <input type="date" name="date_created_from" class="adm-input" value="{$aFilter.date_created_from|escape:'html'}">
-            </div>
-            <div class="adm-form-row">
-                <label>по</label>
-                <input type="date" name="date_created_to" class="adm-input" value="{$aFilter.date_created_to|escape:'html'}">
-            </div>
-            <div class="adm-form-row">
-                <label>Запланировано с</label>
-                <input type="date" name="run_at_from" class="adm-input" value="{$aFilter.run_at_from|escape:'html'}">
-            </div>
-            <div class="adm-form-row">
-                <label>по</label>
-                <input type="date" name="run_at_to" class="adm-input" value="{$aFilter.run_at_to|escape:'html'}">
-            </div>
-        </div>
-        <div class="adm-filters-row">
-            <div class="adm-form-row">
-                <label>Отправлено с</label>
-                <input type="date" name="date_sent_from" class="adm-input" value="{$aFilter.date_sent_from|escape:'html'}">
-            </div>
-            <div class="adm-form-row">
-                <label>по</label>
-                <input type="date" name="date_sent_to" class="adm-input" value="{$aFilter.date_sent_to|escape:'html'}">
-            </div>
-            <input type="hidden" name="sort" value="{$sSort|escape:'html'}">
-            <input type="hidden" name="order" value="{$sOrder|escape:'html'}">
-            <div class="adm-filters-actions">
-                <a href="{router page='admin'}mailqueue/" class="adm-btn">Сбросить</a>
-                <button type="submit" class="adm-btn adm-btn-primary">Найти</button>
-            </div>
+        <input type="hidden" name="sort" value="{$sSort|escape:'html'}">
+        <input type="hidden" name="order" value="{$sOrder|escape:'html'}">
+        <div class="adm-filters-actions">
+            <a href="{router page='admin'}mailqueue/" class="adm-btn">Сбросить</a>
+            <button type="submit" class="adm-btn adm-btn-primary">Найти</button>
         </div>
     </form>
 </div>
@@ -78,10 +50,9 @@
             <thead>
                 <tr>
                     <th class="adm-cell-center" style="width: 65px"><a href="{$aSortUrls.id|escape:'html'}">ID</a></th>
-                    <th style="width: 190px"><a href="{$aSortUrls.to|escape:'html'}">Получатель</a></th>
-                    <th><a href="{$aSortUrls.subject|escape:'html'}">Тема и текст</a></th>
+                    <th style="width: 220px"><a href="{$aSortUrls.to|escape:'html'}">Получатель</a></th>
                     <th class="adm-cell-center" style="width: 125px"><a href="{$aSortUrls.status|escape:'html'}">Статус</a></th>
-                    <th class="adm-cell-center" style="width: 70px"><a href="{$aSortUrls.attempts|escape:'html'}">Поп.</a></th>
+                    <th class="adm-cell-center" style="width: 90px"><a href="{$aSortUrls.attempts|escape:'html'}">Попытки</a></th>
                     <th class="adm-cell-center" style="width: 145px"><a href="{$aSortUrls.created|escape:'html'}">Создано</a></th>
                     <th class="adm-cell-center" style="width: 145px"><a href="{$aSortUrls.run_at|escape:'html'}">Запланировано</a></th>
                     <th class="adm-cell-center" style="width: 145px"><a href="{$aSortUrls.sent|escape:'html'}">Отправлено</a></th>
@@ -101,12 +72,6 @@
                                     <div class="adm-muted">{$aMail.mail_to_name|escape:'html'}</div>
                                 {/if}
                             </td>
-                            <td class="adm-col-title">
-                                <a href="{router page='admin'}mailqueue/{$aMail.mail_id}/">{$aMail.mail_subject|default:'(без темы)'|escape:'html'}</a>
-                                {if $aMail.body_preview}
-                                    <div class="adm-mail-preview">{$aMail.body_preview|strip_tags|truncate:110:'…'|escape:'html'}</div>
-                                {/if}
-                            </td>
                             <td class="adm-cell-center">
                                 <span class="adm-badge {$aMail.status_class|escape:'html'}">{$aMail.status_label|escape:'html'}</span>
                             </td>
@@ -124,7 +89,7 @@
                         </tr>
                     {/foreach}
                 {else}
-                    <tr><td colspan="9" class="adm-empty">Писем не найдено.</td></tr>
+                    <tr><td colspan="8" class="adm-empty">Писем не найдено.</td></tr>
                 {/if}
             </tbody>
         </table>

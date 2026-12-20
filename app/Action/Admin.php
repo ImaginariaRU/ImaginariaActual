@@ -161,26 +161,16 @@ class Admin extends Action
             return;
         }
 
-        $fnDate = static function ($v): string {
-            $v = trim((string)$v);
-            return preg_match('/^\d{4}-\d{2}-\d{2}$/', $v) ? $v : '';
-        };
         $aFilter = array(
             'status' => (string)getRequestStr('status', '', 'get'),
             'to' => trim((string)getRequestStr('to', '', 'get')),
             'subject' => trim((string)getRequestStr('subject', '', 'get')),
-            'date_created_from' => $fnDate(getRequestStr('date_created_from', '', 'get')),
-            'date_created_to' => $fnDate(getRequestStr('date_created_to', '', 'get')),
-            'run_at_from' => $fnDate(getRequestStr('run_at_from', '', 'get')),
-            'run_at_to' => $fnDate(getRequestStr('run_at_to', '', 'get')),
-            'date_sent_from' => $fnDate(getRequestStr('date_sent_from', '', 'get')),
-            'date_sent_to' => $fnDate(getRequestStr('date_sent_to', '', 'get')),
         );
         if (!isset($aStatusMeta[$aFilter['status']])) {
             $aFilter['status'] = '';
         }
 
-        $aSortAllowed = array('id', 'to', 'subject', 'status', 'attempts', 'created', 'run_at', 'sent');
+        $aSortAllowed = array('id', 'to', 'status', 'attempts', 'created', 'run_at', 'sent');
         $sSort = getRequestStr('sort', 'id', 'get');
         if (!in_array($sSort, $aSortAllowed, true)) {
             $sSort = 'id';
