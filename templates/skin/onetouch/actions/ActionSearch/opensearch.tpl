@@ -2,7 +2,7 @@
 	<ShortName>{cfg name='view.name'}</ShortName> 
 	<Description>{$sHtmlTitle}</Description> 
 	<Contact>{$sAdminMail}</Contact> 
-	<Url type="text/html" template="{router page='search'}topics/?q={literal}{searchTerms}{/literal}" /> 
+	<Url type="text/html" template="{router page='search'}?q={literal}{searchTerms}{/literal}" /> 
 	<LongName>{$sHtmlDescription}</LongName> 
 	<Image height="64" width="64" type="image/png">{cfg name='path.static.skin'}/images/logo.png</Image> 
 	<Image height="16" width="16" type="image/vnd.microsoft.icon">{cfg name='path.static.skin'}/images/favicon.ico</Image> 

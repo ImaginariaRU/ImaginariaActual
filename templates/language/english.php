@@ -799,6 +799,10 @@ return array(
 	'search_results_empty' => 'Thats strange. No results found.',
 	'search_results_count_topics' => 'topics',
 	'search_results_count_comments' => 'comments',
+	'search_in' => 'search in:',
+	'search_in_topics' => 'posts',
+	'search_in_comments' => 'comments',
+	'search_go' => 'search',
 	/**
 	 * Malbox
 	 */

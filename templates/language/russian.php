@@ -785,6 +785,10 @@ return array(
 	'search_results_empty' => 'Удивительно, но поиск не дал результатов',
 	'search_results_count_topics' => 'публикаций',
 	'search_results_count_comments' => 'комментариев',
+	'search_in' => 'искать:',
+	'search_in_topics' => 'в постах',
+	'search_in_comments' => 'в комментариях',
+	'search_go' => 'искать',
 	/**
 	 * Почта
 	 */

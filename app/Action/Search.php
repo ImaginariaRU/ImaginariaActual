@@ -2,55 +2,20 @@
 
 namespace Imaginaria\Action;
 
-use Imaginaria\Core\Action;
 use Imaginaria\Config;
-use Imaginaria\Core\Engine;
+use Imaginaria\Core\Action;
 use Imaginaria\Core\Router;
-
 use Imaginaria\Lang;
 use Imaginaria\Message;
-/*-------------------------------------------------------
-*
-*   LiveStreet Engine Social Networking
-*   Copyright © 2008 Mzhelskiy Maxim
-*
-*--------------------------------------------------------
-*
-*   Official site: www.livestreet.ru
-*   Contact e-mail: rus.engine@gmail.com
-*
-*   GNU General Public License, version 2:
-*   http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
-*
----------------------------------------------------------
-*/
+use Imaginaria\Module\Topic\Slug;
 
 /**
- * Экшен обработки поиска по сайту через Manticore/Searchd
- *
- * @package actions
- * @since 1.0
+ * Поиск по сайту через Manticore/Searchd.
  */
 class Search extends Action
 {
-    /**
-     * Допустимые типы поиска с параметрами
-     *
-     * @var array
-     */
-    protected $sTypesEnabled = array('topics' => array('topic_publish' => 1), 'comments' => array('comment_delete' => 0));
-    /**
-     * Массив результата поиска
-     *
-     * @var null|array
-     */
-    protected $aSearchRes = null;
-    /**
-     * Поиск вернул результат или нет
-     *
-     * @var bool
-     */
-    protected $bIsResults = FALSE;
+    const DEFAULT_LIMIT = 100;
+    const MAX_LIMIT = 500;
 
     /**
      * Инициализация
@@ -62,209 +27,191 @@ class Search extends Action
     }
 
     /**
-     * Отображение формы поиска
+     * Страница поиска: форма и результаты (посты и/или комментарии).
      */
-    function EventIndex()
+    public function EventIndex()
     {
+        $sQuery = trim((string)getRequestStr('q', '', 'get'));
+        $iLimit = (int)getRequestStr('limit', (string)self::DEFAULT_LIMIT, 'get');
+        if ($iLimit <= 0) {
+            $iLimit = self::DEFAULT_LIMIT;
+        }
+        $iLimit = min($iLimit, self::MAX_LIMIT);
+
+        $bInTopics = getRequestStr('in_topics', '', 'get') !== '';
+        $bInComments = getRequestStr('in_comments', '', 'get') !== '';
+
+        $bSearched = false;
+        $bSearchError = false;
+        $aTopics = array();
+        $aComments = array();
+
+        if ($sQuery !== '') {
+            if (!$bInTopics && !$bInComments) {
+                $bInTopics = true;
+            }
+            $bSearched = true;
+
+            if ($bInTopics) {
+                $aResult = $this->Searchd()->FindContent(
+                    $sQuery,
+                    'topics',
+                    0,
+                    $iLimit,
+                    array('topic_publish' => 1)
+                );
+                if (false === $aResult) {
+                    $bSearchError = true;
+                } else {
+                    $aTopics = $this->PrepareTopicResults((array)($aResult['matches'] ?? array()));
+                }
+            }
+
+            if ($bInComments) {
+                $aResult = $this->Searchd()->FindContent(
+                    $sQuery,
+                    'comments',
+                    0,
+                    $iLimit,
+                    array('comment_delete' => 0)
+                );
+                if (false === $aResult) {
+                    $bSearchError = true;
+                } else {
+                    $aComments = $this->PrepareCommentResults((array)($aResult['matches'] ?? array()));
+                }
+            }
+
+            if ($bSearchError) {
+                Message::AddError(Lang::get('system_error'));
+                $bSearched = false;
+            }
+        }
+
+        $this->Viewer()->Assign('sQuery', $sQuery);
+        $this->Viewer()->Assign('iLimit', $iLimit);
+        $this->Viewer()->Assign('bInTopics', $bInTopics);
+        $this->Viewer()->Assign('bInComments', $bInComments);
+        $this->Viewer()->Assign('bSearched', $bSearched);
+        $this->Viewer()->Assign('aSearchTopics', $aTopics);
+        $this->Viewer()->Assign('aSearchComments', $aComments);
+        $this->Viewer()->Assign('iSearchTopicsCount', count($aTopics));
+        $this->Viewer()->Assign('iSearchCommentsCount', count($aComments));
+        if ($sQuery !== '') {
+            $this->Viewer()->AddHtmlTitle($sQuery);
+        }
+        $this->SetTemplate('search/index.tpl');
     }
 
     /**
      * Обработка стандарта для браузеров Open Search
      */
-    function EventOpenSearch()
+    public function EventOpenSearch()
     {
         Router::SetIsShowStats(false);
         $this->Viewer()->Assign('sAdminMail', Config::Get('sys.mail.from_email'));
     }
 
     /**
-     * Поиск топиков
-     *
+     * Совместимость со старыми ссылками /search/topics/.
      */
     public function EventTopics()
     {
-        /**
-         * Ищем
-         */
-        $aReq = $this->PrepareRequest();
-        $aRes = $this->PrepareResults($aReq, Config::Get('module.topic.per_page'));
-        if (FALSE === $aRes) {
-            Message::AddErrorSingle(Lang::get('system_error'));
-            return Router::Action('error');
-        }
-        /**
-         * Если поиск дал результаты
-         */
-        if ($this->bIsResults) {
-            /**
-             * Получаем топик-объекты по списку идентификаторов
-             */
-            $aTopics = $this->Topic()->GetTopicsAdditionalData(array_keys($this->aSearchRes['matches']));
-
-            if (!empty($this->aSearchRes['matches'])) {
-                /**
-                 * Конфигурируем парсер jevix для подсвеченных сниппетов
-                 */
-                $this->Text()->LoadJevixConfig('search');
-                foreach ($aTopics AS $oTopic) {
-                    $iTopicId = (int)$oTopic->getId();
-                    if (isset($this->aSearchRes['matches'][$iTopicId]['topic_text'])) {
-                        $oTopic->setTextShort($this->Text()->JevixParser($this->aSearchRes['matches'][$iTopicId]['topic_text']));
-                    }
-                }
-            }
-
-            /**
-             *  Отправляем данные в шаблон
-             */
-            $this->Viewer()->Assign('bIsResults', TRUE);
-            $this->Viewer()->Assign('aRes', $aRes);
-            $this->Viewer()->Assign('aTopics', $aTopics);
-        }
+        $this->RedirectLegacySearch('topics');
     }
 
     /**
-     * Подготовка запроса на поиск
-     *
-     * @return array
+     * Совместимость со старыми ссылками /search/comments/.
      */
-    private function PrepareRequest()
+    public function EventComments()
     {
-        $aReq['q'] = getRequestStr('q');
-        if (!func_check($aReq['q'], 'text', 2, 255)) {
-            /**
-             * Если запрос слишком короткий перенаправляем на начальную страницу поиска
-             * Хотя тут лучше показывать юзеру в чем он виноват
-             */
-            Router::Location(Router::GetPath('search'));
+        $this->RedirectLegacySearch('comments');
+    }
+
+    protected function RedirectLegacySearch(string $sType): void
+    {
+        $aQuery = array();
+        $sQuery = trim((string)getRequestStr('q', '', 'get'));
+        if ($sQuery !== '') {
+            $aQuery['q'] = $sQuery;
         }
-        $aReq['sType'] = strtolower(Router::GetActionEvent());
-        /**
-         * Определяем текущую страницу вывода результата
-         */
-        $aReq['iPage'] = intval(preg_replace('#^page([1-9]\d{0,5})$#', '\1', (string)$this->getParam(0)));
-        if (!$aReq['iPage']) {
-            $aReq['iPage'] = 1;
+        $iLimit = (int)getRequestStr('limit', '0', 'get');
+        if ($iLimit > 0) {
+            $aQuery['limit'] = min($iLimit, self::MAX_LIMIT);
         }
-        /**
-         *  Передача данных в шаблонизатор
-         */
-        $this->Viewer()->Assign('aReq', $aReq);
-        return $aReq;
+        if ($sType === 'comments') {
+            $aQuery['in_comments'] = '1';
+        } else {
+            $aQuery['in_topics'] = '1';
+        }
+        Router::Location(Router::GetPath('search') . '?' . http_build_query($aQuery));
     }
 
     /**
-     * Поиск и формирование результата
-     *
-     * @param array $aReq
-     * @param int $iLimit
-     * @return array|bool
+     * Подготовка результатов по постам.
      */
-    protected function PrepareResults($aReq, $iLimit)
+    protected function PrepareTopicResults(array $aMatches): array
     {
-        /**
-         *  Количество результатов по типам
-         */
-        foreach ($this->sTypesEnabled as $sType => $aExtra) {
-            $aRes['aCounts'][$sType] = intval($this->Searchd()->GetNumResultsByType($aReq['q'], $sType, $aExtra));
+        $aResult = array();
+        foreach ($aMatches as $aRow) {
+            $aRow['topic_title_html'] = $this->FormatHighlightSnippet((string)($aRow['topic_title'] ?? ''));
+            $aRow['topic_text_html'] = $this->FormatHighlightSnippet((string)($aRow['topic_text'] ?? ''));
+            $aRow['topic_url'] = $this->BuildTopicUrl((string)($aRow['nice_url'] ?? ''));
+            $aResult[] = $aRow;
         }
-
-        if ($aRes['aCounts'][$aReq['sType']] == 0) {
-            /**
-             *  Объектов необходимого типа не найдено
-             */
-            unset($this->sTypesEnabled[$aReq['sType']]);
-            /**
-             * Проверяем отсальные типы
-             */
-            foreach (array_keys($this->sTypesEnabled) as $sType) {
-                if ($aRes['aCounts'][$sType])
-                    Router::Location(Router::GetPath('search') . $sType . '/?q=' . $aReq['q']);
-            }
-        } elseif (($aReq['iPage'] - 1) * $iLimit <= $aRes['aCounts'][$aReq['sType']]) {
-            /**
-             * Ищем
-             */
-            $this->aSearchRes = $this->Searchd()->FindContent(
-                $aReq['q'],
-                $aReq['sType'],
-                ($aReq['iPage'] - 1) * $iLimit,
-                $iLimit,
-                $this->sTypesEnabled[$aReq['sType']]
-            );
-            /**
-             * Возможно поисковый движок недоступен
-             */
-            if (FALSE === $this->aSearchRes) {
-                return FALSE;
-            }
-
-            $this->bIsResults = TRUE;
-            /**
-             * Формируем постраничный вывод
-             */
-            $aPaging = $this->Viewer()->MakePaging(
-                $aRes['aCounts'][$aReq['sType']],
-                $aReq['iPage'],
-                $iLimit,
-                Config::Get('pagination.pages.count'),
-                Router::GetPath('search') . $aReq['sType'],
-                array(
-                    'q' => $aReq['q']
-                )
-            );
-            $this->Viewer()->Assign('aPaging', $aPaging);
-        }
-
-        $this->SetTemplateAction('results');
-        $this->Viewer()->AddHtmlTitle($aReq['q']);
-        $this->Viewer()->Assign('bIsResults', $this->bIsResults);
-        return $aRes;
+        return $aResult;
     }
 
     /**
-     * Поиск комментариев
-     *
+     * Подготовка результатов по комментариям.
      */
-    function EventComments()
+    protected function PrepareCommentResults(array $aMatches): array
     {
-        /**
-         * Ищем
-         */
-        $aReq = $this->PrepareRequest();
-        $aRes = $this->PrepareResults($aReq, Config::Get('module.comment.per_page'));
-        if (FALSE === $aRes) {
-            Message::AddErrorSingle(Lang::get('system_error'));
-            return Router::Action('error');
+        $aResult = array();
+        foreach ($aMatches as $aRow) {
+            $aRow['comment_text_html'] = $this->FormatHighlightSnippet((string)($aRow['comment_text'] ?? ''));
+            $sTopicUrl = $this->BuildTopicUrl((string)($aRow['nice_url'] ?? ''));
+            $iCommentId = (int)($aRow['id'] ?? ($aRow['comment_id'] ?? 0));
+            $aRow['comment_url'] = ($sTopicUrl !== '' && $iCommentId > 0)
+                ? $sTopicUrl . '#comment' . $iCommentId
+                : '';
+            $aResult[] = $aRow;
         }
-        /**
-         * Если поиск дал результаты
-         */
-        if ($this->bIsResults) {
-            /**
-             *  Получаем комментарии по списку идентификаторов
-             */
-            $aComments = $this->Comment()->GetCommentsAdditionalData(array_keys($this->aSearchRes['matches']));
+        return $aResult;
+    }
 
-            if (!empty($this->aSearchRes['matches'])) {
-                /**
-                 * Конфигурируем парсер jevix для подсвеченных сниппетов
-                 */
-                $this->Text()->LoadJevixConfig('search');
-                foreach ($aComments AS $oComment) {
-                    $iCommentId = (int)$oComment->getId();
-                    if (isset($this->aSearchRes['matches'][$iCommentId]['comment_text'])) {
-                        $oComment->setText($this->Text()->JevixParser($this->aSearchRes['matches'][$iCommentId]['comment_text']));
-                    }
-                }
-            }
-
-            /**
-             *  Отправляем данные в шаблон
-             */
-            $this->Viewer()->Assign('aRes', $aRes);
-            $this->Viewer()->Assign('aComments', $aComments);
+    protected function BuildTopicUrl(string $sNiceUrl): string
+    {
+        $sNiceUrl = trim($sNiceUrl);
+        if ($sNiceUrl === '') {
+            return '';
         }
+        $sPostfix = (string)Slug::Get('url_postfix', '.html');
+        $sPersonalBlog = trim((string)Slug::Get('url_personal_blog', 'p'), '/');
+        return rtrim((string)Config::Get('path.root.web'), '/')
+            . '/' . $sPersonalBlog
+            . '/' . rawurlencode($sNiceUrl)
+            . $sPostfix;
+    }
+
+    /**
+     * Экранирует сниппет Manticore, сохраняя только служебные теги подсветки.
+     */
+    protected function FormatHighlightSnippet(string $sText): string
+    {
+        $sText = htmlspecialchars($sText, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $sText = str_replace(
+            array(
+                '&lt;span class=&quot;searched-item&quot;&gt;',
+                '&lt;/span&gt;',
+            ),
+            array(
+                '<span class="searched-item">',
+                '</span>',
+            ),
+            $sText
+        );
+        return $sText;
     }
 
     /**
