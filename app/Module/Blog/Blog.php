@@ -409,6 +409,14 @@ class Blog extends Module
      * @param ModuleUser_EntityUser $oUser Пользователь
      * @return ModuleBlog_EntityBlog|bool
      */
+    public function EnsurePersonalBlog(ModuleUser_EntityUser $oUser)
+    {
+        if ($this->GetPersonalBlogByUserId($oUser->getId())) {
+            return true;
+        }
+        return (bool)$this->CreatePersonalBlog($oUser);
+    }
+
     public function CreatePersonalBlog(ModuleUser_EntityUser $oUser)
     {
         $oBlog = Engine::GetEntity('Blog');

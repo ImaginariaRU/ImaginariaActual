@@ -939,6 +939,7 @@ return array(
 	 * Админка
 	 */
 	'registration_mail_domain_error' => 'Регистрация с таким доменом электронной почты запрещена.',
+	'registration_ip_limit_error' => 'Слишком много попыток регистрации с этого IP. Попробуйте позже.',
 	'admin_ban_denied_title' => 'Доступ запрещён',
 	'admin_ban_denied_unlim' => 'Ваш аккаунт заблокирован бессрочно.',
 	'admin_ban_denied_until' => 'Ваш аккаунт заблокирован до %date%.',

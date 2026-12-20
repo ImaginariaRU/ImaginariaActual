@@ -24,7 +24,6 @@ install: 	##@system Install package. Don't run it manually!!!
 	cp kcaptcha.php $(PROJECT_PATH)
 	cp registration.php $(PROJECT_PATH)
 	cp registration.html $(PROJECT_PATH)
-	cp registration_ajax_callback.php $(PROJECT_PATH)
 	cp search.php $(PROJECT_PATH)
 	cp vote_view.php $(PROJECT_PATH)
 	git rev-parse --short HEAD > $(PROJECT_PATH)/_version || echo unknown > $(PROJECT_PATH)/_version

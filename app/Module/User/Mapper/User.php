@@ -66,6 +66,21 @@ class User extends Mapper
     }
 
     /**
+     * Количество регистраций с указанного IP за период.
+     */
+    public function GetCountRegistrationsByIp(string $sIp, int $iPeriodSeconds = 3600): int
+    {
+        $sTable = Config::Get('db.table.user');
+        $sDateFrom = date('Y-m-d H:i:s', time() - max(1, $iPeriodSeconds));
+        $aRow = $this->oDb->selectRow(
+            "SELECT COUNT(*) AS cnt FROM {$sTable} WHERE user_ip_register = ? AND user_date_register > ?",
+            $sIp,
+            $sDateFrom
+        );
+        return (int)($aRow['cnt'] ?? 0);
+    }
+
+    /**
      * Обновляет юзера
      *
      * @param ModuleUser_EntityUser $oUser Объект пользователя

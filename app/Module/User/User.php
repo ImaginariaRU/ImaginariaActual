@@ -769,14 +769,19 @@ class User extends Module
             $oUser->setId($sId);
             //чистим зависимые кеши
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array('user_new'));
-            /**
-             * Создаем персональный блог
-             */
-            $this->Blog()->CreatePersonalBlog($oUser);
+            // Персональный блог создаётся только при активации пользователя.
             $result = $oUser;
         }
         $this->Hook()->Run('module_user_add_after', array('result' => &$result, 'params' => $aArgs));
         return $result;
+    }
+
+    /**
+     * Количество регистраций с IP за указанный период.
+     */
+    public function GetCountRegistrationsByIp($sIp, $iPeriodSeconds = 3600): int
+    {
+        return $this->oMapper->GetCountRegistrationsByIp((string)$sIp, max(1, (int)$iPeriodSeconds));
     }
 
     /**

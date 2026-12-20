@@ -954,6 +954,7 @@ return array(
 	 * Admin
 	 */
 	'registration_mail_domain_error' => 'Registration with this email domain is not allowed.',
+	'registration_ip_limit_error' => 'Too many registration attempts from this IP. Please try again later.',
 	'admin_ban_denied_title' => 'Access denied',
 	'admin_ban_denied_unlim' => 'Your account is banned indefinitely.',
 	'admin_ban_denied_until' => 'Your account is banned until %date%.',

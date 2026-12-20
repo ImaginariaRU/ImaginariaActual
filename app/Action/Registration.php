@@ -50,15 +50,6 @@ class Registration extends Action
         }
 
         /**
-         * Встроенная страница регистрации отключена: форма живёт в /registration.php.
-         * Оставляем только activate/confirm/invite, чтобы работали ссылки активации.
-         */
-        $sEvent = Router::GetActionEvent();
-        if ($sEvent === null || $sEvent === '' || $sEvent === 'index') {
-            Router::Location('/registration.php');
-        }
-
-        /**
          * Если включены инвайты то перенаправляем на страницу регистрации по инвайтам
          */
         if (!$this->User()->IsAuthorization() and Config::Get('general.reg.invite') and !in_array(Router::GetActionEvent(), array('invite', 'activate', 'confirm')) and !$this->CheckInviteRegister()) {
@@ -101,11 +92,8 @@ class Registration extends Action
         $this->AddEvent('confirm', 'EventConfirm');
         $this->AddEvent('activate', 'EventActivate');
         $this->AddEvent('invite', 'EventInvite');
-
-        /**
-         * AJAX-регистрация встроенной формы отключена вместе с самой формой.
-         * Регистрация идёт через /registration.php.
-         */
+        $this->AddEvent('ajax-validate-fields', 'EventAjaxValidateFields');
+        $this->AddEvent('ajax-registration', 'EventAjaxRegistration');
     }
 
     /**
@@ -213,9 +201,23 @@ class Registration extends Action
          * Запускаем валидацию
          */
         if ($oUser->_Validate()) {
+            /**
+             * Ограничение количества регистраций с одного IP
+             */
+            $iIpLimit = (int)Config::Get('general.reg.ip_limit');
+            if ($iIpLimit > 0) {
+                $iIpPeriod = max(1, (int)(Config::Get('general.reg.ip_limit_period') ?: 3600));
+                if ($this->User()->GetCountRegistrationsByIp($oUser->getIpRegister(), $iIpPeriod) >= $iIpLimit) {
+                    Message::AddErrorSingle(Lang::get('registration_ip_limit_error'), Lang::get('error'));
+                    return;
+                }
+            }
             $this->Hook()->Run('registration_validate_after', array('oUser' => $oUser));
             $oUser->setPassword(md5($oUser->getPassword()));
             if ($this->User()->Add($oUser)) {
+                if ((int)$oUser->getActivate() === 1) {
+                    $this->Blog()->EnsurePersonalBlog($oUser);
+                }
                 $this->Hook()->Run('registration_after', array('oUser' => $oUser));
                 /**
                  * Убиваем каптчу
@@ -299,7 +301,6 @@ class Registration extends Action
      */
     protected function EventIndex()
     {
-        Router::Location('/registration.php');
     }
 
     /**
@@ -344,6 +345,7 @@ class Registration extends Action
          * Сохраняем юзера
          */
         if ($this->User()->Update($oUser)) {
+            $this->Blog()->EnsurePersonalBlog($oUser);
             $this->DropInviteRegister();
             $this->Viewer()->Assign('bRefreshToHome', true);
             $this->User()->Authorization($oUser, false);

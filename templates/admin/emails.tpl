@@ -3,8 +3,12 @@
 <div class="adm-card">
     <h2>Домены регистрации</h2>
     <p>
-        Открытая регистрация (<code>general.reg.open</code>):
-        {if $bOpenRegistration}<strong>включена</strong> — разрешены любые домены, кроме запрещённых{else}<strong>выключена</strong> — разрешены только домены из разрешённого списка{/if}.
+        Режим проверки доменов (<code>general.reg.restrictions</code>):
+        {if $sRestrictionsMode == 'black'}
+            <strong>black</strong> — запрещены домены из чёрного списка, остальные разрешены.
+        {else}
+            <strong>white</strong> — разрешены только домены из белого списка, остальные запрещены.
+        {/if}
     </p>
     <p class="adm-muted">
         Правила содержат только домены после <code>@</code> (например, <code>mail.ru</code>), полные адреса не принимаются.
@@ -25,8 +29,8 @@
         <div class="adm-form-row">
             <label for="adm_mode">Правило</label>
             <select id="adm_mode" name="mode" class="adm-select">
-                <option value="allowed">разрешён</option>
-                <option value="denied">запрещён</option>
+                <option value="allowed">белый список (разрешён)</option>
+                <option value="denied">чёрный список (запрещён)</option>
             </select>
         </div>
         <div class="adm-form-row">
@@ -57,9 +61,9 @@
                             <td><code>{$oDomain->getDomain()|escape:'html'}</code></td>
                             <td>
                                 {if $oDomain->isAllowed()}
-                                    <span class="adm-badge adm-badge-success">разрешён</span>
+                                    <span class="adm-badge adm-badge-success">белый список</span>
                                 {else}
-                                    <span class="adm-badge adm-badge-danger">запрещён</span>
+                                    <span class="adm-badge adm-badge-danger">чёрный список</span>
                                 {/if}
                             </td>
                             <td>{$oDomain->getComment()|default:'—'|escape:'html'}</td>

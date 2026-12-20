@@ -8,6 +8,7 @@ use Imaginaria\Config;
 use Imaginaria\Core\Action;
 use Imaginaria\Core\Router;
 use Imaginaria\Message;
+use Imaginaria\Module\Admin\EmailDomainPolicy;
 use Imaginaria\Module\User\Entity\User as ModuleUser_EntityUser;
 
 /**
@@ -1011,7 +1012,7 @@ class Admin extends Action
         }
 
         $this->Viewer()->Assign('aDomains', $this->Admin()->GetEmailDomains());
-        $this->Viewer()->Assign('bOpenRegistration', (bool)Config::Get('general.reg.open'));
+        $this->Viewer()->Assign('sRestrictionsMode', EmailDomainPolicy::GetMode());
         $this->SetTemplate('admin/emails.tpl');
     }
 

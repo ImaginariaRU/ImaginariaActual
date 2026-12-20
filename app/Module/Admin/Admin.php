@@ -38,16 +38,7 @@ class Admin extends Module
      */
     public function NormalizeDomain($sDomain): string
     {
-        $sDomain = trim((string)$sDomain);
-        $sDomain = ltrim($sDomain, '@');
-        $sDomain = strtolower(rtrim($sDomain, '.'));
-        if ($sDomain !== '' && function_exists('idn_to_ascii') && preg_match('/[^\x20-\x7E]/', $sDomain)) {
-            $sAscii = idn_to_ascii($sDomain, IDNA_DEFAULT, INTL_IDNA_VARIANT_UTS46);
-            if (is_string($sAscii) && $sAscii !== '') {
-                $sDomain = strtolower($sAscii);
-            }
-        }
-        return $sDomain;
+        return EmailDomainPolicy::NormalizeDomain($sDomain);
     }
 
     /**
@@ -55,12 +46,7 @@ class Admin extends Module
      */
     public function ExtractEmailDomain($sEmail): string
     {
-        $sEmail = trim((string)$sEmail);
-        $iPos = strrpos($sEmail, '@');
-        if ($iPos === false) {
-            return '';
-        }
-        return $this->NormalizeDomain(substr($sEmail, $iPos + 1));
+        return EmailDomainPolicy::ExtractDomain($sEmail);
     }
 
     /**
@@ -68,13 +54,7 @@ class Admin extends Module
      */
     public function IsValidDomain(string $sDomain): bool
     {
-        if ($sDomain === '' || strlen($sDomain) > 253) {
-            return false;
-        }
-        if (strpos($sDomain, '.') === false) {
-            return false;
-        }
-        return (bool)preg_match('/^(?=.{3,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/', $sDomain);
+        return EmailDomainPolicy::IsValidDomain($sDomain);
     }
 
     /**
@@ -126,27 +106,12 @@ class Admin extends Module
      */
     public function IsEmailDomainAllowed($sEmail): bool
     {
-        $sDomain = $this->ExtractEmailDomain($sEmail);
-        if ($sDomain === '') {
-            return false;
-        }
-
-        $aAllowed = array_flip($this->GetAllowedEmailDomains());
-        $aDenied = array_flip($this->GetDeniedEmailDomains());
-
-        $aParts = explode('.', $sDomain);
-        while (count($aParts) >= 2) {
-            $sCandidate = implode('.', $aParts);
-            if (isset($aDenied[$sCandidate])) {
-                return false;
-            }
-            if (isset($aAllowed[$sCandidate])) {
-                return true;
-            }
-            array_shift($aParts);
-        }
-
-        return (bool)Config::Get('general.reg.open');
+        return EmailDomainPolicy::IsAllowed(
+            (string)$sEmail,
+            $this->GetAllowedEmailDomains(),
+            $this->GetDeniedEmailDomains(),
+            EmailDomainPolicy::GetMode()
+        );
     }
 
     /**
@@ -574,9 +539,15 @@ class Admin extends Module
 
     public function ActivateUser($iUserId): bool
     {
-        $bResult = $this->oMapper->ActivateUser((int)$iUserId);
+        $iUserId = (int)$iUserId;
+        $bResult = $this->oMapper->ActivateUser($iUserId);
         if ($bResult) {
+            Cache::Delete("User:{$iUserId}");
             Cache::Clean(CleanMode::MATCHING_TAG, array('user_update'));
+            $oUser = $this->User()->GetUserById($iUserId);
+            if ($oUser) {
+                $this->Blog()->EnsurePersonalBlog($oUser);
+            }
         }
         return (bool)$bResult;
     }

@@ -18,7 +18,7 @@
 		<div class="modal-content">
 			<ul class="nav nav-pills nav-pills-tabs">
 				<li class="active js-block-popup-login-item" data-type="login"><a href="#">{$aLang.user_login_submit}</a></li>
-				<li><a href="/registration.php">{$aLang.registration}</a></li>
+				<li><a href="{router page='registration'}">{$aLang.registration}</a></li>
 				<li class="js-block-popup-login-item" data-type="reminder"><a href="#">{$aLang.password_reminder}</a></li>
 			</ul>
 			

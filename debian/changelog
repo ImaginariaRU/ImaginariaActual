@@ -1,3 +1,13 @@
+imaginaria (2.44.2) unstable; urgency=medium
+
+  * [+] config/config.php, app/Module/Admin/EmailDomainPolicy.php, app/Module/Admin/Admin.php: настройка general.reg.restrictions ('black' по умолчанию, 'white' в локальном конфиге) вместо general.reg.open; единая политика доменов email для регистрации, приоритет чёрного списка и проверка поддоменов; обновлена страница /admin/emails/
+  * [+] app/Action/Registration.php, registration.php, templates/skin/synio: регистрация переведена на ядро (ajax-validate-fields, ajax-registration): штатная captcha/Session, валидация User entity, User::Add, хуки registration_*, письмо активации через очередь MailQueue; удалены registration_ajax_callback.php и самописный reguser_script.js, /registration.php оставлен 301-редиректом на /registration/
+  * [+] app/Action/Registration.php, app/Module/User: перенесён IP-лимит регистраций (general.reg.ip_limit=5 за general.reg.ip_limit_period=3600 сек)
+  * [*] app/Module/User/User.php, app/Module/Blog/Blog.php, app/Action/Registration.php, app/Module/Admin/Admin.php: персональный блог больше не создаётся в User::Add(); создаётся идемпотентно через Blog::EnsurePersonalBlog() только при активации (по ссылке, из админки или сразу при выключенной активации)
+  * [*] templates/skin/synio/header_top.tpl, footer.tpl, window_login.tpl, actions/ActionLogin/index.tpl, makefile: ссылки переведены на /registration/, удалён мёртвый файл из сборки
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 12:29:34 +0300
+
 imaginaria (2.44.1) unstable; urgency=medium
 
   * [+] app/Module/User, app/Module/Wall, app/Action/Profile|Settings, plugins/expwall, plugins/userstatus: неактивированные пользователи (user_activate=0) не могут писать в профиле — редактировать профиль/настройки, публиковать записи на стене, заметки и статус; проверка на уровне действий и модулей Wall::AddWall/SaveNote
