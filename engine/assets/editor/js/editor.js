@@ -409,7 +409,8 @@
             showButton.hidden = false;
         };
 
-        showButton.addEventListener('click', () => {
+        showButton.addEventListener('click', (event) => {
+            event.stopPropagation();
             showButton.hidden = true;
             form.hidden = false;
             input.focus();
