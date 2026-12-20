@@ -3,10 +3,12 @@
 
     const config = window.ImaginariaEditor || {};
     const mode = config.mode || 'plain';
+    const lang = config.lang || {};
     const form = document.getElementById('form-topic-add');
     const textarea = document.getElementById('topic_text');
 
     let mediumEditor = null;
+    let openImageUpload = null;
 
     const syncEditors = () => {
         if (!textarea) {
@@ -82,12 +84,12 @@
                 { name: 'H5', className: 'editor-h5', openWith: '<h5>', closeWith: '</h5>' },
                 { name: 'H6', className: 'editor-h6', openWith: '<h6>', closeWith: '</h6>' },
                 { separator: '---------------' },
-                { name: 'B', className: 'editor-bold', key: 'B', openWith: '(!(<strong>|!|<b>)!)', closeWith: '(!(</strong>|!|</b>)!)' },
-                { name: 'I', className: 'editor-italic', key: 'I', openWith: '(!(<em>|!|<i>)!)', closeWith: '(!(</em>|!|</i>)!)' },
-                { name: 'S', className: 'editor-stroke', key: 'S', openWith: '<s>', closeWith: '</s>' },
-                { name: 'U', className: 'editor-underline', key: 'U', openWith: '<u>', closeWith: '</u>' },
+                { name: lang.b || 'B', className: 'editor-bold', key: 'B', openWith: '(!(<strong>|!|<b>)!)', closeWith: '(!(</strong>|!|</b>)!)' },
+                { name: lang.i || 'I', className: 'editor-italic', key: 'I', openWith: '(!(<em>|!|<i>)!)', closeWith: '(!(</em>|!|</i>)!)' },
+                { name: lang.s || 'S', className: 'editor-stroke', key: 'S', openWith: '<s>', closeWith: '</s>' },
+                { name: lang.u || 'U', className: 'editor-underline', key: 'U', openWith: '<u>', closeWith: '</u>' },
                 {
-                    name: 'Quote',
+                    name: lang.quote || 'Quote',
                     className: 'editor-quote',
                     key: 'Q',
                     replaceWith: function (markitup) {
@@ -100,10 +102,10 @@
                         return '<blockquote></blockquote>';
                     }
                 },
-                { name: 'Code', className: 'editor-code', openWith: '<code>', closeWith: '</code>' },
+                { name: lang.code || 'Code', className: 'editor-code', openWith: '<code>', closeWith: '</code>' },
                 { separator: '---------------' },
                 {
-                    name: 'UL',
+                    name: lang.ul || 'UL',
                     className: 'editor-ul',
                     openWith: '    <li>',
                     closeWith: '</li>',
@@ -112,7 +114,7 @@
                     closeBlockWith: '\n</ul>'
                 },
                 {
-                    name: 'OL',
+                    name: lang.ol || 'OL',
                     className: 'editor-ol',
                     openWith: '    <li>',
                     closeWith: '</li>',
@@ -120,21 +122,52 @@
                     openBlockWith: '<ol>\n',
                     closeBlockWith: '\n</ol>'
                 },
+                { name: lang.li || 'LI', className: 'editor-li', openWith: '<li>', closeWith: '</li>' },
                 { separator: '---------------' },
                 {
-                    name: 'Link',
+                    name: lang.image || 'Image',
+                    className: 'editor-picture',
+                    key: 'P',
+                    beforeInsert: function () {
+                        if (openImageUpload) {
+                            openImageUpload();
+                        }
+                    }
+                },
+                {
+                    name: lang.video || 'Video',
+                    className: 'editor-video',
+                    replaceWith: '<video>[![' + (lang.videoPrompt || 'URL') + ':!:http://]!]</video>'
+                },
+                {
+                    name: lang.url || 'Link',
                     className: 'editor-link',
                     key: 'L',
-                    openWith: '<a href="[![' + 'http://' + ']!]"(!( title="[![Title]!]")!)>',
+                    openWith: '<a href="[![' + (lang.urlPrompt || 'URL') + ':!:http://]!]"(!( title="[![Title]!]")!)>',
                     closeWith: '</a>',
-                    placeHolder: 'http://'
+                    placeHolder: 'Your text to link...'
+                },
+                {
+                    name: lang.user || 'User',
+                    className: 'editor-user',
+                    replaceWith: '<ls user="[![' + (lang.userPrompt || 'User') + ']!]" />'
                 },
                 { separator: '---------------' },
                 {
-                    name: 'Clear',
+                    name: lang.clear || 'Clear',
                     className: 'editor-clean',
                     replaceWith: function (markitup) {
                         return markitup.selection.replace(/<(.*?)>/g, '');
+                    }
+                },
+                {
+                    name: lang.cut || 'Cut',
+                    className: 'editor-cut',
+                    replaceWith: function (markitup) {
+                        if (markitup.selection) {
+                            return '<cut name="' + markitup.selection + '">';
+                        }
+                        return '<cut>';
                     }
                 }
             ]
@@ -184,6 +217,179 @@
         }
 
         return JSON.parse(payload);
+    };
+
+    const escapeHtmlAttr = (value) => String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+    const insertHtml = (html) => {
+        if (mode === 'markitup' && window.jQuery && typeof window.jQuery.markItUp === 'function') {
+            window.jQuery.markItUp({ replaceWith: html });
+            return true;
+        }
+        if (mediumEditor && typeof mediumEditor.pasteHTML === 'function') {
+            mediumEditor.pasteHTML(html);
+            return true;
+        }
+        return false;
+    };
+
+    const buildImageHtml = (url, align, title) => {
+        let html = '<img src="' + escapeHtmlAttr(url) + '"';
+        if (title) {
+            html += ' title="' + escapeHtmlAttr(title) + '" alt="' + escapeHtmlAttr(title) + '"';
+        } else {
+            html += ' alt=""';
+        }
+        if (align === 'center') {
+            html += ' class="image-center"';
+        } else if (align === 'left' || align === 'right') {
+            html += ' align="' + align + '"';
+        }
+        return html + ' />';
+    };
+
+    const initImageUpload = () => {
+        const modal = document.getElementById('window_upload_img');
+        if (!modal) {
+            return;
+        }
+
+        const errorBox = document.getElementById('image-upload-error');
+        const tabs = modal.querySelectorAll('[data-image-tab]');
+        const panels = modal.querySelectorAll('[data-image-panel]');
+        const pcForm = document.getElementById('image-upload-pc');
+        const linkForm = document.getElementById('image-upload-link');
+
+        const clearError = () => {
+            if (errorBox) {
+                errorBox.hidden = true;
+                errorBox.textContent = '';
+            }
+        };
+
+        const showError = (message) => {
+            if (!errorBox) {
+                return;
+            }
+            errorBox.textContent = message || 'Ошибка загрузки изображения';
+            errorBox.hidden = false;
+        };
+
+        const switchTab = (name) => {
+            tabs.forEach((tab) => {
+                tab.classList.toggle('is-active', tab.dataset.imageTab === name);
+            });
+            panels.forEach((panel) => {
+                panel.hidden = panel.dataset.imagePanel !== name;
+            });
+        };
+
+        const close = () => {
+            modal.hidden = true;
+            clearError();
+        };
+
+        openImageUpload = () => {
+            modal.hidden = false;
+            clearError();
+            switchTab('pc');
+        };
+
+        tabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                clearError();
+                switchTab(tab.dataset.imageTab);
+            });
+        });
+
+        modal.querySelectorAll('[data-image-close]').forEach((button) => {
+            button.addEventListener('click', close);
+        });
+
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                close();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !modal.hidden) {
+                close();
+            }
+        });
+
+        const uploadForm = async (formEl) => {
+            if (!formEl) {
+                return;
+            }
+            clearError();
+            const data = new FormData(formEl);
+            data.append('security_ls_key', config.securityKey || '');
+
+            try {
+                const response = await window.fetch(config.uploadUrl || '/ajax/upload/image/', {
+                    method: 'POST',
+                    body: data,
+                    credentials: 'same-origin',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+                const raw = await response.text();
+                const result = parsePreviewResponse(raw);
+                if (!result || result.bStateError) {
+                    const title = result && result.sMsgTitle ? result.sMsgTitle + ': ' : '';
+                    showError(title + ((result && result.sMsg) || 'Ошибка загрузки изображения'));
+                    return;
+                }
+                if (result.sText) {
+                    insertHtml(result.sText);
+                    formEl.reset();
+                    close();
+                }
+            } catch (error) {
+                showError('Не удалось загрузить изображение');
+            }
+        };
+
+        if (pcForm) {
+            pcForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                uploadForm(pcForm);
+            });
+        }
+
+        if (linkForm) {
+            linkForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                uploadForm(linkForm);
+            });
+        }
+
+        const insertUrlButton = document.getElementById('image-insert-url');
+        if (insertUrlButton && linkForm) {
+            insertUrlButton.addEventListener('click', () => {
+                const urlInput = document.getElementById('img_url');
+                const alignInput = document.getElementById('form-image-url-align');
+                const titleInput = document.getElementById('form-image-url-title');
+                const url = urlInput ? urlInput.value.trim() : '';
+                if (!url || url === 'http://' || url === 'https://') {
+                    showError(lang.imagePrompt || 'Укажите ссылку на изображение');
+                    return;
+                }
+                insertHtml(buildImageHtml(
+                    url,
+                    alignInput ? alignInput.value : '',
+                    titleInput ? titleInput.value.trim() : ''
+                ));
+                linkForm.reset();
+                close();
+            });
+        }
     };
 
     const initPreview = () => {
@@ -487,6 +693,7 @@
         }
     }, true);
 
+    initImageUpload();
     initMediumEditor();
     initMarkItUp();
     initTinyMce();

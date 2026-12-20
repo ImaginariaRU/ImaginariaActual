@@ -195,4 +195,6 @@
 	{if $sEditorPostType == 'topic'}{hook run='add_topic_topic_end'}{elseif $sEditorPostType == 'link'}{hook run='add_topic_link_end'}{elseif $sEditorPostType == 'question'}{hook run='add_topic_question_end'}{/if}
 </div>
 
+{include file='editor/image_upload.tpl'}
+
 {include file='editor/footer.tpl'}

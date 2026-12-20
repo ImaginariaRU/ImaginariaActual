@@ -5,8 +5,29 @@ window.ImaginariaEditor = {
 	mode: '{$sEditorMode}',
 	previewUrl: '{router page='ajax'}preview/topic/',
 	tagsUrl: '{router page='ajax'}autocompleter/tag/',
+	uploadUrl: '{router page='ajax'}upload/image/',
 	securityKey: '{$LIVESTREET_SECURITY_KEY}',
-	contentCss: '{cfg name='path.root.web'}/engine/assets/editor/css/editor-content.css'
+	contentCss: '{cfg name='path.root.web'}/engine/assets/editor/css/editor-content.css',
+	lang: {
+		b: '{$aLang.panel_b|escape:'javascript'}',
+		i: '{$aLang.panel_i|escape:'javascript'}',
+		s: '{$aLang.panel_s|escape:'javascript'}',
+		u: '{$aLang.panel_u|escape:'javascript'}',
+		quote: '{$aLang.panel_quote|escape:'javascript'}',
+		code: '{$aLang.panel_code|escape:'javascript'}',
+		ul: '{$aLang.panel_list|escape:'javascript'}',
+		ol: '{$aLang.panel_list|escape:'javascript'}',
+		li: '{$aLang.panel_list_li|escape:'javascript'}',
+		image: '{$aLang.panel_image|escape:'javascript'}',
+		video: '{$aLang.panel_video|escape:'javascript'}',
+		url: '{$aLang.panel_url|escape:'javascript'}',
+		user: '{$aLang.panel_user|escape:'javascript'}',
+		clear: '{$aLang.panel_clear_tags|escape:'javascript'}',
+		cut: '{$aLang.panel_cut|escape:'javascript'}',
+		videoPrompt: '{$aLang.panel_video_promt|escape:'javascript'}',
+		urlPrompt: '{$aLang.panel_url_promt|escape:'javascript'}',
+		userPrompt: '{$aLang.panel_user_promt|escape:'javascript'}'
+	}
 };
 </script>
 {if $sEditorMode == 'medium'}
