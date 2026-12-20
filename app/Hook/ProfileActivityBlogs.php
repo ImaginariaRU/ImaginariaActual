@@ -38,6 +38,6 @@ class ProfileActivityBlogs extends Hook
         $oViewer = $this->Viewer()->GetLocalViewer();
         $oViewer->Assign('aActivityBlogs', $aActivityBlogs);
         $oViewer->Assign('bTableLayout', in_array((string)Config::Get('view.skin'), array('onetouch', 'developer'), true));
-        return $oViewer->Fetch('profile_activity_blogs.tpl');
+        return $oViewer->Fetch('core/profile_activity_blogs.tpl');
     }
 }

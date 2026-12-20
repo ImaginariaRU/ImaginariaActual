@@ -1387,7 +1387,7 @@ class Ajax extends Action
         }
         $oViewer = $this->Viewer()->GetLocalViewer();
         $oViewer->Assign('aHistory', $aHistory);
-        $this->Viewer()->AssignAjax('sContent', $oViewer->Fetch('comment_edit_history.tpl'));
+        $this->Viewer()->AssignAjax('sContent', $oViewer->Fetch('core/comment_edit_history.tpl'));
     }
 
     /**
@@ -1436,7 +1436,7 @@ class Ajax extends Action
         if ($this->Comment()->GetEditConfig('add_edit_date', true)) {
             $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('oComment', $oComment);
-            $sCommentHtml .= $oViewer->Fetch('comment_edit_date.tpl');
+            $sCommentHtml .= $oViewer->Fetch('core/comment_edit_date.tpl');
         }
         $oComment->setText($sCommentHtml);
         $oComment->setTextHash(md5($sText));

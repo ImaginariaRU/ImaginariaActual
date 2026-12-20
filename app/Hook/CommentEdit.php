@@ -35,7 +35,7 @@ class CommentEdit extends Hook
         $oViewer->Assign('iCommentId', (int)$oComment->getId());
         $oViewer->Assign('iTargetId', (int)$oComment->getTargetId());
         $oViewer->Assign('sTargetType', (string)$oComment->getTargetType());
-        return $oViewer->Fetch('comment_edit_link.tpl');
+        return $oViewer->Fetch('core/comment_edit_link.tpl');
     }
 
     public function HistoryModal()
@@ -56,6 +56,6 @@ class CommentEdit extends Hook
         $oViewer = $this->Viewer()->GetLocalViewer();
         $oViewer->Assign('bCommentEditShowHistory', $bShowHistory);
         $oViewer->Assign('bCommentEditShowCancel', (bool)$this->Comment()->GetEditConfig('show_cancel_button', true));
-        return $oViewer->Fetch('comment_edit_history_modal.tpl');
+        return $oViewer->Fetch('core/comment_edit_history_modal.tpl');
     }
 }
