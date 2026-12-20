@@ -1260,6 +1260,24 @@ class User extends Mapper
     }
 
     /**
+     * Инвалидирует активные запросы смены email пользователя.
+     *
+     * @param int $iUserId ID пользователя
+     * @return int
+     */
+    public function ExpireUserChangemails($iUserId)
+    {
+        $sNow = date("Y-m-d H:i:s");
+        $sql = "UPDATE " . Config::Get('db.table.user_changemail') . "
+			SET
+			 	date_used = ?,
+			 	date_expired = ?
+			WHERE user_id = ?d AND date_used IS NULL
+		";
+        return $this->oDb->query($sql, $sNow, $sNow, $iUserId);
+    }
+
+    /**
      * Возвращает объект смены емайла по коду подтверждения
      *
      * @param string $sCode Код подтверждения

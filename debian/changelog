@@ -1,3 +1,10 @@
+imaginaria (2.45.5) unstable; urgency=medium
+
+  * [+] config/config.php, app/Module/User/User.php, app/Module/User/Mapper/User.php, app/Action/Profile.php: режим подтверждения смены email module.user.changemail.mode ('double' по умолчанию, 'single' — подтверждение только по ссылке из письма на старый email); предыдущие активные запросы инвалидируются; при подтверждении проверяется занятость нового email
+  * [*] plugins/changemail, plugins/plugins.yaml, templates/notify: плагин changemail удалён, его функциональность переведена в ядро; в письмо подтверждения добавлено предупреждение для незапрошенной смены; метка типа письма changemail.changemail оставлена для исторических записей очереди
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 15:45:48 +0300
+
 imaginaria (2.45.4) unstable; urgency=medium
 
   * [-] удалён устаревший копирайт-блок LiveStreet Engine Social Networking / Copyright © 2008 Mzhelskiy Maxim из всех исходников (app, config, plugins, templates/language)

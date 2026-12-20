@@ -931,8 +931,20 @@ class Profile extends Action
             return parent::EventNotFound();
         }
 
-        if ($oChangemail->getConfirmFrom() or strtotime($oChangemail->getDateExpired()) < time()) {
+        if ($oChangemail->getConfirmFrom() or $oChangemail->getDateUsed() or strtotime($oChangemail->getDateExpired()) < time()) {
             return parent::EventNotFound();
+        }
+
+        if ($this->User()->GetChangemailMode() === 'single') {
+            if (!$this->User()->ApplyUserChangemail($oChangemail)) {
+                Message::AddError(Lang::get('settings_profile_mail_error_used'), Lang::get('error'));
+                $this->Viewer()->Assign('sText', Lang::get('settings_profile_mail_error_used'));
+                $this->SetTemplateAction('changemail_confirm');
+                return;
+            }
+            $this->Viewer()->Assign('sText', Lang::get('settings_profile_mail_change_ok', array('mail' => htmlspecialchars($oChangemail->getMailTo()))));
+            $this->SetTemplateAction('changemail_confirm');
+            return;
         }
 
         $oChangemail->setConfirmFrom(1);
@@ -963,17 +975,16 @@ class Profile extends Action
             return parent::EventNotFound();
         }
 
-        if (!$oChangemail->getConfirmFrom() or $oChangemail->getConfirmTo() or strtotime($oChangemail->getDateExpired()) < time()) {
+        if (!$oChangemail->getConfirmFrom() or $oChangemail->getConfirmTo() or $oChangemail->getDateUsed() or strtotime($oChangemail->getDateExpired()) < time()) {
             return parent::EventNotFound();
         }
 
-        $oChangemail->setConfirmTo(1);
-        $oChangemail->setDateUsed(date("Y-m-d H:i:s"));
-        $this->User()->UpdateUserChangemail($oChangemail);
-
-        $oUser = $this->User()->GetUserById($oChangemail->getUserId());
-        $oUser->setMail($oChangemail->getMailTo());
-        $this->User()->Update($oUser);
+        if (!$this->User()->ApplyUserChangemail($oChangemail)) {
+            Message::AddError(Lang::get('settings_profile_mail_error_used'), Lang::get('error'));
+            $this->Viewer()->Assign('sText', Lang::get('settings_profile_mail_error_used'));
+            $this->SetTemplateAction('changemail_confirm');
+            return;
+        }
 
         $this->Viewer()->Assign('sText', Lang::get('settings_profile_mail_change_ok', array('mail' => htmlspecialchars($oChangemail->getMailTo()))));
         $this->SetTemplateAction('changemail_confirm');

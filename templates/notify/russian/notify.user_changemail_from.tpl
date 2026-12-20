@@ -8,5 +8,7 @@
 
 
 <br/>
+Если вы не запрашивали смену e-mail, просто проигнорируйте это письмо.<br/>
+<br/>
 Для подтверждения смены емайла пройдите по ссылке:
 <a href="{router page='profile'}changemail/confirm-from/{$oChangemail->getCodeFrom()}/">{router page='profile'}changemail/confirm-from/{$oChangemail->getCodeFrom()}/</a>

@@ -4,6 +4,8 @@ New email: <b>{$oChangemail->getMailTo()}</b><br/>
 
 
 <br/>
+If you did not request this email change, please ignore this message.<br/>
+<br/>
 To confirm the email change, please click here:
 <a href="{router page='profile'}changemail/confirm-from/{$oChangemail->getCodeFrom()}/">{router page='profile'}changemail/confirm-from/{$oChangemail->getCodeFrom()}/</a>
 

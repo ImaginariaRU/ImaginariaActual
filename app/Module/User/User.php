@@ -1716,6 +1716,63 @@ class User extends Module
     }
 
     /**
+     * Возвращает режим подтверждения смены email: double или single.
+     *
+     * @return string
+     */
+    public function GetChangemailMode(): string
+    {
+        $sMode = strtolower(trim((string)Config::Get('module.user.changemail.mode')));
+        return $sMode === 'single' ? 'single' : 'double';
+    }
+
+    /**
+     * Инвалидирует активные запросы смены email пользователя.
+     *
+     * @param int $iUserId ID пользователя
+     * @return int
+     */
+    public function ExpireUserChangemails($iUserId)
+    {
+        return $this->oMapper->ExpireUserChangemails($iUserId);
+    }
+
+    /**
+     * Применяет подтверждённую смену email: проверяет занятость адреса,
+     * обновляет пользователя и закрывает запрос.
+     *
+     * @param ModuleUser_EntityChangemail $oChangemail Объект смены email
+     * @return bool
+     */
+    public function ApplyUserChangemail($oChangemail): bool
+    {
+        if (!$oChangemail || $oChangemail->getDateUsed() || $oChangemail->getConfirmTo()) {
+            return false;
+        }
+        $oUser = $this->GetUserById($oChangemail->getUserId());
+        if (!$oUser) {
+            return false;
+        }
+        $sMailTo = trim((string)$oChangemail->getMailTo());
+        if ($sMailTo === '' || !func_check($sMailTo, 'mail')) {
+            return false;
+        }
+        $oUserMail = $this->GetUserByMail($sMailTo);
+        if ($oUserMail and (int)$oUserMail->getId() !== (int)$oUser->getId()) {
+            return false;
+        }
+        $oUser->setMail($sMailTo);
+        if (!$this->Update($oUser)) {
+            return false;
+        }
+        $oChangemail->setConfirmFrom(1);
+        $oChangemail->setConfirmTo(1);
+        $oChangemail->setDateUsed(date("Y-m-d H:i:s"));
+        $this->UpdateUserChangemail($oChangemail);
+        return true;
+    }
+
+    /**
      * Формирование процесса смены емайла в профиле пользователя
      *
      * @param ModuleUser_EntityUser $oUser Объект пользователя
@@ -1724,12 +1781,17 @@ class User extends Module
      */
     public function MakeUserChangemail($oUser, $sMailNew)
     {
+        $this->ExpireUserChangemails($oUser->getId());
+
         $oChangemail = Engine::GetEntity('ModuleUser_EntityChangemail');
         $oChangemail->setUserId($oUser->getId());
         $oChangemail->setDateAdd(date("Y-m-d H:i:s"));
         $oChangemail->setDateExpired(date("Y-m-d H:i:s", time() + 3 * 24 * 60 * 60)); // 3 дня для смены емайла
         $oChangemail->setMailFrom($oUser->getMail() ? $oUser->getMail() : '');
         $oChangemail->setMailTo($sMailNew);
+        $oChangemail->setDateUsed(null);
+        $oChangemail->setConfirmFrom(0);
+        $oChangemail->setConfirmTo(0);
         $oChangemail->setCodeFrom(generateRandomString(32));
         $oChangemail->setCodeTo(generateRandomString(32));
         if ($this->AddUserChangemail($oChangemail)) {

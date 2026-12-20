@@ -26,12 +26,6 @@ castuser:
   class: PluginCastuser
   loader: legacy
 
-changemail:
-  enabled: true
-  path: plugins/changemail
-  class: Pluginchangemail
-  loader: legacy
-
 complaint:
   enabled: true
   path: plugins/complaint

@@ -232,6 +232,7 @@ $config['module']['user']['userfield_max_identical'] = 2;    // Максимал
 $config['module']['user']['profile_photo_width'] = 250;      // ширина квадрата фотографии в профиле, px
 $config['module']['user']['name_max'] = 30;              // максимальная длинна имени в профиле пользователя
 $config['module']['user']['captcha_use_registration'] = true;  // проверять поле капчи при регистрации пользователя
+$config['module']['user']['changemail']['mode'] = 'double'; // double — подтверждение старого и нового email; single — подтверждение только по ссылке на старый email
 
 // Модуль Comment
 $config['module']['comment']['per_page'] = 20;          // Число комментариев на одну страницу(это касается только полного списка комментариев прямого эфира)
