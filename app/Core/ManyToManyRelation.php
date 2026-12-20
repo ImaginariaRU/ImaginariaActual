@@ -1,22 +1,6 @@
 <?php
 namespace Imaginaria\Core;
 
-/*-------------------------------------------------------
-*
-*   LiveStreet Engine Social Networking
-*   Copyright © 2008 Mzhelskiy Maxim
-*
-*--------------------------------------------------------
-*
-*   Official site: www.livestreet.ru
-*   Contact e-mail: rus.engine@gmail.com
-*
-*   GNU General Public License, version 2:
-*   http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
-*
----------------------------------------------------------
-*/
-
 /**
  * Класс представляющий собой обёертку для связей MANY_TO_MANY.
  * Позволяет оперировать коллекцией загруженных по связи элементов через имя связи
@@ -49,7 +33,7 @@ class ManyToManyRelation extends LsObject
     /**
      * Устанавливает список объектов
      *
-     * @param $aCollection    Список объектов связи
+     * @param $aCollection  array  Список объектов связи
      */
     public function __construct($aCollection)
     {

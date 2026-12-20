@@ -4,22 +4,6 @@ namespace Imaginaria\Core;
 use Exception;
 use Imaginaria\Module\Validate\Validate as ModuleValidate;
 
-/*-------------------------------------------------------
-*
-*   LiveStreet Engine Social Networking
-*   Copyright © 2008 Mzhelskiy Maxim
-*
-*--------------------------------------------------------
-*
-*   Official site: www.livestreet.ru
-*   Contact e-mail: rus.engine@gmail.com
-*
-*   GNU General Public License, version 2:
-*   http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
-*
----------------------------------------------------------
-*/
-
 /**
  * Абстрактный класс сущности.
  * При запросе к базе данных удобно возвращать не просто массив данных, а данные в виде специального объекта - Entity.

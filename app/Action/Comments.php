@@ -9,21 +9,6 @@ use Imaginaria\Module\User\Entity\User as ModuleUser_EntityUser;
 use Imaginaria\Core\Router;
 
 use Imaginaria\Lang;
-/*-------------------------------------------------------
-*
-*   LiveStreet Engine Social Networking
-*   Copyright © 2008 Mzhelskiy Maxim
-*
-*--------------------------------------------------------
-*
-*   Official site: www.livestreet.ru
-*   Contact e-mail: rus.engine@gmail.com
-*
-*   GNU General Public License, version 2:
-*   http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
-*
----------------------------------------------------------
-*/
 
 /**
  * Экшен обработки УРЛа вида /comments/

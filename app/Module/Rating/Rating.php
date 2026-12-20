@@ -8,22 +8,6 @@ use Imaginaria\Module\Comment\Entity\Comment as ModuleComment_EntityComment;
 use Imaginaria\Module\Topic\Entity\Topic as ModuleTopic_EntityTopic;
 use Imaginaria\Module\User\Entity\User as ModuleUser_EntityUser;
 
-/*-------------------------------------------------------
-*
-*   LiveStreet Engine Social Networking
-*   Copyright © 2008 Mzhelskiy Maxim
-*
-*--------------------------------------------------------
-*
-*   Official site: www.livestreet.ru
-*   Contact e-mail: rus.engine@gmail.com
-*
-*   GNU General Public License, version 2:
-*   http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
-*
----------------------------------------------------------
-*/
-
 /**
  * Модуль управления рейтингами и силой
  *

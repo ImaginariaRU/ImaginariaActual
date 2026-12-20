@@ -3,22 +3,6 @@ namespace Imaginaria\Core;
 
 use Imaginaria\Module\Hook\Hook as ModuleHook;
 
-/*-------------------------------------------------------
-*
-*   LiveStreet Engine Social Networking
-*   Copyright © 2008 Mzhelskiy Maxim
-*
-*--------------------------------------------------------
-*
-*   Official site: www.livestreet.ru
-*   Contact e-mail: rus.engine@gmail.com
-*
-*   GNU General Public License, version 2:
-*   http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
-*
----------------------------------------------------------
-*/
-
 /**
  * Абстракция хука, от которой наследуются все хуки
  * Дает возможность создавать обработчики хуков в каталоге /hooks/
@@ -69,8 +53,8 @@ abstract class Hook extends LsObject
      * Добавляет делегирующий обработчик на хук. Актуален для хуков на выполнение методов модулей.
      * После него другие обработчики не выполняются, а результат метода моуля заменяется на рузультат обработчика.
      *
-     * @param $sName    Название хука на который вешается обработчик
-     * @param $sCallBack    Название метода обработчика
+     * @param $sName    string хука на который вешается обработчик
+     * @param $sCallBack    callable метода обработчика
      * @param null $sClassNameHook Название класса обработчика, по умолчанию это текущий класс хука
      * @param int $iPriority Приоритет обработчика хука
      */

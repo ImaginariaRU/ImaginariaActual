@@ -11,22 +11,6 @@ use Imaginaria\Module\Topic\Entity\Topic as ModuleTopic_EntityTopic;
 use Imaginaria\Module\User\Entity\User as ModuleUser_EntityUser;
 use Imaginaria\Module\Wall\Entity\Wall as ModuleWall_EntityWall;
 
-/*-------------------------------------------------------
-*
-*   LiveStreet Engine Social Networking
-*   Copyright © 2008 Mzhelskiy Maxim
-*
-*--------------------------------------------------------
-*
-*   Official site: www.livestreet.ru
-*   Contact e-mail: rus.engine@gmail.com
-*
-*   GNU General Public License, version 2:
-*   http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
-*
----------------------------------------------------------
-*/
-
 /**
  * ACL(Access Control List)
  * Модуль для разруливания ограничений по карме/рейтингу юзера

@@ -5,22 +5,6 @@ use Imaginaria\Core\Engine;
 use Imaginaria\Core\Module;
 use Imaginaria\Core\Plugin;
 
-/*-------------------------------------------------------
-*
-*   LiveStreet Engine Social Networking
-*   Copyright © 2008 Mzhelskiy Maxim
-*
-*--------------------------------------------------------
-*
-*   Official site: www.livestreet.ru
-*   Contact e-mail: rus.engine@gmail.com
-*
-*   GNU General Public License, version 2:
-*   http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
-*
----------------------------------------------------------
-*/
-
 /**
  * Модуль обработки хуков(hooks)
  * В различных местах кода могут быть определеные вызовы хуков, например:
@@ -297,7 +281,7 @@ class Hook extends Module
     /**
      * Запускает обаботку хуков
      *
-     * @param $sName    Имя хука
+     * @param $sName string хука
      * @param array $aVars Список параметров хука, передаются в обработчик
      * @return array
      */
