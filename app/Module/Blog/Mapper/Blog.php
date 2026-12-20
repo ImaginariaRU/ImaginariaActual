@@ -8,22 +8,6 @@ use Imaginaria\Module\Blog\Blog as ModuleBlog;
 use Imaginaria\Module\Blog\Entity\Blog as ModuleBlog_EntityBlog;
 use Imaginaria\Module\Blog\Entity\BlogUser as ModuleBlog_EntityBlogUser;
 
-/*-------------------------------------------------------
-*
-*   LiveStreet Engine Social Networking
-*   Copyright © 2008 Mzhelskiy Maxim
-*
-*--------------------------------------------------------
-*
-*   Official site: www.livestreet.ru
-*   Contact e-mail: rus.engine@gmail.com
-*
-*   GNU General Public License, version 2:
-*   http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
-*
----------------------------------------------------------
-*/
-
 /**
  * Маппер для работы с БД по части блогов
  *
@@ -294,7 +278,7 @@ class Blog extends Mapper
      * Получает блог по названию
      *
      * @param string $sTitle Нащвание блога
-     * @return ModuleBlog_EntityBlog|null
+     * @return int|null
      */
     public function GetBlogByTitle($sTitle)
     {
@@ -309,7 +293,7 @@ class Blog extends Mapper
      * Получает блог по URL
      *
      * @param string $sUrl URL блога
-     * @return ModuleBlog_EntityBlog|null
+     * @return int|null
      */
     public function GetBlogByUrl($sUrl)
     {
