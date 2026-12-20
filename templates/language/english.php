@@ -239,6 +239,8 @@ return array(
 	'topic_drafts_empty' => 'No drafts.',
 	'topic_draft_no_text' => 'No text yet',
 	'editor_new_post' => 'New publication',
+	'editor_my_posts' => 'My posts',
+	'topic_posts_empty' => 'No publications yet.',
 	'topic_scheduled_added' => 'Publication scheduled.',
 	'topic_scheduled_published' => 'Publication published.',
 	'topic_scheduled_cancelled' => 'Scheduled publication cancelled, topic moved back to drafts.',

@@ -54,8 +54,13 @@ body.im-editor-body {
 	text-decoration: none;
 }
 
-.im-editor-topnav a:hover {
+.im-editor-topnav a:hover,
+.im-editor-topnav a.is-active {
 	color: #fff;
+}
+
+.im-editor-topnav a.is-active {
+	font-weight: 600;
 }
 
 .im-editor-main {
@@ -639,8 +644,17 @@ textarea.medium-editor-hidden {
 
 .im-editor-draft-actions {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	gap: 8px;
+}
+
+.im-editor-draft-actions form {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
 }
 
 .im-editor-draft-delete {
@@ -679,6 +693,20 @@ textarea.medium-editor-hidden {
 .im-editor-empty {
 	text-align: center;
 	color: #829ab1;
+}
+
+.im-editor-post-item {
+	margin-bottom: 10px;
+	padding: 14px 20px;
+}
+
+.im-editor-post-item .im-editor-draft-head h2 {
+	margin: 0 0 3px;
+	font-size: 18px;
+}
+
+.im-editor-post-item .im-editor-draft-meta {
+	margin-bottom: 0;
 }
 
 .im-editor-footer {

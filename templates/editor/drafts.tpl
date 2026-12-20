@@ -30,8 +30,8 @@
 				</header>
 
 				<div class="im-editor-draft-preview">
-					{if isset($aDraftPreviews[$oTopic->getId()]) && $aDraftPreviews[$oTopic->getId()] != ''}
-						{$aDraftPreviews[$oTopic->getId()]|escape:'html'}
+					{if isset($aTopicPreviews[$oTopic->getId()]) && $aTopicPreviews[$oTopic->getId()] != ''}
+						{$aTopicPreviews[$oTopic->getId()]|escape:'html'}
 					{else}
 						<em>{$aLang.topic_draft_no_text}</em>
 					{/if}

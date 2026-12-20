@@ -223,6 +223,8 @@ return array(
 	'topic_drafts_empty' => 'Черновиков нет.',
 	'topic_draft_no_text' => 'Текст пока не заполнен',
 	'editor_new_post' => 'Новая публикация',
+	'editor_my_posts' => 'Мои посты',
+	'topic_posts_empty' => 'Публикаций пока нет.',
 	'topic_scheduled_added' => 'Публикация отложена.',
 	'topic_scheduled_published' => 'Публикация опубликована.',
 	'topic_scheduled_cancelled' => 'Отложенная публикация отменена, топик возвращён в черновики.',
