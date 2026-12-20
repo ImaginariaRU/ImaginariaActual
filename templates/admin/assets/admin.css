@@ -118,6 +118,7 @@ table.adm-table { width: 100%; border-collapse: collapse; background: var(--adm-
 .adm-table tr.adm-row-banned:hover td { background: #fee2e2; }
 .adm-mark-ok { color: var(--adm-success); font-weight: 700; }
 .adm-mark-no { color: var(--adm-danger); font-weight: 700; }
+.adm-count-zero { color: #9ca3af; }
 .adm-cell-center { text-align: center !important; }
 .adm-table td.nowrap, .adm-table th.nowrap { white-space: nowrap; }
 .adm-table-tags { table-layout: fixed; }

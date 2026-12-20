@@ -1,3 +1,9 @@
+imaginaria (2.44.7) unstable; urgency=medium
+
+  * [+] templates/admin/users.tpl, templates/admin/assets/admin.css: в списке пользователей нулевые значения «Посты» и «Комм.» отображаются светло-серым (класс adm-count-zero)
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 13:38:46 +0300
+
 imaginaria (2.44.6) unstable; urgency=medium
 
   * [*] templates/font-awesome → engine/assets/font-awesome: библиотека Font Awesome 3.0.2 перенесена в engine/assets; в font-awesome.min.css обновлены пути к шрифтам (/engine/assets/font-awesome/font/...)

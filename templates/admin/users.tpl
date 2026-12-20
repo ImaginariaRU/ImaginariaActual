@@ -119,8 +119,8 @@
                                 </td>
                                 <td class="adm-col-wrap">{$aUser.user_mail|escape:'html'}</td>
                                 <td class="adm-cell-center nowrap">{$aUser.session_date_last|default:'—'|escape:'html'}</td>
-                                <td class="adm-cell-center">{$aUser.count_topics}</td>
-                                <td class="adm-cell-center">{$aUser.count_comments}</td>
+                                <td class="adm-cell-center{if $aUser.count_topics == 0} adm-count-zero{/if}">{$aUser.count_topics}</td>
+                                <td class="adm-cell-center{if $aUser.count_comments == 0} adm-count-zero{/if}">{$aUser.count_comments}</td>
                                 <td class="adm-cell-center nowrap">{$aUser.count_votes} <span class="adm-muted">({$aUser.count_votes_topic}/{$aUser.count_votes_comment})</span></td>
                             </tr>
                         {/foreach}
