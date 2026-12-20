@@ -35,22 +35,6 @@ use Imaginaria\Module\Viewer\Viewer as ModuleViewer;
 use Imaginaria\Module\Vote\Vote as ModuleVote;
 use Imaginaria\Module\Wall\Wall as ModuleWall;
 
-/*-------------------------------------------------------
-*
-*   LiveStreet Engine Social Networking
-*   Copyright © 2008 Mzhelskiy Maxim
-*
-*--------------------------------------------------------
-*
-*   Official site: www.livestreet.ru
-*   Contact e-mail: rus.engine@gmail.com
-*
-*   GNU General Public License, version 2:
-*   http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
-*
----------------------------------------------------------
-*/
-
 /**
  * От этого класса наследуются все остальные
  *
@@ -67,7 +51,10 @@ abstract class LsObject
      */
     protected function PluginSettings(): ModulePluginSettings
     {
-        return Engine::getInstance()->GetModuleObject('PluginSettings');
+        /** @var ModulePluginSettings $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('PluginSettings');
+
+        return $oModule;
     }
 
     /**
@@ -77,7 +64,10 @@ abstract class LsObject
      */
     protected function Page(): ModulePage
     {
-        return Engine::getInstance()->GetModuleObject('Page');
+        /** @var ModulePage $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Page');
+
+        return $oModule;
     }
 
     /**
@@ -87,7 +77,10 @@ abstract class LsObject
      */
     protected function Admin(): ModuleAdmin
     {
-        return Engine::getInstance()->GetModuleObject('Admin');
+        /** @var ModuleAdmin $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Admin');
+
+        return $oModule;
     }
 
     /**
@@ -98,7 +91,10 @@ abstract class LsObject
      */
     protected function Viewer(): ModuleViewer
     {
-        return Engine::getInstance()->GetModuleObject('Viewer');
+        /** @var ModuleViewer $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Viewer');
+
+        return $oModule;
     }
 
     /**
@@ -109,7 +105,10 @@ abstract class LsObject
      */
     protected function User(): ModuleUser
     {
-        return Engine::getInstance()->GetModuleObject('User');
+        /** @var ModuleUser $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('User');
+
+        return $oModule;
     }
 
     /**
@@ -120,7 +119,10 @@ abstract class LsObject
      */
     protected function Blog(): ModuleBlog
     {
-        return Engine::getInstance()->GetModuleObject('Blog');
+        /** @var ModuleBlog $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Blog');
+
+        return $oModule;
     }
 
     /**
@@ -131,7 +133,10 @@ abstract class LsObject
      */
     protected function Topic(): ModuleTopic
     {
-        return Engine::getInstance()->GetModuleObject('Topic');
+        /** @var ModuleTopic $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Topic');
+
+        return $oModule;
     }
 
     /**
@@ -142,7 +147,10 @@ abstract class LsObject
      */
     protected function Hook(): ModuleHook
     {
-        return Engine::getInstance()->GetModuleObject('Hook');
+        /** @var ModuleHook $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Hook');
+
+        return $oModule;
     }
 
     /**
@@ -153,7 +161,10 @@ abstract class LsObject
      */
     protected function Comment(): ModuleComment
     {
-        return Engine::getInstance()->GetModuleObject('Comment');
+        /** @var ModuleComment $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Comment');
+
+        return $oModule;
     }
 
     /**
@@ -164,7 +175,10 @@ abstract class LsObject
      */
     protected function Talk(): ModuleTalk
     {
-        return Engine::getInstance()->GetModuleObject('Talk');
+        /** @var ModuleTalk $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Talk');
+
+        return $oModule;
     }
 
     /**
@@ -175,7 +189,10 @@ abstract class LsObject
      */
     protected function Image(): ModuleImage
     {
-        return Engine::getInstance()->GetModuleObject('Image');
+        /** @var ModuleImage $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Image');
+
+        return $oModule;
     }
 
     /**
@@ -186,7 +203,10 @@ abstract class LsObject
      */
     protected function ACL(): ModuleACL
     {
-        return Engine::getInstance()->GetModuleObject('ACL');
+        /** @var ModuleACL $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('ACL');
+
+        return $oModule;
     }
 
     /**
@@ -197,7 +217,10 @@ abstract class LsObject
      */
     protected function Text(): ModuleText
     {
-        return Engine::getInstance()->GetModuleObject('Text');
+        /** @var ModuleText $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Text');
+
+        return $oModule;
     }
 
     /**
@@ -208,7 +231,10 @@ abstract class LsObject
      */
     protected function Security(): ModuleSecurity
     {
-        return Engine::getInstance()->GetModuleObject('Security');
+        /** @var ModuleSecurity $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Security');
+
+        return $oModule;
     }
 
     /**
@@ -219,7 +245,10 @@ abstract class LsObject
      */
     protected function Session(): ModuleSession
     {
-        return Engine::getInstance()->GetModuleObject('Session');
+        /** @var ModuleSession $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Session');
+
+        return $oModule;
     }
 
     /**
@@ -230,7 +259,10 @@ abstract class LsObject
      */
     protected function Notify(): ModuleNotify
     {
-        return Engine::getInstance()->GetModuleObject('Notify');
+        /** @var ModuleNotify $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Notify');
+
+        return $oModule;
     }
 
     /**
@@ -241,7 +273,10 @@ abstract class LsObject
      */
     protected function Favourite(): ModuleFavourite
     {
-        return Engine::getInstance()->GetModuleObject('Favourite');
+        /** @var ModuleFavourite $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Favourite');
+
+        return $oModule;
     }
 
     /**
@@ -252,7 +287,10 @@ abstract class LsObject
      */
     protected function Geo(): ModuleGeo
     {
-        return Engine::getInstance()->GetModuleObject('Geo');
+        /** @var ModuleGeo $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Geo');
+
+        return $oModule;
     }
 
     /**
@@ -263,7 +301,10 @@ abstract class LsObject
      */
     protected function Wall(): ModuleWall
     {
-        return Engine::getInstance()->GetModuleObject('Wall');
+        /** @var ModuleWall $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Wall');
+
+        return $oModule;
     }
 
     /**
@@ -274,7 +315,10 @@ abstract class LsObject
      */
     protected function Vote(): ModuleVote
     {
-        return Engine::getInstance()->GetModuleObject('Vote');
+        /** @var ModuleVote $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Vote');
+
+        return $oModule;
     }
 
     /**
@@ -285,7 +329,10 @@ abstract class LsObject
      */
     protected function Subscribe(): ModuleSubscribe
     {
-        return Engine::getInstance()->GetModuleObject('Subscribe');
+        /** @var ModuleSubscribe $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Subscribe');
+
+        return $oModule;
     }
 
     /**
@@ -296,7 +343,10 @@ abstract class LsObject
      */
     protected function Mail(): ModuleMail
     {
-        return Engine::getInstance()->GetModuleObject('Mail');
+        /** @var ModuleMail $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Mail');
+
+        return $oModule;
     }
 
     /**
@@ -306,7 +356,10 @@ abstract class LsObject
      */
     protected function MailQueue(): ModuleMailQueue
     {
-        return Engine::getInstance()->GetModuleObject('MailQueue');
+        /** @var ModuleMailQueue $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('MailQueue');
+
+        return $oModule;
     }
 
     /**
@@ -317,7 +370,10 @@ abstract class LsObject
      */
     protected function Logger(): ModuleLogger
     {
-        return Engine::getInstance()->GetModuleObject('Logger');
+        /** @var ModuleLogger $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Logger');
+
+        return $oModule;
     }
 
     /**
@@ -328,7 +384,10 @@ abstract class LsObject
      */
     protected function Stream(): ModuleStream
     {
-        return Engine::getInstance()->GetModuleObject('Stream');
+        /** @var ModuleStream $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Stream');
+
+        return $oModule;
     }
 
     /**
@@ -339,7 +398,10 @@ abstract class LsObject
      */
     protected function Rating(): ModuleRating
     {
-        return Engine::getInstance()->GetModuleObject('Rating');
+        /** @var ModuleRating $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Rating');
+
+        return $oModule;
     }
 
     /**
@@ -350,7 +412,10 @@ abstract class LsObject
      */
     protected function Validator(): ModuleValidate
     {
-        return Engine::getInstance()->GetModuleObject('Validate');
+        /** @var ModuleValidate $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Validate');
+
+        return $oModule;
     }
 
     /**
@@ -361,7 +426,10 @@ abstract class LsObject
      */
     protected function Plugin(): ModulePlugin
     {
-        return Engine::getInstance()->GetModuleObject('Plugin');
+        /** @var ModulePlugin $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Plugin');
+
+        return $oModule;
     }
 
     /**
@@ -372,7 +440,10 @@ abstract class LsObject
      */
     protected function Database(): ModuleDatabase
     {
-        return Engine::getInstance()->GetModuleObject('Database');
+        /** @var ModuleDatabase $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Database');
+
+        return $oModule;
     }
 
     /**
@@ -382,7 +453,10 @@ abstract class LsObject
      */
     protected function Scheduler(): ModuleScheduler
     {
-        return Engine::getInstance()->GetModuleObject('Scheduler');
+        /** @var ModuleScheduler $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Scheduler');
+
+        return $oModule;
     }
 
     /**
@@ -393,7 +467,10 @@ abstract class LsObject
      */
     protected function Searchd(): ModuleSearchd
     {
-        return Engine::getInstance()->GetModuleObject('Searchd');
+        /** @var ModuleSearchd $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Searchd');
+
+        return $oModule;
     }
 
     /**
@@ -404,6 +481,9 @@ abstract class LsObject
      */
     protected function Ls(): ModuleLs
     {
-        return Engine::getInstance()->GetModuleObject('Ls');
+        /** @var ModuleLs $oModule */
+        $oModule = Engine::getInstance()->GetModuleObject('Ls');
+
+        return $oModule;
     }
 }
