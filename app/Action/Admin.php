@@ -61,6 +61,7 @@ class Admin extends Action
         $this->AddEvent('pages', 'EventPages');
         $this->AddEvent('webcodes', 'EventWebcodes');
         $this->AddEvent('userfields', 'EventUserFields');
+        $this->AddEvent('mailqueue', 'EventMailQueue');
     }
 
     protected function EventIndex()
@@ -119,6 +120,138 @@ class Admin extends Action
             'cache_type' => \Imaginaria\Cache\Cache::GetBackendType(),
         ));
         $this->SetTemplate('admin/cache.tpl');
+    }
+
+    /* ---------------------------------------------------------------------
+     * Очередь писем
+     * ------------------------------------------------------------------- */
+
+    protected function GetMailQueueStatusMeta(): array
+    {
+        return array(
+            'pending' => array('label' => 'Запланировано', 'class' => 'adm-badge-info'),
+            'running' => array('label' => 'Отправляется', 'class' => 'adm-badge-warning'),
+            'sent' => array('label' => 'Отправлено', 'class' => 'adm-badge-success'),
+            'failed' => array('label' => 'Ошибка', 'class' => 'adm-badge-danger'),
+            'cancelled' => array('label' => 'Отменено', 'class' => 'adm-badge-muted'),
+        );
+    }
+
+    protected function EventMailQueue()
+    {
+        $this->sAdminSection = 'mailqueue';
+        $this->sAdminTitle = 'Очередь писем';
+        $this->Viewer()->AddHtmlTitle('Очередь писем');
+
+        $aStatusMeta = $this->GetMailQueueStatusMeta();
+
+        $sMailParam = trim((string)$this->GetParam(0));
+        if ($sMailParam !== '' && ctype_digit($sMailParam)) {
+            $oMail = $this->MailQueue()->GetById((int)$sMailParam);
+            if (!$oMail) {
+                $this->AdminError('Письмо не найдено.');
+                $this->Redirect('mailqueue');
+            }
+            $sStatus = (string)$oMail->getStatus();
+            $aMeta = $aStatusMeta[$sStatus] ?? array('label' => $sStatus, 'class' => 'adm-badge-muted');
+            $this->Viewer()->Assign('oMail', $oMail);
+            $this->Viewer()->Assign('sMailStatusLabel', $aMeta['label']);
+            $this->Viewer()->Assign('sMailStatusClass', $aMeta['class']);
+            $this->SetTemplate('admin/mailqueue_item.tpl');
+            return;
+        }
+
+        $fnDate = static function ($v): string {
+            $v = trim((string)$v);
+            return preg_match('/^\d{4}-\d{2}-\d{2}$/', $v) ? $v : '';
+        };
+        $aFilter = array(
+            'status' => (string)getRequestStr('status', '', 'get'),
+            'to' => trim((string)getRequestStr('to', '', 'get')),
+            'subject' => trim((string)getRequestStr('subject', '', 'get')),
+            'date_created_from' => $fnDate(getRequestStr('date_created_from', '', 'get')),
+            'date_created_to' => $fnDate(getRequestStr('date_created_to', '', 'get')),
+            'run_at_from' => $fnDate(getRequestStr('run_at_from', '', 'get')),
+            'run_at_to' => $fnDate(getRequestStr('run_at_to', '', 'get')),
+            'date_sent_from' => $fnDate(getRequestStr('date_sent_from', '', 'get')),
+            'date_sent_to' => $fnDate(getRequestStr('date_sent_to', '', 'get')),
+        );
+        if (!isset($aStatusMeta[$aFilter['status']])) {
+            $aFilter['status'] = '';
+        }
+
+        $aSortAllowed = array('id', 'to', 'subject', 'status', 'attempts', 'created', 'run_at', 'sent');
+        $sSort = getRequestStr('sort', 'id', 'get');
+        if (!in_array($sSort, $aSortAllowed, true)) {
+            $sSort = 'id';
+        }
+        $sOrder = strtolower((string)getRequestStr('order', 'desc', 'get')) === 'asc' ? 'asc' : 'desc';
+        $iPage = $this->GetPage();
+        $iPerPage = $this->GetAdminPerPage('mail_queue_per_page', 30);
+
+        $iCount = 0;
+        $aMails = $this->MailQueue()->GetAdminList($iCount, $aFilter, $sSort, $sOrder, $iPage, $iPerPage);
+        foreach ($aMails as &$aMail) {
+            $sStatus = (string)($aMail['status'] ?? '');
+            $aMeta = $aStatusMeta[$sStatus] ?? array('label' => $sStatus, 'class' => 'adm-badge-muted');
+            $aMail['status_label'] = $aMeta['label'];
+            $aMail['status_class'] = $aMeta['class'];
+        }
+        unset($aMail);
+
+        $aRawCounts = $this->MailQueue()->GetAdminStatusCounts();
+        $aStatusCounts = array('total' => array_sum($aRawCounts));
+        $aStatusLabels = array();
+        foreach ($aStatusMeta as $sKey => $aMeta) {
+            $aStatusCounts[$sKey] = (int)($aRawCounts[$sKey] ?? 0);
+            $aStatusLabels[$sKey] = $aMeta['label'];
+        }
+
+        $aQuery = array_filter($aFilter, static fn($v) => $v !== '' && $v !== null);
+        $aQuery['sort'] = $sSort;
+        $aQuery['order'] = $sOrder;
+        $aSortUrls = array();
+        foreach ($aSortAllowed as $sKey) {
+            $aQ = $aQuery;
+            $aQ['sort'] = $sKey;
+            $aQ['order'] = ($sSort === $sKey && $sOrder === 'asc') ? 'desc' : 'asc';
+            $aSortUrls[$sKey] = Router::GetPath('admin') . 'mailqueue/?' . http_build_query($aQ);
+        }
+
+        $aStatusTabs = array();
+        foreach (array('' => 'Все') + $aStatusLabels as $sKey => $sLabel) {
+            $aQ = $aQuery;
+            if ($sKey === '') {
+                unset($aQ['status']);
+            } else {
+                $aQ['status'] = $sKey;
+            }
+            $aStatusTabs[] = array(
+                'key' => $sKey,
+                'label' => $sLabel,
+                'count' => $sKey === '' ? $aStatusCounts['total'] : $aStatusCounts[$sKey],
+                'active' => $aFilter['status'] === $sKey,
+                'url' => Router::GetPath('admin') . 'mailqueue/?' . http_build_query($aQ),
+            );
+        }
+
+        $this->Viewer()->Assign('aMails', $aMails);
+        $this->Viewer()->Assign('iCount', $iCount);
+        $this->Viewer()->Assign('aFilter', $aFilter);
+        $this->Viewer()->Assign('aStatusTabs', $aStatusTabs);
+        $this->Viewer()->Assign('aStatusCounts', $aStatusCounts);
+        $this->Viewer()->Assign('sSort', $sSort);
+        $this->Viewer()->Assign('sOrder', $sOrder);
+        $this->Viewer()->Assign('aSortUrls', $aSortUrls);
+        $this->Viewer()->Assign('aPaging', $this->MakePaging(
+            $iCount,
+            $iPage,
+            $iPerPage,
+            Router::GetPath('admin') . 'mailqueue/',
+            $aQuery,
+            true
+        ));
+        $this->SetTemplate('admin/mailqueue.tpl');
     }
 
     /* ---------------------------------------------------------------------

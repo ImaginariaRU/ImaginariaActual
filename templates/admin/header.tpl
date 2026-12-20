@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{$sAdminTitle|default:'Админка'} — {cfg name='view.name'}</title>
-    <link rel="stylesheet" href="{cfg name='path.root.web'}/templates/admin/assets/admin.css?v=1">
+    <link rel="stylesheet" href="{cfg name='path.root.web'}/templates/admin/assets/admin.css?v=2">
 </head>
 <body>
 <div class="adm-shell">
@@ -26,6 +26,8 @@
             <a class="adm-nav-item{if $sAdminSection == 'emails'} is-active{/if}" href="{router page='admin'}emails/">Домены регистрации</a>
             <div class="adm-nav-sep"></div>
             <a class="adm-nav-item{if $sAdminSection == 'cache'} is-active{/if}" href="{router page='admin'}cache/">Сброс кэшей</a>
+            <div class="adm-nav-sep"></div>
+            <a class="adm-nav-item{if $sAdminSection == 'mailqueue'} is-active{/if}" href="{router page='admin'}mailqueue/">Очередь писем</a>
         </nav>
         <div class="adm-sidebar-footer">
             <a href="{cfg name='path.root.web'}/">← На сайт</a>

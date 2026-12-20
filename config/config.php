@@ -184,6 +184,7 @@ $config['module']['admin']['blogs_per_page'] = 30; // число блогов н
 $config['module']['admin']['topics_per_page'] = 20; // число топиков на страницу в админке
 $config['module']['admin']['walls_per_page'] = 20; // число записей на стене на страницу в админке
 $config['module']['admin']['tags_per_page'] = 30; // число тегов на страницу в админке
+$config['module']['admin']['mail_queue_per_page'] = 30; // число писем очереди на страницу в админке
 
 // Модуль Blog
 $config['module']['blog']['per_page'] = 20;   // Число блогов на страницу

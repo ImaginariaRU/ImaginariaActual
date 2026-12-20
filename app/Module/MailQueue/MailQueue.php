@@ -32,6 +32,30 @@ class MailQueue extends Module
         $this->oMapper = Engine::GetMapper(__CLASS__);
     }
 
+    public function GetById(int $iMailId)
+    {
+        return $iMailId > 0 ? $this->oMapper->GetById($iMailId) : null;
+    }
+
+    /**
+     * Список писем для админской страницы очереди.
+     */
+    public function GetAdminList(
+        &$iCount,
+        array $aFilter = array(),
+        string $sSortKey = 'id',
+        string $sSortDir = 'desc',
+        int $iPage = 1,
+        int $iPerPage = 30
+    ): array {
+        return $this->oMapper->GetAdminList($iCount, $aFilter, $sSortKey, $sSortDir, $iPage, $iPerPage);
+    }
+
+    public function GetAdminStatusCounts(): array
+    {
+        return $this->oMapper->GetAdminStatusCounts();
+    }
+
     public function Enqueue(
         string $sTo,
         ?string $sToName,
