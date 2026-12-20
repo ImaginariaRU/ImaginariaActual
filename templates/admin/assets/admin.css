@@ -149,6 +149,15 @@ table.adm-table { width: 100%; border-collapse: collapse; background: var(--adm-
 
 .adm-form-row { margin-bottom: 12px; }
 .adm-form-row label { display: block; margin-bottom: 4px; font-weight: 600; font-size: 13px; }
+.adm-form-row.is-changed > label { color: #b45309; }
+.adm-form-row.is-changed > label::after { content: ' • изменено'; color: #b45309; font-weight: 400; font-size: 12px; }
+.adm-form-row.is-changed .adm-input,
+.adm-form-row.is-changed .adm-select,
+.adm-form-row.is-changed .adm-textarea {
+    border-color: #f59e0b;
+    background: #fffbeb;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, .15);
+}
 .adm-input, .adm-select, .adm-textarea {
     width: 100%;
     max-width: 520px;

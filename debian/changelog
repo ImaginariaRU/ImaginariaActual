@@ -1,3 +1,9 @@
+imaginaria (2.44.3) unstable; urgency=medium
+
+  * [+] templates/admin/user_edit.tpl, templates/admin/assets/admin.css: подсветка изменённых полей в редактировании пользователя, бейдж состояния (изменений нет / изменено полей N), блокировка кнопки сохранения без изменений и предупреждение beforeunload
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 12:40:21 +0300
+
 imaginaria (2.44.2) unstable; urgency=medium
 
   * [+] config/config.php, app/Module/Admin/EmailDomainPolicy.php, app/Module/Admin/Admin.php: настройка general.reg.restrictions ('black' по умолчанию, 'white' в локальном конфиге) вместо general.reg.open; единая политика доменов email для регистрации, приоритет чёрного списка и проверка поддоменов; обновлена страница /admin/emails/

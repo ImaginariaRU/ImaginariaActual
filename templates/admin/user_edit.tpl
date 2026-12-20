@@ -5,8 +5,12 @@
         <a href="{$sProfileBaseUrl|escape:'html'}" class="adm-btn">← К профилю</a>
     </div>
     <h2>Редактирование: {$oUserProfile->getLogin()|escape:'html'}</h2>
+    <div class="adm-actions" style="margin-bottom:14px">
+        <span id="user-edit-state" class="adm-badge adm-badge-muted">Изменений нет</span>
+        <span class="adm-muted">Изменённые поля подсвечиваются.</span>
+    </div>
 
-    <form method="post" action="{$sProfileBaseUrl|escape:'html'}edit/">
+    <form method="post" action="{$sProfileBaseUrl|escape:'html'}edit/" id="user-edit-form">
         <input type="hidden" name="security_ls_key" value="{$LIVESTREET_SECURITY_KEY}">
         <input type="hidden" name="action" value="save_profile">
 
@@ -61,10 +65,76 @@
         {/foreach}
 
         <div class="adm-actions" style="margin-top:18px">
-            <button type="submit" class="adm-btn adm-btn-primary">Сохранить</button>
+            <button type="submit" class="adm-btn adm-btn-primary" id="user-edit-save">Сохранить</button>
             <a href="{$sProfileBaseUrl|escape:'html'}" class="adm-btn">Отмена</a>
         </div>
     </form>
 </div>
 
+<script>
+(function () {
+    'use strict';
+
+    var form = document.getElementById('user-edit-form');
+    var status = document.getElementById('user-edit-state');
+    var saveButton = document.getElementById('user-edit-save');
+    if (!form || !status || !saveButton) {
+        return;
+    }
+
+    var controls = Array.prototype.slice.call(
+        form.querySelectorAll('input:not([type="hidden"]):not([type="submit"]):not([type="button"]), select, textarea')
+    );
+
+    controls.forEach(function (control) {
+        if (control.type === 'checkbox' || control.type === 'radio') {
+            control.dataset.initial = control.checked ? '1' : '0';
+        } else {
+            control.dataset.initial = control.value;
+        }
+    });
+
+    function currentValue(control) {
+        if (control.type === 'checkbox' || control.type === 'radio') {
+            return control.checked ? '1' : '0';
+        }
+        return control.value;
+    }
+
+    function updateState() {
+        var changedCount = 0;
+        controls.forEach(function (control) {
+            var isChanged = currentValue(control) !== control.dataset.initial;
+            var row = control.closest ? control.closest('.adm-form-row') : null;
+            if (row) {
+                row.classList.toggle('is-changed', isChanged);
+            }
+            if (isChanged) {
+                changedCount++;
+            }
+        });
+
+        if (changedCount > 0) {
+            status.textContent = 'Изменено полей: ' + changedCount + ' — требуется сохранение';
+            status.className = 'adm-badge adm-badge-warning';
+            saveButton.disabled = false;
+        } else {
+            status.textContent = 'Изменений нет';
+            status.className = 'adm-badge adm-badge-muted';
+            saveButton.disabled = true;
+        }
+    }
+
+    form.addEventListener('input', updateState);
+    form.addEventListener('change', updateState);
+    updateState();
+
+    window.addEventListener('beforeunload', function (event) {
+        if (!saveButton.disabled) {
+            event.preventDefault();
+            event.returnValue = '';
+        }
+    });
+})();
+</script>
 {include file='admin/footer.tpl'}
