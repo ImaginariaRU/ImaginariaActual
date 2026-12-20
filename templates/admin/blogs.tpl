@@ -33,7 +33,6 @@
                     <th class="adm-cell-center" style="width: 85px"><a href="{$aSortUrls.type|escape:'html'}">Тип</a></th>
                     <th class="adm-cell-center" style="width: 105px"><a href="{$aSortUrls.users|escape:'html'}">Участники</a></th>
                     <th class="adm-cell-center" style="width: 80px"><a href="{$aSortUrls.votes|escape:'html'}">Голоса</a></th>
-                    <th class="adm-cell-center" style="width: 85px"><a href="{$aSortUrls.rating|escape:'html'}">Рейтинг</a></th>
                     <th class="adm-cell-center" style="width: 80px"><a href="{$aSortUrls.topics|escape:'html'}">Топики</a></th>
                 </tr>
             </thead>
@@ -54,12 +53,11 @@
                             <td class="adm-cell-center">{$aBlog.blog_type|escape:'html'}</td>
                             <td class="adm-cell-center">{if $aBlog.blog_type != 'personal'}{$aBlog.blog_count_user}{/if}</td>
                             <td class="adm-cell-center">{if $aBlog.blog_type != 'personal'}{$aBlog.blog_count_vote}{/if}</td>
-                            <td class="adm-cell-center">{if $aBlog.blog_type != 'personal'}{$aBlog.blog_rating}{/if}</td>
                             <td class="adm-cell-center">{$aBlog.blog_topic_count}</td>
                         </tr>
                     {/foreach}
                 {else}
-                    <tr><td colspan="9" class="adm-empty">Блогов не найдено.</td></tr>
+                    <tr><td colspan="8" class="adm-empty">Блогов не найдено.</td></tr>
                 {/if}
             </tbody>
         </table>

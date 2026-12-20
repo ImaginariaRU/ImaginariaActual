@@ -568,15 +568,25 @@ class Blog extends Module
     }
 
     /**
-     * Получает список блогов по рейтингу
+     * Возвращает поле сортировки блогов по популярности
+     *
+     * @return string
+     */
+    public function GetBlogsSortField()
+    {
+        return Config::Get('module.blog.sort_by_count_user') ? 'blog_count_user' : 'blog_count_topic';
+    }
+
+    /**
+     * Получает список блогов по популярности (читатели/топики)
      *
      * @param int $iCurrPage Номер текущей страницы
      * @param int $iPerPage Количество элементов на одну страницу
      * @return array('collection'=>array,'count'=>int)
      */
-    public function GetBlogsRating($iCurrPage, $iPerPage)
+    public function GetBlogsTop($iCurrPage, $iPerPage)
     {
-        return $this->GetBlogsByFilter(array('exclude_type' => 'personal'), array('blog_rating' => 'desc'), $iCurrPage, $iPerPage);
+        return $this->GetBlogsByFilter(array('exclude_type' => 'personal'), array($this->GetBlogsSortField() => 'desc'), $iCurrPage, $iPerPage);
     }
 
     /**
@@ -604,31 +614,38 @@ class Blog extends Module
     }
 
     /**
-     * Список подключенных блогов по рейтингу
+     * Список подключенных блогов по популярности (читатели/топики)
      *
      * @param int $sUserId ID пользователя
      * @param int $iLimit Ограничение на количество в ответе
      * @return array
      */
-    public function GetBlogsRatingJoin($sUserId, $iLimit)
+    public function GetBlogsTopJoin($sUserId, $iLimit)
     {
-        if (false === ($data = Cache::Get("Blog:rating_join_{$sUserId}_{$iLimit}"))) {
-            $data = $this->oMapperBlog->GetBlogsRatingJoin($sUserId, $iLimit);
-            Cache::Set($data, "Blog:rating_join_{$sUserId}_{$iLimit}", array('blog_update', "blog_relation_change_{$sUserId}"), 60 * 60 * 24);
+        $sOrderBy = $this->GetBlogsSortField();
+        $sKey = "Blog:top_join_{$sUserId}_{$iLimit}_{$sOrderBy}";
+        if (false === ($data = Cache::Get($sKey))) {
+            $data = $this->oMapperBlog->GetBlogsJoin($sUserId, $iLimit, $sOrderBy);
+            Cache::Set($data, $sKey, array('blog_update', "blog_relation_change_{$sUserId}"), 60 * 60 * 24);
         }
         return $data;
     }
 
     /**
-     * Список своих блогов по рейтингу
+     * Список своих блогов по популярности (читатели/топики)
      *
      * @param int $sUserId ID пользователя
      * @param int $iLimit Ограничение на количество в ответе
      * @return array
      */
-    public function GetBlogsRatingSelf($sUserId, $iLimit)
+    public function GetBlogsTopSelf($sUserId, $iLimit)
     {
-        $aResult = $this->GetBlogsByFilter(array('exclude_type' => 'personal', 'user_owner_id' => $sUserId), array('blog_rating' => 'desc'), 1, $iLimit);
+        $aResult = $this->GetBlogsByFilter(
+            array('exclude_type' => 'personal', 'user_owner_id' => $sUserId),
+            array($this->GetBlogsSortField() => 'desc'),
+            1,
+            $iLimit
+        );
         return $aResult['collection'];
     }
 

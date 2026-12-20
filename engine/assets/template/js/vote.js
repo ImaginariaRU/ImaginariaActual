@@ -114,9 +114,5 @@ ls.vote = (function ($) {
     }
 
 
-    this.onVoteUser = function (idTarget, objVote, value, type, result) {
-        $('#user_skill_' + idTarget).text(result.iSkill);
-    }
-
     return this;
 }).call(ls.vote || {}, jQuery);

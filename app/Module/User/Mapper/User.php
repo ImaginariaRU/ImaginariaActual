@@ -1319,7 +1319,7 @@ class User extends Mapper
      */
     public function GetUsersByFilter($aFilter, $aOrder, &$iCount, $iCurrPage, $iPerPage)
     {
-        $aOrderAllow = array('user_id', 'user_login', 'user_date_register', 'user_rating', 'user_skill', 'user_profile_name');
+        $aOrderAllow = array('user_id', 'user_login', 'user_date_register', 'user_rating', 'user_profile_name');
         $sOrder = '';
         foreach ($aOrder as $key => $value) {
             if (!in_array($key, $aOrderAllow)) {

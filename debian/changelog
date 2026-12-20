@@ -1,3 +1,13 @@
+imaginaria (2.45.11) unstable; urgency=medium
+
+  * [+] app/Module/Rating/Rating.php, config/config.php: в ядро перенесена упрощённая система рейтинга — голос за топик/комментарий меняет рейтинг контента на ±1 и рейтинг автора на ±1/±0.1 (module.rating.user_vote_topic_value, user_vote_comment_value); сила не начисляется, голосование за блоги и пользователей не меняет рейтинг
+  * [+] app/Module/Blog, app/Action/Blogs.php, app/Block/Blogs.php, app/Action/Ajax.php: популярность блогов считается по числу читателей или топиков (module.blog.sort_by_count_user), обновлены сортировки TOP-блогов, списка блогов и своих/подключённых блогов
+  * [*] app/Module/Stream/Stream.php, app/Module/User/User.php, app/Module/User/Mapper/User.php, app/Action/Ajax.php, engine/assets/template/js/vote.js: убраны правила и события, связанные с силой, голосованием за пользователей/блоги и сортировкой по силе/рейтингу блога
+  * [*] templates/skin/*, templates/admin, templates/skin/*/settings/config/config.php, engine/assets/template/css/simple_rating.css: из списка пользователей убрана колонка «Сила», из списка блогов — рейтинг (добавлены топики/читатели), в TOP-блогах выводятся читатели/топики, из профиля убраны блоки голосования и силы, добавлен core-CSS для скрытия оставшихся старых элементов
+  * [-] plugins/simplerating, plugins/plugins.yaml: плагин simplerating удалён, функциональность перенесена в ядро
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 18:48:52 +0300
+
 imaginaria (2.45.10) unstable; urgency=medium
 
   * [+] app/Module/Blog/Blog.php, app/Module/Blog/Mapper/Blog.php: добавлен кешируемый запрос статистики активности пользователя по коллективным блогам (GetUserActivityBlogs)

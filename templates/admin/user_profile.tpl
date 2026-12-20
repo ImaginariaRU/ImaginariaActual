@@ -128,7 +128,7 @@
                 <tr><th>Email</th><td>{$oUserProfile->getMail()|escape:'html'}</td></tr>
                 <tr><th>Дата регистрации</th><td>{$oUserProfile->getDateRegister()|escape:'html'}</td></tr>
                 <tr><th>Дата активации</th><td>{$oUserProfile->getDateActivate()|default:'—'|escape:'html'}</td></tr>
-                <tr><th>Рейтинг / сила</th><td>{$oUserProfile->getRating()} / {$oUserProfile->getSkill()}</td></tr>
+                <tr><th>Рейтинг</th><td>{$oUserProfile->getRating()}</td></tr>
                 <tr><th>Топиков / комментариев</th><td>{$iCountTopics} / {$iCountComments}</td></tr>
                 <tr><th>Последнее комментирование</th><td>{$oUserProfile->getDateCommentLast()|default:'—'|escape:'html'}</td></tr>
                 <tr><th>IP регистрации</th><td>{$oUserProfile->getIpRegister()|escape:'html'}</td></tr>
@@ -165,7 +165,7 @@
     {elseif $sTab == 'blogs'}
         <div class="adm-table-wrap">
             <table class="adm-table">
-                <thead><tr><th>ID</th><th>Название</th><th>Тип</th><th>Дата</th><th>Рейтинг</th><th>Участники</th></tr></thead>
+                <thead><tr><th>ID</th><th>Название</th><th>Тип</th><th>Дата</th><th>Топики</th><th>Участники</th></tr></thead>
                 <tbody>
                     {if $aBlogs}
                         {foreach from=$aBlogs item=oBlog}
@@ -174,7 +174,7 @@
                                 <td><a href="{$oBlog->getUrlFull()|escape:'html'}">{$oBlog->getTitle()|escape:'html'}</a></td>
                                 <td>{$oBlog->getType()|escape:'html'}</td>
                                 <td class="nowrap">{$oBlog->getDateAdd()|escape:'html'}</td>
-                                <td>{$oBlog->getRating()}</td>
+                                <td>{$oBlog->getCountTopic()}</td>
                                 <td>{$oBlog->getCountUser()}</td>
                             </tr>
                         {/foreach}

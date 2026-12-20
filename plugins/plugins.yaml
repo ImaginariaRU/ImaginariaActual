@@ -68,12 +68,6 @@ showhidesidebar:
   class: PluginShowhidesidebar
   loader: legacy
 
-simplerating:
-  enabled: true
-  path: plugins/simplerating
-  class: PluginSimplerating
-  loader: legacy
-
 sktc:
   enabled: true
   path: plugins/sktc

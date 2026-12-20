@@ -41,34 +41,6 @@
 <div class="blog-top">
 	<h2 class="page-header">{$oBlog->getTitle()|escape:'html'} {if $oBlog->getType()=='close'} <i title="{$aLang.blog_closed}" class="icon-synio-topic-private"></i>{/if}</h2>
 
-	<div id="vote_area_blog_{$oBlog->getId()}" class="vote-topic 
-															{if $oBlog->getRating() > 0}
-																vote-count-positive
-															{elseif $oBlog->getRating() < 0}
-																vote-count-negative
-															{elseif $oBlog->getRating() == 0}
-																vote-count-zero
-															{/if}
-															
-															{if $oVote} 
-																voted 
-																
-																{if $oVote->getDirection() > 0}
-																	voted-up
-																{elseif $oVote->getDirection() < 0}
-																	voted-down
-																{/if}
-															{else}
-																not-voted
-															{/if}
-															
-															{if ($oUserCurrent && $oUserOwner->getId() == $oUserCurrent->getId())}
-																vote-nobuttons
-															{/if}">
-		<a href="#" class="vote-item vote-down" onclick="return ls.vote.vote({$oBlog->getId()},this,-1,'blog');"><span><i></i></span></a>
-		<div class="vote-item vote-count" title="{$aLang.blog_vote_count}: {$oBlog->getCountVote()}"><span id="vote_total_blog_{$oBlog->getId()}">{if $oBlog->getRating() > 0}+{/if}{$oBlog->getRating()}</span></div>
-		<a href="#" class="vote-item vote-up" onclick="return ls.vote.vote({$oBlog->getId()},this,1,'blog');"><span><i></i></span></a>
-	</div>
 </div>
 
 <div class="blog-mini" id="blog-mini">
@@ -101,7 +73,6 @@
 				<li><span>{$aLang.infobox_blog_create}</span> <strong>{date_format date=$oBlog->getDateAdd() format="j F Y"}</strong></li>
 				<li><span>{$aLang.infobox_blog_topics}</span> <strong>{$oBlog->getCountTopic()}</strong></li>
 				<li><span><a href="{$oBlog->getUrlFull()}users/">{$aLang.infobox_blog_users}</a></span> <strong>{$iCountBlogUsers}</strong></li>
-				<li class="rating"><span>{$aLang.infobox_blog_rating}</span> <strong>{$oBlog->getRating()}</strong></li>
 			</ul>
 			
 			

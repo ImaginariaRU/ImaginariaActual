@@ -6,9 +6,6 @@
 					<div class="cell-tab-inner {if $sUsersOrder=='user_login'}active{/if}"><a href="{$sUsersRootPage}?order=user_login&order_way={if $sUsersOrder=='user_login'}{$sUsersOrderWayNext}{else}{$sUsersOrderWay}{/if}" {if $sUsersOrder=='user_login'}class="{$sUsersOrderWay}"{/if}><span>{$aLang.user}</span></a></div>
 				</th>
 				<th>&nbsp;</th>
-				<th class="cell-skill cell-tab">
-					<div class="cell-tab-inner {if $sUsersOrder=='user_skill'}active{/if}"><a href="{$sUsersRootPage}?order=user_skill&order_way={if $sUsersOrder=='user_skill'}{$sUsersOrderWayNext}{else}{$sUsersOrderWay}{/if}" {if $sUsersOrder=='user_skill'}class="{$sUsersOrderWay}"{/if}><span>{$aLang.user_skill}</span></a></div>
-				</th>
 				<th class="cell-rating cell-tab">
 					<div class="cell-tab-inner {if $sUsersOrder=='user_rating'}active{/if}"><a href="{$sUsersRootPage}?order=user_rating&order_way={if $sUsersOrder=='user_rating'}{$sUsersOrderWayNext}{else}{$sUsersOrderWay}{/if}" {if $sUsersOrder=='user_rating'}class="{$sUsersOrderWay}"{/if}><span>{$aLang.user_rating}</span></a></div>
 				</th>
@@ -19,7 +16,6 @@
 			<tr>
 				<th class="cell-name cell-tab"><div class="cell-tab-inner">{$aLang.user}</div></th>
 				<th>&nbsp;</th>
-				<th class="cell-skill cell-tab"><div class="cell-tab-inner">{$aLang.user_skill}</div></th>
 				<th class="cell-rating cell-tab">
 					<div class="cell-tab-inner active"><span>{$aLang.user_rating}</span></div>
 				</th>
@@ -48,13 +44,12 @@
 							<a href="{router page='talk'}add/?talk_users={$oUserList->getLogin()}"><button type="submit"  class="send_message"><i class="icon-synio-send-message"></i><span>{$aLang.user_write_prvmsg}</span></button></a>
 						{/if}
 					</td>
-					<td class="cell-skill">{$oUserList->getSkill()}</td>
 					<td class="cell-rating {if $oUserList->getRating() < 0}negative{/if}"><strong>{$oUserList->getRating()}</strong></td>
 				</tr>
 			{/foreach}
 		{else}
 			<tr>
-				<td colspan="4">
+				<td colspan="3">
 					{if $sUserListEmpty}
 						{$sUserListEmpty}
 					{else}

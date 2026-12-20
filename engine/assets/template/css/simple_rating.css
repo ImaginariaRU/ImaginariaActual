@@ -1,0 +1,10 @@
+.strength,
+.profile .vote-profile,
+.profile .strength,
+.blog-top .vote-topic,
+.blog-header .vote,
+.blog-info .rating,
+.vote-user,
+.vote-overlay {
+    display: none;
+}

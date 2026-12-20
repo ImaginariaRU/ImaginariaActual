@@ -9,9 +9,11 @@
 				{/if}
 
 				<th class="cell-readers">
+					<a href="{$sBlogsRootPage}?order=blog_count_topic&order_way={if $sBlogOrder=='blog_count_topic'}{$sBlogOrderWayNext}{else}{$sBlogOrderWay}{/if}" {if $sBlogOrder=='blog_count_topic'}class="{$sBlogOrderWay}"{/if}>{$aLang.infobox_blog_topics}</a>
+				</th>
+				<th class="cell-readers">
 					<a href="{$sBlogsRootPage}?order=blog_count_user&order_way={if $sBlogOrder=='blog_count_user'}{$sBlogOrderWayNext}{else}{$sBlogOrderWay}{/if}" {if $sBlogOrder=='blog_count_user'}class="{$sBlogOrderWay}"{/if}>{$aLang.blogs_readers}</a>
 				</th>
-				<th class="cell-rating align-center"><a href="{$sBlogsRootPage}?order=blog_rating&order_way={if $sBlogOrder=='blog_rating'}{$sBlogOrderWayNext}{else}{$sBlogOrderWay}{/if}" {if $sBlogOrder=='blog_rating'}class="{$sBlogOrderWay}"{/if}>{$aLang.blogs_rating}</a></th>
 			</tr>
 		</thead>
 	{else}
@@ -23,8 +25,8 @@
 					<th class="cell-join">{$aLang.blog_join_leave}</th>
 				{/if}
 
+				<th class="cell-readers">{$aLang.infobox_blog_topics}</th>
 				<th class="cell-readers">{$aLang.blogs_readers}</th>
-				<th class="cell-rating align-center">{$aLang.blogs_rating}</th>
 			</tr>
 		</thead>
 	{/if}
@@ -68,13 +70,13 @@
 						</td>
 					{/if}
 
+					<td class="cell-readers" id="blog_topic_count_{$oBlog->getId()}">{$oBlog->getCountTopic()}</td>
 					<td class="cell-readers" id="blog_user_count_{$oBlog->getId()}">{$oBlog->getCountUser()}</td>
-					<td class="cell-rating align-center">{$oBlog->getRating()}</td>
 				</tr>
 			{/foreach}
 		{else}
 			<tr>
-				<td colspan="3">
+				<td colspan="4">
 					{if $sBlogsEmptyList}
 						{$sBlogsEmptyList}
 					{else}

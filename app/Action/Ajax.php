@@ -462,10 +462,6 @@ class Ajax extends Action
                         $this->Viewer()->AssignAjax('iCountVote', $oBlog->getCountVote());
                         $this->Viewer()->AssignAjax('iRating', $oBlog->getRating());
                         Message::AddNoticeSingle(Lang::get('blog_vote_ok'), Lang::get('attention'));
-                        /**
-                         * Добавляем событие в ленту
-                         */
-                        $this->Stream_write($oBlogVote->getVoterId(), 'vote_blog', $oBlog->getId());
                     } else {
                         Message::AddErrorSingle(Lang::get('system_error'), Lang::get('attention'));
                         return;
@@ -556,14 +552,7 @@ class Ajax extends Action
         if ($this->Vote()->AddVote($oUserVote) and $this->User()->Update($oUser)) {
             Message::AddNoticeSingle(Lang::get('user_vote_ok'), Lang::get('attention'));
             $this->Viewer()->AssignAjax('iRating', $oUser->getRating());
-            $this->Viewer()->AssignAjax('iSkill', $oUser->getSkill());
             $this->Viewer()->AssignAjax('iCountVote', $oUser->getCountVote());
-            /**
-             * Добавляем событие в ленту
-             */
-
-            //@todo: IMKA 2.0 - проверять настройку в конфиге
-            $this->Stream_write($oUserVote->getVoterId(), 'vote_user', $oUser->getId());
         } else {
             Message::AddErrorSingle(Lang::get('system_error'), Lang::get('error'));
             return;
@@ -957,7 +946,7 @@ class Ajax extends Action
         /**
          * Получаем список блогов и формируем ответ
          */
-        if ($aResult = $this->Blog()->GetBlogsRating(1, Config::Get('block.blogs.row'))) {
+        if ($aResult = $this->Blog()->GetBlogsTop(1, Config::Get('block.blogs.row'))) {
             $aBlogs = $aResult['collection'];
             $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('aBlogs', $aBlogs);
@@ -986,7 +975,7 @@ class Ajax extends Action
         /**
          * Получаем список блогов и формируем ответ
          */
-        if ($aBlogs = $this->Blog()->GetBlogsRatingSelf($this->oUserCurrent->getId(), Config::Get('block.blogs.row'))) {
+        if ($aBlogs = $this->Blog()->GetBlogsTopSelf($this->oUserCurrent->getId(), Config::Get('block.blogs.row'))) {
             $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('aBlogs', $aBlogs);
             $sTextResult = $oViewer->Fetch("blocks/block.blogs_top.tpl");
@@ -1014,7 +1003,7 @@ class Ajax extends Action
         /**
          * Получаем список блогов и формируем ответ
          */
-        if ($aBlogs = $this->Blog()->GetBlogsRatingJoin($this->oUserCurrent->getId(), Config::Get('block.blogs.row'))) {
+        if ($aBlogs = $this->Blog()->GetBlogsTopJoin($this->oUserCurrent->getId(), Config::Get('block.blogs.row'))) {
             $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('aBlogs', $aBlogs);
             $sTextResult = $oViewer->Fetch("blocks/block.blogs_top.tpl");

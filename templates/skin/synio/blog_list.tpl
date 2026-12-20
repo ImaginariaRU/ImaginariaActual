@@ -12,10 +12,10 @@
 				{/if}
 
 				<th class="cell-readers cell-tab">
-					<div class="cell-tab-inner {if $sBlogOrder=='blog_count_user'}active{/if}"><a href="{$sBlogsRootPage}?order=blog_count_user&order_way={if $sBlogOrder=='blog_count_user'}{$sBlogOrderWayNext}{else}{$sBlogOrderWay}{/if}" {if $sBlogOrder=='blog_count_user'}class="{$sBlogOrderWay}"{/if}><span>{$aLang.blogs_readers}</span></a></div>
+					<div class="cell-tab-inner {if $sBlogOrder=='blog_count_topic'}active{/if}"><a href="{$sBlogsRootPage}?order=blog_count_topic&order_way={if $sBlogOrder=='blog_count_topic'}{$sBlogOrderWayNext}{else}{$sBlogOrderWay}{/if}" {if $sBlogOrder=='blog_count_topic'}class="{$sBlogOrderWay}"{/if}><span>{$aLang.infobox_blog_topics}</span></a></div>
 				</th>
-				<th class="cell-rating cell-tab align-center">
-					<div class="cell-tab-inner {if $sBlogOrder=='blog_rating'}active{/if}"><a href="{$sBlogsRootPage}?order=blog_rating&order_way={if $sBlogOrder=='blog_rating'}{$sBlogOrderWayNext}{else}{$sBlogOrderWay}{/if}" {if $sBlogOrder=='blog_rating'}class="{$sBlogOrderWay}"{/if}><span>{$aLang.blogs_rating}</span></a></div>
+				<th class="cell-readers cell-tab">
+					<div class="cell-tab-inner {if $sBlogOrder=='blog_count_user'}active{/if}"><a href="{$sBlogsRootPage}?order=blog_count_user&order_way={if $sBlogOrder=='blog_count_user'}{$sBlogOrderWayNext}{else}{$sBlogOrderWay}{/if}" {if $sBlogOrder=='blog_count_user'}class="{$sBlogOrderWay}"{/if}><span>{$aLang.blogs_readers}</span></a></div>
 				</th>
 			</tr>
 		</thead>
@@ -29,10 +29,8 @@
 					<th class="cell-join">&nbsp;</th>
 				{/if}
 
+				<th class="cell-readers cell-tab"><div class="cell-tab-inner"><span>{$aLang.infobox_blog_topics}</span></div></th>
 				<th class="cell-readers cell-tab"><div class="cell-tab-inner"><span>{$aLang.blogs_readers}</span></div></th>
-				<th class="cell-rating cell-tab align-center">
-					<div class="cell-tab-inner active"><span>{$aLang.blogs_rating}</span></div>
-				</th>
 			</tr>
 		</thead>
 	{/if}
@@ -75,8 +73,8 @@
 						</td>
 					{/if}
 
+					<td class="cell-readers" id="blog_topic_count_{$oBlog->getId()}">{$oBlog->getCountTopic()}</td>
 					<td class="cell-readers" id="blog_user_count_{$oBlog->getId()}">{$oBlog->getCountUser()}</td>
-					<td class="cell-rating align-center {if $oBlog->getRating() < 0}negative{/if}">{$oBlog->getRating()}</td>
 				</tr>
 			{/foreach}
 		{else}

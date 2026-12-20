@@ -89,7 +89,7 @@ class Blog extends Mapper
         $sOrder = '';
         foreach ($aOrder as $key => $value) {
             $value = (string)$value;
-            if (!in_array($key, array('blog_id', 'blog_title', 'blog_type', 'blog_rating', 'blog_count_user', 'blog_date_add'))) {
+            if (!in_array($key, array('blog_id', 'blog_title', 'blog_type', 'blog_count_user', 'blog_count_topic', 'blog_date_add'))) {
                 unset($aOrder[$key]);
             } elseif (in_array($value, array('asc', 'desc'))) {
                 $sOrder .= " {$key} {$value},";
@@ -360,41 +360,19 @@ class Blog extends Mapper
     }
 
     /**
-     * Возвращает список не персональных блогов с сортировкой по рейтингу
-     *
-     * @param int $iCount Возвращает общее количество элементов
-     * @param int $iCurrPage Номер текущей страницы
-     * @param int $iPerPage Количество элементов на одну страницу
-     * @return array
-     */
-    public function GetBlogsRating(&$iCount, $iCurrPage, $iPerPage)
-    {
-        $sql = "SELECT 
-					b.blog_id													
-				FROM 
-					" . Config::Get('db.table.blog') . " as b 									 
-				WHERE 									
-					b.blog_type<>'personal'									
-				ORDER by b.blog_rating desc
-				LIMIT ?d, ?d 	";
-        $aReturn = array();
-        if ($aRows = $this->oDb->selectPage($iCount, $sql, ($iCurrPage - 1) * $iPerPage, $iPerPage)) {
-            foreach ($aRows as $aRow) {
-                $aReturn[] = $aRow['blog_id'];
-            }
-        }
-        return $aReturn;
-    }
-
-    /**
      * Получает список блогов в которых состоит пользователь
      *
      * @param int $sUserId ID пользователя
      * @param int $iLimit Ограничение на выборку элементов
+     * @param string $sOrderBy Поле сортировки
      * @return array
      */
-    public function GetBlogsRatingJoin($sUserId, $iLimit)
+    public function GetBlogsJoin($sUserId, $iLimit, $sOrderBy = 'blog_count_user')
     {
+        $aOrderAllow = array('blog_count_user', 'blog_count_topic');
+        if (!in_array($sOrderBy, $aOrderAllow, true)) {
+            $sOrderBy = 'blog_count_user';
+        }
         $sql = "SELECT 
 					b.*													
 				FROM 
@@ -406,39 +384,10 @@ class Blog extends Mapper
 					bu.blog_id = b.blog_id
 					AND				
 					b.blog_type<>'personal'							
-				ORDER by b.blog_rating desc
+				ORDER by b.{$sOrderBy} desc, b.blog_id desc
 				LIMIT 0, ?d 
 				;	
 					";
-        $aReturn = array();
-        if ($aRows = $this->oDb->select($sql, $sUserId, $iLimit)) {
-            foreach ($aRows as $aRow) {
-                $aReturn[] = Engine::GetEntity('Blog', $aRow);
-            }
-        }
-        return $aReturn;
-    }
-
-    /**
-     * Получает список блогов, которые создал пользователь
-     *
-     * @param int $sUserId ID пользователя
-     * @param int $iLimit Ограничение на выборку элементов
-     * @return array
-     */
-    public function GetBlogsRatingSelf($sUserId, $iLimit)
-    {
-        $sql = "SELECT 
-					b.*													
-				FROM 					
-					" . Config::Get('db.table.blog') . " as b	
-				WHERE 						
-					b.user_owner_id = ?d
-					AND				
-					b.blog_type<>'personal'													
-				ORDER by b.blog_rating desc
-				LIMIT 0, ?d 
-			;";
         $aReturn = array();
         if ($aRows = $this->oDb->select($sql, $sUserId, $iLimit)) {
             foreach ($aRows as $aRow) {
@@ -586,7 +535,7 @@ class Blog extends Mapper
      */
     public function GetBlogsByFilter($aFilter, $aOrder, &$iCount, $iCurrPage, $iPerPage)
     {
-        $aOrderAllow = array('blog_id', 'blog_title', 'blog_rating', 'blog_count_user', 'blog_count_topic');
+        $aOrderAllow = array('blog_id', 'blog_title', 'blog_count_user', 'blog_count_topic');
         $sOrder = '';
         foreach ($aOrder as $key => $value) {
             if (!in_array($key, $aOrderAllow)) {

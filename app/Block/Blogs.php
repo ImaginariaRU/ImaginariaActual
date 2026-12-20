@@ -6,7 +6,7 @@ use Imaginaria\Config;
 use Imaginaria\Core\Engine;
 
 /**
- * Обработка блока с рейтингом блогов
+ * Обработка блока с популярными блогами
  *
  * @package blocks
  * @since 1.0
@@ -21,7 +21,7 @@ class Blogs extends Block
         /**
          * Получаем список блогов
          */
-        if ($aResult = $this->Blog()->GetBlogsRating(1, Config::Get('block.blogs.row'))) {
+        if ($aResult = $this->Blog()->GetBlogsTop(1, Config::Get('block.blogs.row'))) {
             $aBlogs = $aResult['collection'];
             $oViewer = $this->Viewer()->GetLocalViewer();
             $oViewer->Assign('aBlogs', $aBlogs);

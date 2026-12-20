@@ -87,8 +87,9 @@ class Blogs extends Action
         /**
          * По какому полю сортировать
          */
-        $sOrder = 'blog_rating';
-        if (getRequest('order')) {
+        $aOrderAllow = array('blog_title', 'blog_count_user', 'blog_count_topic');
+        $sOrder = $this->Blog()->GetBlogsSortField();
+        if (getRequest('order') && in_array(getRequestStr('order'), $aOrderAllow, true)) {
             $sOrder = getRequestStr('order');
         }
         /**

@@ -196,6 +196,11 @@ $config['module']['blog']['collective_good'] = -3;   // рейтинг топи�
 $config['module']['blog']['index_good'] = 8;   // Рейтинг топика выше которого(включительно) он попадает на главную
 $config['module']['blog']['encrypt'] = 'livestreet'; // Ключ XXTEA шифрования идентификаторов в ссылках приглашения в блоги
 $config['module']['blog']['avatar_size'] = array(100, 64, 48, 24, 0); // Список размеров аватаров у блога. 0 - исходный размер
+$config['module']['blog']['sort_by_count_user'] = true; // Популярность блогов: true — по числу читателей, false — по числу топиков
+
+// Модуль Rating (упрощённая система рейтинга)
+$config['module']['rating']['user_vote_topic_value'] = 1; // На сколько меняется рейтинг автора топика за голос (±1 * значение)
+$config['module']['rating']['user_vote_comment_value'] = 0.1; // На сколько меняется рейтинг автора комментария за голос (±1 * значение)
 
 // Профиль: статистика активности в блогах (перенос функциональности плагина skubs).
 // Показывает в блоке «Активность» профиля список коллективных блогов, где пользователь создал больше всего топиков,
@@ -659,6 +664,7 @@ $config['head']['default']['css'] = array(
     "___path.static.skin___/css/smoothness/jquery-ui.css",
     "___path.root.engine___/assets/template/css/comments_editable.css",
     "___path.root.engine___/assets/template/css/profile_activity_blogs.css",
+    "___path.root.engine___/assets/template/css/simple_rating.css",
 );
 
 /**

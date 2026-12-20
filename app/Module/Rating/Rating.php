@@ -1,6 +1,7 @@
 <?php
 namespace Imaginaria\Module\Rating;
 
+use Imaginaria\Config;
 use Imaginaria\Core\Engine;
 use Imaginaria\Core\Module;
 use Imaginaria\Module\Blog\Entity\Blog as ModuleBlog_EntityBlog;
@@ -9,7 +10,7 @@ use Imaginaria\Module\Topic\Entity\Topic as ModuleTopic_EntityTopic;
 use Imaginaria\Module\User\Entity\User as ModuleUser_EntityUser;
 
 /**
- * Модуль управления рейтингами и силой
+ * Модуль управления рейтингами
  *
  * @package modules.rating
  * @since 1.0
@@ -41,39 +42,21 @@ class Rating extends Module
          */
         $oComment->setRating($oComment->getRating() + $iValue);
         /**
-         * Начисляем силу автору коммента, используя логарифмическое распределение
+         * Начисляем рейтинг автору комментария
          */
-        $skill = $oUser->getSkill();
-        $iMinSize = 0.004;
-        $iMaxSize = 0.5;
-        $iSizeRange = $iMaxSize - $iMinSize;
-        $iMinCount = log(0 + 1);
-        $iMaxCount = log(500 + 1);
-        $iCountRange = $iMaxCount - $iMinCount;
-        if ($iCountRange == 0) {
-            $iCountRange = 1;
+        $fUserValue = (float)Config::Get('module.rating.user_vote_comment_value');
+        if ($fUserValue != 0) {
+            $oUserComment = $this->User()->GetUserById($oComment->getUserId());
+            if ($oUserComment) {
+                $oUserComment->setRating($oUserComment->getRating() + $iValue * $fUserValue);
+                $this->User()->Update($oUserComment);
+            }
         }
-        if ($skill > 50 and $skill < 200) {
-            $skill_new = $skill / 70;
-        } elseif ($skill >= 200) {
-            $skill_new = $skill / 10;
-        } else {
-            $skill_new = $skill / 130;
-        }
-        $iDelta = $iMinSize + (log($skill_new + 1) - $iMinCount) * ($iSizeRange / $iCountRange);
-        /**
-         * Сохраняем силу
-         */
-        $oUserComment = $this->User()->GetUserById($oComment->getUserId());
-        $iSkillNew = $oUserComment->getSkill() + $iValue * $iDelta;
-        $iSkillNew = ($iSkillNew < 0) ? 0 : $iSkillNew;
-        $oUserComment->setSkill($iSkillNew);
-        $this->User()->Update($oUserComment);
         return $iValue;
     }
 
     /**
-     * Расчет рейтинга и силы при гоосовании за топик
+     * Расчет рейтинга при голосовании за топик
      *
      * @param ModuleUser_EntityUser $oUser Объект пользователя, который голосует
      * @param ModuleTopic_EntityTopic $oTopic Объект топика
@@ -82,53 +65,26 @@ class Rating extends Module
      */
     public function VoteTopic(ModuleUser_EntityUser $oUser, ModuleTopic_EntityTopic $oTopic, $iValue)
     {
-        $skill = $oUser->getSkill();
         /**
          * Устанавливаем рейтинг топика
          */
-        $iDeltaRating = $iValue;
-        if ($skill >= 100 and $skill < 250) {
-            $iDeltaRating = $iValue * 2;
-        } elseif ($skill >= 250 and $skill < 400) {
-            $iDeltaRating = $iValue * 3;
-        } elseif ($skill >= 400) {
-            $iDeltaRating = $iValue * 4;
-        }
-        $oTopic->setRating($oTopic->getRating() + $iDeltaRating);
+        $oTopic->setRating($oTopic->getRating() + $iValue);
         /**
-         * Начисляем силу и рейтинг автору топика, используя логарифмическое распределение
+         * Начисляем рейтинг автору топика
          */
-        $iMinSize = 0.1;
-        $iMaxSize = 8;
-        $iSizeRange = $iMaxSize - $iMinSize;
-        $iMinCount = log(0 + 1);
-        $iMaxCount = log(500 + 1);
-        $iCountRange = $iMaxCount - $iMinCount;
-        if ($iCountRange == 0) {
-            $iCountRange = 1;
+        $fUserValue = (float)Config::Get('module.rating.user_vote_topic_value');
+        if ($fUserValue != 0) {
+            $oUserTopic = $this->User()->GetUserById($oTopic->getUserId());
+            if ($oUserTopic) {
+                $oUserTopic->setRating($oUserTopic->getRating() + $iValue * $fUserValue);
+                $this->User()->Update($oUserTopic);
+            }
         }
-        if ($skill > 50 and $skill < 200) {
-            $skill_new = $skill / 70;
-        } elseif ($skill >= 200) {
-            $skill_new = $skill / 10;
-        } else {
-            $skill_new = $skill / 100;
-        }
-        $iDelta = $iMinSize + (log($skill_new + 1) - $iMinCount) * ($iSizeRange / $iCountRange);
-        /**
-         * Сохраняем силу и рейтинг
-         */
-        $oUserTopic = $this->User()->GetUserById($oTopic->getUserId());
-        $iSkillNew = $oUserTopic->getSkill() + $iValue * $iDelta;
-        $iSkillNew = ($iSkillNew < 0) ? 0 : $iSkillNew;
-        $oUserTopic->setSkill($iSkillNew);
-        $oUserTopic->setRating($oUserTopic->getRating() + $iValue * $iDelta / 2.73);
-        $this->User()->Update($oUserTopic);
-        return $iDeltaRating;
+        return $iValue;
     }
 
     /**
-     * Расчет рейтинга и силы при голосовании за блог
+     * Голосование за блог отключено в упрощённой системе рейтинга
      *
      * @param ModuleUser_EntityUser $oUser Объект пользователя, который голосует
      * @param ModuleBlog_EntityBlog $oBlog Объект блога
@@ -137,36 +93,11 @@ class Rating extends Module
      */
     public function VoteBlog(ModuleUser_EntityUser $oUser, ModuleBlog_EntityBlog $oBlog, $iValue)
     {
-        /**
-         * Устанавливаем рейтинг блога, используя логарифмическое распределение
-         */
-        $skill = $oUser->getSkill();
-        $iMinSize = 1.13;
-        $iMaxSize = 15;
-        $iSizeRange = $iMaxSize - $iMinSize;
-        $iMinCount = log(0 + 1);
-        $iMaxCount = log(500 + 1);
-        $iCountRange = $iMaxCount - $iMinCount;
-        if ($iCountRange == 0) {
-            $iCountRange = 1;
-        }
-        if ($skill > 50 and $skill < 200) {
-            $skill_new = $skill / 20;
-        } elseif ($skill >= 200) {
-            $skill_new = $skill / 10;
-        } else {
-            $skill_new = $skill / 50;
-        }
-        $iDelta = $iMinSize + (log($skill_new + 1) - $iMinCount) * ($iSizeRange / $iCountRange);
-        /**
-         * Сохраняем рейтинг
-         */
-        $oBlog->setRating($oBlog->getRating() + $iValue * $iDelta);
-        return $iValue * $iDelta;
+        return 0;
     }
 
     /**
-     * Расчет рейтинга и силы при голосовании за пользователя
+     * Голосование за пользователя отключено в упрощённой системе рейтинга
      *
      * @param ModuleUser_EntityUser $oUser
      * @param ModuleUser_EntityUser $oUserTarget
@@ -175,32 +106,6 @@ class Rating extends Module
      */
     public function VoteUser(ModuleUser_EntityUser $oUser, ModuleUser_EntityUser $oUserTarget, $iValue)
     {
-        /**
-         * Начисляем силу и рейтинг юзеру, используя логарифмическое распределение
-         */
-        $skill = $oUser->getSkill();
-        $iMinSize = 0.42;
-        $iMaxSize = 3.2;
-        $iSizeRange = $iMaxSize - $iMinSize;
-        $iMinCount = log(0 + 1);
-        $iMaxCount = log(500 + 1);
-        $iCountRange = $iMaxCount - $iMinCount;
-        if ($iCountRange == 0) {
-            $iCountRange = 1;
-        }
-        if ($skill > 50 and $skill < 200) {
-            $skill_new = $skill / 40;
-        } elseif ($skill >= 200) {
-            $skill_new = $skill / 2;
-        } else {
-            $skill_new = $skill / 70;
-        }
-        $iDelta = $iMinSize + (log($skill_new + 1) - $iMinCount) * ($iSizeRange / $iCountRange);
-        /**
-         * Определяем новый рейтинг
-         */
-        $iRatingNew = $oUserTarget->getRating() + $iValue * $iDelta;
-        $oUserTarget->setRating($iRatingNew);
-        return $iValue * $iDelta;
+        return 0;
     }
 }
