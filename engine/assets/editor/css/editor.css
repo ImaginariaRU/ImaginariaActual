@@ -518,10 +518,10 @@ textarea.medium-editor-hidden {
 }
 
 .im-editor-footer {
-	min-height: 160px;
+	min-height: 80px;
 	margin-top: 24px;
-	border-top: 1px solid #d9e2ec;
-	background: #fff;
+	border-top: 1px solid #cbd5e1;
+	background: #d9e2ec;
 }
 
 @media (max-width: 900px) {
