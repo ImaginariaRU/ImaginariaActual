@@ -121,8 +121,9 @@ table.adm-table { width: 100%; border-collapse: collapse; background: var(--adm-
 .adm-cell-center { text-align: center !important; }
 .adm-table td.nowrap, .adm-table th.nowrap { white-space: nowrap; }
 .adm-table-tags { table-layout: fixed; }
-.adm-table-topics, .adm-table-blogs { table-layout: fixed; }
-.adm-table-users { table-layout: fixed; }
+.adm-table-topics { table-layout: auto; min-width: 760px; }
+.adm-table-blogs { table-layout: auto; min-width: 1040px; }
+.adm-table-users { table-layout: auto; min-width: 1120px; }
 .adm-col-wrap { overflow-wrap: anywhere; word-break: break-word; }
 .adm-col-title { overflow-wrap: anywhere; word-break: break-word; }
 .adm-tag-cell { overflow-wrap: anywhere; word-break: break-word; }
