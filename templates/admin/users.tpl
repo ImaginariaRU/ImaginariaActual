@@ -63,6 +63,7 @@
 <div class="adm-card">
     <div class="adm-toolbar">
         <span class="adm-muted">Всего: {$iCount}</span>
+        <a href="{router page='admin'}users/add/" class="adm-btn adm-btn-primary" style="margin-left:auto">Создать пользователя</a>
     </div>
 
     <form method="post" action="{router page='admin'}users/" id="users-bulk-form" data-confirm="Выполнить выбранное действие для отмеченных пользователей?">

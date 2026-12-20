@@ -1,3 +1,10 @@
+imaginaria (2.44.4) unstable; urgency=medium
+
+  * [+] app/Action/Admin.php, templates/admin/users.tpl, templates/admin/user_create.tpl, templates/admin/assets/admin.css: в списке пользователей кнопка «Создать пользователя» (/admin/users/add/); форма создания (логин, email, имя, пароль в открытом виде; в спойлере «Дополнительно» пол, ДР, страна, регион, город, о себе); чекбоксы «активировать», «с блогом», «выслать письмо о регистрации» (по умолчанию сняты); создание через ядро (User::Add, Update, EnsurePersonalBlog, Notify), домен email не ограничивается, действие логируется в admin-канал
+  * [*] templates/skin/synio/notify/russian/notify.registration*.tpl: в письма о регистрации добавлен пароль пользователя
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 12:59:37 +0300
+
 imaginaria (2.44.3) unstable; urgency=medium
 
   * [+] templates/admin/user_edit.tpl, templates/admin/assets/admin.css: подсветка изменённых полей в редактировании пользователя, бейдж состояния (изменений нет / изменено полей N), блокировка кнопки сохранения без изменений и предупреждение beforeunload

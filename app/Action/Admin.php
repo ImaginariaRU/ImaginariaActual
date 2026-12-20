@@ -324,13 +324,20 @@ class Admin extends Action
     {
         $this->sAdminSection = 'users';
         $this->sAdminTitle = 'Пользователи';
-        $this->Viewer()->AddHtmlTitle('Пользователи');
 
         $sParam = trim((string)$this->GetParam(0));
+        if ($sParam === 'add') {
+            $this->sAdminTitle = 'Создать пользователя';
+            $this->Viewer()->AddHtmlTitle('Создать пользователя');
+            $this->RunUserCreate();
+            return;
+        }
         if ($sParam !== '' && ctype_digit($sParam)) {
+            $this->Viewer()->AddHtmlTitle('Пользователи');
             $this->RunUserProfile((int)$sParam);
             return;
         }
+        $this->Viewer()->AddHtmlTitle('Пользователи');
 
         if (isPost('bulk_action')) {
             $this->HandleUsersBulk();
@@ -539,6 +546,133 @@ class Admin extends Action
             $iTargetPage = $this->Admin()->GetUsersPageByUserId(min($aAnchorIds), $iPerPage);
         }
         $this->Redirect('users', $iTargetPage > 1 ? '?page=' . $iTargetPage : '');
+    }
+
+    protected function RunUserCreate(): void
+    {
+        $aCreate = array(
+            'login' => '',
+            'mail' => '',
+            'profile_name' => '',
+            'password' => '',
+            'profile_sex' => 'other',
+            'profile_birthday' => '',
+            'profile_country' => '',
+            'profile_region' => '',
+            'profile_city' => '',
+            'profile_about' => '',
+            'activate' => false,
+            'with_blog' => false,
+            'send_email' => false,
+        );
+
+        if (isPost('action')) {
+            $this->Security()->ValidateSendForm();
+            $aCreate = array(
+                'login' => trim((string)getRequestStr('login', '', 'post')),
+                'mail' => trim((string)getRequestStr('mail', '', 'post')),
+                'profile_name' => trim((string)getRequestStr('profile_name', '', 'post')),
+                'password' => (string)getRequestStr('password', '', 'post'),
+                'profile_sex' => (string)getRequestStr('profile_sex', 'other', 'post'),
+                'profile_birthday' => trim((string)getRequestStr('profile_birthday', '', 'post')),
+                'profile_country' => trim((string)getRequestStr('profile_country', '', 'post')),
+                'profile_region' => trim((string)getRequestStr('profile_region', '', 'post')),
+                'profile_city' => trim((string)getRequestStr('profile_city', '', 'post')),
+                'profile_about' => trim((string)getRequestStr('profile_about', '', 'post')),
+                'activate' => isPost('activate'),
+                'with_blog' => isPost('with_blog'),
+                'send_email' => isPost('send_email'),
+            );
+
+            if (!in_array($aCreate['profile_sex'], array('man', 'woman', 'other'), true)) {
+                $aCreate['profile_sex'] = 'other';
+            }
+
+            $aErrors = array();
+            if ($aCreate['login'] === '' || !$this->User()->CheckLogin($aCreate['login'])) {
+                $aErrors[] = 'Некорректный логин.';
+            } elseif ($this->User()->GetUserByLogin($aCreate['login'])) {
+                $aErrors[] = 'Логин уже занят.';
+            }
+            if ($aCreate['mail'] === '' || !filter_var($aCreate['mail'], FILTER_VALIDATE_EMAIL)) {
+                $aErrors[] = 'Некорректный email.';
+            } elseif ($this->User()->GetUserByMail($aCreate['mail'])) {
+                $aErrors[] = 'Email уже используется.';
+            }
+            if (mb_strlen($aCreate['profile_name'], 'UTF-8') > 50) {
+                $aErrors[] = 'Имя не должно превышать 50 символов.';
+            }
+            if (mb_strlen($aCreate['password'], 'UTF-8') < 5) {
+                $aErrors[] = 'Пароль должен быть не короче 5 символов.';
+            }
+
+            if (!$aErrors) {
+                $oUser = Engine::GetEntity('User');
+                $oUser->setLogin($aCreate['login']);
+                $oUser->setPassword(func_encrypt($aCreate['password']));
+                $oUser->setMail($aCreate['mail']);
+                $oUser->setDateRegister(date('Y-m-d H:i:s'));
+                $oUser->setIpRegister(func_getIp());
+                $oUser->setActivate($aCreate['activate'] ? 1 : 0);
+                $oUser->setActivateKey($aCreate['activate'] ? null : md5(generateRandomString() . time()));
+
+                $oCreated = $this->User()->Add($oUser);
+                if ($oCreated) {
+                    $iNewUserId = (int)$oCreated->getId();
+                    $oNewUser = $this->User()->GetUserById($iNewUserId);
+                    if ($oNewUser) {
+                        $oNewUser->setProfileName($aCreate['profile_name'] !== '' ? $aCreate['profile_name'] : null);
+                        $oNewUser->setProfileSex($aCreate['profile_sex']);
+                        $oNewUser->setProfileBirthday(
+                            $aCreate['profile_birthday'] !== '' && preg_match('/^\d{4}-\d{2}-\d{2}$/', $aCreate['profile_birthday'])
+                                ? $aCreate['profile_birthday'] . ' 00:00:00'
+                                : null
+                        );
+                        $oNewUser->setProfileCountry($aCreate['profile_country'] !== '' ? $aCreate['profile_country'] : null);
+                        $oNewUser->setProfileRegion($aCreate['profile_region'] !== '' ? $aCreate['profile_region'] : null);
+                        $oNewUser->setProfileCity($aCreate['profile_city'] !== '' ? $aCreate['profile_city'] : null);
+                        $oNewUser->setProfileAbout($aCreate['profile_about'] !== '' ? $aCreate['profile_about'] : null);
+                        $oNewUser->setProfileDate(date('Y-m-d H:i:s'));
+                        if ($aCreate['activate']) {
+                            $oNewUser->setDateActivate(date('Y-m-d H:i:s'));
+                        }
+                        $this->User()->Update($oNewUser);
+
+                        if ($aCreate['with_blog']) {
+                            $this->Blog()->EnsurePersonalBlog($oNewUser);
+                        }
+                        if ($aCreate['send_email']) {
+                            if ($aCreate['activate']) {
+                                $this->Notify()->SendRegistration($oNewUser, $aCreate['password']);
+                            } else {
+                                $this->Notify()->SendRegistrationActivate($oNewUser, $aCreate['password']);
+                            }
+                        }
+
+                        $this->LogAdminAction('info', 'admin.user.create', array(
+                            'target_user_id' => $iNewUserId,
+                            'target_login' => $aCreate['login'],
+                            'target_email' => $aCreate['mail'],
+                            'activated' => $aCreate['activate'],
+                            'with_blog' => $aCreate['with_blog'],
+                            'send_email' => $aCreate['send_email'],
+                        ));
+                        $this->AdminNotice('Пользователь создан.');
+                        Router::Location(Router::GetPath('admin') . 'users/' . $iNewUserId . '/');
+                    }
+                    $aErrors[] = 'Пользователь создан, но не удалось загрузить профиль.';
+                } else {
+                    $aErrors[] = 'Не удалось создать пользователя.';
+                }
+            }
+
+            foreach ($aErrors as $sError) {
+                Message::AddError($sError);
+            }
+        }
+
+        $this->Viewer()->Assign('aCreate', $aCreate);
+        $this->SetTemplate('admin/user_create.tpl');
     }
 
     protected function RunUserProfile(int $iUserId): void

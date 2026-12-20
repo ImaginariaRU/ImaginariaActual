@@ -158,6 +158,21 @@ table.adm-table { width: 100%; border-collapse: collapse; background: var(--adm-
     background: #fffbeb;
     box-shadow: 0 0 0 3px rgba(245, 158, 11, .15);
 }
+.adm-user-extra {
+    margin: 16px 0;
+    padding: 10px 14px;
+    border: 1px solid var(--adm-border);
+    border-radius: 6px;
+    background: #f8fafc;
+}
+.adm-user-extra > summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--adm-text);
+}
+.adm-user-extra[open] > summary {
+    margin-bottom: 12px;
+}
 .adm-input, .adm-select, .adm-textarea {
     width: 100%;
     max-width: 520px;
