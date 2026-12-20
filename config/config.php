@@ -10,8 +10,9 @@ $config['view']['keywords'] = 'site, google, internet';      // seo keywords
 $config['view']['tinymce'] = false;  // использовать или нет визуальный редактор TinyMCE
 
 // Настройки редактора постов (отдельная страница, не зависит от скина)
-$config['editor']['wysiwyg']['enabled'] = true;          // включить визуальный редактор
-$config['editor']['wysiwyg']['editor'] = 'medium';       // '' | 'medium' | 'tinymce'
+$config['editor']['wysiwyg']['enabled'] = false;          // включить визуальный редактор
+$config['editor']['wysiwyg']['editor'] = '';       // '' | 'medium' | 'tinymce'
+
 $config['editor']['markdown']['enabled'] = false;        // Markdown-режим (пока резерв)
 $config['view']['noindex'] = true;   // "прятать" или нет ссылки от поисковиков, оборачивая их в тег <noindex> и добавляя rel="nofollow"
 $config['view']['img_resize_width'] = 570;    // до какого размера в пикселях ужимать картинку по щирине при загрузки её в топики и комменты
