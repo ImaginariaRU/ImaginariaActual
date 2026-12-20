@@ -164,9 +164,13 @@ class Admin extends Action
         $aFilter = array(
             'status' => (string)getRequestStr('status', '', 'get'),
             'to' => trim((string)getRequestStr('to', '', 'get')),
+            'type' => (string)getRequestStr('type', '', 'get'),
         );
         if (!isset($aStatusMeta[$aFilter['status']])) {
             $aFilter['status'] = '';
+        }
+        if (!in_array($aFilter['type'], array('', 'html', 'text'), true)) {
+            $aFilter['type'] = '';
         }
 
         $aSortAllowed = array('id', 'to', 'status', 'attempts');

@@ -176,7 +176,7 @@ table.adm-table { width: 100%; border-collapse: collapse; background: var(--adm-
 .adm-badge-muted { background: #e5e7eb; color: #4b5563; }
 .adm-badge-info { background: #dbeafe; color: #1e40af; }
 .adm-badge-warning { background: #fef3c7; color: #92400e; }
-.adm-table-mails { table-layout: fixed; min-width: 720px; }
+.adm-table-mails { table-layout: fixed; min-width: 800px; }
 .adm-mail-when { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .adm-mail-when svg { width: 15px; height: 15px; flex: 0 0 15px; }
 .adm-mail-when-sent svg { color: var(--adm-success); }

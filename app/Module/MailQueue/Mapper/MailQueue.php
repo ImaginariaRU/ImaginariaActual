@@ -145,6 +145,10 @@ class MailQueue extends Mapper
             $aArgs[] = '%' . $aFilter['to'] . '%';
             $aArgs[] = '%' . $aFilter['to'] . '%';
         }
+        if (!empty($aFilter['type']) && in_array($aFilter['type'], array('html', 'text'), true)) {
+            $aWhere[] = 'm.mail_is_html = ?d';
+            $aArgs[] = $aFilter['type'] === 'html' ? 1 : 0;
+        }
 
         $aSortMap = array(
             'id' => 'm.mail_id',
@@ -158,7 +162,7 @@ class MailQueue extends Mapper
 
         $iPage = max(1, $iPage);
         $iPerPage = max(1, $iPerPage);
-        $sql = "SELECT m.mail_id, m.mail_to, m.mail_to_name,
+        $sql = "SELECT m.mail_id, m.mail_to, m.mail_to_name, m.mail_is_html,
                        m.run_at, m.status, m.attempts, m.last_error,
                        m.date_created, m.date_updated, m.date_sent
                 FROM {$sTable} m

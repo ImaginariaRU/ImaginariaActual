@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{$sAdminTitle|default:'Админка'} — {cfg name='view.name'}</title>
-    <link rel="stylesheet" href="{cfg name='path.root.web'}/templates/admin/assets/admin.css?v=4">
+    <link rel="stylesheet" href="{cfg name='path.root.web'}/templates/admin/assets/admin.css?v=5">
 </head>
 <body>
 <div class="adm-shell">
