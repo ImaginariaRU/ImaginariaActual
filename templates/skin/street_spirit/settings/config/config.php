@@ -56,6 +56,7 @@ $config['head']['default']['css'] = array(
 	"___path.static.skin___/css/smoothness/jquery-ui.css",
 	"___path.static.skin___/themes/___view.theme___/style.css",
 	"___path.static.skin___/css/print.css",
+	"___path.root.engine___/assets/template/css/profile_activity_blogs.css",
 );
 
 

@@ -575,6 +575,8 @@ return array(
 	'profile_write_activation_required' => 'Confirm your e-mail to edit your profile and post content.',
 	'profile_site' => 'Site',
 	'profile_activity' => 'Activity',
+	'profile_activity_blogs' => 'Most active in',
+	'profile_activity_blogs_topics' => 'Number of publications',
 	'profile_friends' => 'Friends',
 	'profile_friends_self' => 'Friend of',
 	'profile_invite_from' => 'Invited',

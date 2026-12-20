@@ -197,6 +197,12 @@ $config['module']['blog']['index_good'] = 8;   // Рейтинг топика в
 $config['module']['blog']['encrypt'] = 'livestreet'; // Ключ XXTEA шифрования идентификаторов в ссылках приглашения в блоги
 $config['module']['blog']['avatar_size'] = array(100, 64, 48, 24, 0); // Список размеров аватаров у блога. 0 - исходный размер
 
+// Профиль: статистика активности в блогах (перенос функциональности плагина skubs).
+// Показывает в блоке «Активность» профиля список коллективных блогов, где пользователь создал больше всего топиков,
+// с количеством публикаций. По умолчанию выключено, включается в config/config.local.php.
+$config['module']['profile']['activity_blogs']['enabled'] = false;
+$config['module']['profile']['activity_blogs']['limit'] = 10;
+
 // Модуль Topic
 $config['module']['topic']['new_time'] = 60 * 60 * 24 * 1;  // Время в секундах в течении которого топик считается новым
 $config['module']['topic']['per_page'] = 10;          // Число топиков на одну страницу
@@ -652,6 +658,7 @@ $config['head']['default']['css'] = array(
     "___path.static.skin___/css/jquery.notifier.css",
     "___path.static.skin___/css/smoothness/jquery-ui.css",
     "___path.root.engine___/assets/template/css/comments_editable.css",
+    "___path.root.engine___/assets/template/css/profile_activity_blogs.css",
 );
 
 /**

@@ -577,6 +577,8 @@ return array(
 	'profile_write_activation_required' => 'Подтвердите e-mail, чтобы изменять профиль и оставлять записи.',
 	'profile_site' => 'Сайт',
 	'profile_activity' => 'Активность',
+	'profile_activity_blogs' => 'Наиболее активен в',
+	'profile_activity_blogs_topics' => 'Количество публикаций',
 	'profile_friends' => 'Друзья',
 	'profile_friends_self' => 'В друзьях у',
 	'profile_invite_from' => 'Пригласил',

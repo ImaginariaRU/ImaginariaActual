@@ -1,3 +1,12 @@
+imaginaria (2.45.10) unstable; urgency=medium
+
+  * [+] app/Module/Blog/Blog.php, app/Module/Blog/Mapper/Blog.php: добавлен кешируемый запрос статистики активности пользователя по коллективным блогам (GetUserActivityBlogs)
+  * [+] app/Hook/ProfileActivityBlogs.php, templates/profile_activity_blogs.tpl, engine/assets/template/css/profile_activity_blogs.css: вывод статистики в блоке «Активность» профиля через хук profile_whois_activity_item; поддержаны списочная и табличная разметка скинов
+  * [+] config/config.php, templates/skin/*/settings/config/config.php, templates/language/{russian,english}.php: настройки module.profile.activity_blogs.enabled (по умолчанию false) и limit (10), переводы и подключение стилей
+  * [-] plugins/skubs, plugins/plugins.yaml: плагин skubs удалён, функциональность перенесена в ядро
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 17:36:53 +0300
+
 imaginaria (2.45.9) unstable; urgency=medium
 
   * [+] app/Module/Vote/Vote.php, config/config.php: добавлены настройки module.vote.only_upvote.enabled (по умолчанию false) и module.vote.only_upvote.admin_allow_downvote (по умолчанию true), методы IsOnlyUpvoteEnabled(), IsDownvoteAllowed(), ValidateVoteValue()

@@ -80,12 +80,6 @@ sktc:
   class: PluginSktc
   loader: legacy
 
-skubs:
-  enabled: true
-  path: plugins/skubs
-  class: PluginSkubs
-  loader: legacy
-
 urlredirect:
   enabled: true
   path: plugins/urlredirect

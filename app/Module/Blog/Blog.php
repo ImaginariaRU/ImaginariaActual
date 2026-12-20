@@ -633,6 +633,42 @@ class Blog extends Module
     }
 
     /**
+     * Получает список коллективных блогов, в которых пользователь создал больше всего топиков
+     *
+     * @param int $sUserId ID пользователя
+     * @param int|null $iLimit Ограничение на количество блогов
+     * @return array Список элементов вида array('blog' => ModuleBlog_EntityBlog, 'count' => int)
+     */
+    public function GetUserActivityBlogs($sUserId, $iLimit = null)
+    {
+        if ($iLimit === null) {
+            $iLimit = (int)Config::Get('module.profile.activity_blogs.limit');
+        }
+        $iLimit = (int)$iLimit;
+        if ($iLimit < 1) {
+            return array();
+        }
+
+        $sKey = "Blog:activity_{$sUserId}_{$iLimit}";
+        if (false === ($aData = Cache::Get($sKey))) {
+            $aData = $this->oMapperBlog->GetUserActivityBlogs($sUserId, $iLimit);
+            Cache::Set(
+                $aData,
+                $sKey,
+                array(
+                    'topic_new',
+                    'topic_update',
+                    "topic_update_user_{$sUserId}",
+                    'blog_update',
+                    "blog_relation_change_{$sUserId}",
+                ),
+                60 * 60 * 24
+            );
+        }
+        return $aData;
+    }
+
+    /**
      * Получает список блогов в которые может постить юзер
      *
      * @param ModuleUser_EntityUser $oUser Объект пользователя

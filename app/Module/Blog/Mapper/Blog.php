@@ -449,6 +449,49 @@ class Blog extends Mapper
     }
 
     /**
+     * Получает список коллективных блогов, в которых пользователь создал больше всего топиков
+     *
+     * @param int $sUserId ID пользователя
+     * @param int $iLimit Ограничение на выборку элементов
+     * @return array Список элементов вида array('blog' => ModuleBlog_EntityBlog, 'count' => int)
+     */
+    public function GetUserActivityBlogs($sUserId, $iLimit)
+    {
+        $table_topic = Config::Get('db.table.topic');
+        $table_blog = Config::Get('db.table.blog');
+
+        $sql = "SELECT
+					b.*,
+					c.user_topic_count
+				FROM (
+					SELECT
+						t.blog_id,
+						COUNT(*) AS user_topic_count
+					FROM {$table_topic} AS t
+					WHERE t.user_id = ?d
+					GROUP BY t.blog_id
+				) AS c
+				INNER JOIN {$table_blog} AS b ON b.blog_id = c.blog_id
+				WHERE b.blog_type <> 'personal'
+				ORDER BY c.user_topic_count DESC, b.blog_title ASC
+				LIMIT 0, ?d
+			;";
+
+        $aReturn = array();
+        if ($aRows = $this->oDb->select($sql, $sUserId, $iLimit)) {
+            foreach ($aRows as $aRow) {
+                $iCount = isset($aRow['user_topic_count']) ? (int)$aRow['user_topic_count'] : 0;
+                unset($aRow['user_topic_count']);
+                $aReturn[] = array(
+                    'blog' => Engine::GetEntity('Blog', $aRow),
+                    'count' => $iCount,
+                );
+            }
+        }
+        return $aReturn;
+    }
+
+    /**
      * Возвращает полный список закрытых блогов
      *
      * @return array
