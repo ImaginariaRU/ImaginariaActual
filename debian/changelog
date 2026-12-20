@@ -1,3 +1,10 @@
+imaginaria (2.44.5) unstable; urgency=medium
+
+  * [*] templates/notify: почтовые шаблоны уведомлений вынесены из всех скинов в единый каталог templates/notify/{russian,english}; удалены дубли из templates/skin/{developer,onetouch,street_spirit,synio}/notify (136 файлов)
+  * [*] app/Module/Notify/Notify.php: GetTemplatePath() для ядра использует централизованные шаблоны templates/notify/<lang>/ с fallback на язык по умолчанию; плагинные шаблоны без изменений
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 13:28:26 +0300
+
 imaginaria (2.44.4) unstable; urgency=medium
 
   * [+] app/Action/Admin.php, templates/admin/users.tpl, templates/admin/user_create.tpl, templates/admin/assets/admin.css: в списке пользователей кнопка «Создать пользователя» (/admin/users/add/); форма создания (логин, email, имя, пароль в открытом виде; в спойлере «Дополнительно» пол, ДР, страна, регион, город, о себе); чекбоксы «активировать», «с блогом», «выслать письмо о регистрации» (по умолчанию сняты); создание через ядро (User::Add, Update, EnsurePersonalBlog, Notify), домен email не ограничивается, действие логируется в admin-канал

@@ -158,15 +158,20 @@ class Notify extends Module
             }
             return Plugin::GetTemplatePath($sPluginName) . 'notify/' . Lang::LANG . '/' . $sName;
         } else {
-            $sLangDir = 'notify/' . Lang::LANG;
+            $sLang = Lang::LANG;
+            $sDefaultLang = (string)Config::Get('lang.default');
+            $sNotifyDir = rtrim((string)Config::Get('path.root.server'), '/\\') . '/templates/notify/';
             /**
-             * Если директория с сообщениями на текущем языке отсутствует,
+             * Если шаблона уведомления на текущем языке нет,
              * используем язык по умолчанию
              */
-            if (is_dir(rtrim(Config::Get('path.smarty.template'), '/') . '/' . $sLangDir)) {
-                return $sLangDir . '/' . $sName;
+            if (!is_file($sNotifyDir . $sLang . '/' . $sName)
+                && $sDefaultLang !== ''
+                && is_file($sNotifyDir . $sDefaultLang . '/' . $sName)
+            ) {
+                $sLang = $sDefaultLang;
             }
-            return 'notify/' . Lang::LANG . '/' . $sName;
+            return 'notify/' . $sLang . '/' . $sName;
         }
     }
 
