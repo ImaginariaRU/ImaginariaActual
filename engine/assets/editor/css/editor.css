@@ -581,6 +581,106 @@ textarea.medium-editor-hidden {
 	color: #fff;
 }
 
+.im-editor-head-actions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 14px;
+}
+
+.im-editor-drafts-btn {
+	min-height: 32px;
+	padding: 5px 12px;
+	font-size: 13px;
+	text-decoration: none;
+}
+
+.im-editor-draft {
+	margin-bottom: 14px;
+	padding: 16px 20px;
+}
+
+.im-editor-draft-head h2 {
+	margin: 0 0 4px;
+	font-size: 19px;
+	line-height: 1.3;
+}
+
+.im-editor-draft-head h2 a {
+	color: #243b53;
+	text-decoration: none;
+}
+
+.im-editor-draft-head h2 a:hover {
+	color: #3763b3;
+}
+
+.im-editor-draft-meta {
+	margin-bottom: 10px;
+	color: #829ab1;
+	font-size: 12px;
+}
+
+.im-editor-draft-meta span + span:before {
+	content: ' · ';
+}
+
+.im-editor-draft-preview {
+	margin-bottom: 14px;
+	color: #486581;
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.im-editor-draft-preview em {
+	color: #9fb3c8;
+}
+
+.im-editor-draft-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.im-editor-draft-delete {
+	display: inline-flex;
+	margin: 0;
+}
+
+.im-editor-btn-danger {
+	border-color: #e6b8b8;
+	color: #9b1c1c;
+}
+
+.im-editor-btn-danger:hover {
+	border-color: #d99a9a;
+	background: #fff5f5;
+}
+
+.im-editor-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	margin-top: 20px;
+	font-size: 14px;
+}
+
+.im-editor-pagination a {
+	color: #3763b3;
+	text-decoration: none;
+}
+
+.im-editor-pagination a:hover {
+	color: #1f2933;
+}
+
+.im-editor-empty {
+	text-align: center;
+	color: #829ab1;
+}
+
 .im-editor-footer {
 	min-height: 80px;
 	margin-top: 24px;

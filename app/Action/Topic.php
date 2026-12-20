@@ -392,6 +392,9 @@ class Topic extends Action
         $this->Hook()->Run('topic_delete_before', array('oTopic' => $oTopic));
         $this->Topic()->DeleteTopic($oTopic);
         $this->Hook()->Run('topic_delete_after', array('oTopic' => $oTopic));
+        if (getRequestStr('from') === 'saved') {
+            Router::Location(Router::GetPath('topic') . 'saved/');
+        }
         /**
          * Перенаправляем на страницу со списком топиков из блога этого топика
          */
@@ -647,6 +650,26 @@ class Topic extends Action
          */
         $aResult = $this->Topic()->GetTopicsPersonalByUser($this->oUserCurrent->getId(), $this->sCurrentEvent == 'published' ? 1 : 0, $iPage, Config::Get('module.topic.per_page'));
         $aTopics = $aResult['collection'];
+        if ($this->sCurrentEvent == 'saved') {
+            $aDraftPreviews = array();
+            foreach ($aTopics as $oTopic) {
+                $sPreview = (string)$oTopic->getTextShort();
+                if (trim(strip_tags($sPreview)) === '') {
+                    $sPreview = (string)$oTopic->getText();
+                }
+                if (trim(strip_tags($sPreview)) === '') {
+                    $sPreview = (string)$oTopic->getTextSource();
+                }
+                $sPreview = html_entity_decode(strip_tags($sPreview), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                $sPreview = trim(preg_replace('/\s+/u', ' ', $sPreview));
+                if (mb_strlen($sPreview, 'UTF-8') > 200) {
+                    $sPreview = mb_substr($sPreview, 0, 200, 'UTF-8') . '…';
+                }
+                $aDraftPreviews[$oTopic->getId()] = $sPreview;
+            }
+            $this->Viewer()->Assign('aDraftPreviews', $aDraftPreviews);
+            $this->SetTemplate('editor/drafts.tpl');
+        }
         /**
          * Формируем постраничность
          */

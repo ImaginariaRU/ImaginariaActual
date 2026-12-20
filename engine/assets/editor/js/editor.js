@@ -478,6 +478,15 @@
         });
     }
 
+    document.addEventListener('submit', (event) => {
+        const submitForm = event.target;
+        if (submitForm && submitForm.dataset && submitForm.dataset.confirm) {
+            if (!window.confirm(submitForm.dataset.confirm)) {
+                event.preventDefault();
+            }
+        }
+    }, true);
+
     initMediumEditor();
     initMarkItUp();
     initTinyMce();
