@@ -1,3 +1,9 @@
+imaginaria (2.44.9) unstable; urgency=medium
+
+  * [*] templates/admin/mailer.tpl: кнопки «Сбросить» и «Найти» перенесены в один ряд с фильтрами очереди писем
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 14:12:03 +0300
+
 imaginaria (2.44.8) unstable; urgency=medium
 
   * [*] app/Action/Admin.php, templates/admin/mailer.tpl, templates/admin/mailer_item.tpl, templates/admin/header.tpl: раздел очереди писем перенесён с /admin/mailqueue/ на /admin/mailer/; старые адреса /admin/mailqueue/... редиректят на /admin/mailer/... с сохранением параметров и query string

@@ -27,13 +27,13 @@
                     {/foreach}
                 </select>
             </div>
+            <div class="adm-filters-actions">
+                <a href="{router page='admin'}mailer/" class="adm-btn">Сбросить</a>
+                <button type="submit" class="adm-btn adm-btn-primary">Найти</button>
+            </div>
         </div>
         <input type="hidden" name="sort" value="{$sSort|escape:'html'}">
         <input type="hidden" name="order" value="{$sOrder|escape:'html'}">
-        <div class="adm-filters-actions">
-            <a href="{router page='admin'}mailer/" class="adm-btn">Сбросить</a>
-            <button type="submit" class="adm-btn adm-btn-primary">Найти</button>
-        </div>
     </form>
 </div>
 
