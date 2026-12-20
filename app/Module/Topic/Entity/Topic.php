@@ -80,6 +80,20 @@ class Topic extends Entity
     }
 
     /**
+     * Разрешает пустой текст при сохранении черновика.
+     *
+     * @param bool $bAllow
+     */
+    public function SetAllowEmptyText($bAllow = true)
+    {
+        foreach ($this->aValidateRules as $iKey => $aRule) {
+            if (($aRule[0] ?? null) === 'topic_text_source' && ($aRule[1] ?? null) === 'string') {
+                $this->aValidateRules[$iKey]['allowEmpty'] = (bool)$bAllow;
+            }
+        }
+    }
+
+    /**
      * Проверка типа топика
      *
      * @param string $sValue Проверяемое значение

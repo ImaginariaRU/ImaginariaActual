@@ -377,6 +377,7 @@ class Link extends Action
         $this->Security()->ValidateSendForm();
         if (!isPost('submit_topic_publish') && isPost('submit_topic_save')) {
             $oTopic->SetAllowEmptyTags(true);
+            $oTopic->SetAllowEmptyText(true);
         }
 
         $bOk = true;
