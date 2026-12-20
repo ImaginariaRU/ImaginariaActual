@@ -66,6 +66,34 @@ class Topic extends Entity
     }
 
     /**
+     * Разрешает или запрещает пустой список тегов (нужно для сохранения черновика).
+     *
+     * @param bool $bAllow
+     */
+    public function SetAllowEmptyTags($bAllow = true)
+    {
+        foreach ($this->aValidateRules as $iKey => $aRule) {
+            if (($aRule[0] ?? null) === 'topic_tags' && ($aRule[1] ?? null) === 'tags') {
+                $this->aValidateRules[$iKey]['allowEmpty'] = (bool)$bAllow;
+            }
+        }
+    }
+
+    /**
+     * Разрешает пустой текст при сохранении черновика.
+     *
+     * @param bool $bAllow
+     */
+    public function SetAllowEmptyText($bAllow = true)
+    {
+        foreach ($this->aValidateRules as $iKey => $aRule) {
+            if (($aRule[0] ?? null) === 'topic_text_source' && ($aRule[1] ?? null) === 'string') {
+                $this->aValidateRules[$iKey]['allowEmpty'] = (bool)$bAllow;
+            }
+        }
+    }
+
+    /**
      * Проверка типа топика
      *
      * @param string $sValue Проверяемое значение

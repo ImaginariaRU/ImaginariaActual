@@ -105,12 +105,26 @@ class Photoset extends Action
      */
     protected function RegisterEvent()
     {
+        if (!(bool)Config::Get('module.topic.photoset.enabled')) {
+            foreach (array('add', 'edit', 'deleteimage', 'upload', 'setimagedescription') as $sEvent) {
+                $this->AddEvent($sEvent, 'EventDisabled');
+            }
+            // Для уже существующих фотосетов оставляем только догрузку фотографий.
+            $this->AddEvent('getMore', 'EventGetMore');
+            return;
+        }
+
         $this->AddEvent('add', 'EventAdd'); // Добавление топика
         $this->AddEvent('edit', 'EventEdit'); // Редактирование топика
         $this->AddEvent('deleteimage', 'EventDeletePhoto'); // Удаление изображения
         $this->AddEvent('upload', 'EventUpload'); // Загрузка изображения
         $this->AddEvent('getMore', 'EventGetMore');    // Загрузка изображения на сервер
         $this->AddEvent('setimagedescription', 'EventSetPhotoDescription'); // Установка описания к фото
+    }
+
+    protected function EventDisabled()
+    {
+        return parent::EventNotFound();
     }
 
     /**
@@ -503,7 +517,7 @@ class Photoset extends Action
                 $oTopic->setPublishDraft(0);
             } else {
                 $oTopic->setPublish(1);
-                if ($oTopic->getPublishDraft() == 0) {
+                if (!$bWasPublished) {
                     $oTopic->setPublishDraft(1);
                     $oTopic->setDateAdd(date("Y-m-d H:i:s"));
                     $bSendNotify = true;
@@ -589,6 +603,10 @@ class Photoset extends Action
     protected function checkTopicFields($oTopic)
     {
         $this->Security()->ValidateSendForm();
+        if (!isPost('submit_topic_publish') && isPost('submit_topic_save')) {
+            $oTopic->SetAllowEmptyTags(true);
+            $oTopic->SetAllowEmptyText(true);
+        }
 
         $bOk = true;
         if (!$oTopic->_Validate()) {
@@ -646,6 +664,7 @@ class Photoset extends Action
         if (!is_numeric(getRequest('topic_id'))) {
             $_REQUEST['topic_id'] = '';
         }
+        $aPhotos = array();
         /**
          * Если нет временного ключа для нового топика, то генерируеи. если есть, то загружаем фото по этому ключу
          */
@@ -667,8 +686,9 @@ class Photoset extends Action
                 'httponly' => false,
                 'samesite' => 'Lax',
             ]);
-            $this->Viewer()->Assign('aPhotos', $this->Topic_getPhotosByTargetTmp($_COOKIE['ls_photoset_target_tmp']));
+            $aPhotos = $this->Topic_getPhotosByTargetTmp($_COOKIE['ls_photoset_target_tmp']);
         }
+        $this->Viewer()->Assign('aPhotos', $aPhotos);
         /**
          * Обрабатываем отправку формы
          */

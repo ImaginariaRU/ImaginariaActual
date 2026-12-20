@@ -74,6 +74,7 @@ class Question extends Action
             return Router::Action('error');
         }
         $this->oUserCurrent = $this->User()->GetUserCurrent();
+        $this->Viewer()->Assign('sEditorPostType', 'question');
         $this->SetDefaultEvent('add');
         /**
          * Устанавливаем title страницы
@@ -152,7 +153,7 @@ class Question extends Action
         /**
          * Устанавливаем шаблон вывода
          */
-        $this->SetTemplateAction('add');
+        $this->SetTemplate('editor/post.tpl');
         /**
          * Проверяем отправлена ли форма с данными(хотяб одна кнопка)
          */
@@ -273,7 +274,7 @@ class Question extends Action
                 $oTopic->setPublishDraft(0);
             } else {
                 $oTopic->setPublish(1);
-                if ($oTopic->getPublishDraft() == 0) {
+                if (!$bWasPublished) {
                     $oTopic->setPublishDraft(1);
                     $oTopic->setDateAdd(date("Y-m-d H:i:s"));
                     $bSendNotify = true;
@@ -360,6 +361,10 @@ class Question extends Action
     protected function checkTopicFields($oTopic)
     {
         $this->Security()->ValidateSendForm();
+        if (!isPost('submit_topic_publish') && isPost('submit_topic_save')) {
+            $oTopic->SetAllowEmptyTags(true);
+            $oTopic->SetAllowEmptyText(true);
+        }
 
         $bOk = true;
         if (!$oTopic->_Validate()) {
@@ -426,6 +431,7 @@ class Question extends Action
         /**
          * Обрабатываем отправку формы
          */
+        $this->SetTemplate('editor/post.tpl');
         return $this->SubmitAdd();
     }
 

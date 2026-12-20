@@ -8,6 +8,12 @@ $config['view']['name'] = 'Your Site';                   // название с�
 $config['view']['description'] = 'Description your site'; // seo description
 $config['view']['keywords'] = 'site, google, internet';      // seo keywords
 $config['view']['tinymce'] = false;  // использовать или нет визуальный редактор TinyMCE
+
+// Настройки редактора постов (отдельная страница, не зависит от скина)
+$config['editor']['wysiwyg']['enabled'] = false;          // включить визуальный редактор
+$config['editor']['wysiwyg']['editor'] = '';       // '' | 'medium' | 'tinymce'
+
+$config['editor']['markdown']['enabled'] = false;        // Markdown-режим (пока резерв)
 $config['view']['noindex'] = true;   // "прятать" или нет ссылки от поисковиков, оборачивая их в тег <noindex> и добавляя rel="nofollow"
 $config['view']['img_resize_width'] = 570;    // до какого размера в пикселях ужимать картинку по щирине при загрузки её в топики и комменты
 $config['view']['img_max_width'] = 5000;    // максимальная ширина загружаемых изображений в пикселях
@@ -295,6 +301,7 @@ $config['module']['wall']['text_min'] = 1;              // Ограничени�
  * Настройка топика-фотосета
  */
 $config['module']['image']['photoset']['jpg_quality'] = 100;        // настройка модуля Image, качество обработки фото
+$config['module']['topic']['photoset']['enabled'] = false;         // создание/редактирование фотосетов отключено; старые фотосеты продолжают отображаться
 $config['module']['topic']['photoset']['photo_max_size'] = 6 * 1024;  // максимально допустимый размер фото, Kb
 $config['module']['topic']['photoset']['count_photos_min'] = 2;     // минимальное количество фоток
 $config['module']['topic']['photoset']['count_photos_max'] = 30;    // максимальное количество фоток
@@ -500,7 +507,7 @@ $config['block']['rule_topic_type'] = array(
         'topic' => array('add', 'edit'),
         'photoset' => array('add', 'edit')
     ),
-    'blocks' => array('right' => array('blocks/block.blogInfo.tpl')),
+    'blocks' => array('right' => array('blocks/block.blogInfo.tpl', 'blocks/block.topicOptions.tpl')),
 );
 
 $config['block']['rule_people'] = array(

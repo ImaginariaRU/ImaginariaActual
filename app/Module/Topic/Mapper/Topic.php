@@ -734,7 +734,8 @@ class Topic extends Mapper
 				";
 
         $aReturn = array();
-        if ($aRows = $this->oDb->select($sql, $sTag . '%', $iLimit)) {
+        $sLike = '%' . addcslashes($sTag, '%_\\') . '%';
+        if ($aRows = $this->oDb->select($sql, $sLike, $iLimit)) {
             foreach ($aRows as $aRow) {
                 $aReturn[] = Engine::GetEntity('Topic_TopicTag', $aRow);
             }

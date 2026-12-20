@@ -14,9 +14,7 @@ class TopicSchedule extends Hook
 {
     public function RegisterHook()
     {
-        foreach (array('topic', 'link', 'question', 'photoset') as $sType) {
-            $this->AddHook('template_form_add_topic_' . $sType . '_end', 'ScheduleForm', __CLASS__, 10);
-        }
+        $this->AddHook('template_topic_schedule_form', 'ScheduleForm', __CLASS__, 10);
         $this->AddHook('template_topic_scheduled_notice', 'ScheduledNotice', __CLASS__, 10);
     }
 
@@ -60,7 +58,7 @@ class TopicSchedule extends Hook
         $oViewer->Assign('sScheduleAt', $sScheduleAtInput);
         $oViewer->Assign('sScheduleMin', date('Y-m-d\TH:i'));
         $oViewer->Assign('sScheduleNow', date('Y-m-d H:i'));
-        return $oViewer->Fetch('topic_schedule.form.tpl');
+        return $oViewer->Fetch('editor/schedule.form.tpl');
     }
 
     public function ScheduledNotice($aParams)

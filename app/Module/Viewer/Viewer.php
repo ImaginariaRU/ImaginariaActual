@@ -236,7 +236,7 @@ class Viewer extends Module
         $this->oSmarty = new Smarty();
         $this->oSmarty->error_reporting = error_reporting() & ~E_NOTICE & ~E_WARNING; //@todo: подавляем Notice и Warning
 
-        $this->oSmarty->setTemplateDir(array_merge((array)Config::Get('path.smarty.template'), array(Config::Get('path.root.server') . '/plugins/')));
+        $this->oSmarty->setTemplateDir(array_merge((array)Config::Get('path.smarty.template'), array(Config::Get('path.root.server') . '/plugins/'), array(Config::Get('path.root.server') . '/templates/')));
 
         $this->oSmarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'is_null', 'is_null');
         $this->oSmarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'strtotime', 'strtotime');

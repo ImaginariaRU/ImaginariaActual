@@ -73,6 +73,7 @@ class Link extends Action
         /**
          * Устанавливаем дефолтный евент
          */
+        $this->Viewer()->Assign('sEditorPostType', 'link');
         $this->SetDefaultEvent('add');
         /**
          * Устанавливаем title страницы
@@ -182,7 +183,7 @@ class Link extends Action
         /**
          * Устанавливаем шаблон вывода
          */
-        $this->SetTemplateAction('add');
+        $this->SetTemplate('editor/post.tpl');
         /**
          * Проверяем отправлена ли форма с данными(хотяб одна кнопка)
          */
@@ -287,7 +288,7 @@ class Link extends Action
                 $oTopic->setPublishDraft(0);
             } else {
                 $oTopic->setPublish(1);
-                if ($oTopic->getPublishDraft() == 0) {
+                if (!$bWasPublished) {
                     $oTopic->setPublishDraft(1);
                     $oTopic->setDateAdd(date("Y-m-d H:i:s"));
                     $bSendNotify = true;
@@ -374,6 +375,10 @@ class Link extends Action
     protected function checkTopicFields($oTopic)
     {
         $this->Security()->ValidateSendForm();
+        if (!isPost('submit_topic_publish') && isPost('submit_topic_save')) {
+            $oTopic->SetAllowEmptyTags(true);
+            $oTopic->SetAllowEmptyText(true);
+        }
 
         $bOk = true;
         if (!$oTopic->_Validate()) {
@@ -412,6 +417,7 @@ class Link extends Action
         /**
          * Обрабатываем отправку формы
          */
+        $this->SetTemplate('editor/post.tpl');
         return $this->SubmitAdd();
     }
 
