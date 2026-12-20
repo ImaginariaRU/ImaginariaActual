@@ -1,3 +1,9 @@
+imaginaria (2.45.6) unstable; urgency=medium
+
+  * [-] config/config.php, app/Core/Engine.php: удалены остатки Memcache (неиспользуемый блок настроек и упоминание в комментарии); кеш ядра работает через Imaginaria\Cache\Cache (file/memory/redis)
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 15:55:27 +0300
+
 imaginaria (2.45.5) unstable; urgency=medium
 
   * [+] config/config.php, app/Module/User/User.php, app/Module/User/Mapper/User.php, app/Action/Profile.php: режим подтверждения смены email module.user.changemail.mode ('double' по умолчанию, 'single' — подтверждение только по ссылке из письма на старый email); предыдущие активные запросы инвалидируются; при подтверждении проверяется занятость нового email

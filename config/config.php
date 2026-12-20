@@ -46,7 +46,7 @@ if (isset($_SERVER['HTTP_HOST'])) {
 } else {
     $config['path']['root']['web'] = null;
 }
-$config['path']['root']['server'] = dirname(dirname(__FILE__));           // полный путь до сайта в файловой системе
+$config['path']['root']['server'] = dirname(__FILE__, 2);           // полный путь до сайта в файловой системе
 
 /**
  * Для CLI режима использовать
@@ -420,14 +420,6 @@ $config['db']['table']['user_changemail'] = '___db.table.prefix___user_changemai
 $config['db']['table']['plugins_settings'] = '___db.table.prefix___plugins_settings';
 
 $config['db']['tables']['engine'] = 'InnoDB';  // InnoDB или MyISAM
-
-/**
- * Настройка memcache
- */
-$config['memcache']['servers'][0]['host'] = 'localhost';
-$config['memcache']['servers'][0]['port'] = '11211';
-$config['memcache']['servers'][0]['persistent'] = true;
-$config['memcache']['compression'] = true;
 
 /**
  * Настройка Redis (бэкенд кеша)
