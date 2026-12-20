@@ -103,6 +103,7 @@ $config['sys']['mail']['smtp']['user'] = '';                     // Настро
 $config['sys']['mail']['smtp']['password'] = '';                     // Настройки SMTP - пароль
 $config['sys']['mail']['smtp']['secure'] = '';                     // Настройки SMTP - протокол шифрования: tls, ssl
 $config['sys']['mail']['smtp']['auth'] = true;                   // Использовать авторизацию при отправке
+$config['sys']['mail']['smtp']['timeout'] = 10;                  // Таймаут SMTP-соединения, секунд
 $config['sys']['mail']['include_comment'] = true;                   // Включает в уведомление о новых комментах текст коммента
 $config['sys']['mail']['include_talk'] = true;                   // Включает в уведомление о новых личных сообщениях текст сообщения
 
@@ -246,10 +247,11 @@ $config['module']['talk']['max_users'] = 15; // Максимальное чис�
 // Модуль Lang
 $config['module']['lang']['delete_undefined'] = true;   // Если установлена true, то модуль будет автоматически удалять из языковых конструкций переменные вида %%var%%, по которым не была произведена замена
 
-// Модуль Notify
-$config['module']['notify']['delayed'] = false;  // Указывает на необходимость использовать режим отложенной рассылки сообщений на email
-$config['module']['notify']['insert_single'] = false;  // Если опция установлена в true, систему будет собирать записи заданий удаленной публикации, для вставки их в базу единым INSERT
-$config['module']['notify']['per_process'] = 10;     // Количество отложенных заданий, обрабатываемых одним крон-процессом
+// Модуль MailQueue (очередь исходящих писем, отправляется кроном admin.cron/mailer.php)
+$config['module']['mail_queue']['batch_size'] = 20;      // Максимум писем за один запуск крона
+$config['module']['mail_queue']['max_attempts'] = 5;     // Максимум попыток отправки письма
+$config['module']['mail_queue']['retry_delay'] = 60;     // Базовая задержка повтора, секунд (умножается на номер попытки)
+$config['module']['mail_queue']['lock_ttl'] = 900;       // Через сколько секунд возвращать зависшее running-письмо в очередь
 
 // Модуль Image
 $config['module']['image']['default']['watermark_use'] = false;
@@ -393,7 +395,8 @@ $config['db']['table']['country'] = '___db.table.prefix___country';
 $config['db']['table']['country_user'] = '___db.table.prefix___country_user';
 $config['db']['table']['reminder'] = '___db.table.prefix___reminder';
 $config['db']['table']['session'] = '___db.table.prefix___session';
-$config['db']['table']['notify_task'] = '___db.table.prefix___notify_task';
+$config['db']['table']['notify_task'] = '___db.table.prefix___notify_task'; // DEPRECATED since 2.43.0
+$config['db']['table']['scheduler_mails'] = '___db.table.prefix___scheduler_mails';
 $config['db']['table']['scheduler_task'] = '___db.table.prefix___scheduler_task';
 $config['db']['table']['userfeed_subscribe'] = '___db.table.prefix___userfeed_subscribe';
 $config['db']['table']['stream_subscribe'] = '___db.table.prefix___stream_subscribe';

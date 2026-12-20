@@ -137,6 +137,12 @@ class Mail extends Module
      * @var string
      */
     protected $sError;
+    /**
+     * HTML-режим письма
+     *
+     * @var bool
+     */
+    protected $bIsHtml = false;
 
     /**
      * Инициализация модуля
@@ -186,6 +192,7 @@ class Mail extends Module
 
         $this->oMailer->From = $this->sFrom;
         $this->oMailer->FromName = $this->sFromName;
+        $this->oMailer->Timeout = max(1, (int)(Config::Get('sys.mail.smtp.timeout') ?: 10));
     }
 
     /**
@@ -222,27 +229,65 @@ class Mail extends Module
     }
 
     /**
-     * Отправляет сообщение(мыло)
+     * Ставит письмо в очередь отправки.
+     * Реальная SMTP-отправка выполняется только из крона через SendNow().
      *
      * @return bool
      */
     public function Send()
     {
+        $aRecipients = $this->oMailer->getToAddresses();
+        if (empty($aRecipients)) {
+            return false;
+        }
+        $bResult = true;
+        foreach ($aRecipients as $aRecipient) {
+            $sMail = isset($aRecipient[0]) ? (string)$aRecipient[0] : '';
+            $sName = isset($aRecipient[1]) ? (string)$aRecipient[1] : null;
+            if (!$this->MailQueue()->Enqueue($sMail, $sName, $this->sSubject, $this->sBody, $this->bIsHtml)) {
+                $bResult = false;
+            }
+        }
+        return $bResult;
+    }
+
+    /**
+     * Реальная отправка письма через PHPMailer (только для крона).
+     *
+     * @return bool
+     */
+    public function SendNow()
+    {
         $this->oMailer->Subject = $this->sSubject;
         $this->oMailer->Body = $this->sBody;
+        $this->oMailer->IsHTML($this->bIsHtml);
+        $this->oMailer->SMTPDebug = (int)Config::Get('sys.mail.smtp.debug') ? 2 : 0;
 
-        $this->oMailer->SMTPDebug = 2;
         ob_start();
-
-        $bResult = $this->oMailer->Send();
-        $log = $this->sError = ob_get_clean();
-
-        file_put_contents(
-            Path::create( Config::Get( "path.root.project" ) )->join('logs')->joinName("mail_" . date("Y-m-d_H-i-s") . ".txt")->toString(),
-            $log
-        );
-
-        return $bResult;
+        $this->sError = '';
+        try {
+            $bResult = $this->oMailer->Send();
+        } catch (\Throwable $e) {
+            $bResult = false;
+            $this->sError = $e->getMessage();
+        }
+        $sLog = ob_get_clean();
+        if ($sLog !== '') {
+            $this->sError = trim($this->sError . "\n" . $sLog);
+        }
+        if (!$bResult && trim($this->sError) === '' && !empty($this->oMailer->ErrorInfo)) {
+            $this->sError = (string)$this->oMailer->ErrorInfo;
+        }
+        if (!$bResult) {
+            $sLogDir = rtrim((string)Config::Get('path.root.server'), '/\\') . '/logs';
+            if (is_dir($sLogDir) && is_writable($sLogDir)) {
+                @file_put_contents(
+                    $sLogDir . '/mail_' . date('Y-m-d_H-i-s') . '.txt',
+                    $this->sError
+                );
+            }
+        }
+        return (bool)$bResult;
     }
 
     /**
@@ -275,6 +320,7 @@ class Mail extends Module
      */
     public function setHTML()
     {
+        $this->bIsHtml = true;
         $this->oMailer->IsHTML(true);
     }
 
@@ -284,6 +330,7 @@ class Mail extends Module
      */
     public function setPlain()
     {
+        $this->bIsHtml = false;
         $this->oMailer->IsHTML(false);
     }
 

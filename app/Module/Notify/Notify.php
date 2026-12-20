@@ -44,21 +44,11 @@ use Imaginaria\Lang;
 class Notify extends Module
 {
     /**
-     * Статусы степени обработки заданий отложенной публикации в базе данных
-     */
-    const NOTIFY_TASK_STATUS_NULL = 1;
-    /**
      * Объект локального вьювера для рендеринга сообщений
      *
      * @var ModuleViewer
      */
     protected $oViewerLocal = null;
-    /**
-     * Массив заданий на удаленную публикацию
-     *
-     * @var array
-     */
-    protected $aTask = array();
     /**
      * Объект маппера
      *
@@ -138,37 +128,14 @@ class Notify extends Module
          */
         $sBody = $this->oViewerLocal->Fetch($this->GetTemplatePath($sTemplate, $sPluginName));
         /**
-         * Если в конфигураторе указан отложенный метод отправки,
-         * то добавляем задание в массив. В противном случае,
-         * сразу отсылаем на email
+         * Mail::Send() только ставит письмо в очередь ls_scheduler_mails;
+         * реальная SMTP-отправка выполняется кроном admin.cron/mailer.php.
          */
-        if (Config::Get('module.notify.delayed')) {
-            $oNotifyTask = Engine::GetEntity(
-                'Notify_Task',
-                array(
-                    'user_mail' => $sMail,
-                    'user_login' => $sName,
-                    'notify_text' => $sBody,
-                    'notify_subject' => $sSubject,
-                    'date_created' => date("Y-m-d H:i:s"),
-                    'notify_task_status' => self::NOTIFY_TASK_STATUS_NULL,
-                )
-            );
-            if (Config::Get('module.notify.insert_single')) {
-                $this->aTask[] = $oNotifyTask;
-            } else {
-                $this->oMapper->AddTask($oNotifyTask);
-            }
-        } else {
-            /**
-             * Отправляем мыло
-             */
-            $this->Mail()->SetAdress($sMail, $sName);
-            $this->Mail()->SetSubject($sSubject);
-            $this->Mail()->SetBody($sBody);
-            $this->Mail_setHTML();
-            $this->Mail()->Send();
-        }
+        $this->Mail()->SetAdress($sMail, $sName);
+        $this->Mail()->SetSubject($sSubject);
+        $this->Mail()->SetBody($sBody);
+        $this->Mail()->setHTML();
+        $this->Mail()->Send();
     }
 
     /**
@@ -537,66 +504,4 @@ class Notify extends Module
         );
     }
 
-    /**
-     * При завершении работы модуля проверяем наличие
-     * отложенных заданий в массиве и при необходимости
-     * передаем их в меппер
-     */
-    public function Shutdown()
-    {
-        if (!empty($this->aTask) && Config::Get('module.notify.delayed')) {
-            $this->oMapper->AddTaskArray($this->aTask);
-            $this->aTask = array();
-        }
-    }
-
-    /**
-     * Получает массив заданий на публикацию из базы с указанным количественным ограничением (выборка FIFO)
-     *
-     * @param  int $iLimit Количество
-     * @return array
-     */
-    public function GetTasksDelayed($iLimit = 10)
-    {
-        return ($aResult = $this->oMapper->GetTasks($iLimit))
-            ? $aResult
-            : array();
-    }
-
-    /**
-     * Отправляет на e-mail
-     *
-     * @param ModuleNotify_EntityTask $oTask Объект задания на отправку
-     */
-    public function SendTask($oTask)
-    {
-        $this->Mail()->SetAdress($oTask->getUserMail(), $oTask->getUserLogin());
-        $this->Mail()->SetSubject($oTask->getNotifySubject());
-        $this->Mail()->SetBody($oTask->getNotifyText());
-        $this->Mail_setHTML();
-        $this->Mail()->Send();
-    }
-
-    /**
-     * Удаляет отложенное Notify-задание из базы
-     *
-     * @param  ModuleNotify_EntityTask $oTask Объект задания на отправку
-     * @return bool
-     */
-    public function DeleteTask($oTask)
-    {
-        return $this->oMapper->DeleteTask($oTask);
-    }
-
-    /**
-     * Удаляет отложенные Notify-задания по списку идентификаторов
-     *
-     * @param  array $aArrayId Список ID заданий на отправку
-     * @return bool
-     */
-    public function DeleteTaskByArrayId($aArrayId)
-    {
-        return $this->oMapper->DeleteTaskByArrayId($aArrayId);
-    }
 }
-

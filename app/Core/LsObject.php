@@ -14,6 +14,7 @@ use Imaginaria\Module\Image\Image as ModuleImage;
 use Imaginaria\Module\Logger\Logger as ModuleLogger;
 use Imaginaria\Module\Ls\Ls as ModuleLs;
 use Imaginaria\Module\Mail\Mail as ModuleMail;
+use Imaginaria\Module\MailQueue\MailQueue as ModuleMailQueue;
 use Imaginaria\Module\Notify\Notify as ModuleNotify;
 use Imaginaria\Module\Page\Page as ModulePage;
 use Imaginaria\Module\PluginSettings\PluginSettings as ModulePluginSettings;
@@ -296,6 +297,16 @@ abstract class LsObject
     protected function Mail(): ModuleMail
     {
         return Engine::getInstance()->GetModuleObject('Mail');
+    }
+
+    /**
+     * Явный аксессор модуля MailQueue.
+     *
+     * @return ModuleMailQueue
+     */
+    protected function MailQueue(): ModuleMailQueue
+    {
+        return Engine::getInstance()->GetModuleObject('MailQueue');
     }
 
     /**

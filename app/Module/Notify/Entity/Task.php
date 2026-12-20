@@ -23,6 +23,8 @@ use Imaginaria\Core\Entity;
 /**
  * Объект сущности задания на отправку емайла
  *
+ * @deprecated since 2.43.0 legacy-очередь ls_notify_task; используйте MailQueue (ls_scheduler_mails)
+ *
  * @package modules.notify
  * @since 1.0
  */
