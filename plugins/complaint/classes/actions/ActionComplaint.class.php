@@ -87,25 +87,7 @@ class PluginComplaint_ActionComplaint extends ActionPlugin
         if (!$this->oUserCurrent or !$this->oUserCurrent->isAdministrator()) {
             return parent::EventNotFound();
         }
-        $iPage = $this->GetParamEventMatch(0, 2) ? $this->GetParamEventMatch(0, 2) : 1;
-        /**
-         * Получаем список жалоб
-         */
-        $aResult = $this->PluginComplaint_Complaint_GetComplaintsByFilter(array(), $iPage, Config::Get('plugin.complaint.per_page'));
-        $aComplaints = $aResult['collection'];
-        /**
-         * Формируем постраничность
-         */
-        $aPaging = $this->Viewer()->MakePaging($aResult['count'], $iPage, Config::Get('plugin.complaint.per_page'), Config::Get('pagination.pages.count'), Router::GetPath('complaint') . 'admin');
-        /**
-         * Загружаем переменные в шаблон
-         */
-        $this->Viewer()->Assign('aComplaints', $aComplaints);
-        $this->Viewer()->Assign('aPaging', $aPaging);
-        /**
-         * Устанавливаем шаблон вывода
-         */
-        $this->SetTemplateAction('admin');
+        Router::Location(Router::GetPath('admin') . 'complaints/');
     }
 
     /**

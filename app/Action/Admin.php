@@ -21,6 +21,7 @@ class Admin extends Action
 
     protected string $sAdminSection = 'dashboard';
     protected string $sAdminTitle = '';
+    protected bool $bPluginAdminSection = false;
 
     public function Init()
     {
@@ -62,6 +63,54 @@ class Admin extends Action
         $this->AddEvent('webcodes', 'EventWebcodes');
         $this->AddEvent('userfields', 'EventUserFields');
         $this->AddEvent('mailqueue', 'EventMailQueue');
+        $this->AddEventPreg('/^[a-z][a-z0-9_-]*$/i', 'EventPluginSection');
+    }
+
+    /**
+     * Точка расширения для плагинов: добавить каталог шаблонов админки плагина.
+     */
+    public function AddAdminTemplateDir(string $sDir): void
+    {
+        $sDir = rtrim($sDir, '/\\');
+        if ($sDir !== '' && is_dir($sDir)) {
+            $this->Viewer()->GetSmartyObject()->addTemplateDir($sDir);
+        }
+    }
+
+    /**
+     * Точка расширения для плагинов: отобразить раздел админки из плагина.
+     */
+    public function RegisterPluginAdminSection(string $sSection, string $sTitle, string $sTemplate, array $aAssign = array()): void
+    {
+        $this->sAdminSection = $sSection;
+        $this->sAdminTitle = $sTitle;
+        $this->Viewer()->AddHtmlTitle($sTitle);
+        foreach ($aAssign as $sKey => $mValue) {
+            $this->Viewer()->Assign($sKey, $mValue);
+        }
+        $this->SetTemplate($sTemplate);
+        $this->bPluginAdminSection = true;
+    }
+
+    /**
+     * Пагинация для страниц плагинов в админке.
+     */
+    public function MakePluginAdminPaging(int $iCount, int $iPage, int $iPerPage, string $sBaseUrl, array $aQuery = array()): array
+    {
+        return $this->MakePaging($iCount, $iPage, $iPerPage, $sBaseUrl, $aQuery, true);
+    }
+
+    /**
+     * Fallback-обработчик разделов админки, которые регистрируют плагины.
+     */
+    protected function EventPluginSection()
+    {
+        $sEvent = (string)Router::GetActionEvent();
+        $this->Hook()->Run('admin_plugin_section', array('event' => $sEvent, 'action' => $this));
+        if (!$this->bPluginAdminSection) {
+            return parent::EventNotFound();
+        }
+        return null;
     }
 
     protected function EventIndex()

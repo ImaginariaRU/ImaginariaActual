@@ -18,6 +18,7 @@
             <div class="adm-nav-sep"></div>
             <a class="adm-nav-item{if $sAdminSection == 'users'} is-active{/if}" href="{router page='admin'}users/">Пользователи</a>
             <a class="adm-nav-item{if $sAdminSection == 'bans'} is-active{/if}" href="{router page='admin'}bans/">Бан-лист</a>
+            {hook run='admin_nav_items'}
             <a class="adm-nav-item{if $sAdminSection == 'invites'} is-active{/if}" href="{router page='admin'}invites/">Инвайты</a>
             <div class="adm-nav-sep"></div>
             <a class="adm-nav-item{if $sAdminSection == 'pages'} is-active{/if}" href="{router page='admin'}pages/">Статические страницы</a>
