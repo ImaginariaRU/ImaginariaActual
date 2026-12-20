@@ -12,6 +12,7 @@ use Imaginaria\Config;
  * Скоупы и файлы:
  *   search — logs/YYYY-MM-DD__search.log (+ error.log для ERROR+)
  *   app    — logs/YYYY-MM-DD__app.log (+ error.log для ERROR+)
+ *   admin  — logs/admin_YYYY-MM-DD.log (+ error.log для ERROR+)
  */
 final class AppLoggerInit
 {
@@ -81,6 +82,12 @@ final class AppLoggerInit
             array('app.log', $iLevel, array('bubbling' => true)),
         ), $bEnabled);
 
+        $sAdminLogFile = $sPath . '/admin_' . date('Y-m-d') . '.log';
+        AppLogger::addScope('admin', array(
+            array('error.log', MonologLogger::ERROR),
+            array($sAdminLogFile, $iLevel, array('bubbling' => true)),
+        ), $bEnabled);
+
         $fnContextProcessor = static function (array $aRecord): array {
             $aContext = array('trace_id' => self::$sTraceId);
             if (PHP_SAPI === 'cli') {
@@ -96,6 +103,7 @@ final class AppLoggerInit
 
         AppLogger::scope('search')->pushProcessor($fnContextProcessor);
         AppLogger::scope('app')->pushProcessor($fnContextProcessor);
+        AppLogger::scope('admin')->pushProcessor($fnContextProcessor);
     }
 
     public static function GetTraceId(): string
