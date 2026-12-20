@@ -1,3 +1,18 @@
+imaginaria (2.42.0) stable; urgency=medium
+
+  * [+] templates/editor, engine/assets/editor, app/Core/Action, app/Action/Topic|Link|Question: отдельная core-страница редактора постов, независимая от скинов (свой header/footer, CSS/JS); формы создания/редактирования переведены на неё
+  * [+] config/config.php: настройки editor.wysiwyg.enabled (по умолчанию false), editor.wysiwyg.editor (по умолчанию '' — markItUp; medium|tinymce), editor.markdown.enabled (false)
+  * [+] engine/assets/editor/vendor/medium-editor, engine/assets/editor/js/editor.js: Medium Editor 5.23.2 и нативный JS-интегратор (toolbar, sync textarea, preview, автокомплит тегов, поиск, варианты ответов опроса, загрузка изображений, confirm удаления)
+  * [+] markItUp в standalone-редакторе: synio skin/set, кнопки H4-H6/B/I/S/U/quote/code/ul/ol/li, загрузка изображений (ПК/URL), video, user, cut, clear, локализованные подсказки и модальное окно загрузки
+  * [+] header редактора: Черновики, Отложенные, Мои посты, На сайт (отделён); поиск с SVG-лупой; /topic/saved/ с превью 200 символов, редактированием и удалением с confirm; /topic/scheduled/ и /topic/published/ в core-интерфейсе
+  * [+] app/Module/Topic, app/Hook/TopicSchedule, templates/editor/schedule.form.tpl: отложенная публикация и форма расписания в core-шаблоне; правый блок настроек (теги под постом, запрет комментариев, вывод на главную, опубликовать позже, disabled «скрыть позже»)
+  * [+] app/Module/Topic/Mapper/Topic.php: поиск тегов по подстроке перенесён в ядро; нативный автокомплит тегов в редакторе; удалён плагин tagslikefull
+  * [*] app/Action/Topic|Link|Question|Photoset, app/Module/Topic/Entity/Topic.php: дата публикации ставится в NOW() при переходе черновика в публикацию (включая отложенную), stream-событие обновляет дату; черновик можно сохранять с пустыми тегами и текстом, заголовок обязателен
+  * [*] фотосеты отключены для создания/редактирования (module.topic.photoset.enabled=false), старые фотосеты остаются доступны для просмотра
+  * [-] удалён admin.cron/template.php
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Sun, 20 Dec 2026 03:44:01 +0300
+
 imaginaria (2.41.0) stable; urgency=medium
 
   * [+] app/Module/Scheduler, config/config.php: очередь отложенных задач ls_scheduler_task (действие topic.publish, задел под topic.expire, повторы, возврат зависших running, lock-защита)
