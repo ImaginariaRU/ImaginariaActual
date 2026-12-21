@@ -432,6 +432,7 @@ class Admin extends Action
             'activate' => getRequestStr('activate', '', 'get'),
             'admin' => getRequestStr('admin', '', 'get'),
             'banned' => getRequestStr('banned', '', 'get'),
+            'dead_souls' => getRequestStr('dead_souls', '', 'get'),
             'date_from' => trim((string)getRequestStr('date_from', '', 'get')),
             'date_to' => trim((string)getRequestStr('date_to', '', 'get')),
         );

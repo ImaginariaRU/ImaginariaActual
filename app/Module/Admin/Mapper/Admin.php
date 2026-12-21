@@ -189,6 +189,13 @@ class Admin extends Mapper
             $sBanExists = 'EXISTS (SELECT 1 FROM ' . $sBan . ' ab1 WHERE ab1.user_id = u.user_id AND ab1.banactive = 1 AND (ab1.banunlim = 1 OR ab1.banline > NOW()))';
             $aWhere[] = (int)$aFilter['banned'] === 1 ? $sBanExists : 'NOT ' . $sBanExists;
         }
+        if (isset($aFilter['dead_souls']) && $aFilter['dead_souls'] !== '') {
+            $sDeadSouls = '(NOT EXISTS (SELECT 1 FROM ' . $sTopic . ' t WHERE t.user_id = u.user_id)'
+                . ' AND NOT EXISTS (SELECT 1 FROM ' . $sComment . ' c WHERE c.user_id = u.user_id)'
+                . ' AND NOT EXISTS (SELECT 1 FROM ' . $sVote . ' v WHERE v.user_voter_id = u.user_id)'
+                . ' AND NOT EXISTS (SELECT 1 FROM ' . $sVote . ' vr WHERE vr.target_type = \'user\' AND vr.target_id = u.user_id))';
+            $aWhere[] = (int)$aFilter['dead_souls'] === 1 ? $sDeadSouls : 'NOT ' . $sDeadSouls;
+        }
         if (!empty($aFilter['date_from'])) {
             $aWhere[] = 'u.user_date_register >= ?';
             $aArgs[] = $aFilter['date_from'] . ' 00:00:00';

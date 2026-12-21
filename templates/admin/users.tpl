@@ -43,6 +43,14 @@
                     <option value="0"{if $aFilter.banned === '0'} selected{/if}>не забаненные</option>
                 </select>
             </div>
+            <div class="adm-form-row">
+                <label>Мёртвые души</label>
+                <select name="dead_souls" class="adm-select">
+                    <option value="">все</option>
+                    <option value="1"{if $aFilter.dead_souls === '1'} selected{/if}>только мёртвые души</option>
+                    <option value="0"{if $aFilter.dead_souls === '0'} selected{/if}>исключить мёртвых душ</option>
+                </select>
+            </div>
             <input type="hidden" name="sort" value="{$sSort|escape:'html'}">
             <input type="hidden" name="order" value="{$sOrder|escape:'html'}">
         </div>
