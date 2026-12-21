@@ -1,5 +1,8 @@
 <?php
 
+use Imaginaria\Core\Router;
+use Imaginaria\Profiler\ProfilerSimple;
+
 if (false) {
     die(file_get_contents(__DIR__ . '/templates/maintenance.html' ) );
 }

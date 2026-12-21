@@ -15,7 +15,6 @@ install: 	##@system Install package. Don't run it manually!!!
 	cp -r admin.tools $(PROJECT_PATH)
 	cp -r app $(PROJECT_PATH)
 	cp -r config $(PROJECT_PATH)
-	cp -r engine $(PROJECT_PATH)
 	cp -r plugins $(PROJECT_PATH)
 	cp -r templates $(PROJECT_PATH)
 	cp composer.json $(PROJECT_PATH)
