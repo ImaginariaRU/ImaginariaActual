@@ -1,6 +1,10 @@
 .edited_comment {
+    margin-top: 4px;
     text-align: right;
-    font-size: 80%;
+    color: #888;
+    font-size: 10px;
+    font-style: italic;
+    line-height: 1.2;
 }
 
 .comment-edit-history-overlay {
