@@ -14,6 +14,7 @@ install: 	##@system Install package. Don't run it manually!!!
 	cp -r admin.cron $(PROJECT_PATH)
 	cp -r admin.tools $(PROJECT_PATH)
 	cp -r app $(PROJECT_PATH)
+	cp -r public $(PROJECT_PATH)
 	cp -r config $(PROJECT_PATH)
 	cp -r plugins $(PROJECT_PATH)
 	cp -r templates $(PROJECT_PATH)
@@ -29,7 +30,7 @@ install: 	##@system Install package. Don't run it manually!!!
 	git log --oneline --format=%B -n 1 HEAD | head -n 1 >> $(PROJECT_PATH)/_version || true
 	git log --oneline --format="%at" -n 1 HEAD | xargs -I{} date -d @{} +%Y-%m-%d >> $(PROJECT_PATH)/_version || true
 	if [ -f composer.lock ]; then cp composer.lock $(PROJECT_PATH)/; fi
-	cd $(PROJECT_PATH)/ && COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --prefer-dist && rm -f composer.lock
+	cd $(PROJECT_PATH)/ && COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --prefer-dist && rm -f composer.conf
 	cp makefile.production-toolkit $(PROJECT_PATH)/makefile
 	mkdir -p $(DESTDIR)$(PATH_MANTICONF_INDEXES)/indexes.rt
 	cp config/searchd/indexes.rt/*.conf $(DESTDIR)$(PATH_MANTICONF_INDEXES)/indexes.rt/
