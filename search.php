@@ -15,6 +15,8 @@ if (file_exists(__DIR__ . '/config/config.local.yaml')) {
     Config::LoadFromFile(__DIR__ . '/config/config.local.php', false);
 }
 
+date_default_timezone_set((string)(Config::Get('sys.timezone') ?: 'Europe/Moscow'));
+
 \Imaginaria\Core\AppLoggerInit::Init();
 $LOGGER = AppLogger::scope('search');
 

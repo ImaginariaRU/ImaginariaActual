@@ -16,6 +16,8 @@ $dictionary = @include __DIR__ . '/../templates/language/russian.php';
 $config_global = @include __DIR__ . '/../config/config.php';
 $config_local = @include __DIR__ . '/../config/config.local.php';
 
+date_default_timezone_set((string)($config_local['sys']['timezone'] ?? $config_global['sys']['timezone'] ?? 'Europe/Moscow'));
+
 $table_user = str_replace('___db.table.prefix___', $config_local['db']['table']['prefix'], $config_global['db']['table']['user']);
 $table_blog = str_replace('___db.table.prefix___', $config_local['db']['table']['prefix'], $config_global['db']['table']['blog']);
 $db_config = $config_local['db']['params'];

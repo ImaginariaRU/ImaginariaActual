@@ -179,6 +179,13 @@ if (!$bCacheLoaded) {
 }
 
 /**
+ * Установка часового пояса и локали.
+ * Выполняется после загрузки конфига (в том числе из Redis-снапшота).
+ */
+date_default_timezone_set((string)(Config::Get('sys.timezone') ?: 'Europe/Moscow'));
+setlocale(LC_ALL, 'ru_RU.UTF-8');
+
+/**
  * Инициализируем файловый логгер приложения (Arris\AppLogger).
  */
 \Imaginaria\Core\AppLoggerInit::Init();

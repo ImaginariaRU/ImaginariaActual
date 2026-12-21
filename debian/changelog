@@ -1,3 +1,10 @@
+imaginaria (2.46.4) unstable; urgency=medium
+
+  * [*] config/config.php, config/loader.php: добавлена настройка sys.timezone ('Europe/Moscow'); установка часового пояса и локали перенесена в loader после загрузки конфига, включая вариант из Redis-снапшота
+  * [*] search.php, admin.tools/admin.create_user.php: прямое подключение конфигов также применяет sys.timezone
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Tue, 22 Dec 2026 00:41:34 +0300
+
 imaginaria (2.46.3) unstable; urgency=medium
 
   * [*] app/Module/Viewer/Viewer.php, config/skins/synio.config.php: прекращено чтение дополнительных конфигов скинов из config/skins/{skin}.config.php; неиспользуемый synio.config.php удалён (max_tree задаётся в конфиге скина и local)

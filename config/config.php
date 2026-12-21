@@ -75,6 +75,7 @@ $config['smarty']['compile_check'] = true; // Проверять или нет �
  * Настройки плагинов
  */
 $config['sys']['plugins']['activation_file'] = 'plugins.dat'; // файл со списком активных плагинов в каталоге /plugins/
+$config['sys']['timezone'] = 'Europe/Moscow'; // часовой пояс сайта
 
 /**
  * Настройки куков
@@ -685,12 +686,6 @@ $config['compress']['css']['template'] = "highest_compression";
  */
 $config['compress']['js']['merge'] = true;    // указывает на необходимость слияния файлов по указанным блокам.
 $config['compress']['js']['use'] = true;    // указывает на необходимость компрессии файлов. Компрессия используется только в активированном режиме слияния файлов.
-
-/**
- * Установка локали
- */
-setlocale(LC_ALL, "ru_RU.UTF-8");
-date_default_timezone_set('Europe/Moscow');
 
 /**
  * Настройки типографа текста Jevix
