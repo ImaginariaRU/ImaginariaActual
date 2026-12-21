@@ -1,3 +1,9 @@
+imaginaria (2.46.5) unstable; urgency=medium
+
+  * [*] templates/editor/post.tpl: убрано двойное экранирование полей формы редактора (заголовок, URL ссылки, теги, варианты ответа) — $_aRequest уже экранируется Viewer::VarAssign(), из-за чего кавычки в заголовке отображались как &quot;
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Tue, 22 Dec 2026 00:45:19 +0300
+
 imaginaria (2.46.4) unstable; urgency=medium
 
   * [*] config/config.php, config/loader.php: добавлена настройка sys.timezone ('Europe/Moscow'); установка часового пояса и локали перенесена в loader после загрузки конфига, включая вариант из Redis-снапшота

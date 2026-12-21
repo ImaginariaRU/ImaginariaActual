@@ -82,7 +82,7 @@
 						<label for="topic_title">
 							{if $sEditorPostType == 'question'}{$aLang.topic_question_create_title}{else}{$aLang.topic_create_title}{/if}
 						</label>
-						<input type="text" id="topic_title" name="topic_title" value="{$_aRequest.topic_title|escape:'html'}" class="im-editor-input im-editor-input-title" {if $sEditorPostType == 'question' && $bEditDisabled}readonly="readonly"{/if} />
+						<input type="text" id="topic_title" name="topic_title" value="{$_aRequest.topic_title}" class="im-editor-input im-editor-input-title" {if $sEditorPostType == 'question' && $bEditDisabled}readonly="readonly"{/if} />
 						<small class="im-editor-note">
 							{if $sEditorPostType == 'question'}{$aLang.topic_question_create_title_notice}{else}{$aLang.topic_create_title_notice}{/if}
 						</small>
@@ -91,7 +91,7 @@
 					{if $sEditorPostType == 'link'}
 						<div class="im-editor-field">
 							<label for="topic_link_url">{$aLang.topic_link_create_url}:</label>
-							<input type="text" id="topic_link_url" name="topic_link_url" value="{$_aRequest.topic_link_url|escape:'html'}" class="im-editor-input" />
+							<input type="text" id="topic_link_url" name="topic_link_url" value="{$_aRequest.topic_link_url}" class="im-editor-input" />
 							<small class="im-editor-note">{$aLang.topic_link_create_url_notice}</small>
 						</div>
 					{/if}
@@ -103,7 +103,7 @@
 								{if isset($_aRequest.answer) && count($_aRequest.answer)>=2}
 									{foreach from=$_aRequest.answer item=sAnswer key=i}
 										<li>
-											<input type="text" value="{$sAnswer|escape:'html'}" name="answer[]" class="im-editor-input" {if $bEditDisabled}disabled="disabled"{/if} />
+											<input type="text" value="{$sAnswer}" name="answer[]" class="im-editor-input" {if $bEditDisabled}disabled="disabled"{/if} />
 											{if !$bEditDisabled && $i>1}<button type="button" class="im-editor-icon-btn js-remove-answer" title="{$aLang.topic_question_create_answers_delete}">&times;</button>{/if}
 										</li>
 									{/foreach}
@@ -133,7 +133,7 @@
 					<div class="im-editor-field">
 						<label for="topic_tags">{$aLang.topic_create_tags}:</label>
 						<div class="im-editor-tags-wrap">
-							<input type="text" id="topic_tags" name="topic_tags" value="{$_aRequest.topic_tags|escape:'html'}" class="im-editor-input" autocomplete="off" />
+							<input type="text" id="topic_tags" name="topic_tags" value="{$_aRequest.topic_tags}" class="im-editor-input" autocomplete="off" />
 							<ul class="im-editor-tags-suggest" id="topic_tags_suggest" hidden="hidden"></ul>
 						</div>
 						<small class="im-editor-note">{$aLang.topic_create_tags_notice}</small>
