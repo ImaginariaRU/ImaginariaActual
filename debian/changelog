@@ -1,3 +1,10 @@
+imaginaria (2.46.3) unstable; urgency=medium
+
+  * [*] app/Module/Viewer/Viewer.php, config/skins/synio.config.php: прекращено чтение дополнительных конфигов скинов из config/skins/{skin}.config.php; неиспользуемый synio.config.php удалён (max_tree задаётся в конфиге скина и local)
+  * [*] templates/skin/synio.custom.css, templates/skin/synio/settings/config/config.php: synio.custom.css перенесён из config/skins в templates/skin, путь подключения обновлён
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Tue, 22 Dec 2026 00:14:07 +0300
+
 imaginaria (2.46.2) unstable; urgency=medium
 
   * [*] engine/assets → public/assets, config/config.php, app/Hook/ScrollUp.php, templates, plugins/urlredirect, public/assets/font-awesome/css/font-awesome.min.css: статические ассеты перенесены в public/assets; добавлены path.root.public и path.public.web; ссылки на JS/CSS, редактор, swfupload, xznotify и шрифты Font Awesome переведены на новый путь
