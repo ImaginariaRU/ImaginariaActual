@@ -1,3 +1,9 @@
+imaginaria (2.47.3) stable; urgency=medium
+
+  * [*] стабильный релиз после синхронизации main с origin/main: включены изменения 2.47.1 (импорт Router/ProfilerSimple в index.php, удаление копирования engine из makefile) и 2.47.2 (nginx-конфиг и makefile под public)
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Tue, 22 Dec 2026 02:10:00 +0300
+
 imaginaria (2.47.2) stable; urgency=medium
 
   * [*] config/nginx/imaginaria.conf: конфиг синхронизирован с production — rate limiting 60r/m, honeypot/fail2ban (отдельный лог, X-Honeypot, ответ 200), расширенные honeypot-пути и $hacker_redirect (wp-login/xmlrpc), запреты файлов с исключением uploads, лимиты в location / и PHP
