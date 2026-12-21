@@ -21,8 +21,8 @@ class ScrollUp extends Hook
             return '';
         }
 
-        $sWebRoot = rtrim((string)Config::Get('path.root.web'), '/');
-        $sSrc = $sWebRoot . '/engine/assets/template/js/scrollup.js';
+        $sWebRoot = rtrim((string)Config::Get('path.public.web'), '/');
+        $sSrc = $sWebRoot . '/assets/template/js/scrollup.js';
 
         return '<script type="text/javascript" src="' . htmlspecialchars($sSrc, ENT_QUOTES) . '"></script>' . PHP_EOL;
     }

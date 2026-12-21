@@ -11,4 +11,4 @@
 		<small class="im-editor-note">{$aLang.topic_schedule_hint} {$sScheduleNow}</small>
 	</div>
 </div>
-<script type="text/javascript" src="{cfg name='path.root.web'}/engine/assets/template/js/topic_schedule.js" defer></script>
+<script type="text/javascript" src="{cfg name='path.public.web'}/assets/template/js/topic_schedule.js" defer></script>

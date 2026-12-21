@@ -6,10 +6,10 @@
     var script = document.currentScript;
     var xzBase = (script && script.getAttribute && script.getAttribute('data-xznotify-base')) || '';
     if (!xzBase && script && script.src) {
-        xzBase = script.src.replace(/\/templates\/admin\/assets\/admin-notify\.js(?:\?.*)?$/, '/engine/assets/xznotify/');
+        xzBase = script.src.replace(/\/templates\/admin\/assets\/admin-notify\.js(?:\?.*)?$/, '/public/assets/xznotify/');
     }
     if (!xzBase) {
-        xzBase = '/engine/assets/xznotify/';
+        xzBase = '/public/assets/xznotify/';
     }
     if (xzBase.charAt(xzBase.length - 1) !== '/') {
         xzBase += '/';

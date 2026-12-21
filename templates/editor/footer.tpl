@@ -7,7 +7,7 @@ window.ImaginariaEditor = {
 	tagsUrl: '{router page='ajax'}autocompleter/tag/',
 	uploadUrl: '{router page='ajax'}upload/image/',
 	securityKey: '{$LIVESTREET_SECURITY_KEY}',
-	contentCss: '{cfg name='path.root.web'}/engine/assets/editor/css/editor-content.css',
+	contentCss: '{cfg name='path.public.web'}/assets/editor/css/editor-content.css',
 	lang: {
 		b: '{$aLang.panel_b|escape:'javascript'}',
 		i: '{$aLang.panel_i|escape:'javascript'}',
@@ -31,13 +31,13 @@ window.ImaginariaEditor = {
 };
 </script>
 {if $sEditorMode == 'medium'}
-	<script src="{cfg name='path.root.web'}/engine/assets/editor/vendor/medium-editor/medium-editor.min.js"></script>
+	<script src="{cfg name='path.public.web'}/assets/editor/vendor/medium-editor/medium-editor.min.js"></script>
 {elseif $sEditorMode == 'tinymce'}
-	<script src="{cfg name='path.root.web'}/engine/assets/tinymce-jq/tiny_mce.js"></script>
+	<script src="{cfg name='path.public.web'}/assets/tinymce-jq/tiny_mce.js"></script>
 {elseif $sEditorMode == 'markitup'}
-	<script src="{cfg name='path.root.web'}/engine/assets/jquery/jquery-1.7.2.js"></script>
-	<script src="{cfg name='path.root.web'}/engine/assets/jquery/markitup/jquery.markitup.js"></script>
+	<script src="{cfg name='path.public.web'}/assets/jquery/jquery-1.7.2.js"></script>
+	<script src="{cfg name='path.public.web'}/assets/jquery/markitup/jquery.markitup.js"></script>
 {/if}
-<script src="{cfg name='path.root.web'}/engine/assets/editor/js/editor.js?v=1"></script>
+<script src="{cfg name='path.public.web'}/assets/editor/js/editor.js?v=1"></script>
 </body>
 </html>

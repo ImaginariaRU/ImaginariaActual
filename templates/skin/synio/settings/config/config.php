@@ -34,10 +34,10 @@ $config['head']['default']['js'][] = '___path.static.skin___/js/template.js';
 $config['head']['default']['css'] = array(
 	"___path.static.skin___/css/reset.css",
 	"___path.static.skin___/css/base.css",
-	"___path.root.engine___/assets/jquery/markitup/skins/synio/style.css",
-	"___path.root.engine___/assets/jquery/markitup/sets/synio/style.css",
-	"___path.root.engine___/assets/jquery/jcrop/jquery.Jcrop.css",
-	"___path.root.engine___/assets/prettify/prettify.css",
+	"___path.public.web___/assets/jquery/markitup/skins/synio/style.css",
+	"___path.public.web___/assets/jquery/markitup/sets/synio/style.css",
+	"___path.public.web___/assets/jquery/jcrop/jquery.Jcrop.css",
+	"___path.public.web___/assets/prettify/prettify.css",
 	"___path.static.skin___/css/grid.css",
 	"___path.static.skin___/css/common.css",
 	"___path.static.skin___/css/text.css",
@@ -58,8 +58,8 @@ $config['head']['default']['css'] = array(
 	"___path.static.skin___/css/smoothness/jquery-ui.css",
 	"___path.static.skin___/themes/___view.theme___/style.css",
 	"___path.static.skin___/css/print.css",
-    "___path.root.engine___/assets/template/css/profile_activity_blogs.css",
-    "___path.root.engine___/assets/template/css/simple_rating.css",
+    "___path.public.web___/assets/template/css/profile_activity_blogs.css",
+    "___path.public.web___/assets/template/css/simple_rating.css",
     "___path.root.server___/config/skins/synio.custom.css"
 );
 

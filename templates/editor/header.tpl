@@ -4,13 +4,13 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>{$sHtmlTitle}</title>
-	<link rel="stylesheet" href="{cfg name='path.root.web'}/engine/assets/editor/css/editor.css?v=1">
+	<link rel="stylesheet" href="{cfg name='path.public.web'}/assets/editor/css/editor.css?v=1">
 	{if $sEditorMode == 'medium'}
-		<link rel="stylesheet" href="{cfg name='path.root.web'}/engine/assets/editor/vendor/medium-editor/medium-editor.min.css?v=1">
-		<link rel="stylesheet" href="{cfg name='path.root.web'}/engine/assets/editor/vendor/medium-editor/themes/default.css?v=1">
+		<link rel="stylesheet" href="{cfg name='path.public.web'}/assets/editor/vendor/medium-editor/medium-editor.min.css?v=1">
+		<link rel="stylesheet" href="{cfg name='path.public.web'}/assets/editor/vendor/medium-editor/themes/default.css?v=1">
 	{elseif $sEditorMode == 'markitup'}
-		<link rel="stylesheet" href="{cfg name='path.root.web'}/engine/assets/jquery/markitup/skins/synio/style.css?v=1">
-		<link rel="stylesheet" href="{cfg name='path.root.web'}/engine/assets/jquery/markitup/sets/synio/style.css?v=1">
+		<link rel="stylesheet" href="{cfg name='path.public.web'}/assets/jquery/markitup/skins/synio/style.css?v=1">
+		<link rel="stylesheet" href="{cfg name='path.public.web'}/assets/jquery/markitup/sets/synio/style.css?v=1">
 	{/if}
 </head>
 <body class="im-editor-body">

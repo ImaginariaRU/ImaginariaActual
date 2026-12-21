@@ -113,6 +113,6 @@ window.ADMIN_FLASH_MESSAGES = {
     error: {json var=$aMsgError}
 };
 </script>
-<script src="{cfg name='path.root.web'}/templates/admin/assets/admin-notify.js" data-xznotify-base="{cfg name='path.root.web'}/engine/assets/xznotify/"></script>
+<script src="{cfg name='path.root.web'}/templates/admin/assets/admin-notify.js" data-xznotify-base="{cfg name='path.public.web'}/assets/xznotify/"></script>
 </body>
 </html>
