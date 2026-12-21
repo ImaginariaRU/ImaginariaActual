@@ -1,3 +1,15 @@
+imaginaria (2.47.0) stable; urgency=medium
+
+  * [*] app/Core/XXTEA.php, app/bootstrap/xxtea.php: класс XXTEA перенесён в namespace Imaginaria\Core (PSR-4), глобальные функции xxtea_encrypt()/xxtea_decrypt() сохранены как обёртки; устранено предупреждение Composer об оптимизации автозагрузки
+  * [*] public/assets, config/config.php, app/Hook/ScrollUp.php, templates, plugins/urlredirect, config/nginx/imaginaria.conf: статические ассеты перенесены из engine/assets в public/assets; добавлены path.root.public и path.public.web; ссылки на JS/CSS, редактор, swfupload, xznotify и Font Awesome переведены на новый путь; удалены устаревшие location для engine/
+  * [*] app/Module/Viewer/Viewer.php, config/skins, templates/skin/synio.custom.css: прекращено чтение дополнительных конфигов скинов из config/skins/{skin}.config.php; synio.custom.css перенесён в templates/skin
+  * [*] config/config.php, config/loader.php, search.php, admin.tools/admin.create_user.php: добавлена настройка sys.timezone ('Europe/Moscow'); установка часового пояса и локали перенесена в loader после загрузки конфига, включая Redis-снапшот
+  * [*] templates/editor/post.tpl: исправлено двойное экранирование полей формы редактора — кавычки в заголовке больше не отображаются как &quot;
+  * [*] public/assets/template/css/comments_editable.css, templates/skin/*/settings/config/config.php: обновлён стиль отметки о редактировании комментария (10px, курсив, серый, выравнивание вправо); CSS подключён во все скины
+  * [+] app/Action/Admin.php, app/Module/Admin/Mapper/Admin.php, templates/admin/users.tpl: в /admin/users/ добавлен фильтр «Мёртвые души» — пользователи без топиков, комментариев, отданных и полученных голосов; можно показать только мёртвые души или исключить их
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Tue, 22 Dec 2026 01:34:09 +0300
+
 imaginaria (2.46.7) unstable; urgency=medium
 
   * [+] app/Action/Admin.php, app/Module/Admin/Mapper/Admin.php, templates/admin/users.tpl: в /admin/users/ добавлен фильтр «Мёртвые души» — пользователи без топиков, комментариев, отданных и полученных голосов; можно показать только мёртвые души или исключить их из выдачи
