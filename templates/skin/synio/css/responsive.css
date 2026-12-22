@@ -355,6 +355,76 @@
 		margin-left: auto;
 	}
 
+	/* Подвал топика */
+	.topic .topic-footer .topic-info {
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: 8px;
+		padding-top: 10px;
+		padding-right: 96px;
+		font-size: 10px;
+		line-height: 1.2;
+	}
+
+	.topic .topic-footer .topic-info li {
+		order: 10;
+		float: none;
+		margin: 0;
+		padding: 0;
+		border-right: none;
+	}
+
+	.topic .topic-footer .topic-info li.topic-info-author {
+		order: 1;
+	}
+
+	.topic .topic-footer .topic-info li.topic-info-date {
+		order: 2;
+		white-space: nowrap;
+	}
+
+	.topic .topic-footer .topic-info::after {
+		content: "";
+		order: 3;
+		flex: 0 0 100%;
+		width: 100%;
+		height: 0;
+	}
+
+	.topic .topic-footer .topic-info li.topic-info-comments {
+		order: 4;
+		margin-top: 6px;
+	}
+
+	.topic .topic-footer .topic-info li.topic-info-share {
+		order: 5;
+		margin-top: 6px;
+	}
+
+	.topic .topic-footer .topic-info li.topic-info-favourite {
+		order: 6;
+		margin-top: 6px;
+	}
+
+	.topic .topic-footer .topic-info li.topic-info-vote {
+		position: absolute;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		order: 0;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		padding: 0;
+		margin: 0;
+	}
+
+	.topic .topic-footer .topic-info li.topic-info-vote .vote-topic {
+		float: none;
+	}
+
 	#footer {
 		padding-left: 0;
 	}
