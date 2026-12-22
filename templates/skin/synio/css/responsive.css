@@ -314,6 +314,10 @@
 		padding: 10px;
 	}
 
+	#nav .nav.nav-menu {
+		display: none;
+	}
+
 	#nav .button.button-write {
 		float: none;
 		display: inline-block;

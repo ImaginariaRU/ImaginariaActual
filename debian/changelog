@@ -1,3 +1,9 @@
+imaginaria (2.48.4) unstable; urgency=medium
+
+  * [*] templates/skin/synio: отменено ошибочное добавление меню разделов на /blogs/; на мобильных меню nav-menu скрыто, чтобы не раздувать страницу по горизонтали
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Tue, 22 Dec 2026 21:18:05 +0300
+
 imaginaria (2.48.3) unstable; urgency=medium
 
   * [*] templates/skin/synio/actions/ActionBlogs/index.tpl: на странице /blogs/ восстановлено меню разделов блогов (Все / Коллективные / Персональные / Лента), пропадавшее на мобильных
