@@ -1,3 +1,9 @@
+imaginaria (2.48.5) unstable; urgency=medium
+
+  * [*] templates/skin/synio/css/responsive.css: мобильное меню в шапке ограничено половиной ширины экрана; выпадающее меню профиля прижато к правому краю и раскрывается влево, не выходя за границы страницы
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Tue, 22 Dec 2026 21:39:47 +0300
+
 imaginaria (2.48.4) unstable; urgency=medium
 
   * [*] templates/skin/synio: отменено ошибочное добавление меню разделов на /blogs/; на мобильных меню nav-menu скрыто, чтобы не раздувать страницу по горизонтали

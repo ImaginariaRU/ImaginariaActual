@@ -142,6 +142,13 @@
 		width: 38px;
 	}
 
+	#dropdown-user-menu {
+		right: 16px !important;
+		left: auto !important;
+		min-width: 203px !important;
+		max-width: calc(100vw - 32px);
+	}
+
 	#header .auth {
 		margin-right: 8px;
 		font-size: 11px;
@@ -162,8 +169,11 @@
 		position: absolute;
 		top: 51px;
 		left: calc(0px - var(--synio-mobile-gutter));
-		right: calc(0px - var(--synio-mobile-gutter));
+		right: auto;
 		z-index: 60;
+		box-sizing: border-box;
+		width: 50vw;
+		max-width: 50vw;
 		height: auto;
 		overflow: visible;
 		padding: 4px 0 6px;
@@ -303,6 +313,11 @@
 		margin-right: 140px;
 		padding-top: 16px;
 		font-size: 18px;
+	}
+
+	#dropdown-user-menu {
+		right: 10px !important;
+		max-width: calc(100vw - 20px);
 	}
 
 	#wrapper {
