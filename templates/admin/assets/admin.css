@@ -144,6 +144,8 @@ table.adm-table { width: 100%; border-collapse: collapse; background: var(--adm-
 .adm-btn-primary:hover { background: #1d4ed8; }
 .adm-btn-danger { background: var(--adm-danger); border-color: var(--adm-danger); color: #fff; }
 .adm-btn-danger:hover { background: #b91c1c; }
+.adm-btn-success { background: #16a34a; border-color: #16a34a; color: #fff; }
+.adm-btn-success:hover { background: #15803d; }
 .adm-btn-sm { padding: 3px 7px; font-size: 12px; }
 .adm-btn-disabled, .adm-btn:disabled { opacity: .45; cursor: not-allowed; }
 .adm-btn-disabled:hover, .adm-btn:disabled:hover { background: #fff; }

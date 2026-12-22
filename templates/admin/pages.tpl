@@ -37,7 +37,7 @@
                             <td>{if $oPage->getMain()}<span class="adm-badge adm-badge-success">да</span>{else}<span class="adm-badge adm-badge-muted">нет</span>{/if}</td>
                             <td>{$oPage->getSort()}</td>
                             <td class="nowrap">
-                                <a href="{router page='admin'}pages/edit/{$oPage->getId()}/" class="adm-btn adm-btn-sm">Редактировать</a>
+                                <a href="{router page='admin'}pages/edit/{$oPage->getId()}/" class="adm-btn adm-btn-sm adm-btn-success">Редактировать</a>
                                 <form method="post" action="{router page='admin'}pages/" class="adm-inline-form">
                                     <input type="hidden" name="security_ls_key" value="{$LIVESTREET_SECURITY_KEY}">
                                     <input type="hidden" name="action" value="sort">
