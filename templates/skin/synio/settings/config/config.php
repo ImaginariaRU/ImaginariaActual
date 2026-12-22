@@ -61,7 +61,8 @@ $config['head']['default']['css'] = array(
     "___path.public.web___/assets/template/css/profile_activity_blogs.css",
     "___path.public.web___/assets/template/css/simple_rating.css",
     "___path.public.web___/assets/template/css/comments_editable.css",
-    "___path.root.server___/templates/skin/synio.custom.css"
+    "___path.root.server___/templates/skin/synio.custom.css",
+    "___path.static.skin___/css/responsive.css"
 );
 
 

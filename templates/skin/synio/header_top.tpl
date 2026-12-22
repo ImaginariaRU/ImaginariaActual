@@ -1,5 +1,8 @@
 <header id="header" role="banner">
 	{hook run='header_banner_begin'}
+	<button type="button" class="nav-main-toggle" id="nav-main-toggle" aria-label="Открыть меню" aria-controls="nav-main" aria-expanded="false">
+		<span class="nav-main-toggle-icon" aria-hidden="true"></span>
+	</button>
 	<h1 class="site-name"><a href="{cfg name='path.root.web'}">{cfg name='view.name'}</a></h1>
 	
 	

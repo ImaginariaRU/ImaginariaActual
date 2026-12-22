@@ -9,6 +9,7 @@
 	{hook run='html_head_begin'}
 	
 	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 	
 	<title>{$sHtmlTitle}</title>
@@ -95,15 +96,16 @@ b.length;d++){ var a=b.charCodeAt(d);128>a?c+=String.fromCharCode(a):(127<a&&204
 	
 	{if {cfg name='view.grid.type'} == 'fluid'}
 		<style>
-			#container {
-				min-width: {cfg name='view.grid.fluid_min_width'}px;
-				max-width: {cfg name='view.grid.fluid_max_width'}px;
+			:root {
+				--synio-container-min-width: {cfg name='view.grid.fluid_min_width'}px;
+				--synio-container-max-width: {cfg name='view.grid.fluid_max_width'}px;
 			}
 		</style>
 	{else}
 		<style>
-			#container {
-				width: {cfg name='view.grid.fixed_width'}px;
+			:root {
+				--synio-container-min-width: {cfg name='view.grid.fixed_width'}px;
+				--synio-container-max-width: {cfg name='view.grid.fixed_width'}px;
 			}
 		</style>
 	{/if}

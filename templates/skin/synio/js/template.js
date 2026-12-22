@@ -386,6 +386,53 @@ jQuery(document).ready(function($){
 		}
 	});
 
+	// Мобильное главное меню
+	(function(){
+		var toggle = $('#nav-main-toggle');
+		var menu = $('#nav-main');
+
+		if (!toggle.length || !menu.length) {
+			return;
+		}
+
+		function closeMenu() {
+			menu.removeClass('is-open');
+			toggle.attr('aria-expanded', 'false');
+			$('body').removeClass('nav-main-open');
+		}
+
+		function openMenu() {
+			menu.addClass('is-open');
+			toggle.attr('aria-expanded', 'true');
+			$('body').addClass('nav-main-open');
+		}
+
+		toggle.on('click', function(e){
+			e.preventDefault();
+			if (menu.hasClass('is-open')) {
+				closeMenu();
+			} else {
+				openMenu();
+			}
+		});
+
+		menu.on('click', 'a', function(){
+			closeMenu();
+		});
+
+		$(document).on('click', function(e){
+			if (!$(e.target).closest('#nav-main, #nav-main-toggle').length) {
+				closeMenu();
+			}
+		});
+
+		$(window).on('resize', function(){
+			if ($(window).width() > 991) {
+				closeMenu();
+			}
+		});
+	})();
+
 	// Меню
 	(function(){
 		var trigger = $('#dropdown-mainmenu-trigger');
@@ -533,6 +580,11 @@ jQuery(document).ready(function($){
 
 function toolbarPos() {
 	var $=jQuery;
+	if ($(window).width() <= 991) {
+		$('#container').removeClass('toolbar-margin');
+		$('#toolbar').css('display', 'none');
+		return;
+	}
 	if ($('#toolbar section').length) {
 		if ($(document).width() <= 1100) {
 			if (!$('#container').hasClass('no-resize')) {
@@ -559,12 +611,21 @@ jQuery(window).resize(function () {
 function navMainGroup() {
 	var $ 			  = jQuery;
 	var more_li       = $('#nav-main li.nav-main-more');
+	var menu          = $('#dropdown-mainmenu-menu');
+
+	if ($(window).width() <= 991) {
+		menu.hide();
+		menu.find('li').insertBefore(more_li);
+		more_li.hide();
+		return;
+	}
+
 	var li            = $('#nav-main li:not(.nav-main-more)');
 	var width_lis     = 0;
 	var vis_count     = 0;
 	var is_outofbox   = false;
 
-	$('#dropdown-mainmenu-menu').hide();
+	menu.hide();
 
 	li.each(function(i){
 		if (!is_outofbox && $(this).offset().top < 10) {
