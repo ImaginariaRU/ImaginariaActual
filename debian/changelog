@@ -1,3 +1,10 @@
+imaginaria (2.47.5) unstable; urgency=medium
+
+  * [+] admin.tools/migrate_db_2_47_4_to_2_47_5.php: добавлена идемпотентная миграция, удаляющая неиспользуемые FULLTEXT-индексы ls_adminset.adminset_key, ls_adminset.adminset_val и ls_topic_tag.topic_tag_text
+  * [*] makefile: цель update переведена на git pull --ff-only, чтобы pull не создавал merge-коммиты при расхождении истории
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Tue, 22 Dec 2026 17:55:56 +0300
+
 imaginaria (2.47.4) unstable; urgency=medium
 
   * [*] public/assets/template/js/comments.js, broadcast.js, blocks.js: исправлено добавление комментария — удалён устаревший вызов ls.blocks.load для блока «Прямой эфир» (типы stream_comment/stream_topic удалены в 2.40.6), добавлен refresh-API в broadcast.js и защита blocks.js от неизвестного типа блока; комментарий снова появляется на странице сразу после отправки

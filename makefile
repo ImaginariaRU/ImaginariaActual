@@ -46,7 +46,7 @@ install: 	##@system Install package. Don't run it manually!!!
 
 update:		##@build Update project from GIT
 	@echo Updating project from GIT
-	git pull --no-rebase
+	git pull --ff-only
 
 build:		##@build Build project to DEB Package
 	@echo Building project to DEB-package
