@@ -1,3 +1,9 @@
+imaginaria (2.48.13) unstable; urgency=medium
+
+  * [*] templates/skin/synio/css/responsive.css: в мобильном подвале топика имя автора и дата оставлены в первой строке, иконки комментариев, избранного и «Поделиться» перенесены во вторую; логотип в шапке сдвинут правее бургера на 40px
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Tue, 22 Dec 2026 22:11:40 +0300
+
 imaginaria (2.48.12) unstable; urgency=medium
 
   * [*] templates/skin/synio/css/responsive.css: устранены лишние отступы у иконок избранного и «Поделиться» в мобильном подвале топика — расстояние между именем автора и всеми иконками теперь одинаковое
