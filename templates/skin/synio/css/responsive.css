@@ -376,6 +376,16 @@
 		border-right: none;
 	}
 
+	.topic .topic-footer .topic-info li.topic-info-author,
+	.topic .topic-footer .topic-info li.topic-info-date,
+	.topic .topic-footer .topic-info li.topic-info-comments,
+	.topic .topic-footer .topic-info li.topic-info-share,
+	.topic .topic-footer .topic-info li.topic-info-favourite {
+		margin: 0;
+		padding: 0;
+		border-right: none;
+	}
+
 	.topic .topic-footer .topic-info li.topic-info-author {
 		order: 1;
 	}
@@ -386,10 +396,28 @@
 
 	.topic .topic-footer .topic-info li.topic-info-favourite {
 		order: 3;
+		display: inline-flex;
+		align-items: center;
+		gap: 3px;
+	}
+
+	.topic .topic-footer .topic-info li.topic-info-favourite i {
+		float: none;
+		margin-right: 0;
+	}
+
+	.topic .topic-footer .topic-info li.topic-info-favourite .favourite-count:empty {
+		display: none;
 	}
 
 	.topic .topic-footer .topic-info li.topic-info-share {
 		order: 4;
+		display: inline-flex;
+		align-items: center;
+	}
+
+	.topic .topic-footer .topic-info li.topic-info-share i {
+		float: none;
 	}
 
 	.topic .topic-footer .topic-info::after {

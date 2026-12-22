@@ -1,3 +1,9 @@
+imaginaria (2.48.12) unstable; urgency=medium
+
+  * [*] templates/skin/synio/css/responsive.css: устранены лишние отступы у иконок избранного и «Поделиться» в мобильном подвале топика — расстояние между именем автора и всеми иконками теперь одинаковое
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Tue, 22 Dec 2026 22:05:53 +0300
+
 imaginaria (2.48.11) unstable; urgency=medium
 
   * [*] templates/skin/synio/css/responsive.css: увеличен и выровнен отступ между именем автора и иконками в мобильном подвале топика
