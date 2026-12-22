@@ -1,3 +1,9 @@
+imaginaria (2.48.3) unstable; urgency=medium
+
+  * [*] templates/skin/synio/actions/ActionBlogs/index.tpl: на странице /blogs/ восстановлено меню разделов блогов (Все / Коллективные / Персональные / Лента), пропадавшее на мобильных
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Tue, 22 Dec 2026 21:14:55 +0300
+
 imaginaria (2.48.2) unstable; urgency=medium
 
   * [*] templates/skin/synio: добавлена базовая адаптивная вёрстка — viewport, переменные ширины контейнера, мобильное меню в шапке, одноколоночная раскладка с переносом сайдбара под контент, адаптивные отступы и модалки

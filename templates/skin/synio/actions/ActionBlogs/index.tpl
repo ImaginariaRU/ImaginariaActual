@@ -1,4 +1,4 @@
-{include file='header.tpl' sMenuHeadItemSelect="blogs"}
+{include file='header.tpl' sMenuHeadItemSelect="blogs" menu='blog'}
 
 <h2 class="page-header">{$aLang.blogs}</h2>
 
