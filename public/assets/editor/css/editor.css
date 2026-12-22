@@ -829,7 +829,8 @@ textarea.medium-editor-hidden {
 }
 
 @media (max-width: 900px) {
-	.im-editor-search {
+	.im-editor-search,
+	.im-editor-topnav-hide-mobile {
 		display: none;
 	}
 

@@ -1,3 +1,9 @@
+imaginaria (2.48.22) unstable; urgency=medium
+
+  * [*] templates/editor/header.tpl, public/assets/editor/css/editor.css: в мобильном меню редактора постов скрыты пункты «Мои посты» и «На сайт», оставлены «Черновики» и «Отложенное»; обновлена версия CSS
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Tue, 22 Dec 2026 23:09:44 +0300
+
 imaginaria (2.48.21) unstable; urgency=medium
 
   * [*] public/assets/editor/css/editor.css, templates/editor/header.tpl: в мобильном редакторе постов выпадающий список блогов ограничен шириной 80% с обрезкой длинных названий; обновлена версия CSS
