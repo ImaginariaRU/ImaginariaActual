@@ -52,7 +52,7 @@
 	#header .site-name {
 		float: none;
 		display: block;
-		margin-left: 58px;
+		margin-left: 98px;
 		margin-right: 150px;
 		padding-top: 15px;
 		font-size: 20px;
@@ -309,7 +309,7 @@
 	}
 
 	#header .site-name {
-		margin-left: 54px;
+		margin-left: 94px;
 		margin-right: 140px;
 		padding-top: 16px;
 		font-size: 18px;
@@ -390,15 +390,30 @@
 		order: 1;
 	}
 
-	.topic .topic-footer .topic-info li.topic-info-comments {
+	.topic .topic-footer .topic-info li.topic-info-date {
 		order: 2;
+		white-space: nowrap;
+	}
+
+	.topic .topic-footer .topic-info::after {
+		content: "";
+		order: 3;
+		flex: 0 0 100%;
+		width: 100%;
+		height: 0;
+	}
+
+	.topic .topic-footer .topic-info li.topic-info-comments {
+		order: 4;
+		margin-top: 6px;
 	}
 
 	.topic .topic-footer .topic-info li.topic-info-favourite {
-		order: 3;
+		order: 5;
 		display: inline-flex;
 		align-items: center;
 		gap: 3px;
+		margin-top: 6px;
 	}
 
 	.topic .topic-footer .topic-info li.topic-info-favourite i {
@@ -411,27 +426,14 @@
 	}
 
 	.topic .topic-footer .topic-info li.topic-info-share {
-		order: 4;
+		order: 6;
 		display: inline-flex;
 		align-items: center;
+		margin-top: 6px;
 	}
 
 	.topic .topic-footer .topic-info li.topic-info-share i {
 		float: none;
-	}
-
-	.topic .topic-footer .topic-info::after {
-		content: "";
-		order: 5;
-		flex: 0 0 100%;
-		width: 100%;
-		height: 0;
-	}
-
-	.topic .topic-footer .topic-info li.topic-info-date {
-		order: 6;
-		margin-top: 6px;
-		white-space: nowrap;
 	}
 
 	.topic .topic-footer .topic-info li.topic-info-vote {
