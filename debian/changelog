@@ -1,3 +1,11 @@
+imaginaria (2.49.2) stable; urgency=medium
+
+  * [*] Исправлено автообновление блока «Прямой эфир», редактирование комментариев и рендер @упоминаний: глобальные переменные в шапке synio снова доступны через window
+  * [*] В nginx снижено время кеширования CSS/JS до 5m; настройки редактора постов в конфиге приведены в порядок
+  * [*] config/config.php: уточнены настройки путей, водяного знака, RSS и подключения к Manticore/Searchd
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Wed, 23 Dec 2026 01:45:45 +0300
+
 imaginaria (2.49.1) unstable; urgency=medium
 
   * [*] config/config.php: настройки редактора постов выделены в отдельный блок, добавлен явный комментарий для global.maintenance

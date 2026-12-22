@@ -48,11 +48,11 @@ $config['pagination']['pages']['count'] = 4;                  // количес�
  * Настройка путей
  */
 if (isset($_SERVER['HTTP_HOST'])) {
-    $config['path']['root']['web'] = 'http://' . $_SERVER['HTTP_HOST'];     // полный WEB адрес сайта
+    $config['path']['root']['web'] = 'https://' . $_SERVER['HTTP_HOST'];     // полный WEB адрес сайта
 } else {
     $config['path']['root']['web'] = null;
 }
-$config['path']['root']['server'] = dirname(__FILE__, 2);           // полный путь до сайта в файловой системе
+$config['path']['root']['server'] = dirname(dirname(__FILE__));           // полный путь до сайта в файловой системе
 
 /**
  * Для CLI режима использовать
@@ -224,11 +224,13 @@ $config['module']['topic']['max_length'] = 50000;       // Максимальн�
 $config['module']['topic']['link_max_length'] = 1000;    // Максимальное количество символов в одном топике-ссылке
 $config['module']['topic']['question_max_length'] = 1000;// Максимальное количество символов в одном топике-опросе
 $config['module']['topic']['allow_empty_tags'] = false; // Разрешать или нет не заполнять теги
+
 // URL-слаги топиков (ранее плагин niceurl)
 $config['module']['topic']['slug']['table'] = '___db.table.prefix___niceurl_topic';
 $config['module']['topic']['slug']['url'] = '/%blog%/%title%';
 $config['module']['topic']['slug']['url_postfix'] = '.html';
 $config['module']['topic']['slug']['url_personal_blog'] = 'p';
+
 // Модуль Scheduler (очередь отложенных задач, запускается кроном раз в минуту)
 $config['module']['scheduler']['batch_size'] = 50;      // Максимум задач за один запуск крона
 $config['module']['scheduler']['max_attempts'] = 3;     // Максимум попыток выполнения задачи
@@ -296,7 +298,7 @@ $config['module']['mail_queue']['lock_ttl'] = 900;       // Через скол�
 $config['module']['image']['default']['watermark_use'] = false;
 $config['module']['image']['default']['watermark_type'] = 'text';
 $config['module']['image']['default']['watermark_position'] = '0,24';
-$config['module']['image']['default']['watermark_text'] = '(c) LiveStreet';
+$config['module']['image']['default']['watermark_text'] = '(c) Imaginaria';
 $config['module']['image']['default']['watermark_font'] = 'arial';
 $config['module']['image']['default']['watermark_font_color'] = '255,255,255';
 $config['module']['image']['default']['watermark_font_size'] = '10';
@@ -341,6 +343,8 @@ $config['module']['wall']['per_page'] = 10;                // Число соо�
 $config['module']['wall']['text_max'] = 250;            // Ограничение на максимальное количество символов в одном сообщении на стене
 $config['module']['wall']['text_min'] = 1;              // Ограничение на минимальное количество символов в одном сообщении на стене
 
+// Модуль RSS
+$config['module']['rss']['sufficient_rating'] = 3;      // Порог рейтинга для попадания в RSS-ленту (в config.php дефолта нет)
 
 /**
  * Настройка топика-фотосета
@@ -387,7 +391,7 @@ $config['logger']['level'] = 'debug';
 /**
  * Настройка подключения к Manticore/Searchd (SphinxQL)
  */
-$config['searchd']['params']['host'] = 'localhost';
+$config['searchd']['params']['host'] = '127.0.0.1';
 $config['searchd']['params']['port'] = 9306;
 $config['searchd']['params']['user'] = 'root';
 $config['searchd']['params']['password'] = '';
