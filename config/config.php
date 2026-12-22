@@ -1,6 +1,11 @@
 <?php
 
 /**
+ * Настройки глобального поведения
+ */
+$config['global']['maintenance'] = false; // true — включить страницу обслуживания (templates/maintenance.html)
+
+/**
  * Настройки HTML вида
  */
 $config['view']['skin'] = 'synio';                                                              // шаблон(скин)
@@ -9,11 +14,6 @@ $config['view']['description'] = 'Description your site'; // seo description
 $config['view']['keywords'] = 'site, google, internet';      // seo keywords
 $config['view']['tinymce'] = false;  // использовать или нет визуальный редактор TinyMCE
 
-// Настройки редактора постов (отдельная страница, не зависит от скина)
-$config['editor']['wysiwyg']['enabled'] = false;          // включить визуальный редактор
-$config['editor']['wysiwyg']['editor'] = '';       // '' | 'medium' | 'tinymce'
-
-$config['editor']['markdown']['enabled'] = false;        // Markdown-режим (пока резерв)
 $config['view']['noindex'] = true;   // "прятать" или нет ссылки от поисковиков, оборачивая их в тег <noindex> и добавляя rel="nofollow"
 $config['view']['img_resize_width'] = 570;    // до какого размера в пикселях ужимать картинку по щирине при загрузки её в топики и комменты
 $config['view']['img_max_width'] = 5000;    // максимальная ширина загружаемых изображений в пикселях
@@ -28,6 +28,13 @@ $config['view']['broadcast']['live'] = false;
 $config['view']['broadcast']['interval'] = 60;
 
 /**
+ * Настройки редактора постов (отдельная страница, не зависит от скина)
+ */
+$config['editor']['wysiwyg']['enabled'] = false;          // включить визуальный редактор
+$config['editor']['wysiwyg']['editor'] = '';       // '' | 'medium' | 'tinymce'
+$config['editor']['markdown']['enabled'] = false;        // Markdown-режим (пока резерв)
+
+/**
  * Настройки СЕО для вывода топиков
  */
 $config['seo']['description_words_count'] = 20;               // количество слов из топика для вывода в метатег description
@@ -36,7 +43,6 @@ $config['seo']['description_words_count'] = 20;               // количес�
  * Настройка пагинации
  */
 $config['pagination']['pages']['count'] = 4;                  // количество ссылок на другие страницы в пагинации
-
 
 /**
  * Настройка путей

@@ -1,3 +1,11 @@
+imaginaria (2.49.1) unstable; urgency=medium
+
+  * [*] config/config.php: настройки редактора постов выделены в отдельный блок, добавлен явный комментарий для global.maintenance
+  * [*] templates/skin/synio/header.tpl: удалены устаревший meta google-site-verification и закомментированный код Matomo, глобальные переменные шаблона переведены на const, убраны лишние пустые строки
+  * [*] config/nginx/imaginaria.conf: время кеширования CSS/JS и merged-ассетов снижено до 5m; остальная статика остаётся 7d
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Wed, 23 Dec 2026 00:50:55 +0300
+
 imaginaria (2.49.0) stable; urgency=medium
 
   * [*] Мобильная версия synio: адаптивная шапка с меню-бургером, одноколоночная раскладка, скрытие лишней навигации и кнопки создания, перестроены подвал топика и карточка комментария

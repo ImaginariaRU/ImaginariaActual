@@ -16,7 +16,7 @@
 	
 	<meta name="description" content="{$sHtmlDescription}">
 	<meta name="keywords" content="{$sHtmlKeywords}">
-	<meta name="google-site-verification" content="Ta-VrTs7WtoIsWkkcKR7FPKT5EAyJIRDAMcCUK6kaks" />
+
 	{$aHtmlHeadFiles.css}
 	
 	<link href='https://fonts.googleapis.com/css?family=PT+Sans:400,700&subset=latin,cyrillic' rel='stylesheet' type='text/css'>
@@ -43,18 +43,17 @@
 	{if $bRefreshToHome}
 		<meta  HTTP-EQUIV="Refresh" CONTENT="3; URL={cfg name='path.root.web'}/">
 	{/if}
-	
-	
+
 	<script type="text/javascript">
-		var DIR_WEB_ROOT 			= '{cfg name="path.root.web"}';
-		var DIR_STATIC_SKIN 		= '{cfg name="path.static.skin"}';
-		var DIR_ROOT_ENGINE = '{cfg name="path.public.web"}';
-		var DIR_ROOT_ENGINE_LIB 	= '{cfg name="path.root.engine_lib"}';
-		var LIVESTREET_SECURITY_KEY = '{$LIVESTREET_SECURITY_KEY}';
-		var SESSION_ID				= '{$_sPhpSessionId}';
-		var BLOG_USE_TINYMCE		= '{cfg name="view.tinymce"}';
-		
-		var TINYMCE_LANG = 'ru';
+		const DIR_WEB_ROOT = '{cfg name="path.root.web"}';
+		const DIR_STATIC_SKIN = '{cfg name="path.static.skin"}';
+		const DIR_ROOT_ENGINE = '{cfg name="path.public.web"}';
+		const DIR_ROOT_ENGINE_LIB = '{cfg name="path.root.engine_lib"}';
+		const LIVESTREET_SECURITY_KEY = '{$LIVESTREET_SECURITY_KEY}';
+		const SESSION_ID = '{$_sPhpSessionId}';
+		const BLOG_USE_TINYMCE = '{cfg name="view.tinymce"}';
+
+		const TINYMCE_LANG = 'ru';
 
 		var aRouter = new Array();
 		{foreach from=$aRouter key=sPage item=sPath}
@@ -62,30 +61,8 @@
 		{/foreach}
 	</script>
 
-<!-- Matomo -->
-{*
-<script type="text/javascript">
-  window.Base64 ={ keyStr:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",encode:function(b){ var c="",d=0;for(b=Base64._utf8_encode(b);d<b.length;){ var a=b.charCodeAt(d++);var e=b.charCodeAt(d++);var f=b.charCodeAt(d++);var k=a>>2;a=(a&3)<<4|e>>4;var h=(e&15)<<2|f>>6;var g=f&63;isNaN(e)?h=g=64:isNaN(f)&&(g=64);c=c+Base64.keyStr.charAt(k)+Base64.keyStr.charAt(a)+Base64.keyStr.charAt(h)+Base64.keyStr.charAt(g) }return c },_utf8_encode:function(b){ b=b.replace(/\r\n/g,"\n");for(var c="",d=0;d<
-b.length;d++){ var a=b.charCodeAt(d);128>a?c+=String.fromCharCode(a):(127<a&&2048>a?c+=String.fromCharCode(a>>6|192):(c+=String.fromCharCode(a>>12|224),c+=String.fromCharCode(a>>6&63|128)),c+=String.fromCharCode(a&63|128)) }return c } };
-  var _paq = window._paq = window._paq || [];
-  _paq.push(['setCustomRequestProcessing', function (r) { return 'q=' + window.Base64.encode(r) + '&'; }]);
-{if !is_null($oUserCurrent)}  _paq.push(['setUserId', '{$oUserCurrent->getLogin()}']); {/if}
-  _paq.push(['trackPageView']);
-  _paq.push(['enableLinkTracking']);
-  (function() {
-    var u="//status.imaginaria.ru/";
-    _paq.push(['setTrackerUrl', u+'QcqPRRcaRVy38Mt28YSHR7xE.php']);
-    _paq.push(['setSiteId', '1']);
-    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-    g.type='text/javascript'; g.async=true; g.src=u+'MPCJGaWVkktMHz5KAs5NvTs6.js'; s.parentNode.insertBefore(g,s);
-  })();
-</script>
-*}
-<!-- End Matomo Code -->
-
 	{$aHtmlHeadFiles.js}
 
-	
 	<script type="text/javascript">
 		var tinyMCE = false;
 		ls.lang.load({json var = $aLangJs});
@@ -93,7 +70,6 @@ b.length;d++){ var a=b.charCodeAt(d);128>a?c+=String.fromCharCode(a):(127<a&&204
 		ls.registry.set('block_stream_show_tip',{json var=$oConfig->Get('block.stream.show_tip')});
 	</script>
 
-	
 	{if {cfg name='view.grid.type'} == 'fluid'}
 		<style>
 			:root {
@@ -114,8 +90,6 @@ b.length;d++){ var a=b.charCodeAt(d);128>a?c+=String.fromCharCode(a):(127<a&&204
 	{hook run='html_head_end'}
 </head>
 
-
-
 {if $oUserCurrent}
 	{assign var=body_classes value=$body_classes|cat:' ls-user-role-user'}
 	
@@ -135,18 +109,14 @@ b.length;d++){ var a=b.charCodeAt(d);128>a?c+=String.fromCharCode(a):(127<a&&204
 
 <body class="{$body_classes} width-{cfg name='view.grid.type'}">
 	{hook run='body_begin'}
-	
-	
+
 	{if $oUserCurrent}
 		{include file='window_write.tpl'}
 		{include file='window_favourite_form_tags.tpl'}
 	{else}
 		{include file='window_login.tpl'}
 	{/if}
-	
 
-
-	
 	<div id="header-back"></div>
 	
 	<div id="container" class="{hook run='container_class'}">
