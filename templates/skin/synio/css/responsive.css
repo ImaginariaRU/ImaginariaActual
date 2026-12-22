@@ -360,8 +360,13 @@
 	}
 
 	/* Комментарии */
+	/* Отступ вложенных комментариев: 5px относительно родителя */
 	.comment-wrapper .comment-wrapper {
-		padding-left: 20px;
+		padding-left: 5px;
+	}
+
+	.comment.comment-item > .folding {
+		display: none !important;
 	}
 
 	.comment.comment-item {
