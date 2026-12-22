@@ -15,14 +15,15 @@ class Page extends Mapper
     {
         $table = Config::Get('db.table.page');
         $sql = "INSERT INTO {$table}
-            (page_pid, page_url, page_url_full, page_title, page_text, page_date_add,
+            (page_pid, page_url, page_url_full, page_url_external, page_title, page_text, page_date_add,
              page_seo_keywords, page_seo_description, page_active, page_main, page_sort, page_auto_br)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?d, ?d, ?d, ?d)";
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?d, ?d, ?d, ?d)";
         return $this->oDb->query(
             $sql,
             $oPage->getPid(),
             $oPage->getUrl(),
             $oPage->getUrlFull(),
+            $oPage->getUrlExternal(),
             $oPage->getTitle(),
             $oPage->getText(),
             $oPage->getDateAdd(),
@@ -39,7 +40,7 @@ class Page extends Mapper
     {
         $table = Config::Get('db.table.page');
         $sql = "UPDATE {$table}
-                SET page_pid = ?, page_url = ?, page_url_full = ?, page_title = ?, page_text = ?,
+                SET page_pid = ?, page_url = ?, page_url_full = ?, page_url_external = ?, page_title = ?, page_text = ?,
                     page_date_edit = ?, page_seo_keywords = ?, page_seo_description = ?,
                     page_active = ?d, page_main = ?d, page_sort = ?d, page_auto_br = ?d
                 WHERE page_id = ?d";
@@ -48,6 +49,7 @@ class Page extends Mapper
             $oPage->getPid(),
             $oPage->getUrl(),
             $oPage->getUrlFull(),
+            $oPage->getUrlExternal(),
             $oPage->getTitle(),
             $oPage->getText(),
             $oPage->getDateEdit(),

@@ -49,6 +49,16 @@ class Page extends Entity
         $this->_aData['page_url_full'] = $data;
     }
 
+    public function getUrlExternal()
+    {
+        return $this->_getDataOne('page_url_external');
+    }
+
+    public function setUrlExternal($data)
+    {
+        $this->_aData['page_url_external'] = $data;
+    }
+
     public function getTitle()
     {
         return $this->_getDataOne('page_title');

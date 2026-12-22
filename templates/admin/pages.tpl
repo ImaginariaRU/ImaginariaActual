@@ -23,10 +23,16 @@
                             <td>
                                 <span style="padding-left: {$oPage->getLevel()*20}px">
                                     {if $oPage->getLevel()>0}↳ {/if}
-                                    <a href="{router page='page'}{$oPage->getUrlFull()}/">{$oPage->getTitle()|escape:'html'}</a>
+                                    <a href="{if $oPage->getUrlExternal()}{$oPage->getUrlExternal()|escape:'html'}{else}{router page='page'}{$oPage->getUrlFull()}/{/if}"{if $oPage->getUrlExternal()} target="_blank" rel="noopener noreferrer"{/if}>{$oPage->getTitle()|escape:'html'}</a>
                                 </span>
                             </td>
-                            <td><code>/{$oPage->getUrlFull()|escape:'html'}/</code></td>
+                            <td>
+                                {if $oPage->getUrlExternal()}
+                                    <a href="{$oPage->getUrlExternal()|escape:'html'}" target="_blank" rel="noopener noreferrer"><code>{$oPage->getUrlExternal()|escape:'html'}</code></a>
+                                {else}
+                                    <code>/{$oPage->getUrlFull()|escape:'html'}/</code>
+                                {/if}
+                            </td>
                             <td>{if $oPage->getActive()}<span class="adm-badge adm-badge-success">да</span>{else}<span class="adm-badge adm-badge-muted">нет</span>{/if}</td>
                             <td>{if $oPage->getMain()}<span class="adm-badge adm-badge-success">да</span>{else}<span class="adm-badge adm-badge-muted">нет</span>{/if}</td>
                             <td>{$oPage->getSort()}</td>

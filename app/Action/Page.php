@@ -36,6 +36,11 @@ class Page extends Action
             return $this->EventNotFound();
         }
 
+        if ($oPage->getUrlExternal()) {
+            Router::Location($oPage->getUrlExternal());
+            return;
+        }
+
         $this->Viewer()->AddHtmlTitle($oPage->getTitle());
         if ($oPage->getSeoKeywords()) {
             $this->Viewer()->SetHtmlKeywords($oPage->getSeoKeywords());

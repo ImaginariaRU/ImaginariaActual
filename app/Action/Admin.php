@@ -1480,6 +1480,8 @@ class Admin extends Action
     {
         $iPageId = (int)getRequestStr('page_id', '0', 'post');
         $sTitle = trim((string)getRequestStr('page_title', '', 'post'));
+        $bExternal = (bool)getRequest('page_external');
+        $sExternalUrl = trim((string)getRequestStr('page_url_external', '', 'post'));
         $sUrl = preg_replace('/\s+/u', '_', trim((string)getRequestStr('page_url', '', 'post')));
         $sText = (string)getRequestStr('page_text', '', 'post');
         $sSeoKeywords = trim((string)getRequestStr('page_seo_keywords', '', 'post'));
@@ -1491,39 +1493,68 @@ class Admin extends Action
             $this->AdminError('Название страницы должно быть от 2 до 200 символов.');
             return;
         }
-        if (!func_check($sUrl, 'login', 1, 50) || $sUrl === 'admin') {
-            $this->AdminError('URL должен быть от 1 до 50 символов, латиница/цифры/-/_ и не равен admin.');
-            return;
-        }
-        if (!func_check($sText, 'text', 1, 50000)) {
-            $this->AdminError('Текст страницы должен быть от 1 до 50000 символов.');
-            return;
-        }
         if ($sSort !== '' && !is_numeric($sSort)) {
             $this->AdminError('Сортировка должна быть числом.');
             return;
         }
 
-        $oParent = null;
-        if ($iPid > 0) {
-            $oParent = $this->Page()->GetPageById($iPid);
-            if (!$oParent) {
-                $this->AdminError('Неверно выбрана родительская страница.');
-                return;
-            }
-            if ($iPageId > 0 && $this->PageParentCreatesCycle($iPageId, $iPid)) {
-                $this->AdminError('Нельзя вложить страницу в саму себя или в собственный подраздел.');
-                return;
-            }
-        }
-        $sUrlFull = $oParent ? $oParent->getUrlFull() . '/' . $sUrl : $sUrl;
-
+        $oPage = null;
         if ($iPageId > 0) {
             $oPage = $this->Page()->GetPageById($iPageId);
             if (!$oPage) {
                 $this->AdminError('Страница не найдена.');
                 return;
             }
+        }
+
+        $oParent = null;
+        if ($bExternal) {
+            if ($sExternalUrl === '' || mb_strlen($sExternalUrl, 'UTF-8') > 255 || !filter_var($sExternalUrl, FILTER_VALIDATE_URL)) {
+                $this->AdminError('Укажите корректную внешнюю ссылку (не длиннее 255 символов).');
+                return;
+            }
+            $sScheme = strtolower((string)parse_url($sExternalUrl, PHP_URL_SCHEME));
+            if (!in_array($sScheme, array('http', 'https'), true)) {
+                $this->AdminError('Внешняя ссылка должна начинаться с http:// или https://');
+                return;
+            }
+            if ($oPage && (string)$oPage->getUrl() !== '') {
+                $sUrl = (string)$oPage->getUrl();
+            } else {
+                $sUrl = 'external-' . strtolower(bin2hex(random_bytes(6)));
+            }
+            $sUrlFull = $sUrl;
+            $sText = '';
+            $sSeoKeywords = '';
+            $sSeoDescription = '';
+            $iPid = 0;
+            $sAutoBr = 0;
+        } else {
+            $sExternalUrl = null;
+            $sAutoBr = getRequest('page_auto_br') ? 1 : 0;
+            if (!func_check($sUrl, 'login', 1, 50) || $sUrl === 'admin') {
+                $this->AdminError('URL должен быть от 1 до 50 символов, латиница/цифры/-/_ и не равен admin.');
+                return;
+            }
+            if (!func_check($sText, 'text', 1, 50000)) {
+                $this->AdminError('Текст страницы должен быть от 1 до 50000 символов.');
+                return;
+            }
+            if ($iPid > 0) {
+                $oParent = $this->Page()->GetPageById($iPid);
+                if (!$oParent) {
+                    $this->AdminError('Неверно выбрана родительская страница.');
+                    return;
+                }
+                if ($iPageId > 0 && $this->PageParentCreatesCycle($iPageId, $iPid)) {
+                    $this->AdminError('Нельзя вложить страницу в саму себя или в собственный подраздел.');
+                    return;
+                }
+            }
+            $sUrlFull = $oParent ? $oParent->getUrlFull() . '/' . $sUrl : $sUrl;
+        }
+
+        if ($oPage) {
             $oPage->setDateEdit(date('Y-m-d H:i:s'));
         } else {
             $oPage = new \Imaginaria\Module\Page\Entity\Page();
@@ -1533,13 +1564,14 @@ class Admin extends Action
         $oPage->setPid($iPid > 0 ? $iPid : null);
         $oPage->setUrl($sUrl);
         $oPage->setUrlFull($sUrlFull);
+        $oPage->setUrlExternal($bExternal ? $sExternalUrl : null);
         $oPage->setTitle($sTitle);
         $oPage->setText($sText);
         $oPage->setSeoKeywords($sSeoKeywords !== '' ? $sSeoKeywords : null);
         $oPage->setSeoDescription($sSeoDescription !== '' ? $sSeoDescription : null);
         $oPage->setActive(getRequest('page_active') ? 1 : 0);
         $oPage->setMain(getRequest('page_main') ? 1 : 0);
-        $oPage->setAutoBr(getRequest('page_auto_br') ? 1 : 0);
+        $oPage->setAutoBr($sAutoBr);
         if ($sSort === '') {
             if ($iPageId > 0) {
                 $sSort = (int)$oPage->getSort();
@@ -1556,6 +1588,7 @@ class Admin extends Action
                     'page_id' => (int)$oPage->getId(),
                     'title' => (string)$oPage->getTitle(),
                     'url_full' => (string)$oPage->getUrlFull(),
+                    'url_external' => (string)$oPage->getUrlExternal(),
                 ));
                 $this->AdminNotice('Страница обновлена.');
             } else {
@@ -1567,6 +1600,7 @@ class Admin extends Action
                     'page_id' => (int)$oPage->getId(),
                     'title' => (string)$oPage->getTitle(),
                     'url_full' => (string)$oPage->getUrlFull(),
+                    'url_external' => (string)$oPage->getUrlExternal(),
                 ));
                 $this->AdminNotice('Страница добавлена.');
             } else {
