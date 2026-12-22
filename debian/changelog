@@ -1,3 +1,9 @@
+imaginaria (2.48.16) unstable; urgency=medium
+
+  * [*] templates/skin/synio/comment.tpl, templates/skin/synio/css/comments.css, templates/skin/synio/css/responsive.css: шапка комментария (аватар, имя, дата, избранное) вынесена над текстом, действия и оценка — под текст; обновлён вид комментариев на десктопе и мобильных, на мобильных уменьшены отступы и вложенность
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Tue, 22 Dec 2026 22:40:18 +0300
+
 imaginaria (2.48.15) unstable; urgency=medium
 
   * [*] templates/skin/synio/css/responsive.css: на мобильных на странице просмотра поста скрыт чекбокс «подписаться на новые комментарии»

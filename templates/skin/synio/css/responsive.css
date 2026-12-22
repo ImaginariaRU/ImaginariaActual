@@ -359,6 +359,33 @@
 		display: none;
 	}
 
+	/* Комментарии */
+	.comment-wrapper .comment-wrapper {
+		padding-left: 20px;
+	}
+
+	.comment.comment-item {
+		margin-bottom: 12px;
+	}
+
+	.comment.comment-item > .comment-header {
+		gap: 6px;
+		margin-bottom: 6px;
+	}
+
+	.comment.comment-item > .comment-header .comment-info {
+		gap: 2px 8px;
+	}
+
+	.comment.comment-item > .comment-content {
+		padding: 8px 10px 9px;
+		margin-bottom: 6px;
+	}
+
+	.comment.comment-item > .comment-footer .comment-info {
+		gap: 4px 10px;
+	}
+
 	/* Подвал топика */
 	.topic .topic-footer .topic-info {
 		position: relative;
