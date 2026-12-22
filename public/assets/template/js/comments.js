@@ -141,10 +141,10 @@ ls.comments = (function ($) {
                 if (aCmt.length > 0 && result.iMaxIdComment) {
                     $("#comment_last_id").val(result.iMaxIdComment);
                     $('#count-comments').text(parseInt($('#count-comments').text()) + aCmt.length);
-                    if (ls.blocks) {
-                        var curItemBlock = ls.blocks.getCurrentItem('stream');
-                        if (curItemBlock.data('type') == 'comment') {
-                            ls.blocks.load(curItemBlock, 'stream');
+                    if (window.ImaginariaBroadcast && typeof window.ImaginariaBroadcast.refresh === 'function') {
+                        var activeStreamItem = document.querySelector('.js-block-stream-item.active');
+                        if (activeStreamItem && activeStreamItem.dataset.type === 'comment') {
+                            window.ImaginariaBroadcast.refresh('comment');
                         }
                     }
                 }

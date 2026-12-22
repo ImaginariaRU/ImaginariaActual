@@ -250,6 +250,12 @@
         }
     }
 
+    window.ImaginariaBroadcast = Object.assign(window.ImaginariaBroadcast || {}, {
+        refresh: function (type) {
+            return loadStream(type || activeType, {manual: true});
+        }
+    });
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
     } else {

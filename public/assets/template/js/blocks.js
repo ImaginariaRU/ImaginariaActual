@@ -33,7 +33,10 @@ ls.blocks = (function ($) {
         if (!type) return;
         type = block + '_' + type;
 
-        params = $.extend(true, {}, this.options.type[type].params || {}, params || {});
+        var typeConfig = this.options.type[type];
+        if (!typeConfig) return;
+
+        params = $.extend(true, {}, typeConfig.params || {}, params || {});
 
         var content = $('.js-block-' + block + '-content');
         this.showProgress(content);
@@ -41,7 +44,7 @@ ls.blocks = (function ($) {
         $('.js-block-' + block + '-item').removeClass(this.options.active);
         $(obj).addClass(this.options.active);
 
-        ls.ajax(this.options.type[type].url, params, function (result) {
+        ls.ajax(typeConfig.url, params, function (result) {
             var args = [content, result];
             ls.hook.marker('onLoadBefore');
             this.onLoad.apply(this, args);
