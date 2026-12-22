@@ -9,8 +9,6 @@
 		<li {if $sMenuHeadItemSelect=='people'}class="active"{/if}><a href="{router page='people'}">{$aLang.people}</a> <i></i></li>
 		<li {if $sMenuHeadItemSelect=='stream'}class="active"{/if}><a href="{router page='stream'}">{$aLang.stream_menu}</a> <i></i></li>
 
-        <li><a href="https://rpglinks.rpg-world.org/" target="_blank">Ссылки</a> <i></i></li>
-
 		{hook run='main_menu_item'}
 
 		<li><a href="{router page='search'}">ПОИСК</a> <i></i></li>
@@ -20,8 +18,7 @@
 	<ul class="dropdown-nav-main dropdown-menu" id="dropdown-mainmenu-menu"></ul>
 
 	{hook run='main_menu'}
-	
-	
+
 	{hook run='userbar_nav'}
 	
 	{if $oUserCurrent}
@@ -48,7 +45,7 @@
 				<li class="item-publications"><i class="item-icon"></i><a href="{$oUserCurrent->getUserWebPath()}created/topics/">{$aLang.dropdown_menu_publications}</a></li>
 				<li class="item-favourite"><i class="item-icon"></i><a href="{$oUserCurrent->getUserWebPath()}favourites/topics/">{$aLang.user_menu_profile_favourites}</a></li>
 
-<li class="item-wall"><i class="item-icon"></i><a href="/wall">Стена</a></li>
+				<li class="item-wall"><i class="item-icon"></i><a href="/wall">Стена</a></li>
 
 				<li class="item-profile"><i class="item-icon"></i><a href="{$oUserCurrent->getUserWebPath()}">{$aLang.footer_menu_user_profile}</a></li>
 				<li class="item-settings"><i class="item-icon"></i><a href="{router page='settings'}profile/">{$aLang.user_settings}</a></li>
