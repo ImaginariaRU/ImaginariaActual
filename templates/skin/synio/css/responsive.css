@@ -355,6 +355,10 @@
 		margin-left: auto;
 	}
 
+	.comments-header .subscribe {
+		display: none;
+	}
+
 	/* Подвал топика */
 	.topic .topic-footer .topic-info {
 		position: relative;

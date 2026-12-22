@@ -1,3 +1,9 @@
+imaginaria (2.48.15) unstable; urgency=medium
+
+  * [*] templates/skin/synio/css/responsive.css: на мобильных на странице просмотра поста скрыт чекбокс «подписаться на новые комментарии»
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Tue, 22 Dec 2026 22:31:36 +0300
+
 imaginaria (2.48.14) unstable; urgency=medium
 
   * [+] admin.tools/migrate_db_2_48_13_to_2_48_14.php: идемпотентная миграция переименовывает все персональные блоги в «Личный блог: <логин>»
