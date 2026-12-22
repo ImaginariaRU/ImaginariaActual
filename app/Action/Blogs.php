@@ -108,7 +108,8 @@ class Blogs extends Action
         /**
          * Передан ли номер страницы
          */
-        $iPage = preg_match("/^\d+$/i", $this->GetEventMatch(2)) ? $this->GetEventMatch(2) : 1;
+        $sEventMatch = (string)$this->GetEventMatch(2);
+        $iPage = preg_match("/^\d+$/i", $sEventMatch) ? (int)$sEventMatch : 1;
         /**
          * Получаем список блогов
          */
