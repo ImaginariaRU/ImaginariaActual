@@ -833,6 +833,14 @@ textarea.medium-editor-hidden {
 		display: none;
 	}
 
+	#blog_id {
+		width: 80%;
+		max-width: 80%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
 	.im-editor-grid {
 		grid-template-columns: minmax(0, 1fr);
 	}

@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>{$sHtmlTitle}</title>
-	<link rel="stylesheet" href="{cfg name='path.public.web'}/assets/editor/css/editor.css?v=2">
+	<link rel="stylesheet" href="{cfg name='path.public.web'}/assets/editor/css/editor.css?v=3">
 	{if $sEditorMode == 'medium'}
 		<link rel="stylesheet" href="{cfg name='path.public.web'}/assets/editor/vendor/medium-editor/medium-editor.min.css?v=1">
 		<link rel="stylesheet" href="{cfg name='path.public.web'}/assets/editor/vendor/medium-editor/themes/default.css?v=1">

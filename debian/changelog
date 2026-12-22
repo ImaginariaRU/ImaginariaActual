@@ -1,3 +1,9 @@
+imaginaria (2.48.21) unstable; urgency=medium
+
+  * [*] public/assets/editor/css/editor.css, templates/editor/header.tpl: в мобильном редакторе постов выпадающий список блогов ограничен шириной 80% с обрезкой длинных названий; обновлена версия CSS
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Tue, 22 Dec 2026 23:07:23 +0300
+
 imaginaria (2.48.20) unstable; urgency=medium
 
   * [*] public/assets/editor/css/editor.css, templates/editor/header.tpl: в мобильной версии редактора постов скрыты кнопка и контейнер поиска; обновлена версия CSS
