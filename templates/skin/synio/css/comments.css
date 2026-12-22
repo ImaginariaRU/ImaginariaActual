@@ -123,31 +123,8 @@
 .comment .comment-actions li { display: inline; margin-right: 10px; }
 
 
-/* Обновлённая структура комментария: шапка / текст / подвал */
-.comment.comment-item { min-height: 0; margin-bottom: 14px; padding: 0; position: relative; }
-.comment.comment-item > .comment-header { display: flex; align-items: center; gap: 8px; min-height: 30px; margin-bottom: 8px; }
-.comment.comment-item > .comment-header .comment-avatar-link { flex: 0 0 auto; line-height: 0; }
-.comment.comment-item > .comment-header .comment-avatar { position: static; top: auto; left: auto; display: block; width: 30px; height: 30px; border-radius: 3px; }
-
-.comment.comment-item .comment-info { position: static; top: auto; padding: 0; line-height: 1.3; overflow: visible; font-size: 11px; }
-.comment.comment-item .comment-info li { float: none; height: auto; margin: 0; padding: 0; }
-
-.comment.comment-item > .comment-header .comment-info { display: flex; flex: 1 1 auto; align-items: center; flex-wrap: wrap; gap: 4px 10px; min-width: 0; }
-.comment.comment-item > .comment-header .comment-info li.comment-author.comment-topic-author { padding-left: 0; }
-.comment.comment-item > .comment-header .comment-info li.comment-favourite { top: 0; margin-left: auto; display: inline-flex; align-items: center; gap: 3px; }
-.comment.comment-item > .comment-header .comment-info li.comment-favourite .favourite-count { top: 0; }
-
-.comment.comment-item > .comment-content { margin: 0 0 8px; padding: 10px 12px 11px; border-radius: 5px; }
-.comment.comment-item > .comment-content:before,
-.comment.comment-item > .comment-content:after { display: none; }
-
-.comment.comment-item > .comment-footer .comment-info { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
-.comment.comment-item > .comment-footer .comment-info li.comment-link,
-.comment.comment-item > .comment-footer .comment-info li.goto { top: 0; }
-.comment.comment-item > .comment-footer .comment-info li.vote { position: static; top: auto; right: auto; margin-left: auto; display: inline-flex; align-items: center; gap: 4px; }
-.comment.comment-item > .comment-footer .comment-info li.vote .vote-count { float: none; margin-right: 2px; padding-top: 0; }
-.comment.comment-item > .comment-footer .comment-info li.vote .vote-down,
-.comment.comment-item > .comment-footer .comment-info li.vote .vote-up { float: none; margin-left: 0; }
+.comment.comment-item > .comment-header,
+.comment.comment-item > .comment-footer { display: contents; }
 
 
 /* Форма комментирования */

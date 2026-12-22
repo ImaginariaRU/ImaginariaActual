@@ -365,25 +365,110 @@
 	}
 
 	.comment.comment-item {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: 8px;
+		row-gap: 6px;
+		min-height: 0;
 		margin-bottom: 12px;
+		padding: 0;
 	}
 
-	.comment.comment-item > .comment-header {
-		gap: 6px;
-		margin-bottom: 6px;
+	.comment.comment-item > a[name] {
+		display: none;
 	}
 
-	.comment.comment-item > .comment-header .comment-info {
-		gap: 2px 8px;
+	.comment.comment-item > .comment-header .comment-avatar-link {
+		order: 1;
+		flex: 0 0 auto;
+		line-height: 0;
+	}
+
+	.comment.comment-item > .comment-header .comment-avatar-link .comment-avatar {
+		position: static;
+		top: auto;
+		left: auto;
+		display: block;
+		width: 30px;
+		height: 30px;
+		border-radius: 3px;
+	}
+
+	.comment.comment-item > .comment-footer > .comment-info {
+		display: contents;
+	}
+
+	.comment.comment-item > .comment-footer > .comment-info > li {
+		order: 8;
+		float: none;
+		height: auto;
+		margin: 0;
+		padding: 0;
+	}
+
+	.comment.comment-item > .comment-footer > .comment-info > li.comment-author {
+		order: 2;
+	}
+
+	.comment.comment-item > .comment-footer > .comment-info > li.comment-date {
+		order: 3;
+	}
+
+	.comment.comment-item > .comment-footer > .comment-info > li.comment-favourite {
+		order: 4;
+		top: 0;
+		margin-left: auto;
+		display: inline-flex;
+		align-items: center;
+		gap: 3px;
+	}
+
+	.comment.comment-item > .comment-footer > .comment-info > li.comment-favourite .favourite-count {
+		top: 0;
 	}
 
 	.comment.comment-item > .comment-content {
+		order: 6;
+		flex: 0 0 100%;
+		box-sizing: border-box;
+		width: 100%;
+		margin: 0;
 		padding: 8px 10px 9px;
-		margin-bottom: 6px;
+		border-radius: 5px;
 	}
 
-	.comment.comment-item > .comment-footer .comment-info {
-		gap: 4px 10px;
+	.comment.comment-item > .comment-content:before,
+	.comment.comment-item > .comment-content:after {
+		display: none;
+	}
+
+	.comment.comment-item > .comment-footer > .comment-info > li.comment-link,
+	.comment.comment-item > .comment-footer > .comment-info > li.goto {
+		top: 0;
+	}
+
+	.comment.comment-item > .comment-footer > .comment-info > li.vote {
+		order: 20;
+		position: static;
+		top: auto;
+		right: auto;
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		margin: 0 0 0 auto;
+	}
+
+	.comment.comment-item > .comment-footer > .comment-info > li.vote .vote-count {
+		float: none;
+		margin-right: 2px;
+		padding-top: 0;
+	}
+
+	.comment.comment-item > .comment-footer > .comment-info > li.vote .vote-down,
+	.comment.comment-item > .comment-footer > .comment-info > li.vote .vote-up {
+		float: none;
+		margin-left: 0;
 	}
 
 	/* Подвал топика */
