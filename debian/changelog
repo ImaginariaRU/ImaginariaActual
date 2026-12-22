@@ -1,3 +1,9 @@
+imaginaria (2.48.11) unstable; urgency=medium
+
+  * [*] templates/skin/synio/css/responsive.css: увеличен и выровнен отступ между именем автора и иконками в мобильном подвале топика
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Tue, 22 Dec 2026 22:01:10 +0300
+
 imaginaria (2.48.10) unstable; urgency=medium
 
   * [*] templates/skin/synio/css/responsive.css: в мобильном подвале топика дата перенесена на вторую строку, иконки комментариев, избранного и «Поделиться» — на первую
