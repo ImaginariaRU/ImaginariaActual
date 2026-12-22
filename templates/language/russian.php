@@ -15,7 +15,7 @@ return array(
 	'blogs_readers' => 'Читателей',
 	'blogs_rating' => 'Рейтинг',
 	'blogs_owner' => 'Смотритель',
-	'blogs_personal_title' => 'Блог им.',
+	'blogs_personal_title' => 'Личный блог:',
 	'blogs_personal_description' => 'Это ваш персональный блог.',
 	'blog_closed' => 'Закрытый блог',
 	'blog_no_topic' => 'Сюда еще никто не успел написать',
