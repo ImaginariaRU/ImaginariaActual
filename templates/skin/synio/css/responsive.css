@@ -335,18 +335,24 @@
 	}
 
 	#nav .button.button-write {
-		float: none;
-		display: inline-block;
-		margin: 0 0 8px;
+		display: none;
 	}
 
 	#nav .search-header {
+		display: flex;
+		justify-content: flex-end;
+		float: none;
 		clear: none;
+		width: 100%;
 		margin-top: 0;
 	}
 
 	#nav .search-header .search-header-show {
-		margin-top: 6px;
+		margin-top: 0;
+	}
+
+	#nav .search-header .search-header-form {
+		margin-left: auto;
 	}
 
 	#footer {
