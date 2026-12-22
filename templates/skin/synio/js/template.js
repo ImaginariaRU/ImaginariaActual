@@ -515,11 +515,14 @@ jQuery(document).ready(function($){
 		}
 		var search_form = $('#search-header-form');
 		var write 		= $('#modal_write_show');
+		var isMobile 	= function() { return $(window).width() <= 767; };
 
 		search_show.click(function(){
 			search_form.toggle().find('.input-text').focus();
 			$(this).toggle();
-			write.toggle();
+			if (!isMobile()) {
+				write.toggle();
+			}
 			return false;
 		});
 
@@ -527,7 +530,9 @@ jQuery(document).ready(function($){
 			if (search_form.find('.input-text').val() == '') {
 				search_form.hide();
 				search_show.show();
-				write.show();
+				if (!isMobile()) {
+					write.show();
+				}
 			}
 		});
 

@@ -335,7 +335,7 @@
 	}
 
 	#nav .button.button-write {
-		display: none;
+		display: none !important;
 	}
 
 	#nav .search-header {

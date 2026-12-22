@@ -1,3 +1,9 @@
+imaginaria (2.48.8) unstable; urgency=medium
+
+  * [*] templates/skin/synio/js/template.js, templates/skin/synio/css/responsive.css: на мобильных кнопка «Создать» больше не появляется при открытии поиска и снятии фокуса — она скрыта постоянно
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Tue, 22 Dec 2026 21:49:39 +0300
+
 imaginaria (2.48.7) unstable; urgency=medium
 
   * [*] templates/skin/synio/css/responsive.css: на мобильных скрыта кнопка «Создать» в верхней панели, ссылка «Найти» прижата к правому краю
