@@ -1,3 +1,9 @@
+imaginaria (2.48.6) unstable; urgency=medium
+
+  * [*] templates/skin/synio: на мобильных скрыты пункты «Обсуждаемые» и «TOP» в меню ленты, оставлены «Интересные» и «Новые»
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Tue, 22 Dec 2026 21:43:25 +0300
+
 imaginaria (2.48.5) unstable; urgency=medium
 
   * [*] templates/skin/synio/css/responsive.css: мобильное меню в шапке ограничено половиной ширины экрана; выпадающее меню профиля прижато к правому краю и раскрывается влево, не выходя за границы страницы

@@ -329,7 +329,8 @@
 		padding: 10px;
 	}
 
-	#nav .nav.nav-menu {
+	#nav .nav.nav-menu,
+	.js-mobile-hide {
 		display: none;
 	}
 
