@@ -829,6 +829,10 @@ textarea.medium-editor-hidden {
 }
 
 @media (max-width: 900px) {
+	.im-editor-search {
+		display: none;
+	}
+
 	.im-editor-grid {
 		grid-template-columns: minmax(0, 1fr);
 	}
