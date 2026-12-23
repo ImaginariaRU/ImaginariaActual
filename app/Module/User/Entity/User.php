@@ -319,7 +319,10 @@ class User extends Entity
     public function getProfileAvatarPath($iSize = 100)
     {
         if ($sPath = $this->getProfileAvatar()) {
-            return str_replace('_100x100', (($iSize == 0) ? "" : "_{$iSize}x{$iSize}"), $sPath . "?" . date('His', strtotime($this->getProfileDate())));
+            $mProfileDate = $this->getProfileDate();
+            $iProfileTime = $mProfileDate ? strtotime((string)$mProfileDate) : false;
+            $sAvatarVersion = $iProfileTime !== false ? date('His', $iProfileTime) : '0';
+            return str_replace('_100x100', (($iSize == 0) ? "" : "_{$iSize}x{$iSize}"), $sPath . "?" . $sAvatarVersion);
         } else {
             return Config::Get('path.static.skin') . '/images/avatar_' . ($this->getProfileSex() == 'woman' ? 'female' : 'male') . '_' . $iSize . 'x' . $iSize . '.png';
         }
@@ -435,7 +438,7 @@ class User extends Entity
     public function isOnline()
     {
         if ($oSession = $this->getSession()) {
-            if (time() - strtotime($oSession->getDateLast()) < 60 * 10) { // 10 минут
+            if ($oSession->getDateLast() && time() - strtotime((string)$oSession->getDateLast()) < 60 * 10) { // 10 минут
                 return true;
             }
         }

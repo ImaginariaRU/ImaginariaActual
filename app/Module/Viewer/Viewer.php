@@ -1560,9 +1560,9 @@ class Viewer extends Module
         /**
          * Загружаем HTML заголовки
          */
-        $this->Assign("sHtmlTitle", htmlspecialchars($this->sHtmlTitle));
-        $this->Assign("sHtmlKeywords", htmlspecialchars($this->sHtmlKeywords));
-        $this->Assign("sHtmlDescription", htmlspecialchars($this->sHtmlDescription));
+        $this->Assign("sHtmlTitle", htmlspecialchars((string)$this->sHtmlTitle));
+        $this->Assign("sHtmlKeywords", htmlspecialchars((string)$this->sHtmlKeywords));
+        $this->Assign("sHtmlDescription", htmlspecialchars((string)$this->sHtmlDescription));
         $this->Assign("aHtmlHeadFiles", $this->aHtmlHeadFiles);
         $this->Assign("aHtmlRssAlternate", $this->aHtmlRssAlternate);
         $this->Assign("sHtmlCanonical", Tools::Urlspecialchars($this->sHtmlCanonical));

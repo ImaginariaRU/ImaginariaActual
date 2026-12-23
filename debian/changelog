@@ -1,3 +1,9 @@
+imaginaria (2.49.4) unstable; urgency=medium
+
+  * [*] app/Module/User/Entity/User.php, app/Module/Viewer/Viewer.php: устранены предупреждения PHP 8.2 о передаче null в strtotime() и htmlspecialchars() при формировании пути аватара, проверке онлайн-статуса и метатегов страницы
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 24 Dec 2026 01:38:20 +0300
+
 imaginaria (2.49.3) stable; urgency=medium
 
   * [*] config/nginx/imaginaria.conf: запрос /ajax/vote/topic/ исключён из rate limiting; добавлена блокировка известных AI/SEO/поисковых ботов с ответом 444 и отдельным логом без записи в общий access.log; переменные map/geo получили префикс imaginaria_
