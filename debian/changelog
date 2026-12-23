@@ -1,3 +1,9 @@
+imaginaria (2.49.3) stable; urgency=medium
+
+  * [*] config/nginx/imaginaria.conf: запрос /ajax/vote/topic/ исключён из rate limiting; добавлена блокировка известных AI/SEO/поисковых ботов с ответом 444 и отдельным логом без записи в общий access.log; переменные map/geo получили префикс imaginaria_
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Wed, 23 Dec 2026 21:48:44 +0300
+
 imaginaria (2.49.2) stable; urgency=medium
 
   * [*] Исправлено автообновление блока «Прямой эфир», редактирование комментариев и рендер @упоминаний: глобальные переменные в шапке synio снова доступны через window
