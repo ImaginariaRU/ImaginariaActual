@@ -1,3 +1,10 @@
+imaginaria (2.50.0) stable; urgency=medium
+
+  * [*] Исправлены предупреждения PHP 8.2 при формировании аватара, проверке онлайн-статуса и выводе метатегов страницы
+  * [*] В nginx-конфиг добавлена блокировка Meta-краулеров meta-webindexer и meta-externalagent
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 24 Dec 2026 01:43:57 +0300
+
 imaginaria (2.49.5) unstable; urgency=medium
 
   * [*] config/nginx/imaginaria.conf: в список блокируемых ботов добавлены Meta-краулеры meta-webindexer и meta-externalagent; KeenableBot и GoogleBot уже присутствовали в списке
