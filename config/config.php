@@ -344,6 +344,7 @@ $config['module']['wall']['text_max'] = 250;            // Ограничени�
 $config['module']['wall']['text_min'] = 1;              // Ограничение на минимальное количество символов в одном сообщении на стене
 
 // Модуль RSS
+$config['module']['rss']['enabled'] = false;            // Генерация RSS-лент отключена по умолчанию
 $config['module']['rss']['sufficient_rating'] = 3;      // Порог рейтинга для попадания в RSS-ленту (в config.php дефолта нет)
 
 /**

@@ -24,6 +24,9 @@ class Rss extends Action
      */
     public function Init()
     {
+        if (!(bool)Config::Get('module.rss.enabled')) {
+            return parent::EventNotFound();
+        }
         $this->SetDefaultEvent('index');
         Router::SetIsShowStats(false);
     }

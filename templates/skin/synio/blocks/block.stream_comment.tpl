@@ -19,5 +19,5 @@
 
 
 <footer>
-	<a href="{router page='comments'}">{$aLang.block_stream_comments_all}</a> · <a href="{router page='rss'}allcomments/">RSS</a>
+	<a href="{router page='comments'}">{$aLang.block_stream_comments_all}</a>{if $oConfig->GetValue('module.rss.enabled')} · <a href="{router page='rss'}allcomments/">RSS</a>{/if}
 </footer>

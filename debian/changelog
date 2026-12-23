@@ -1,3 +1,9 @@
+imaginaria (2.51.0) stable; urgency=medium
+
+  * [*] RSS отключён по умолчанию: добавлена настройка module.rss.enabled = false; при выключенном RSS все адреса /rss/... возвращают 404, RSS-ссылки в шаблонах и alternate-метатеги не выводятся
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 24 Dec 2026 02:25:01 +0300
+
 imaginaria (2.50.0) stable; urgency=medium
 
   * [*] Исправлены предупреждения PHP 8.2 при формировании аватара, проверке онлайн-статуса и выводе метатегов страницы

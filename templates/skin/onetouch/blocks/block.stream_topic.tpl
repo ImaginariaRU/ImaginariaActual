@@ -20,6 +20,6 @@
 
 
 <footer>
-	<a href="{router page='index'}new/">{$aLang.block_stream_topics_all}</a> | <a href="{router page='rss'}new/">RSS</a>
+	<a href="{router page='index'}new/">{$aLang.block_stream_topics_all}</a>{if $oConfig->GetValue('module.rss.enabled')} | <a href="{router page='rss'}new/">RSS</a>{/if}
 </footer>
 					

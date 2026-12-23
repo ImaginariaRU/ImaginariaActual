@@ -16,5 +16,5 @@
 <br/>
 <div class="infobox-actions">
 	<a href="{$oBlog->getUrlFull()}">{$aLang.infobox_blog_url}</a><br/>
-	<a href="{router page='rss'}blog/{$oBlog->getUrl()}/">{$aLang.infobox_blog_rss}</a>
+	{if $oConfig->GetValue('module.rss.enabled')}<a href="{router page='rss'}blog/{$oBlog->getUrl()}/">{$aLang.infobox_blog_rss}</a>{/if}
 </div>

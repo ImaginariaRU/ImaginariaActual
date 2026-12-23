@@ -733,6 +733,9 @@ class Viewer extends Module
      */
     public function SetHtmlRssAlternate($sUrl, $sTitle)
     {
+        if (!(bool)Config::Get('module.rss.enabled')) {
+            return;
+        }
         $this->aHtmlRssAlternate['title'] = htmlspecialchars($sTitle);
         $this->aHtmlRssAlternate['url'] = htmlspecialchars($sUrl);
     }

@@ -48,7 +48,7 @@
 		
 		
 		<ul class="actions">
-			<li><a href="{router page='rss'}blog/{$oBlog->getUrl()}/" class="rss">RSS</a></li>
+			{if $oConfig->GetValue('module.rss.enabled')}<li><a href="{router page='rss'}blog/{$oBlog->getUrl()}/" class="rss">RSS</a></li>{/if}
 			{if $oUserCurrent and $oUserCurrent->getId()!=$oBlog->getOwnerId()}
 				<li><a href="#" onclick="ls.blog.toggleJoin(this,{$oBlog->getId()}); return false;" class="link-dotted">{if $oBlog->getUserIsJoin()}{$aLang.blog_leave}{else}{$aLang.blog_join}{/if}</a></li>
 			{/if}

@@ -15,7 +15,7 @@
 			{if $oUserCurrent and $oUserCurrent->getId()!=$oBlog->getOwnerId()}
 				<button type="submit"  class="button button-small" id="blog-join" data-only-text="1" onclick="ls.blog.toggleJoin(this,{$oBlog->getId()}); return false;">{if $oBlog->getUserIsJoin()}{$aLang.blog_leave}{else}{$aLang.blog_join}{/if}</button>
 			{/if}
-			<a href="{router page='rss'}blog/{$oBlog->getUrl()}/" class="rss">RSS</a>
+			{if $oConfig->GetValue('module.rss.enabled')}<a href="{router page='rss'}blog/{$oBlog->getUrl()}/" class="rss">RSS</a>{/if}
 		</footer>
 	</section>
 	{/if}
