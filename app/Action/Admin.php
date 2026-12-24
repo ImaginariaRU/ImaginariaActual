@@ -426,30 +426,15 @@ class Admin extends Action
             $this->HandleUsersBulk();
         }
 
-        $aFilter = array(
-            'login' => trim((string)getRequestStr('login', '', 'get')),
-            'email' => trim((string)getRequestStr('email', '', 'get')),
-            'activate' => getRequestStr('activate', '', 'get'),
-            'admin' => getRequestStr('admin', '', 'get'),
-            'banned' => getRequestStr('banned', '', 'get'),
-            'dead_souls' => getRequestStr('dead_souls', '', 'get'),
-            'date_from' => trim((string)getRequestStr('date_from', '', 'get')),
-            'date_to' => trim((string)getRequestStr('date_to', '', 'get')),
-        );
+        $aFilter = $this->GetUsersAdminFilter('get');
         $aSortAllowed = array('id', 'login', 'register', 'activate', 'mail', 'last', 'topics', 'comments', 'votes');
-        $sSort = getRequestStr('sort', 'id', 'get');
-        if (!in_array($sSort, $aSortAllowed, true)) {
-            $sSort = 'id';
-        }
-        $sOrder = strtolower((string)getRequestStr('order', 'asc', 'get')) === 'desc' ? 'desc' : 'asc';
+        list($sSort, $sOrder) = $this->GetUsersAdminSort('get', $aSortAllowed);
         $iPage = $this->GetPage();
         $iPerPage = $this->GetAdminPerPage();
 
         $iCount = 0;
         $aUsers = $this->Admin()->GetUsersAdmin($iCount, $aFilter, $sSort, $sOrder, $iPage, $iPerPage);
-        $aQuery = array_filter($aFilter, static fn($v) => $v !== '' && $v !== null);
-        $aQuery['sort'] = $sSort;
-        $aQuery['order'] = $sOrder;
+        $aQuery = $this->MakeUsersAdminQuery($aFilter, $sSort, $sOrder);
         $aSortUrls = array();
         foreach ($aSortAllowed as $sKey) {
             $aQ = $aQuery;
@@ -476,9 +461,66 @@ class Admin extends Action
         $this->SetTemplate('admin/users.tpl');
     }
 
+    /**
+     * Фильтры списка пользователей из GET (страница) или POST (bulk-форма).
+     *
+     * @return array<string,string>
+     */
+    protected function GetUsersAdminFilter(string $sType = 'get'): array
+    {
+        return array(
+            'login' => trim((string)getRequestStr('login', '', $sType)),
+            'email' => trim((string)getRequestStr('email', '', $sType)),
+            'activate' => getRequestStr('activate', '', $sType),
+            'admin' => getRequestStr('admin', '', $sType),
+            'banned' => getRequestStr('banned', '', $sType),
+            'dead_souls' => getRequestStr('dead_souls', '', $sType),
+            'date_from' => trim((string)getRequestStr('date_from', '', $sType)),
+            'date_to' => trim((string)getRequestStr('date_to', '', $sType)),
+        );
+    }
+
+    /**
+     * Сортировка списка пользователей из GET или POST.
+     *
+     * @param array<int,string> $aSortAllowed
+     * @return array{0:string,1:string}
+     */
+    protected function GetUsersAdminSort(string $sType = 'get', array $aSortAllowed = array()): array
+    {
+        if (!$aSortAllowed) {
+            $aSortAllowed = array('id', 'login', 'register', 'activate', 'mail', 'last', 'topics', 'comments', 'votes');
+        }
+        $sSort = getRequestStr('sort', 'id', $sType);
+        if (!in_array($sSort, $aSortAllowed, true)) {
+            $sSort = 'id';
+        }
+        $sOrder = strtolower((string)getRequestStr('order', 'asc', $sType)) === 'desc' ? 'desc' : 'asc';
+        return array($sSort, $sOrder);
+    }
+
+    /**
+     * Query-параметры фильтра/сортировки/страницы для ссылок пагинации и редиректа.
+     *
+     * @param array<string,string> $aFilter
+     * @return array<string,string|int>
+     */
+    protected function MakeUsersAdminQuery(array $aFilter, string $sSort, string $sOrder, int $iPage = 0): array
+    {
+        $aQuery = array_filter($aFilter, static fn($v) => $v !== '' && $v !== null);
+        $aQuery['sort'] = $sSort;
+        $aQuery['order'] = $sOrder;
+        if ($iPage > 1) {
+            $aQuery['page'] = $iPage;
+        }
+        return $aQuery;
+    }
+
     protected function HandleUsersBulk(): void
     {
         $this->Security()->ValidateSendForm();
+        $aFilter = $this->GetUsersAdminFilter('post');
+        list($sSort, $sOrder) = $this->GetUsersAdminSort('post');
         $sAction = getRequestStr('bulk_action', '', 'post');
         $aIds = getRequest('ids', array(), 'post');
         if (!is_array($aIds)) {
@@ -487,7 +529,8 @@ class Admin extends Action
         $aIds = array_values(array_unique(array_filter(array_map('intval', $aIds))));
         if (!$aIds) {
             $this->AdminError('Не выбрано ни одного пользователя.');
-            $this->Redirect('users');
+            $aQuery = $this->MakeUsersAdminQuery($aFilter, $sSort, $sOrder);
+            $this->Redirect('users', $aQuery ? '?' . http_build_query($aQuery) : '');
         }
 
         $iSelfId = (int)$this->oUserCurrent->getId();
@@ -620,16 +663,17 @@ class Admin extends Action
         $iPerPage = $this->GetAdminPerPage();
         if ($sAction === 'delete') {
             if ($aDeletedIds) {
-                $iPrevId = $this->Admin()->GetPreviousUserId(min($aDeletedIds));
-                $iTargetPage = $iPrevId ? $this->Admin()->GetUsersPageByUserId($iPrevId, $iPerPage) : 1;
+                $iPrevId = $this->Admin()->GetPreviousUserId(min($aDeletedIds), $aFilter);
+                $iTargetPage = $iPrevId ? $this->Admin()->GetUsersPageByUserId($iPrevId, $iPerPage, $aFilter) : 1;
             } else {
-                $iTargetPage = $this->Admin()->GetUsersPageByUserId(min($aIds), $iPerPage);
+                $iTargetPage = $this->Admin()->GetUsersPageByUserId(min($aIds), $iPerPage, $aFilter);
             }
         } else {
             $aAnchorIds = $aAffectedIds ?: $aIds;
-            $iTargetPage = $this->Admin()->GetUsersPageByUserId(min($aAnchorIds), $iPerPage);
+            $iTargetPage = $this->Admin()->GetUsersPageByUserId(min($aAnchorIds), $iPerPage, $aFilter);
         }
-        $this->Redirect('users', $iTargetPage > 1 ? '?page=' . $iTargetPage : '');
+        $aQuery = $this->MakeUsersAdminQuery($aFilter, $sSort, $sOrder, $iTargetPage);
+        $this->Redirect('users', $aQuery ? '?' . http_build_query($aQuery) : '');
     }
 
     protected function RunUserCreate(): void

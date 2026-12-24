@@ -484,14 +484,14 @@ class Admin extends Module
         return is_array($aTopics) ? array_values($aTopics) : array();
     }
 
-    public function GetUsersPageByUserId($iUserId, $iPerPage = 30): int
+    public function GetUsersPageByUserId($iUserId, $iPerPage = 30, array $aFilter = array()): int
     {
-        return $this->oMapper->GetUsersPageByUserId((int)$iUserId, (int)$iPerPage);
+        return $this->oMapper->GetUsersPageByUserId((int)$iUserId, (int)$iPerPage, $aFilter);
     }
 
-    public function GetPreviousUserId($iUserId)
+    public function GetPreviousUserId($iUserId, array $aFilter = array())
     {
-        return $this->oMapper->GetPreviousUserId((int)$iUserId);
+        return $this->oMapper->GetPreviousUserId((int)$iUserId, $aFilter);
     }
 
     public function IsAdministrator($iUserId): bool

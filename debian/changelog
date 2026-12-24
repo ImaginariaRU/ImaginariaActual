@@ -1,3 +1,10 @@
+imaginaria (2.51.9) stable; urgency=medium
+
+  * [*] /admin/users/: фильтры, сортировка и порядок сохраняются при выполнении массовых действий (включая «мёртвые души») и передаются в редирект после удаления/бана/активации
+  * [*] app/Module/Admin: расчёт целевой страницы после массового удаления/действия учитывает активные фильтры
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 24 Dec 2026 14:36:45 +0300
+
 imaginaria (2.51.8) stable; urgency=medium
 
   * [*] templates/skin/synio/comment.tpl: из ссылки на vote_view.php убран noreferrer, чтобы браузер передавал Referer при переходе из комментария

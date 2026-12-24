@@ -76,6 +76,16 @@
 
     <form method="post" action="{router page='admin'}users/" id="users-bulk-form" data-confirm="Выполнить выбранное действие для отмеченных пользователей?">
         <input type="hidden" name="security_ls_key" value="{$LIVESTREET_SECURITY_KEY}">
+        <input type="hidden" name="login" value="{$aFilter.login|escape:'html'}">
+        <input type="hidden" name="email" value="{$aFilter.email|escape:'html'}">
+        <input type="hidden" name="activate" value="{$aFilter.activate|escape:'html'}">
+        <input type="hidden" name="admin" value="{$aFilter.admin|escape:'html'}">
+        <input type="hidden" name="banned" value="{$aFilter.banned|escape:'html'}">
+        <input type="hidden" name="dead_souls" value="{$aFilter.dead_souls|escape:'html'}">
+        <input type="hidden" name="date_from" value="{$aFilter.date_from|escape:'html'}">
+        <input type="hidden" name="date_to" value="{$aFilter.date_to|escape:'html'}">
+        <input type="hidden" name="sort" value="{$sSort|escape:'html'}">
+        <input type="hidden" name="order" value="{$sOrder|escape:'html'}">
         <div class="adm-toolbar">
             <select name="bulk_action" class="adm-select" style="max-width:220px">
                 <option value="ban">Забанить</option>

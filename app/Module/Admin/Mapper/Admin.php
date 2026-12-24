@@ -155,11 +155,16 @@ class Admin extends Mapper
         return (string)$this->oDb->selectCell('SELECT VERSION()');
     }
 
-    public function GetUsersAdmin(&$iCount, array $aFilter, string $sSortKey, string $sSortDir, int $iPage, int $iPerPage)
+    /**
+     * Строит WHERE/аргументы для админского списка пользователей.
+     * Ожидает алиас таблицы пользователей `u`.
+     *
+     * @param array<string,string> $aFilter
+     * @return array{0:string,1:array<int,mixed>}
+     */
+    protected function buildUsersAdminWhere(array $aFilter): array
     {
-        $sUser = Config::Get('db.table.user');
         $sAdmin = Config::Get('db.table.user_administrator');
-        $sSession = Config::Get('db.table.session');
         $sTopic = Config::Get('db.table.topic');
         $sComment = Config::Get('db.table.comment');
         $sVote = Config::Get('db.table.vote');
@@ -205,6 +210,20 @@ class Admin extends Mapper
             $aArgs[] = $aFilter['date_to'] . ' 23:59:59';
         }
 
+        return array(implode(' AND ', $aWhere), $aArgs);
+    }
+
+    public function GetUsersAdmin(&$iCount, array $aFilter, string $sSortKey, string $sSortDir, int $iPage, int $iPerPage)
+    {
+        $sUser = Config::Get('db.table.user');
+        $sAdmin = Config::Get('db.table.user_administrator');
+        $sSession = Config::Get('db.table.session');
+        $sTopic = Config::Get('db.table.topic');
+        $sComment = Config::Get('db.table.comment');
+        $sVote = Config::Get('db.table.vote');
+
+        list($sWhere, $aArgs) = $this->buildUsersAdminWhere($aFilter);
+
         $aSortMap = array(
             'id' => 'u.user_id',
             'login' => 'u.user_login',
@@ -218,7 +237,6 @@ class Admin extends Mapper
         );
         $sOrderExpr = $aSortMap[$sSortKey] ?? 'u.user_id';
         $sOrderDir = strtolower($sSortDir) === 'asc' ? 'ASC' : 'DESC';
-        $sWhere = implode(' AND ', $aWhere);
 
         // Отдельный лёгкий COUNT без SQL_CALC_FOUND_ROWS и без тяжёлых джойнов.
         $sqlCount = "SELECT COUNT(*) FROM {$sUser} u WHERE {$sWhere}";
@@ -520,17 +538,27 @@ class Admin extends Mapper
         return $aResult;
     }
 
-    public function GetUsersPageByUserId(int $iUserId, int $iPerPage = 30): int
+    public function GetUsersPageByUserId(int $iUserId, int $iPerPage = 30, array $aFilter = array()): int
     {
         $sUser = Config::Get('db.table.user');
-        $iCount = (int)$this->oDb->selectCell("SELECT COUNT(*) FROM {$sUser} WHERE user_id <= ?d", $iUserId);
+        list($sWhere, $aArgs) = $this->buildUsersAdminWhere($aFilter);
+        $aArgs[] = $iUserId;
+        $iCount = (int)$this->oDb->selectCell(
+            "SELECT COUNT(*) FROM {$sUser} u WHERE {$sWhere} AND u.user_id <= ?d",
+            ...$aArgs
+        );
         return max(1, (int)ceil($iCount / max(1, $iPerPage)));
     }
 
-    public function GetPreviousUserId(int $iUserId)
+    public function GetPreviousUserId(int $iUserId, array $aFilter = array())
     {
         $sUser = Config::Get('db.table.user');
-        $iPrev = $this->oDb->selectCell("SELECT MAX(user_id) FROM {$sUser} WHERE user_id < ?d", $iUserId);
+        list($sWhere, $aArgs) = $this->buildUsersAdminWhere($aFilter);
+        $aArgs[] = $iUserId;
+        $iPrev = $this->oDb->selectCell(
+            "SELECT MAX(u.user_id) FROM {$sUser} u WHERE {$sWhere} AND u.user_id < ?d",
+            ...$aArgs
+        );
         return $iPrev ? (int)$iPrev : null;
     }
 
