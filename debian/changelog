@@ -1,3 +1,9 @@
+imaginaria (2.51.6) stable; urgency=medium
+
+  * [*] config/nginx/imaginaria.conf: запросы к /admin/ исключены из rate limiting; в список блокируемых ботов добавлен LinkupBot
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 24 Dec 2026 14:20:37 +0300
+
 imaginaria (2.51.5) stable; urgency=medium
 
   * [*] /admin/topics/: список постов отсортирован по ID (новые сверху), добавлены фильтры по ID поста и автору (логин или имя профиля)
