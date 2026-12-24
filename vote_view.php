@@ -19,6 +19,43 @@ require_once __DIR__. '/vendor/autoload.php';
 // Получаем объект конфигурации
 require_once("./config/loader.php");
 
+// Проверяем авторизацию через штатный механизм сессий/пользователей
+require_once __DIR__ . '/app/Core/Engine.php';
+$oEngine = \Imaginaria\Core\Engine::getInstance();
+$oEngine->Init();
+if (!$oEngine->GetModuleObject('User')->IsAuthorization()) {
+    http_response_code(403);
+    header('Content-Type: text/plain; charset=utf-8');
+    exit('Доступ запрещён');
+}
+
+// Проверяем, что переход пришёл со страницы этого же сайта
+$sReferer = (string)($_SERVER['HTTP_REFERER'] ?? '');
+$aReferer = $sReferer !== '' ? parse_url($sReferer) : false;
+$sRefererHost = is_array($aReferer) && !empty($aReferer['host']) ? strtolower((string)$aReferer['host']) : '';
+$sRequestHost = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
+$sRootHost = strtolower((string)(parse_url((string)Config::Get('path.root.web'), PHP_URL_HOST) ?: ''));
+$sCookieHost = strtolower((string)(Config::Get('sys.cookie.host') ?? ''));
+$aAllowedHosts = array_values(array_unique(array_filter(array($sRequestHost, $sRootHost, $sCookieHost))));
+$bRefererAllowed = false;
+if ($sRefererHost !== '') {
+    foreach ($aAllowedHosts as $sAllowedHost) {
+        if (
+            $sRefererHost === $sAllowedHost
+            || $sRefererHost === 'www.' . $sAllowedHost
+            || 'www.' . $sRefererHost === $sAllowedHost
+        ) {
+            $bRefererAllowed = true;
+            break;
+        }
+    }
+}
+if (!$bRefererAllowed) {
+    http_response_code(403);
+    header('Content-Type: text/plain; charset=utf-8');
+    exit('Доступ запрещён');
+}
+
 $dbname = Config::Get('db.params.dbname');
 $dbuser = Config::Get('db.params.user');
 $dbpass = Config::Get('db.params.pass');
@@ -30,11 +67,14 @@ $dbh->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
 $dbh->setAttribute(\PDO::ATTR_DEFAULT_FETCH_MODE, \PDO::FETCH_ASSOC);
 
 // ----
-if (!isset($_GET['comment_id'])) {
-    die('Required comment_id');
+$iCommentId = isset($_GET['comment_id']) ? (int)$_GET['comment_id'] : 0;
+if ($iCommentId <= 0) {
+    http_response_code(400);
+    header('Content-Type: text/plain; charset=utf-8');
+    exit('Required comment_id');
 }
 
-$sql = "SELECT ls_comment.user_id, ls_comment.comment_text, 
+$sql = "SELECT ls_comment.user_id, ls_comment.comment_text,
 
 ls_user.user_login,
 ls_user.`user_profile_name`
@@ -47,26 +87,31 @@ WHERE comment_id = :comment_id
 AND ls_comment.`user_id` = ls_user.`user_id`";
 
 $sth = $dbh->prepare($sql);
-$sth->execute(['comment_id' => $_GET['comment_id']]);
+$sth->execute(['comment_id' => $iCommentId]);
 
 $comment_data = $sth->fetch();
 
-$sql = "SELECT 
-ls_vote.`vote_direction`,
-ls_vote.vote_date,
-ls_user.user_login,
-ls_user.user_profile_name
+$sVotesCacheKey = 'Votes:comment:' . $iCommentId;
+$votes = \Imaginaria\Cache\Cache::Get($sVotesCacheKey);
+if (!is_array($votes)) {
+    $sql = "SELECT
+    ls_vote.`vote_direction`,
+    ls_vote.vote_date,
+    ls_user.user_login,
+    ls_user.user_profile_name
 
-FROM ls_vote, ls_user
+    FROM ls_vote, ls_user
 
-WHERE target_type = 'comment'
-AND target_id = :comment_id
-AND ls_vote.user_voter_id = ls_user.user_id";
+    WHERE target_type = 'comment'
+    AND target_id = :comment_id
+    AND ls_vote.user_voter_id = ls_user.user_id";
 
-$sth = $dbh->prepare($sql);
-$sth->execute(['comment_id' => $_GET['comment_id'] ]);
+    $sth = $dbh->prepare($sql);
+    $sth->execute(['comment_id' => $iCommentId]);
 
-$votes = $sth->fetchAll();
+    $votes = $sth->fetchAll();
+    \Imaginaria\Cache\Cache::Set($votes, $sVotesCacheKey, array(), 3600);
+}
 
 $votes_up = [];
 $votes_down = [];
@@ -84,7 +129,7 @@ array_walk($votes, function($data) use(&$votes_up, &$votes_down, &$votes_abstain
 
 
 
-// вставлен хардкод в W:\imaginaria.ru\ImaginariaLS\templates\skin\synio\comment.tpl 
+// вставлен хардкод в W:\imaginaria.ru\ImaginariaLS\templates\skin\synio\comment.tpl
 
 header('Content-Type: text/html; charset=utf-8');
 header('X-Powered-By: LiveStreet CMS');
@@ -117,9 +162,9 @@ header('X-Powered-By: LiveStreet CMS');
         <?php if (!empty($votes_up)) { ?>
         <td>
             <ul>
-            <?php 
+            <?php
             foreach ($votes_up as $vote){
-                echo "<li><a href=\"https://imaginaria.ru/profile/{$vote['user_login']}/\">{$vote['user_profile_name']}</a></li>";    
+                echo "<li><a href=\"https://imaginaria.ru/profile/{$vote['user_login']}/\">{$vote['user_profile_name']}</a></li>";
             }
             ?>
             </ul>

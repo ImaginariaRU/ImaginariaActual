@@ -96,6 +96,9 @@ class Vote extends Module
         }
         if ($this->oMapper->AddVote($oVote)) {
             Cache::Delete("Vote:{$oVote->getTargetType()}_{$oVote->getTargetId()}_{$oVote->getVoterId()}");
+            if ($oVote->getTargetType() === 'comment') {
+                Cache::Delete("Votes:comment:{$oVote->getTargetId()}");
+            }
             Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("vote_update_{$oVote->getTargetType()}_{$oVote->getVoterId()}"));
             return true;
         }
@@ -233,6 +236,11 @@ class Vote extends Module
         /**
          * Чистим зависимые кеши
          */
+        if ($sTargetType === 'comment') {
+            foreach ($aTargetId as $iTargetId) {
+                Cache::Delete("Votes:comment:{$iTargetId}");
+            }
+        }
         Cache::Clean(\Imaginaria\Cache\CleanMode::MATCHING_TAG, array("vote_update_{$sTargetType}"));
         return $this->oMapper->DeleteVoteByTarget($aTargetId, $sTargetType);
     }
