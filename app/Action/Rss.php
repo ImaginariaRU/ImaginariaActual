@@ -135,7 +135,8 @@ class Rss extends Action
      */
     protected function InitRss()
     {
-        header('Content-Type: application/rss+xml; charset=utf-8');
+        header('Content-Type: application/xml; charset=utf-8');
+        header('Content-Disposition: inline');
     }
 
     /**

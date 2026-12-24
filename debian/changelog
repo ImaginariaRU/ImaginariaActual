@@ -1,3 +1,10 @@
+imaginaria (2.51.7) stable; urgency=medium
+
+  * [*] app/Action/Rss.php: RSS-ленты отдаются как application/xml с Content-Disposition: inline, чтобы открывались в браузере, а не скачивались
+  * [*] config/loader.php: в Config:snapshot сохраняется отпечаток config.php и локального конфига; при изменении файлов или отсутствии отпечатка старый снапшот игнорируется и пересобирается автоматически
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 24 Dec 2026 14:30:10 +0300
+
 imaginaria (2.51.6) stable; urgency=medium
 
   * [*] config/nginx/imaginaria.conf: запросы к /admin/ исключены из rate limiting; в список блокируемых ботов добавлен LinkupBot

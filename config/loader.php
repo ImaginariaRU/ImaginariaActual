@@ -23,13 +23,39 @@ $sConfigCacheKey = 'Config:snapshot';
  */
 $sLocalPhp = __DIR__ . '/config.local.php';
 $sLocalYaml = __DIR__ . '/config.local.yaml';
+$sLocalConfigFile = null;
 $aLocalConfig = array();
 
 if (is_file($sLocalPhp)) {
+    $sLocalConfigFile = $sLocalPhp;
     $aLocalConfig = Config::parseFile($sLocalPhp);
 } elseif (is_file($sLocalYaml)) {
+    $sLocalConfigFile = $sLocalYaml;
     $aLocalConfig = Config::parseFile($sLocalYaml);
 }
+
+/**
+ * Отпечаток исходных файлов конфигурации. Снапшот в Redis считается
+ * актуальным только при совпадении отпечатка; иначе он пересобирается
+ * из config.php + локального конфига.
+ */
+$aConfigSourceParts = array();
+$aConfigSources = array(
+    'config' => __DIR__ . '/config.php',
+    'local'  => $sLocalConfigFile,
+);
+foreach ($aConfigSources as $sConfigSourceLabel => $sConfigSourceFile) {
+    if ($sConfigSourceFile !== null && is_file($sConfigSourceFile)) {
+        $sConfigSourceHash = @hash_file('sha256', $sConfigSourceFile);
+        if ($sConfigSourceHash === false) {
+            $sConfigSourceHash = 'unreadable:' . @filemtime($sConfigSourceFile) . ':' . @filesize($sConfigSourceFile);
+        }
+        $aConfigSourceParts[] = $sConfigSourceLabel . '=' . basename($sConfigSourceFile) . ':' . $sConfigSourceHash;
+    } else {
+        $aConfigSourceParts[] = $sConfigSourceLabel . '=missing';
+    }
+}
+$sConfigSourcesHash = hash('sha256', implode("\n", $aConfigSourceParts));
 
 /**
  * Redis-кэш конфига (та же Redis DB, что кэш сайта).
@@ -98,6 +124,7 @@ if ($oRedis !== null) {
                 if (
                     is_array($aEnvelope)
                     && ($aEnvelope['format'] ?? null) === 1
+                    && ($aEnvelope['source_hash'] ?? null) === $sConfigSourcesHash
                     && isset($aEnvelope['config'])
                     && is_array($aEnvelope['config'])
                 ) {
@@ -165,6 +192,7 @@ if (!$bCacheLoaded) {
             try {
                 $sEnvelope = serialize(array(
                     'format' => 1,
+                    'source_hash' => $sConfigSourcesHash,
                     'config' => Config::Get(''),
                 ));
                 $oRedis->getClient()->set($sConfigCacheKey, $sEnvelope);
