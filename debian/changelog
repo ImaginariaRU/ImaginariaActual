@@ -1,3 +1,14 @@
+imaginaria (2.52.0) stable; urgency=medium
+
+  * [*] nginx: отключено логирование статических ассетов, запросы к /admin/ исключены из rate limiting, добавлена блокировка LinkupBot
+  * [*] Топики-ссылки: редиректы переведены на поля topic_is_redirect, topic_redirect_link и topic_redirect_count; добавлены идемпотентные миграции 2.51.2 и 2.51.3
+  * [*] vote_view.php: доступ только для авторизованных с проверкой Referer (401/402/403), кеширование голосов в Redis и новое адаптивное оформление страницы
+  * [*] Админка: в /admin/topics/ сортировка по ID и фильтры по ID/автору; в /admin/users/ фильтры и сортировка сохраняются при массовых действиях
+  * [*] RSS: ленты отдаются как application/xml с Content-Disposition: inline, исправлены PHP 8.2 deprecation в Rss.php
+  * [*] config/loader.php: Config:snapshot автоматически пересобирается при изменении config.php или локального конфига
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 24 Dec 2026 15:53:43 +0300
+
 imaginaria (2.51.11) stable; urgency=medium
 
   * [*] app/Action/Rss.php: убраны deprecation-предупреждения htmlspecialchars(null) для топиков без тегов и пустого cut-текста
