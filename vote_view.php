@@ -24,15 +24,27 @@ require_once __DIR__ . '/app/Core/Engine.php';
 $oEngine = \Imaginaria\Core\Engine::getInstance();
 $oEngine->Init();
 if (!$oEngine->GetModuleObject('User')->IsAuthorization()) {
-    http_response_code(403);
+    http_response_code(401);
     header('Content-Type: text/plain; charset=utf-8');
-    exit('Доступ запрещён');
+    exit('Требуется авторизация');
 }
 
 // Проверяем, что переход пришёл со страницы этого же сайта
-$sReferer = (string)($_SERVER['HTTP_REFERER'] ?? '');
-$aReferer = $sReferer !== '' ? parse_url($sReferer) : false;
+$sReferer = trim((string)($_SERVER['HTTP_REFERER'] ?? ''));
+if ($sReferer === '') {
+    http_response_code(402);
+    header('Content-Type: text/plain; charset=utf-8');
+    exit('Требуется Referer');
+}
+
+$aReferer = parse_url($sReferer);
 $sRefererHost = is_array($aReferer) && !empty($aReferer['host']) ? strtolower((string)$aReferer['host']) : '';
+if ($sRefererHost === '') {
+    http_response_code(402);
+    header('Content-Type: text/plain; charset=utf-8');
+    exit('Требуется Referer');
+}
+
 $sRequestHost = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
 $sRootHost = strtolower((string)(parse_url((string)Config::Get('path.root.web'), PHP_URL_HOST) ?: ''));
 $sCookieHost = strtolower((string)(Config::Get('sys.cookie.host') ?? ''));
@@ -53,7 +65,7 @@ if ($sRefererHost !== '') {
 if (!$bRefererAllowed) {
     http_response_code(403);
     header('Content-Type: text/plain; charset=utf-8');
-    exit('Доступ запрещён');
+    exit('Доступ запрещён: недопустимый Referer');
 }
 
 $dbname = Config::Get('db.params.dbname');

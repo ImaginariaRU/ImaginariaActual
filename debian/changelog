@@ -1,3 +1,10 @@
+imaginaria (2.51.8) stable; urgency=medium
+
+  * [*] templates/skin/synio/comment.tpl: из ссылки на vote_view.php убран noreferrer, чтобы браузер передавал Referer при переходе из комментария
+  * [*] vote_view.php: разделены ответы при отказе — 401 Unauthorized для неавторизованных, 402 Payment Required без Referer, 403 Forbidden для чужого Referer
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 24 Dec 2026 14:33:49 +0300
+
 imaginaria (2.51.7) stable; urgency=medium
 
   * [*] app/Action/Rss.php: RSS-ленты отдаются как application/xml с Content-Disposition: inline, чтобы открывались в браузере, а не скачивались

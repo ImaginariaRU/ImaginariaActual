@@ -65,7 +65,7 @@
 																				{/if}
 																			{/if}">
 						{* вставляем ссылку на смотрелку плюсов-минусов, но это нужно делать плагином *}
-						<span class="vote-count" id="vote_total_comment_{$oComment->getId()}">{if $oUserCurrent}<a target="_blank" rel="noopener noreferrer" href="/vote_view.php?comment_id={$oComment->getId()}">{if $oComment->getRating() > 0}+{/if}{$oComment->getRating()}</a>{else}{if $oComment->getRating() > 0}+{/if}{$oComment->getRating()}{/if}</span>
+						<span class="vote-count" id="vote_total_comment_{$oComment->getId()}">{if $oUserCurrent}<a target="_blank" rel="noopener" href="/vote_view.php?comment_id={$oComment->getId()}">{if $oComment->getRating() > 0}+{/if}{$oComment->getRating()}</a>{else}{if $oComment->getRating() > 0}+{/if}{$oComment->getRating()}{/if}</span>
 						<div class="vote-down" onclick="return ls.vote.vote({$oComment->getId()},this,-1,'comment');"></div>
 						<div class="vote-up" onclick="return ls.vote.vote({$oComment->getId()},this,1,'comment');"></div>
 					</li>
