@@ -103,25 +103,27 @@ class Link extends Action
         /**
          * Получаем номер топика из УРЛ и проверяем существует ли он
          */
-        $sTopicId = $this->GetParam(0);
-        if (!($oTopic = $this->Topic()->GetTopicById($sTopicId)) or !$oTopic->getPublish()) {
+        $sTopicId = (int)$this->GetParam(0);
+        if (
+            !($oTopic = $this->Topic()->GetTopicById($sTopicId))
+            || !$oTopic->getPublish()
+            || $oTopic->getType() != 'link'
+            || !$oTopic->getIsRedirect()
+        ) {
+            return parent::EventNotFound();
+        }
+        $sLinkUrl = $oTopic->getLinkUrl();
+        if (!$sLinkUrl) {
             return parent::EventNotFound();
         }
         /**
-         * проверяем является ли топик ссылкой
+         * Увеличиваем число переходов по ссылке одним UPDATE
          */
-        if ($oTopic->getType() != 'link') {
-            return parent::EventNotFound();
-        }
+        $this->Topic()->IncrementTopicRedirectCount($oTopic->getId());
         /**
-         * увелививаем число переходов по ссылке
+         * Собственно сам переход по ссылке
          */
-        $oTopic->setLinkCountJump($oTopic->getLinkCountJump() + 1);
-        $this->Topic()->UpdateTopic($oTopic);
-        /**
-         * собственно сам переход по ссылке
-         */
-        Router::Location($oTopic->getLinkUrl());
+        Router::Location($sLinkUrl);
     }
 
     /**

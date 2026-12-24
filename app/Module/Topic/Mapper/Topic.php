@@ -73,12 +73,16 @@ class Topic extends Mapper
 			topic_text,
 			topic_text_short,
 			topic_text_source,
-			topic_extra			
+			topic_extra,
+			topic_is_redirect,
+			topic_redirect_link,
+			topic_redirect_count
 			)
-			VALUES(?d,  ?,	?,	?, ? )
+			VALUES(?d,  ?,	?,	?, ?, ?d, ?, ?d)
 		";
         if ($iId = $this->oDb->query($sql, $oTopic->getId(), $oTopic->getText(),
-            $oTopic->getTextShort(), $oTopic->getTextSource(), $oTopic->getExtra())) {
+            $oTopic->getTextShort(), $oTopic->getTextSource(), $oTopic->getExtra(),
+            $oTopic->getIsRedirect(), $oTopic->getRedirectLink(), $oTopic->getRedirectCount())) {
             return $iId;
         }
         return false;
@@ -683,14 +687,33 @@ class Topic extends Mapper
 				topic_text= ?,
 				topic_text_short= ?,
 				topic_text_source= ?,
-				topic_extra= ?
+				topic_extra= ?,
+				topic_is_redirect= ?d,
+				topic_redirect_link= ?,
+				topic_redirect_count= ?d
 			WHERE
 				topic_id = ?d
 		";
-        if ($this->oDb->query($sql, $oTopic->getText(), $oTopic->getTextShort(), $oTopic->getTextSource(), $oTopic->getExtra(), $oTopic->getId())) {
+        if ($this->oDb->query($sql, $oTopic->getText(), $oTopic->getTextShort(), $oTopic->getTextSource(), $oTopic->getExtra(),
+            $oTopic->getIsRedirect(), $oTopic->getRedirectLink(), $oTopic->getRedirectCount(), $oTopic->getId())) {
             return true;
         }
         return false;
+    }
+
+    /**
+     * Атомарно увеличивает счётчик переходов по ссылке.
+     *
+     * @param int $iTopicId ID топика
+     * @return bool
+     */
+    public function IncrementTopicRedirectCount($iTopicId)
+    {
+        $table_topic_content = Config::Get('db.table.topic_content');
+        $sql = "UPDATE {$table_topic_content}
+                SET topic_redirect_count = topic_redirect_count + 1
+                WHERE topic_id = ?d AND topic_is_redirect = 1";
+        return (bool)$this->oDb->query($sql, (int)$iTopicId);
     }
 
     /**

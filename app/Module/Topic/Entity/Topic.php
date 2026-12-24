@@ -572,15 +572,46 @@ class Topic extends Entity
      * @param bool $bShort Укарачивать урл или нет
      * @return null|string
      */
+    public function getIsRedirect()
+    {
+        return (int)$this->_getDataOne('topic_is_redirect');
+    }
+
+    public function setIsRedirect($data)
+    {
+        $this->_aData['topic_is_redirect'] = $data ? 1 : 0;
+    }
+
+    public function getRedirectLink()
+    {
+        return $this->_getDataOne('topic_redirect_link');
+    }
+
+    public function setRedirectLink($data)
+    {
+        $this->_aData['topic_redirect_link'] = ($data !== null && $data !== '') ? $data : null;
+    }
+
+    public function getRedirectCount()
+    {
+        return (int)$this->_getDataOne('topic_redirect_count');
+    }
+
+    public function setRedirectCount($data)
+    {
+        $this->_aData['topic_redirect_count'] = max(0, (int)$data);
+    }
+
     public function getLinkUrl($bShort = false)
     {
         if ($this->getType() != 'link') {
             return null;
         }
 
-        if ($this->getExtraValue('url')) {
+        $sLink = $this->getRedirectLink();
+        if ($sLink !== null && $sLink !== '') {
             if ($bShort) {
-                $sUrl = htmlspecialchars($this->getExtraValue('url'));
+                $sUrl = htmlspecialchars($sLink);
                 if (preg_match("/^https?:\/\/(.*)$/i", $sUrl, $aMatch)) {
                     $sUrl = $aMatch[1];
                 }
@@ -590,7 +621,7 @@ class Topic extends Entity
                 }
                 return $sUrl;
             }
-            $sUrl = $this->getExtraValue('url');
+            $sUrl = $sLink;
             if (!preg_match("/^https?:\/\/(.*)$/i", $sUrl, $aMatch)) {
                 $sUrl = 'http://' . $sUrl;
             }
@@ -644,7 +675,8 @@ class Topic extends Entity
         if ($this->getType() != 'link') {
             return;
         }
-        $this->setExtraValue('url', $data);
+        $this->setRedirectLink($data);
+        $this->setIsRedirect($data !== null && $data !== '' ? 1 : 0);
     }
 
     /**
@@ -680,7 +712,7 @@ class Topic extends Entity
         if ($this->getType() != 'link') {
             return null;
         }
-        return (int)$this->getExtraValue('count_jump');
+        return $this->getRedirectCount();
     }
 
     /**
@@ -693,7 +725,7 @@ class Topic extends Entity
         if ($this->getType() != 'link') {
             return;
         }
-        $this->setExtraValue('count_jump', $data);
+        $this->setRedirectCount($data);
     }
 
     /**

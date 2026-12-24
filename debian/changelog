@@ -1,3 +1,10 @@
+imaginaria (2.51.3) stable; urgency=medium
+
+  * [*] Механизм редиректов топиков-ссылок переведён на поля topic_is_redirect, topic_redirect_link и topic_redirect_count: переход обновляет только счётчик одним атомарным UPDATE без полного обновления топика, Manticore и сброса кешей
+  * [+] admin.tools/migrate_db_2_51_2_to_2_51_3.php: идемпотентная миграция очищает устаревшие ключи url и count_jump из topic_extra у топиков-ссылок, сохраняя остальные данные, и выводит прогресс
+
+ -- Karel Wintersky <karel.wintersky@gmail.com>  Thu, 24 Dec 2026 13:47:11 +0300
+
 imaginaria (2.51.2) stable; urgency=medium
 
   * [+] admin.tools/migrate_db_2_51_1_to_2_51_2.php: в ls_topic_content добавлены поля topic_is_redirect, topic_redirect_link, topic_redirect_count и заполнены из topic_extra для топиков-ссылок; topic_extra пока не изменяется, миграция идемпотентна и выводит прогресс

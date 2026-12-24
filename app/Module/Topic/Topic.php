@@ -655,6 +655,17 @@ class Topic extends Module
     }
 
     /**
+     * Увеличивает счётчик переходов по ссылке-редиректу.
+     *
+     * @param int $iTopicId ID топика
+     * @return bool
+     */
+    public function IncrementTopicRedirectCount($iTopicId)
+    {
+        return $this->oMapperTopic->IncrementTopicRedirectCount((int)$iTopicId);
+    }
+
+    /**
      * Получить топик по айдишнику
      *
      * @param int $sId ID топика
