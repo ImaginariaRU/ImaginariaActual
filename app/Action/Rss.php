@@ -72,7 +72,7 @@ class Rss extends Action
             $item['description']=$this->getTopicTextFull($oTopic);
             $item['pubDate'] = $oTopic->getDateAdd();
             $item['author'] = $oTopic->getUser()->getLogin();
-            $item['category'] = htmlspecialchars($oTopic->getTags());
+            $item['category'] = htmlspecialchars((string)$oTopic->getTags());
             $topics[] = $item;
         }
         /**
@@ -118,7 +118,7 @@ class Rss extends Action
             // $item['description']=$this->getTopicText($oTopic);
             $item['pubDate'] = $oTopic->getDateAdd();
             $item['author'] = $oTopic->getUser()->getLogin();
-            $item['category'] = htmlspecialchars($oTopic->getTags());
+            $item['category'] = htmlspecialchars((string)$oTopic->getTags());
             $topics[] = $item;
         }
         /**
@@ -169,7 +169,7 @@ class Rss extends Action
             $item['description'] = $this->getTopicText($oTopic);
             $item['pubDate'] = $oTopic->getDateAdd();
             $item['author'] = $oTopic->getUser()->getLogin();
-            $item['category'] = htmlspecialchars($oTopic->getTags());
+            $item['category'] = htmlspecialchars((string)$oTopic->getTags());
             $topics[] = $item;
         }
         /**
@@ -196,7 +196,7 @@ class Rss extends Action
         if ($oTopic->getTextShort() != $oTopic->getText()) {
             $sText .= "<br><a href=\"{$oTopic->getUrl()}#cut\" title=\"{Lang::get('topic_read_more')}\">";
             if ($oTopic->getCutText()) {
-                $sText .= htmlspecialchars($oTopic->getCutText());
+                $sText .= htmlspecialchars((string)$oTopic->getCutText());
             } else {
                 $sText .= Lang::get('topic_read_more');
             }
@@ -340,7 +340,7 @@ class Rss extends Action
             $item['description'] = $this->getTopicText($oTopic);
             $item['pubDate'] = $oTopic->getDateAdd();
             $item['author'] = $oTopic->getUser()->getLogin();
-            $item['category'] = htmlspecialchars($oTopic->getTags());
+            $item['category'] = htmlspecialchars((string)$oTopic->getTags());
             $topics[] = $item;
         }
         /**
@@ -387,7 +387,7 @@ class Rss extends Action
             $item['description'] = $this->getTopicText($oTopic);
             $item['pubDate'] = $oTopic->getDateAdd();
             $item['author'] = $oTopic->getUser()->getLogin();
-            $item['category'] = htmlspecialchars($oTopic->getTags());
+            $item['category'] = htmlspecialchars((string)$oTopic->getTags());
             $topics[] = $item;
         }
         /**
@@ -441,7 +441,7 @@ class Rss extends Action
             $item['description'] = $this->getTopicText($oTopic);
             $item['pubDate'] = $oTopic->getDateAdd();
             $item['author'] = $oTopic->getUser()->getLogin();
-            $item['category'] = htmlspecialchars($oTopic->getTags());
+            $item['category'] = htmlspecialchars((string)$oTopic->getTags());
             $topics[] = $item;
         }
         /**
