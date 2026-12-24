@@ -1036,12 +1036,25 @@ class Admin extends Action
 
         $iPage = $this->GetPage();
         $iPerPage = max(1, (int)(Config::Get('module.admin.topics_per_page') ?: 20));
+        $aFilter = array(
+            'topic_id' => trim((string)getRequestStr('topic_id', '', 'get')),
+            'author' => trim((string)getRequestStr('author', '', 'get')),
+        );
+        $aFilterSql = array();
+        if ($aFilter['topic_id'] !== '') {
+            $aFilterSql['topic_id'] = ctype_digit($aFilter['topic_id']) ? (int)$aFilter['topic_id'] : -1;
+        }
+        if ($aFilter['author'] !== '') {
+            $aFilterSql['author'] = $aFilter['author'];
+        }
         $iCount = 0;
-        $aTopics = $this->Admin()->GetTopicsAdmin($iCount, $iPage, $iPerPage);
+        $aTopics = $this->Admin()->GetTopicsAdmin($iCount, $iPage, $iPerPage, $aFilterSql);
+        $aQuery = array_filter($aFilter, static fn($v) => $v !== '');
 
         $this->Viewer()->Assign('aTopics', $aTopics);
         $this->Viewer()->Assign('iCount', $iCount);
-        $this->Viewer()->Assign('aPaging', $this->MakePaging($iCount, $iPage, $iPerPage, Router::GetPath('admin') . 'topics/', array(), true));
+        $this->Viewer()->Assign('aFilter', $aFilter);
+        $this->Viewer()->Assign('aPaging', $this->MakePaging($iCount, $iPage, $iPerPage, Router::GetPath('admin') . 'topics/', $aQuery, true));
         $this->SetTemplate('admin/topics.tpl');
     }
 

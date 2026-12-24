@@ -1,8 +1,25 @@
 {include file='admin/header.tpl'}
 
 <div class="adm-card">
+    <form method="get" action="{router page='admin'}topics/" class="adm-filters" id="topics-filter-form">
+        <div class="adm-form-row">
+            <label for="filter_topic_id">ID поста</label>
+            <input type="number" id="filter_topic_id" name="topic_id" class="adm-input" min="1" value="{$aFilter.topic_id|escape:'html'}">
+        </div>
+        <div class="adm-form-row">
+            <label for="filter_topic_author">Автор</label>
+            <input type="text" id="filter_topic_author" name="author" class="adm-input" placeholder="логин или имя" value="{$aFilter.author|escape:'html'}">
+        </div>
+        <div class="adm-filters-actions">
+            <a href="{router page='admin'}topics/" class="adm-btn">Сбросить</a>
+            <button type="submit" class="adm-btn adm-btn-primary">Найти</button>
+        </div>
+    </form>
+</div>
+
+<div class="adm-card">
     <div class="adm-toolbar">
-        <span class="adm-muted">Всего опубликованных топиков: {$iCount}</span>
+        <span class="adm-muted">{if $aFilter.topic_id or $aFilter.author}Найдено:{else}Всего опубликованных топиков:{/if} {$iCount}</span>
     </div>
     {include file='admin/paging.tpl'}
 

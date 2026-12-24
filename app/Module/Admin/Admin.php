@@ -468,12 +468,12 @@ class Admin extends Module
     /**
      * Список последних опубликованных топиков для обзорной таблицы админки.
      */
-    public function GetTopicsAdmin(&$iCount, $iPage = 1, $iPerPage = 20): array
+    public function GetTopicsAdmin(&$iCount, $iPage = 1, $iPerPage = 20, array $aFilter = array()): array
     {
         $iPage = max(1, (int)$iPage);
         $iPerPage = max(1, (int)$iPerPage);
-        $iCount = $this->oMapper->GetPublishedTopicsCount();
-        $aIds = $this->oMapper->GetPublishedTopicIds($iPage, $iPerPage);
+        $iCount = $this->oMapper->GetPublishedTopicsCount($aFilter);
+        $aIds = $this->oMapper->GetPublishedTopicIds($iPage, $iPerPage, $aFilter);
         if (!$aIds) {
             return array();
         }

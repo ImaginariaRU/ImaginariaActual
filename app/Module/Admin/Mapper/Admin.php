@@ -457,22 +457,59 @@ class Admin extends Mapper
         return (int)$this->oDb->selectCell("SELECT COUNT(*) FROM {$sWall} WHERE pid IS NULL");
     }
 
-    public function GetPublishedTopicsCount(): int
+    /**
+     * Строит фильтр по опубликованным топикам для админской таблицы.
+     *
+     * @param array $aFilter
+     * @return array{0:string,1:array,2:string}
+     */
+    protected function buildPublishedTopicsFilter(array $aFilter): array
     {
-        $sTopic = Config::Get('db.table.topic');
-        return (int)$this->oDb->selectCell("SELECT COUNT(*) FROM {$sTopic} WHERE topic_publish = 1");
+        $sUser = Config::Get('db.table.user');
+        $sWhere = 't.topic_publish = 1';
+        $aParams = array();
+
+        if (isset($aFilter['topic_id']) && $aFilter['topic_id'] !== '' && $aFilter['topic_id'] !== null) {
+            $sWhere .= ' AND t.topic_id = ?d';
+            $aParams[] = (int)$aFilter['topic_id'];
+        }
+
+        $sAuthor = trim((string)($aFilter['author'] ?? ''));
+        if ($sAuthor !== '') {
+            $sLike = '%' . addcslashes($sAuthor, '%_\\') . '%';
+            $sWhere .= ' AND (u.user_login LIKE ? OR u.user_profile_name LIKE ?)';
+            $aParams[] = $sLike;
+            $aParams[] = $sLike;
+        }
+
+        return array($sWhere, $aParams, $sUser);
     }
 
-    public function GetPublishedTopicIds(int $iPage, int $iPerPage): array
+    public function GetPublishedTopicsCount(array $aFilter = array()): int
     {
         $sTopic = Config::Get('db.table.topic');
+        list($sWhere, $aParams, $sUser) = $this->buildPublishedTopicsFilter($aFilter);
+        $sql = "SELECT COUNT(*)
+                FROM {$sTopic} t
+                INNER JOIN {$sUser} u ON u.user_id = t.user_id
+                WHERE {$sWhere}";
+        return (int)$this->oDb->selectCell($sql, ...$aParams);
+    }
+
+    public function GetPublishedTopicIds(int $iPage, int $iPerPage, array $aFilter = array()): array
+    {
+        $sTopic = Config::Get('db.table.topic');
+        list($sWhere, $aParams, $sUser) = $this->buildPublishedTopicsFilter($aFilter);
+        $aParams[] = max(0, ($iPage - 1) * $iPerPage);
+        $aParams[] = $iPerPage;
         $aRows = $this->oDb->select(
-            "SELECT topic_id FROM {$sTopic}
-             WHERE topic_publish = 1
-             ORDER BY topic_date_add DESC, topic_id DESC
+            "SELECT t.topic_id
+             FROM {$sTopic} t
+             INNER JOIN {$sUser} u ON u.user_id = t.user_id
+             WHERE {$sWhere}
+             ORDER BY t.topic_id DESC
              LIMIT ?d, ?d",
-            max(0, ($iPage - 1) * $iPerPage),
-            $iPerPage
+            ...$aParams
         );
         $aResult = array();
         if (is_array($aRows)) {
